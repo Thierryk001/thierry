@@ -1,0 +1,522 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>__TITLE__</title>
+<!--
+  The edit dashboard. Built by scripts/dashboard.py, which fills in the data block at the
+  bottom and inlines the project's theme files where the THEME comment sits. Everything on
+  the page is worked out in the browser from that data block, so the assumptions can be
+  changed on the page and every figure follows.
+
+  Layout: the three totals, where the value comes from, then Edits (what is in progress or
+  just finished as cards, every posted video as a wall of thumbnails by month, the full
+  table behind a toggle).
+
+  Theme: a theme file redefines the tokens below, in the same three blocks (light on :root,
+  dark under the media query and under [data-theme="dark"]). The storyboard page reads the
+  same tokens, so one file themes both.
+    --bg --panel --panel-2 --raised --field    page, cards, hover, chips, inputs
+    --fg --soft --muted --head                 text: primary, secondary, labels, headings
+    --line --line-2 --grid --shadow            hairlines, the page grid (transparent = none), card shadow
+    --accent --accent-ink --track              the one data colour, text on it, the bar track
+    --led --led-ink --gold --drop --clip       the small marker colour, text on it, its text shade, alert, quiet marks
+    --display --ui --mono                      fonts
+-->
+<style>
+:root, :root[data-theme="light"] {
+  --display: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; --ui: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --bg: #F5F5F2; --panel: #FFFFFF; --panel-2: #F0EFEB; --raised: #E9E8E3; --field: #FAFAF8; --fg: #0B0B0B; --soft: #3A3936; --muted: #6A6964; --head: #0B0B0B; --line: rgba(11, 11, 11, 0.08); --line-2: rgba(11, 11, 11, 0.16); --grid: transparent; --accent: #2A78D6; --accent-ink: #FFFFFF; --track: rgba(42, 120, 214, 0.14); --gold: #8A5A00; --led: #E0A12B; --led-ink: #0B0B0B; --drop: #C2413B; --clip: #C9C8C2; --shadow: 0 1px 0 rgba(0, 0, 0, 0.03), 0 14px 30px -24px rgba(0, 0, 0, 0.35); --k-talk: #E3E2DD; --k-talk-fg: #0B0B0B; --k-split: #8DBBEF; --k-split-fg: #0B0B0B; --k-full: #2A78D6; --k-full-fg: #FFFFFF; --k-big: #E0A12B; --k-big-fg: #0B0B0B;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #111110; --panel: #1A1A19; --panel-2: #20201F; --raised: #2A2A28; --field: #141413; --fg: #F0EFEC; --soft: #C3C2B7; --muted: #9B9A90; --head: #F0EFEC; --line: rgba(240, 239, 236, 0.1); --line-2: rgba(240, 239, 236, 0.2); --grid: transparent; --accent: #3987E5; --accent-ink: #0B0B0B; --track: rgba(57, 135, 229, 0.2); --gold: #E8B54A; --led: #E8B54A; --led-ink: #0B0B0B; --drop: #E0706A; --clip: #45453F; --shadow: none; --k-talk: #2A2A28; --k-talk-fg: #F0EFEC; --k-split: #1F4F8A; --k-split-fg: #F0EFEC; --k-full: #3987E5; --k-full-fg: #0B0B0B; --k-big: #E8B54A; --k-big-fg: #0B0B0B;
+  color-scheme: dark;
+} }
+:root[data-theme="dark"] {
+  --bg: #111110; --panel: #1A1A19; --panel-2: #20201F; --raised: #2A2A28; --field: #141413; --fg: #F0EFEC; --soft: #C3C2B7; --muted: #9B9A90; --head: #F0EFEC; --line: rgba(240, 239, 236, 0.1); --line-2: rgba(240, 239, 236, 0.2); --grid: transparent; --accent: #3987E5; --accent-ink: #0B0B0B; --track: rgba(57, 135, 229, 0.2); --gold: #E8B54A; --led: #E8B54A; --led-ink: #0B0B0B; --drop: #E0706A; --clip: #45453F; --shadow: none; --k-talk: #2A2A28; --k-talk-fg: #F0EFEC; --k-split: #1F4F8A; --k-split-fg: #F0EFEC; --k-full: #3987E5; --k-full-fg: #0B0B0B; --k-big: #E8B54A; --k-big-fg: #0B0B0B;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background-color: var(--bg); background-image: repeating-linear-gradient(0deg, var(--grid) 0 1px, transparent 1px 24px), repeating-linear-gradient(90deg, var(--grid) 0 1px, transparent 1px 24px); color: var(--fg); font-family: var(--ui); font-size: 15px; line-height: 1.5; -webkit-font-smoothing: antialiased;
+  padding: 36px max(16px, env(safe-area-inset-right, 0px)) 64px max(16px, env(safe-area-inset-left, 0px)); }
+.wrap { max-width: 1320px; margin: 0 auto; display: flex; flex-direction: column; gap: 28px; }
+h1, h2, h3, p { margin: 0; }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.lab { font-family: var(--mono); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+header { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 14px 24px; }
+header .lab { display: inline-flex; align-items: center; gap: 8px; }
+header .lab::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--led); }
+h1 { font-family: var(--display); font-weight: 600; font-size: clamp(36px, 6vw, 54px); line-height: 1; letter-spacing: -0.02em; color: var(--head); margin-top: 10px; }
+h2 { font-family: var(--display); font-weight: 600; font-size: 24px; line-height: 1.15; color: var(--head); }
+.sec-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 14px; margin-bottom: 12px; }
+.sec-head p, .note { color: var(--muted); font-size: 13px; }
+.card { background: var(--panel); border: 1px solid var(--line-2); border-radius: 12px; min-width: 0; box-shadow: var(--shadow); }
+.btn { background: var(--panel); border: 1px solid var(--line-2); border-radius: 999px; padding: 7px 14px; font-size: 13px; font-weight: 500; cursor: pointer; white-space: nowrap; }
+.btn:hover { background: var(--panel-2); border-color: var(--accent); }
+.btn.on { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.btn.small { padding: 4px 11px; font-size: 12px; align-self: flex-start; }
+
+.read { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.ro { padding: 20px 22px 18px; display: flex; flex-direction: column; gap: 8px; }
+.ro .value { font-family: var(--display); font-weight: 600; font-size: clamp(44px, 6vw, 64px); line-height: 0.95; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.ro .value small { font-size: 0.4em; color: var(--muted); margin-left: 0.15em; }
+.ro .sub { color: var(--muted); font-size: 13px; }
+.ro.lead { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.ro.lead .lab, .ro.lead .sub { color: var(--accent-ink); opacity: 0.82; }
+
+.two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.pbody { padding: 18px 20px; }
+.sub-h { color: var(--muted); font-size: 13px; margin: 0 0 14px; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.bars { display: flex; flex-direction: column; gap: 14px; }
+.brow { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 5px 12px; align-items: baseline; }
+.brow .n small { font-size: 12px; color: var(--muted); margin-left: 6px; }
+.brow .v { font-family: var(--mono); font-size: 13px; font-variant-numeric: tabular-nums; }
+.brow .trk { grid-column: 1 / -1; height: 9px; border-radius: 0 4px 4px 0; background: var(--track); overflow: hidden; }
+.brow .fill { display: block; height: 100%; border-radius: 0 4px 4px 0; background: var(--accent); }
+.chart { display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 10px; row-gap: 6px; }
+.chart .y { position: relative; height: 150px; font-family: var(--mono); font-size: 11px; color: var(--muted); }
+.chart .y span { position: absolute; right: 0; transform: translateY(50%); white-space: nowrap; }
+.chart .plot { position: relative; height: 150px; display: flex; align-items: flex-end; border-bottom: 1px solid var(--line-2); }
+.chart .grid { position: absolute; left: 0; right: 0; height: 1px; background: var(--line); }
+.chart .band { position: relative; flex: 1; height: 100%; display: flex; align-items: flex-end; justify-content: center; min-width: 0; border-radius: 6px; }
+.chart .bar { width: min(24px, 56%); background: var(--accent); border-radius: 4px 4px 0 0; }
+.chart .band:hover, .chart .band:focus-visible { background: var(--track); }
+.chart .cap { position: absolute; left: 50%; transform: translateX(-50%); font-family: var(--mono); font-size: 11.5px; white-space: nowrap; }
+.chart .x { grid-column: 2; display: flex; font-family: var(--mono); font-size: 11px; color: var(--muted); }
+.chart .x span { flex: 1; text-align: center; min-width: 0; }
+
+.list { overflow-x: auto; padding: 4px 8px; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th { text-align: left; font-family: var(--mono); font-size: 10.5px; font-weight: 400; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); padding: 9px 10px; border-bottom: 1px solid var(--line-2); white-space: nowrap; }
+td { padding: 8px 10px; border-bottom: 1px solid var(--line); vertical-align: middle; }
+tr:last-child td { border-bottom: 0; }
+th.num, td.num { text-align: right; font-family: var(--mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
+td.num { font-size: 13px; }
+.vcell { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.thumb { flex: none; width: 30px; aspect-ratio: 9 / 16; border-radius: 5px; object-fit: cover; background: var(--raised); display: flex; align-items: center; justify-content: center; font-size: 11px; color: var(--muted); border: 1px solid var(--line-2); }
+.vcell .t { font-weight: 600; overflow-wrap: anywhere; }
+.vcell .g { font-size: 12px; color: var(--muted); }
+.st { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; color: var(--soft); white-space: nowrap; }
+.st i { width: 7px; height: 7px; border-radius: 50%; background: var(--clip); }
+.st.live i { background: var(--led); }
+.tag { font-family: var(--mono); font-size: 10px; padding: 0 5px; border-radius: 4px; border: 1px solid var(--line-2); color: var(--muted); margin-left: 6px; }
+.list-foot { margin-top: 12px; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; color: var(--muted); font-size: 13px; }
+
+.board { display: grid; grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); gap: 14px; align-items: start; }
+.stage { padding: 16px 18px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.stage-head { display: flex; align-items: center; gap: 10px; }
+.stage-head .lab { color: var(--fg); }
+.count { font-family: var(--mono); font-size: 11.5px; min-width: 24px; text-align: center; padding: 1px 8px; border-radius: 999px; background: var(--raised); color: var(--soft); }
+.stage .count { background: var(--led); color: var(--led-ink); }
+.pcards { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 10px; }
+.pcard { display: flex; gap: 12px; align-items: center; min-width: 0; padding: 8px; border-radius: 10px; background: var(--field); border: 1px solid var(--line); }
+.pcard .thumb { width: 46px; border-radius: 6px; }
+.pcard .t { font-weight: 600; font-size: 14px; line-height: 1.25; overflow-wrap: anywhere; }
+.pcard .m { font-size: 12px; color: var(--muted); }
+.pcard .step { font-family: var(--mono); font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--gold); }
+.wall { display: flex; flex-direction: column; gap: 14px; }
+.mrow { display: grid; grid-template-columns: 132px minmax(0, 1fr); gap: 14px; align-items: start; }
+.mrow + .mrow { border-top: 1px solid var(--line); padding-top: 14px; }
+.mrow .mh b { display: block; font-family: var(--display); font-weight: 600; font-size: 18px; color: var(--head); line-height: 1.2; }
+.mrow .mh span { font-size: 12.5px; color: var(--muted); }
+.tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(50px, 1fr)); gap: 7px; }
+.tile { border-radius: 6px; display: block; }
+.tile .thumb { width: 100%; border-radius: 6px; display: flex; }
+.tile:hover .thumb, .tile:focus-visible .thumb { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent); }
+.empty { font-size: 13px; color: var(--muted); }
+
+.field { display: flex; flex-direction: column; gap: 4px; }
+.field label { font-size: 13px; font-weight: 600; }
+.field .hint { font-size: 12px; color: var(--muted); }
+.inwrap { display: flex; align-items: center; gap: 6px; background: var(--field); border: 1px solid var(--line-2); border-radius: 8px; padding: 0 10px; }
+.inwrap span { font-size: 13px; color: var(--muted); }
+.inwrap input { flex: 1; min-width: 0; font-family: var(--mono); font-size: 14px; color: var(--fg); background: transparent; border: 0; padding: 8px 0; }
+.fields { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px 18px; }
+#panel .pbody { display: flex; flex-direction: column; gap: 14px; }
+p.n { font-size: 13px; color: var(--muted); }
+details.sources { font-size: 13px; color: var(--muted); }
+details.sources summary { cursor: pointer; width: fit-content; }
+details.sources ul { margin: 8px 0 0; padding-left: 18px; display: flex; flex-direction: column; gap: 4px; }
+details.sources a { color: var(--accent); }
+#tip { position: fixed; z-index: 10; pointer-events: none; max-width: 260px; background: var(--fg); color: var(--bg); border-radius: 8px; padding: 7px 10px; font-size: 12px; line-height: 1.4; }
+#tip b { display: block; font-size: 13.5px; }
+footer { color: var(--muted); font-size: 13px; max-width: 80ch; }
+@media (max-width: 760px) { .board { grid-template-columns: 1fr; } .mrow { grid-template-columns: 1fr; gap: 8px; } }
+@media (max-width: 760px) { body { padding-top: 24px; } .read, .two { grid-template-columns: 1fr; } .hide-s { display: none; } }
+</style>
+<!--THEME-->
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div><span class="lab">Edited with Claude</span><h1 id="title"></h1></div>
+    <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap"><span class="note" id="built"></span><button class="btn" id="edit" aria-pressed="false">Assumptions</button></div>
+  </header>
+  <section class="read" aria-label="Totals">
+    <div class="card ro"><span class="lab">Videos edited</span><span class="value" id="k-videos"></span><span class="sub" id="k-videos-sub"></span></div>
+    <div class="card ro"><span class="lab">Hours saved</span><span class="value" id="k-hours"></span><span class="sub" id="k-hours-sub"></span></div>
+    <div class="card ro lead"><span class="lab">Money saved</span><span class="value" id="k-money"></span><span class="sub" id="k-money-sub"></span></div>
+  </section>
+  <aside class="card" id="panel" hidden aria-label="Assumptions">
+    <div class="pbody">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px"><p class="n" id="assume-note"></p><button class="btn small" id="reset">Reset</button></div>
+      <div class="fields" id="fields"></div>
+      <p class="n">Changes stay in this browser. The defaults live in dashboard/settings.json.</p>
+      <details class="sources"><summary>Where the defaults come from</summary><ul id="sources"></ul></details>
+    </div>
+  </aside>
+  <section aria-label="Where the value comes from">
+    <div class="sec-head"><h2>Where the value comes from</h2><p id="lede"></p></div>
+    <div class="two" id="split">
+      <div class="card pbody"><p class="sub-h">What an editor would have charged, by kind of work</p><div class="bars" id="by-work"></div></div>
+      <div class="card pbody"><p class="sub-h">The same, month by month<button class="btn small" data-table="m-cost">Table</button></p><div id="m-cost"></div></div>
+    </div>
+  </section>
+  <section aria-label="Edits" id="every">
+    <div class="sec-head"><h2>Edits</h2><p style="display:flex;align-items:center;gap:12px"><span id="edits-sub"></span><button class="btn small" id="tbl" aria-pressed="false">Table</button></p></div>
+    <div id="cards" style="display:flex;flex-direction:column;gap:14px">
+      <div class="board" id="board"></div>
+      <div class="card pbody wall" id="wall"></div>
+    </div>
+    <div id="tablebox" hidden>
+      <div class="card list">
+        <table>
+          <thead><tr><th>Video</th><th class="hide-s">Stage</th><th class="hide-s">Rendered</th><th class="num hide-s">Length</th><th class="num hide-s">Graphics</th><th class="num hide-s">Versions</th><th class="num">Hours saved</th><th class="num">Editor cost</th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+      <div class="list-foot"><button class="btn" id="more"></button><span id="list-sub"></span><span id="est-note"></span></div>
+    </div>
+  </section>
+  <footer id="foot"></footer>
+</div>
+<div id="tip" role="tooltip" hidden></div>
+<script type="application/json" id="data">__DATA__</script>
+<script>
+(function () {
+  "use strict";
+  var DATA = JSON.parse(document.getElementById("data").textContent);
+  var ALL = DATA.videos, S = DATA.settings, CUR = S.page.currency || "$";
+  var KEY = "edit-dashboard:assumptions";
+  var STAGES = [["footage", "Footage in"], ["cut", "Cut"], ["storyboard", "Storyboard"], ["rendered", "Rendered"], ["posted", "Posted"]];
+  var FIELDS = [
+    ["rates", "full_edit", "One full edit", "Cut, captions, music and sound", CUR, ""],
+    ["rates", "motion_beat", "One motion graphic", "Each custom animated moment", CUR, ""],
+    ["rates", "extra_version", "One extra version", "A second hook or a clean copy", CUR, ""],
+    ["rates", "captions_only", "Captions only", "On a video that is already cut", CUR, ""],
+    ["rates", "ai_plan_per_month", "The AI plan", "Taken off the money saved", CUR, "a month"],
+    ["hours", "edit_per_finished_minute", "Editing by hand", "For each finished minute", "", "hours"],
+    ["hours", "motion_beat", "One motion graphic by hand", "Design and animation", "", "hours"],
+    ["hours", "extra_version", "One extra version by hand", "Re-cut and export", "", "hours"],
+    ["hours", "captions_per_finished_minute", "Captions by hand", "For each finished minute", "", "hours"],
+    ["hours", "own_minutes_per_video", "Your own time per video", "Brief, review and notes", "", "minutes"]
+  ];
+  var A, SHOW_ALL = false, FIRST = 25, FILTER = null; /* FILTER: ["group", name] or ["status", key] */
+
+  function h(tag, props) {
+    var el = document.createElement(tag), k;
+    for (k in props || {}) {
+      var v = props[k];
+      if (v == null || v === false) continue;
+      if (k === "class") el.className = v;
+      else if (k === "text") el.textContent = v;
+      else if (k === "style") el.style.cssText = v;
+      else if (k.slice(0, 2) === "on") el.addEventListener(k.slice(2), v);
+      else el.setAttribute(k, v === true ? "" : v);
+    }
+    for (var i = 2; i < arguments.length; i++) {
+      [].concat(arguments[i]).forEach(function (kid) { if (kid != null && kid !== false) el.append(kid); });
+    }
+    return el;
+  }
+  function $(id) { return document.getElementById(id); }
+  function clear(el) { while (el.firstChild) el.removeChild(el.firstChild); return el; }
+  function num(n) { return Math.round(n).toLocaleString("en-US"); }
+  function money(n) { return (n < 0 ? "-" : "") + CUR + num(Math.abs(n)); }
+  function moneyShort(n) {
+    var a = Math.abs(n);
+    if (a < 10000) return money(n);
+    return (n < 0 ? "-" : "") + CUR + (a / 1000).toFixed(a >= 100000 ? 0 : 1).replace(/\.0$/, "") + "K";
+  }
+  function hours(n) { return n >= 100 ? num(n) : String(Math.round(n * 10) / 10); }
+  function day(d) { return d ? new Date(d + "T12:00:00").toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }) : ""; }
+  function monthName(m, long) { return new Date(m + "-15T12:00:00").toLocaleDateString(long ? "en-GB" : "en-US", long ? { month: "long", year: "numeric" } : { month: "short" }); }
+  function length(s) { if (!s) return ""; var m = Math.floor(s / 60), r = Math.round(s - m * 60); if (r === 60) { m++; r = 0; } return m + ":" + (r < 10 ? "0" : "") + r; }
+  function plural(n, one, many) { return num(n) + " " + (n === 1 ? one : many || one + "s"); }
+  function vis() { return FILTER ? ALL.filter(function (v) { return (FILTER[0] === "group" ? (v.group || "Other") : v.status) === FILTER[1]; }) : ALL; }
+
+  function defaults() { return { rates: Object.assign({}, S.rates), hours: Object.assign({}, S.hours) }; }
+  function loadOwn() {
+    var a = defaults();
+    try {
+      var own = JSON.parse(localStorage.getItem(KEY) || "null");
+      if (own) FIELDS.forEach(function (f) { var v = own[f[0]] && own[f[0]][f[1]]; if (typeof v === "number" && isFinite(v) && v >= 0) a[f[0]][f[1]] = v; });
+    } catch (e) {}
+    return a;
+  }
+  function changed() { return FIELDS.some(function (f) { return A[f[0]][f[1]] !== S[f[0]][f[1]]; }); }
+  function store() { try { if (changed()) localStorage.setItem(KEY, JSON.stringify(A)); else localStorage.removeItem(KEY); } catch (e) {} }
+
+  /* one video: what an editor would charge and the hours it saves. Keep in step with costs() in scripts/dashboard.py */
+  function calc(v) {
+    var r = A.rates, t = A.hours, minutes = (v.seconds || 0) / 60, beats = v.beats || 0;
+    var extra = Math.max(0, (v.versions || 1) - 1), own = t.own_minutes_per_video / 60;
+    var edit = 0, motion = 0, caps = 0, byHand = 0;
+    if (v.scope === "motion") { motion = beats * r.motion_beat; byHand = beats * t.motion_beat; own /= 3; }
+    else if (v.scope === "captions") { caps = r.captions_only; byHand = minutes * t.captions_per_finished_minute; own /= 3; }
+    else { edit = r.full_edit; motion = beats * r.motion_beat; byHand = minutes * t.edit_per_finished_minute + beats * t.motion_beat; }
+    var vers = extra * r.extra_version;
+    byHand += extra * t.extra_version;
+    return { edit: edit, motion: motion, caps: caps, vers: vers, cost: edit + motion + caps + vers, byHand: byHand, saved: Math.max(0, byHand - own) };
+  }
+  function monthsOf(list) {
+    var seen = list.map(function (v) { return (v.date || "").slice(0, 7); }).filter(Boolean).sort(), months = [];
+    if (seen.length) {
+      var y = +seen[0].slice(0, 4), m = +seen[0].slice(5), last = seen[seen.length - 1];
+      for (var i = 0; i < 240; i++) {
+        var key = y + "-" + (m < 10 ? "0" : "") + m;
+        months.push(key);
+        if (key === last) break;
+        if (++m > 12) { m = 1; y++; }
+      }
+    }
+    return months;
+  }
+  function totals() {
+    var done = vis().filter(function (v) { return v.status === "rendered" || v.status === "posted"; });
+    var rows = done.map(function (v) { return { v: v, c: calc(v) }; });
+    function sum(k) { return rows.reduce(function (n, r) { return n + r.c[k]; }, 0); }
+    var months = monthsOf(done);
+    /* the plan is paid once, so it only comes off the unfiltered total */
+    var plan = FILTER ? 0 : months.length * A.rates.ai_plan_per_month;
+    return { rows: rows, done: done, months: months, plan: plan, cost: sum("cost"), saved: sum("saved"), byHand: sum("byHand"),
+      edit: sum("edit"), motion: sum("motion"), caps: sum("caps"), vers: sum("vers"),
+      renders: done.reduce(function (n, v) { return n + (v.versions || 1); }, 0),
+      beats: done.reduce(function (n, v) { return n + (v.beats || 0); }, 0) };
+  }
+
+  var tip = $("tip");
+  function showTip(el, value, label) {
+    clear(tip).append(h("b", { text: value }), document.createTextNode(label));
+    tip.hidden = false;
+    var r = el.getBoundingClientRect(), w = tip.offsetWidth, ht = tip.offsetHeight;
+    var x = Math.min(Math.max(8, r.left + r.width / 2 - w / 2), window.innerWidth - w - 8);
+    var y = r.top - ht - 8;
+    if (y < 8) y = r.bottom + 8;
+    tip.style.left = x + "px"; tip.style.top = y + "px";
+  }
+  function hideTip() { tip.hidden = true; }
+  function tipOn(el, value, label) {
+    el.tabIndex = 0;
+    el.setAttribute("aria-label", label + ": " + value);
+    ["pointerenter", "focus", "click"].forEach(function (ev) { el.addEventListener(ev, function () { showTip(el, value, label); }); });
+    ["pointerleave", "blur"].forEach(function (ev) { el.addEventListener(ev, hideTip); });
+    return el;
+  }
+  window.addEventListener("scroll", hideTip, { passive: true });
+
+  function thumb(v) {
+    if (v.thumb) return h("img", { class: "thumb", src: v.thumb, alt: "", loading: "lazy" });
+    return h("div", { class: "thumb", "aria-hidden": "true", text: (v.title || "?").trim().charAt(0).toUpperCase() });
+  }
+
+  function renderHead(T) {
+    $("title").textContent = S.page.title || "Edit dashboard";
+    $("built").textContent = "Updated " + day(DATA.built);
+    $("lede").textContent = T.done.length ? plural(T.done.length, "finished video") + " since " + monthName(T.months[0], true) + "." : "No finished videos here yet.";
+    $("k-videos").textContent = num(T.done.length);
+    $("k-videos-sub").textContent = T.renders > T.done.length ? plural(T.renders, "render") + " with hook and clean versions" : "each one cut, captioned and finished";
+    clear($("k-hours")).append(hours(T.saved), h("small", { text: "h" }));
+    $("k-hours-sub").textContent = "against editing by hand, about " + (T.saved < 40
+      ? plural(Math.max(1, Math.round(T.saved / 8)), "working day") : plural(Math.round(T.saved / 40), "working week"));
+    $("k-money").textContent = moneyShort(T.cost - T.plan);
+    $("k-money-sub").textContent = FILTER ? "what an editor would have charged for these videos, before the AI plan"
+      : "against hiring an editor: " + money(T.cost) + " of editing, less " + money(T.plan) + " for " + plural(T.months.length, "month") + " of the AI plan";
+    $("foot").textContent = "Built on " + day(DATA.built) + " from dashboard/log.json. The figures are estimates meant to show scale. "
+      + "An editor's price is one full edit, plus each motion graphic, plus each extra version. Hours saved are the hours by hand less your own time per video.";
+  }
+
+  /* Edits: what is in progress or waiting to post as cards, then every posted video as a wall of thumbnails by month */
+  function tileTip(v) {
+    var c = (v.status === "rendered" || v.status === "posted") ? calc(v) : null;
+    return [day(v.date), length(v.seconds), v.beats ? plural(v.beats, "graphic") : "", c ? hours(c.saved) + " h saved" : "", c ? money(c.cost) + " editor cost" : ""].filter(Boolean).join(" · ");
+  }
+  /* a finished video counts as posted a few days after its render, unless the log holds it back. Keep in step with shown_as() in scripts/dashboard.py */
+  function isPosted(v) {
+    var after = S.page.post_after_days == null ? 3 : S.page.post_after_days;
+    return v.status === "posted" || (v.status === "rendered" && !v.hold && !!v.date && (new Date(DATA.built) - new Date(v.date)) / 864e5 >= after);
+  }
+  function renderEdits() {
+    var board = clear($("board")), wall = clear($("wall"));
+    function newest(a, b) { return (b.date || "").localeCompare(a.date || ""); }
+    var prog = ALL.filter(function (v) { return v.status === "footage" || v.status === "cut" || v.status === "storyboard"; }).sort(newest);
+    var ready = ALL.filter(function (v) { return v.status === "rendered" && !isPosted(v); }).sort(newest);
+    var posted = ALL.filter(isPosted).sort(newest);
+    [["In progress", prog], ["Just finished", ready]].forEach(function (g) {
+      if (!g[1].length) return;
+      board.append(h("div", { class: "card stage" },
+        h("div", { class: "stage-head" }, h("span", { class: "lab", text: g[0] }), h("span", { class: "count", text: num(g[1].length) })),
+        h("div", { class: "pcards" }, g[1].map(function (v) {
+          var step = v.status === "rendered" ? (v.hold ? "Held back" : "") : STAGES.filter(function (s) { return s[0] === v.status; })[0][1];
+          return tipOn(h("div", { class: "pcard" }, thumb(v), h("div", null, step && h("div", { class: "step", text: step }), h("div", { class: "t", text: v.title }),
+            h("div", { class: "m", text: [day(v.date).replace(/ \d{4}$/, ""), length(v.seconds)].filter(Boolean).join(" · ") }))), v.title, tileTip(v));
+        }))));
+    });
+    board.hidden = !board.firstChild;
+    var by = {};
+    posted.forEach(function (v) { var m = (v.date || "").slice(0, 7) || "0"; (by[m] = by[m] || []).push(v); });
+    Object.keys(by).sort().reverse().forEach(function (m) {
+      wall.append(h("div", { class: "mrow" },
+        h("div", { class: "mh" }, h("b", { text: m === "0" ? "Undated" : monthName(m, true) }), h("span", { text: plural(by[m].length, "video") + " posted" })),
+        h("div", { class: "tiles" }, by[m].map(function (v) { return tipOn(h("div", { class: "tile" }, thumb(v)), v.title, tileTip(v)); }))));
+    });
+    if (!posted.length) wall.append(h("p", { class: "empty", text: "Nothing posted yet. Posted videos collect here." }));
+    $("edits-sub").textContent = [prog.length && num(prog.length) + " in progress", ready.length && num(ready.length) + " just finished", num(posted.length) + " posted"].filter(Boolean).join(" · ");
+  }
+
+  function renderFields() {
+    var box = clear($("fields"));
+    FIELDS.forEach(function (f) {
+      var id = "f-" + f[1] + "-" + f[0];
+      var input = h("input", { id: id, type: "number", min: "0", step: "any", inputmode: "decimal", value: A[f[0]][f[1]] });
+      input.addEventListener("input", function () {
+        var n = parseFloat(input.value);
+        if (!isFinite(n) || n < 0) return;
+        A[f[0]][f[1]] = n; store(); renderAll(true);
+      });
+      box.append(h("div", { class: "field" }, h("label", { for: id, text: f[2] }),
+        h("div", { class: "inwrap" }, f[4] && h("span", { text: f[4] }), input, f[5] && h("span", { text: f[5] })),
+        h("span", { class: "hint", text: f[3] })));
+    });
+    var src = clear($("sources"));
+    (S.sources || []).forEach(function (s) {
+      var safe = /^https?:\/\//.test(s.url || "");
+      src.append(h("li", null, safe ? h("a", { href: s.url, target: "_blank", rel: "noopener noreferrer", text: s.what }) : (s.what || "")));
+    });
+  }
+
+  function bars(el, rows, total) {
+    clear(el);
+    var max = Math.max.apply(null, rows.map(function (r) { return r.value; }).concat([1]));
+    rows.forEach(function (r) {
+      var row = h("div", { class: "brow" },
+        h("span", { class: "n" }, r.name, r.note && h("small", { text: r.note })), h("span", { class: "v", text: money(r.value) }),
+        h("span", { class: "trk" }, h("span", { class: "fill", style: "width:" + (r.value / max * 100).toFixed(2) + "%" })));
+      el.append(tipOn(row, money(r.value), r.name + (r.note ? ", " + r.note : "") + ", " + Math.round(r.value / (total || 1) * 100) + "% of the total"));
+    });
+  }
+  function renderSplit(T) {
+    var work = [
+      { name: "Motion graphics", note: plural(T.beats, "graphic"), value: T.motion },
+      { name: "Full edits", note: plural(T.rows.filter(function (r) { return r.c.edit > 0; }).length, "video"), value: T.edit },
+      { name: "Extra versions", note: plural(T.renders - T.done.length, "version"), value: T.vers },
+      { name: "Captions only", note: plural(T.rows.filter(function (r) { return r.c.caps > 0; }).length, "video"), value: T.caps }
+    ].filter(function (r) { return r.value > 0; }).sort(function (a, b) { return b.value - a.value; });
+    bars($("by-work"), work, T.cost);
+    var groups = {};
+    T.rows.forEach(function (r) { var g = r.v.group || "Other"; (groups[g] = groups[g] || { name: g, n: 0, value: 0 }); groups[g].n++; groups[g].value += r.c.cost; });
+    var list = Object.keys(groups).map(function (k) { groups[k].note = plural(groups[k].n, "video"); return groups[k]; }).sort(function (a, b) { return b.value - a.value; });
+    void list;
+  }
+
+  function ticks(max, whole) {
+    if (max <= 0) return [0, 1];
+    var raw = max / 3, pow = Math.pow(10, Math.floor(Math.log10(raw)));
+    var step = [1, 2, 2.5, 5, 10].map(function (m) { return m * pow; }).filter(function (s) { return s >= raw && (!whole || s % 1 === 0); })[0] || 10 * pow;
+    var out = [];
+    for (var t = 0; t < max + step * 0.999; t += step) out.push(t);
+    return out;
+  }
+  function columns(id, months, values, fmt, axis, whole, what) {
+    var el = clear($(id)), tk = ticks(Math.max.apply(null, values.concat([0])), whole), top = tk[tk.length - 1];
+    var peak = values.indexOf(Math.max.apply(null, values)), last = values.length - 1;
+    var y = h("div", { class: "y", "aria-hidden": "true" }), plot = h("div", { class: "plot" }), x = h("div", { class: "x", "aria-hidden": "true" });
+    var widest = 0;
+    tk.forEach(function (t) {
+      var label = axis(t, top);
+      widest = Math.max(widest, label.length);
+      y.append(h("span", { text: label, style: "bottom:" + (t / top * 100) + "%" }));
+      if (t > 0) plot.append(h("div", { class: "grid", style: "bottom:" + (t / top * 100) + "%" }));
+    });
+    y.style.width = (widest * 0.62 + 0.4) + "em";
+    months.forEach(function (m, i) {
+      var pct = values[i] / top * 100;
+      var band = h("div", { class: "band" }, h("div", { class: "bar", style: "height:" + pct.toFixed(2) + "%" }),
+        (i === peak || i === last) && values[i] > 0 && h("span", { class: "cap", text: fmt(values[i]), style: "bottom:calc(" + pct.toFixed(2) + "% + 4px)" }));
+      plot.append(tipOn(band, fmt(values[i]), what + ", " + monthName(m, true)));
+      x.append(h("span", { text: monthName(m) }));
+    });
+    var chart = h("div", { class: "chart" }, y, plot, x);
+    var table = h("table", { hidden: true }, h("thead", null, h("tr", null, h("th", { text: "Month" }), h("th", { class: "num", text: what }))),
+      h("tbody", null, months.map(function (m, i) { return h("tr", null, h("td", { text: monthName(m, true) }), h("td", { class: "num", text: fmt(values[i]) })); })));
+    el.append(chart, table);
+    var btn = document.querySelector('[data-table="' + id + '"]');
+    btn.textContent = "Table";
+    btn.onclick = function () { table.hidden = !table.hidden; chart.hidden = !table.hidden; btn.textContent = table.hidden ? "Table" : "Chart"; };
+  }
+  function renderMonths(T) {
+    var count = T.months.map(function (m) { return T.done.filter(function (v) { return (v.date || "").slice(0, 7) === m; }).length; });
+    var cost = T.months.map(function (m) { return T.rows.reduce(function (n, r) { return n + ((r.v.date || "").slice(0, 7) === m ? r.c.cost : 0); }, 0); });
+    void count;
+    columns("m-cost", T.months, cost, money, function (t, top) { return top >= 10000 ? (t ? CUR + (t / 1000) + "K" : CUR + "0") : money(t); }, false, "Editor cost");
+  }
+
+  function renderList(T) {
+    var calcOf = {};
+    T.rows.forEach(function (r) { calcOf[r.v.id] = r.c; });
+    var all = vis().slice().sort(function (a, b) { return (b.date || "").localeCompare(a.date || ""); });
+    var body = clear($("rows")), est = 0;
+    (SHOW_ALL ? all : all.slice(0, FIRST)).forEach(function (v) {
+      var c = calcOf[v.id], stage = STAGES.filter(function (s) { return s[0] === (isPosted(v) ? "posted" : v.status); })[0];
+      if (stage && v.status === "rendered" && !isPosted(v)) stage = [stage[0], v.hold ? "Held back" : "Just finished"];
+      var kind = v.scope === "motion" ? "motion graphics only" : v.scope === "captions" ? "captions only" : "";
+      body.append(h("tr", null,
+        h("td", null, h("div", { class: "vcell" }, thumb(v), h("div", null,
+          h("div", { class: "t" }, v.title, v.est && v.est.length && h("span", { class: "tag", title: "Estimated: " + v.est.join(", "), text: "EST" })),
+          h("div", { class: "g", text: [v.group, kind].filter(Boolean).join(" · ") })))),
+        h("td", { class: "hide-s" }, stage && h("span", { class: "st" + (isPosted(v) ? "" : " live") }, h("i"), stage[1])),
+        h("td", { class: "num hide-s", text: day(v.date) }),
+        h("td", { class: "num hide-s", text: length(v.seconds) }),
+        h("td", { class: "num hide-s", text: v.beats ? num(v.beats) : "" }),
+        h("td", { class: "num hide-s", text: num(v.versions || 1) }),
+        h("td", { class: "num", text: c ? hours(c.saved) + " h" : "" }),
+        h("td", { class: "num", text: c ? money(c.cost) : "" })));
+    });
+    all.forEach(function (v) { if (v.est && v.est.length) est++; });
+    $("list-sub").textContent = "Newest first. " + (SHOW_ALL || all.length <= FIRST ? "All " + num(all.length) + "." : "The latest " + FIRST + " of " + num(all.length) + ".");
+    var more = $("more");
+    more.hidden = all.length <= FIRST;
+    more.textContent = SHOW_ALL ? "Show the latest " + FIRST : "Show all " + num(all.length);
+    more.onclick = function () { SHOW_ALL = !SHOW_ALL; renderList(totals()); };
+    $("est-note").textContent = est ? plural(est, "video") + " marked EST have a length, a date or a count of motion graphics that was estimated." : "";
+  }
+
+  function renderAll(keepFields) {
+    var T = totals();
+    renderHead(T); renderSplit(T); renderMonths(T); renderList(T); renderEdits();
+    $("assume-note").textContent = changed() ? "Using your own numbers. Reset brings back the typical freelance rates."
+      : "Typical freelance rates and editing times. They show scale, not an invoice.";
+    if (!keepFields) renderFields();
+  }
+
+  A = loadOwn();
+  renderAll(false);
+  $("tbl").addEventListener("click", function () {
+    var t = $("tablebox"); t.hidden = !t.hidden; $("cards").hidden = !t.hidden;
+    this.setAttribute("aria-pressed", String(!t.hidden)); this.textContent = t.hidden ? "Table" : "Thumbnails";
+  });
+  $("edit").addEventListener("click", function () {
+    var p = $("panel"); p.hidden = !p.hidden;
+    this.setAttribute("aria-pressed", String(!p.hidden));
+    this.classList.toggle("on", !p.hidden);
+  });
+  $("reset").addEventListener("click", function () { A = defaults(); store(); renderAll(false); });
+})();
+</script>
+</body>
+</html>

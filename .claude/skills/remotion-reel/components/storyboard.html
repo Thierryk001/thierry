@@ -1,0 +1,307 @@
+<title>__TITLE__</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<!--FONTS-->
+<style>
+/* Storyboard page: scroll down through it. Header, timeline strip, the whole-video boxes, one
+   row per beat (clip left, plan and review right), a Done box. Every colour is a token; a theme
+   file (the same one the dashboard takes) redefines them. Token list: components/dashboard.html. */
+:root, :root[data-theme="light"] {
+  --display: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; --ui: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --bg: #F5F5F2; --panel: #FFFFFF; --panel-2: #F0EFEB; --raised: #E9E8E3; --field: #FAFAF8; --fg: #0B0B0B; --soft: #3A3936; --muted: #6A6964; --head: #0B0B0B; --line: rgba(11, 11, 11, 0.08); --line-2: rgba(11, 11, 11, 0.16); --grid: transparent; --accent: #2A78D6; --accent-ink: #FFFFFF; --track: rgba(42, 120, 214, 0.14); --gold: #8A5A00; --led: #E0A12B; --led-ink: #0B0B0B; --drop: #C2413B; --clip: #C9C8C2; --shadow: 0 1px 0 rgba(0, 0, 0, 0.03), 0 14px 30px -24px rgba(0, 0, 0, 0.35); --k-talk: #E3E2DD; --k-talk-fg: #0B0B0B; --k-split: #8DBBEF; --k-split-fg: #0B0B0B; --k-full: #2A78D6; --k-full-fg: #FFFFFF; --k-big: #E0A12B; --k-big-fg: #0B0B0B;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #111110; --panel: #1A1A19; --panel-2: #20201F; --raised: #2A2A28; --field: #141413; --fg: #F0EFEC; --soft: #C3C2B7; --muted: #9B9A90; --head: #F0EFEC; --line: rgba(240, 239, 236, 0.1); --line-2: rgba(240, 239, 236, 0.2); --grid: transparent; --accent: #3987E5; --accent-ink: #0B0B0B; --track: rgba(57, 135, 229, 0.2); --gold: #E8B54A; --led: #E8B54A; --led-ink: #0B0B0B; --drop: #E0706A; --clip: #45453F; --shadow: none; --k-talk: #2A2A28; --k-talk-fg: #F0EFEC; --k-split: #1F4F8A; --k-split-fg: #F0EFEC; --k-full: #3987E5; --k-full-fg: #0B0B0B; --k-big: #E8B54A; --k-big-fg: #0B0B0B;
+  color-scheme: dark;
+} }
+:root[data-theme="dark"] {
+  --bg: #111110; --panel: #1A1A19; --panel-2: #20201F; --raised: #2A2A28; --field: #141413; --fg: #F0EFEC; --soft: #C3C2B7; --muted: #9B9A90; --head: #F0EFEC; --line: rgba(240, 239, 236, 0.1); --line-2: rgba(240, 239, 236, 0.2); --grid: transparent; --accent: #3987E5; --accent-ink: #0B0B0B; --track: rgba(57, 135, 229, 0.2); --gold: #E8B54A; --led: #E8B54A; --led-ink: #0B0B0B; --drop: #E0706A; --clip: #45453F; --shadow: none; --k-talk: #2A2A28; --k-talk-fg: #F0EFEC; --k-split: #1F4F8A; --k-split-fg: #F0EFEC; --k-full: #3987E5; --k-full-fg: #0B0B0B; --k-big: #E8B54A; --k-big-fg: #0B0B0B;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background-color: var(--bg); background-image: repeating-linear-gradient(0deg, var(--grid) 0 1px, transparent 1px 24px), repeating-linear-gradient(90deg, var(--grid) 0 1px, transparent 1px 24px);
+  color: var(--fg); font-family: var(--ui); font-size: 15px; line-height: 1.55; -webkit-font-smoothing: antialiased;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 36px 72px; }
+.wrap { max-width: 1040px; margin: 0 auto; display: flex; flex-direction: column; gap: 36px; }
+h1, h2, h3, p { margin: 0; }
+h1, h2, h3 { font-family: var(--display); font-weight: 600; color: var(--head); text-wrap: balance; }
+h1 { font-size: clamp(38px, 7vw, 62px); line-height: 1; letter-spacing: -0.02em; }
+h2 { font-size: clamp(22px, 3.6vw, 28px); line-height: 1.15; }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.lab { font-family: var(--mono); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); }
+header { display: flex; flex-direction: column; gap: 14px; }
+.kicker { display: inline-flex; align-items: center; gap: 8px; }
+.kicker::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--led); }
+.lede { max-width: 66ch; color: var(--soft); font-size: 16px; }
+.banner { max-width: 78ch; background: var(--panel); border: 1px solid var(--line-2); border-left: 3px solid var(--led); border-radius: 10px; padding: 12px 16px; font-size: 14px; }
+.tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.tag { font-family: var(--mono); font-size: 11px; padding: 3px 9px; border-radius: 999px; background: var(--raised); color: var(--soft); white-space: nowrap; display: inline-block; }
+.tag.need { background: transparent; border: 1px dashed var(--drop); color: var(--drop); }
+.tl { display: flex; flex-direction: column; gap: 8px; }
+.strip { height: 44px; border-radius: 10px; overflow: hidden; display: flex; gap: 2px; }
+.sg { height: 100%; min-width: 0; border: 0; padding: 0; cursor: pointer; display: flex; align-items: center; justify-content: center; font-family: var(--mono); font-size: 12px; overflow: hidden; }
+.sg[data-k="talk"] { background: var(--k-talk); color: var(--k-talk-fg); } .sg[data-k="split"] { background: var(--k-split); color: var(--k-split-fg); }
+.sg[data-k="full"] { background: var(--k-full); color: var(--k-full-fg); } .sg[data-k="big"] { background: var(--k-big); color: var(--k-big-fg); }
+.sg[data-r="drop"] { opacity: 0.45; }
+.ticks { position: relative; height: 16px; font-family: var(--mono); font-size: 10.5px; color: var(--muted); }
+.ticks span { position: absolute; transform: translateX(-50%); white-space: nowrap; }
+.ticks span:first-child { transform: none; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 13px; color: var(--muted); }
+.legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; vertical-align: -1px; margin-right: 6px; }
+.two { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; }
+.box, .beat, .done { background: var(--panel); border: 1px solid var(--line-2); border-radius: 14px; box-shadow: var(--shadow); min-width: 0; }
+.box { padding: 20px 22px; display: flex; flex-direction: column; gap: 12px; }
+.box ul { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 8px; color: var(--soft); }
+.box b { color: var(--fg); }
+.bar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; padding: 10px 0; background: var(--bg); border-bottom: 1px solid var(--line-2); }
+.prog { display: flex; align-items: center; gap: 10px; font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.prog b { color: var(--fg); font-weight: 600; }
+.prog .trk { width: 140px; height: 4px; border-radius: 4px; background: var(--raised); overflow: hidden; }
+.prog .trk i { display: block; height: 100%; width: 0; background: var(--accent); }
+.btn { background: var(--panel); border: 1px solid var(--line-2); border-radius: 999px; padding: 5px 13px; font-size: 13px; font-weight: 500; cursor: pointer; white-space: nowrap; }
+.btn:hover { border-color: var(--accent); }
+.btn[aria-pressed="true"], .btn.go { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.btn.go { font-weight: 600; padding: 9px 18px; align-self: flex-start; }
+.btn:disabled { opacity: 0.5; cursor: default; }
+.beats { display: flex; flex-direction: column; gap: 18px; }
+.ghead { margin-top: 6px; }
+.beat { display: grid; grid-template-columns: 260px minmax(0, 1fr); gap: 22px; padding: 16px; scroll-margin-top: 64px; }
+.beat[data-rating="keep"] { box-shadow: 0 0 0 2px var(--accent); }
+.beat[data-rating="maybe"] { box-shadow: 0 0 0 2px var(--led); }
+.beat[data-rating="drop"] { box-shadow: 0 0 0 2px var(--drop); opacity: 0.66; }
+body.unrev .beat[data-rating] { display: none; }
+.cliphold { display: flex; flex-direction: column; gap: 6px; }
+.clip { width: 100%; max-width: 100%; aspect-ratio: 9 / 16; border-radius: 10px; background: #000; display: block; }
+.info { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.bhead { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.bnum { font-family: var(--display); font-weight: 600; font-size: 40px; line-height: 1; color: var(--gold); font-variant-numeric: tabular-nums; }
+.btitle { font-size: 26px; line-height: 1.1; }
+.btime { font-family: var(--mono); font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.said { font-family: var(--display); font-style: italic; font-size: 17px; border-left: 2px solid var(--led); padding-left: 12px; }
+dl { margin: 0; display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: 6px 14px; }
+dt { font-family: var(--mono); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); padding-top: 3px; }
+dd { margin: 0; color: var(--soft); } dd b { color: var(--fg); } dd .tag { margin: 0 4px 4px 0; }
+.call { display: flex; flex-direction: column; gap: 8px; border-top: 1px solid var(--line-2); padding-top: 12px; }
+.seg { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.seg button { background: transparent; border: 1px solid var(--line-2); border-radius: 8px; padding: 7px 0; font-size: 13px; font-weight: 600; cursor: pointer; }
+.seg button:hover { border-color: var(--fg); }
+.seg button[aria-pressed="true"][data-v="keep"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.seg button[aria-pressed="true"][data-v="maybe"] { background: var(--led); border-color: var(--led); color: var(--led-ink); }
+.seg button[aria-pressed="true"][data-v="drop"] { background: var(--drop); border-color: var(--drop); color: #fff; }
+.hint { font-size: 12px; color: var(--muted); }
+textarea { width: 100%; min-height: 60px; resize: vertical; font: inherit; font-size: 14px; line-height: 1.45; color: var(--fg); background: var(--field); border: 1px solid var(--line-2); border-radius: 10px; padding: 9px 12px; }
+textarea:disabled, .seg button:disabled { opacity: 0.55; cursor: default; }
+textarea.out { min-height: 160px; font-family: var(--mono); font-size: 12px; }
+.line { font-size: 12px; color: var(--muted); min-height: 18px; }
+.reply { font-size: 14px; background: var(--raised); border-radius: 10px; padding: 8px 12px; color: var(--soft); }
+.reply b { color: var(--fg); margin-right: 6px; }
+.done { padding: 18px 20px; display: flex; flex-direction: column; gap: 10px; }
+.done p { color: var(--muted); font-size: 14px; }
+.status { font-size: 14px; min-height: 20px; color: var(--head); }
+@media (max-width: 720px) { .beat { grid-template-columns: 1fr; } .clip { max-width: 280px; } .sg { font-size: 10px; } dl { grid-template-columns: 1fr; gap: 2px; } dd { margin-bottom: 6px; } }
+@media (prefers-reduced-motion: reduce) { * { scroll-behavior: auto !important; } }
+</style>
+<!--THEME-->
+<div class="wrap">
+  <header>
+    <span class="lab kicker" id="kicker"></span>
+    <h1 id="title"></h1>
+    <p class="banner" id="banner" hidden></p>
+    <p class="lede" id="lede" hidden></p>
+    <div class="tags" id="tags"></div>
+  </header>
+  <section class="tl" aria-label="Timeline">
+    <div class="strip" id="strip"></div>
+    <div class="ticks" id="ticks" aria-hidden="true"></div>
+    <div class="legend" id="legend"></div>
+  </section>
+  <section class="two" id="boxes" hidden></section>
+  <div>
+    <div class="bar">
+      <div class="prog"><span><b id="count">0</b> <span id="count-of"></span></span><div class="trk"><i id="fill"></i></div></div>
+      <button class="btn" id="unrev" type="button" aria-pressed="false">Unreviewed only</button>
+    </div>
+    <div class="beats" id="beats" style="margin-top:14px"></div>
+  </div>
+  <section class="done">
+    <h2>Done reviewing?</h2>
+    <p>Anything about the whole video: the overall feel, pacing, what's missing.</p>
+    <textarea id="general" aria-label="General notes" placeholder="Connecting..." disabled></textarea>
+    <button class="btn go" id="submit" type="button">Submit review</button>
+    <div class="status" id="status" aria-live="polite"></div>
+    <p id="how">Notes save as you go. Submit sends this round to Claude in one go; then say "done" in the chat.</p>
+  </section>
+</div>
+<script type="application/json" id="data">__STORY__</script>
+<script>
+/* Storyboard page: a header, a timeline strip, the whole-video boxes, then one row per beat
+   (clip left, plan and review right), and a Done box. Filled by scripts/storyboard.py from a
+   story JSON (references/storyboard.md). Published as a claude.ai artifact with capabilities
+   {db: {}, user: {}} the review saves to the artifact's db; opened anywhere else it runs in
+   local mode (notes in this browser, Submit copies the round as text).
+   db layout (unchanged from the earlier review kit):
+     notes/beat-<n>   {note, noteAt, noteRound, rating, round, ratedAt, reply?, replyAt?, replyRound?}
+     notes/general    {note, noteAt, round}
+     review/round-<r> {round, submittedAt, general, reviewed, withNotes, total, beats: {<n>: {title, rating, note}}}
+   Every round starts blank: ratings and notes only show on the round they were written in. */
+(function () {
+  "use strict";
+  var D = JSON.parse(document.getElementById("data").textContent), FPS = D.fps || 30, ROUND = Number(D.round || 1);
+  var KINDS = { talk: "Talking head", split: "Split screen", full: "Full frame", big: "Big caption" };
+  var MAIN = D.beats.filter(function (b) { return !b.alt; });
+  var FRAMES = D.frames || Math.max.apply(null, MAIN.map(function (b) { return b.f1; }).concat([1]));
+  function $(id) { return document.getElementById(id); }
+  function h(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  function secs(frames) { var s = frames / FPS, m = Math.floor(s / 60), r = s - m * 60; return m + ":" + (r < 10 ? "0" : "") + r.toFixed(1); }
+  function kind(b) { return KINDS[b.kind] ? b.kind : "talk"; }
+  var gen = $("general"), submit = $("submit"), status = $("status");
+
+  $("kicker").textContent = "Storyboard · round " + ROUND;
+  $("title").textContent = D.title;
+  if (D.banner) { $("banner").hidden = false; $("banner").textContent = D.banner; }
+  if (D.lede) { $("lede").hidden = false; $("lede").textContent = D.lede; }
+  (D.tags || []).forEach(function (t) { $("tags").append(h("span", "tag", t)); });
+  (D.boxes || []).forEach(function (bx) { var s = h("div", "box"); s.append(h("h2", null, bx[0])); var u = h("div"); u.innerHTML = bx[1]; s.append(u); $("boxes").append(s); $("boxes").hidden = false; });
+
+  /* one row per beat */
+  var B = [], host = $("beats"), altOpen = false;
+  D.beats.forEach(function (b) {
+    if (b.alt && !altOpen) { altOpen = true; host.append(h("h2", "ghead", D.altTitle || "Second version")); }
+    if (!b.alt && altOpen) { altOpen = false; host.append(h("h2", "ghead", "The main beats")); }
+    var a = h("article", "beat"); a.id = "beat-" + b.n;
+    var hold = h("div", "cliphold"), v = h("video", "clip");
+    v.src = b.clip; if (b.poster) v.poster = b.poster; v.controls = true; v.muted = true; v.loop = true; v.playsInline = true; v.preload = "metadata"; v.setAttribute("aria-label", "Beat " + b.n + " clip");
+    hold.append(v, h("span", "lab", KINDS[kind(b)]));
+    var info = h("div", "info"), head = h("div", "bhead");
+    head.append(h("span", "bnum", b.n), h("h3", "btitle", b.title), h("span", "btime", secs(b.f0) + " to " + secs(b.f1) + " · f" + b.f0 + " to f" + b.f1));
+    info.append(head);
+    if (b.said) info.append(h("p", "said", "“" + b.said.replace(/^[“"]|[”"]$/g, "") + "”"));
+    var dl = h("dl"); (b.rows || []).forEach(function (r) { var dd = h("dd"); dd.innerHTML = r[1]; dl.append(h("dt", null, r[0]), dd); }); info.append(dl);
+    var call = h("div", "call"), seg = h("div", "seg"); seg.setAttribute("role", "group"); seg.setAttribute("aria-label", "Your call on beat " + b.n);
+    var o = { b: b, n: String(b.n), el: a, rating: null, exists: false, chain: Promise.resolve(), timer: 0, dirty: false, btns: [] };
+    ["keep", "maybe", "drop"].forEach(function (val) { var bt = h("button", null, val.charAt(0).toUpperCase() + val.slice(1)); bt.type = "button"; bt.dataset.v = val; bt.disabled = true; bt.setAttribute("aria-pressed", "false"); seg.append(bt); o.btns.push(bt); });
+    o.ta = h("textarea"); o.ta.id = "note-" + b.n; o.ta.setAttribute("aria-label", "Notes on beat " + b.n); o.ta.placeholder = "Connecting..."; o.ta.disabled = true;
+    o.line = h("div", "line"); o.line.setAttribute("aria-live", "polite");
+    o.reply = h("div", "reply"); o.reply.hidden = true;
+    call.append(seg, h("div", "hint", "Keep as is · Maybe = change it (say how) · Drop = cut this graphic"), o.ta, o.line, o.reply);
+    info.append(call); a.append(hold, info); host.append(a); B.push(o);
+    if (b.reply && Number(b.replyRound || ROUND) === ROUND) showReply(o, b.reply);
+  });
+  function showReply(o, text) { o.reply.hidden = false; o.reply.textContent = ""; o.reply.append(h("b", null, "Claude:"), document.createTextNode(String(text))); }
+
+  /* the strip: beats sized by length, coloured by layout; a click jumps to the beat */
+  var used = {};
+  B.forEach(function (o) {
+    if (o.b.alt) return;
+    var s = h("button", "sg", o.n); s.type = "button"; s.style.flex = String(Math.max(1, o.b.f1 - o.b.f0)); s.dataset.k = kind(o.b); s.title = o.n + ". " + o.b.title; used[kind(o.b)] = 1;
+    s.onclick = function () { o.el.scrollIntoView({ behavior: "smooth", block: "start" }); }; o.sg = s; $("strip").append(s);
+  });
+  var total = FRAMES / FPS, step = total > 150 ? 30 : 10;
+  for (var t = 0; t < total; t += step) { var sp = h("span", null, t + "s"); sp.style.left = (t / total * 100) + "%"; $("ticks").append(sp); }
+  Object.keys(KINDS).forEach(function (k) { if (!used[k]) return; var s2 = h("span"), i = h("i"); i.style.background = "var(--k-" + k + ")"; s2.append(i, KINDS[k]); $("legend").append(s2); });
+  $("count-of").textContent = "of " + B.length + " reviewed · round " + ROUND;
+  $("unrev").onclick = function () { var on = this.getAttribute("aria-pressed") !== "true"; this.setAttribute("aria-pressed", String(on)); document.body.classList.toggle("unrev", on); };
+
+  function paint(o) {
+    if (o.rating) o.el.dataset.rating = o.rating; else delete o.el.dataset.rating;
+    if (o.sg) { if (o.rating) o.sg.dataset.r = o.rating; else delete o.sg.dataset.r; }
+    o.btns.forEach(function (x) { x.setAttribute("aria-pressed", String(x.dataset.v === o.rating)); });
+    var c = B.filter(function (x) { return x.rating; }).length;
+    $("count").textContent = c; $("fill").style.width = (100 * c / Math.max(1, B.length)) + "%";
+  }
+  function open(notePh, genPh) { B.forEach(function (o) { o.ta.disabled = false; o.ta.placeholder = notePh; o.btns.forEach(function (x) { x.disabled = false; }); }); gen.disabled = false; gen.placeholder = genPh; }
+  function lock(msg) { B.forEach(function (o) { o.ta.placeholder = msg; o.ta.disabled = true; o.btns.forEach(function (x) { x.disabled = true; }); }); gen.placeholder = msg; gen.disabled = true; submit.disabled = true; }
+  function tally() {
+    var out = {}, reviewed = 0, withNotes = 0;
+    B.forEach(function (o) { var note = o.ta.value.trim(); if (o.rating) reviewed++; if (note) withNotes++; if (o.rating || note) out[o.n] = { title: o.b.title, rating: o.rating, note: note }; });
+    return { beats: out, reviewed: reviewed, withNotes: withNotes };
+  }
+  var NOTE_PH = "What works, what to change", GEN_PH = "e.g. pacing feels rushed in the middle, the music is too loud";
+
+  /* local mode: no cloud db. Notes live in this browser; Submit copies the round as text. */
+  function localMode() {
+    var KEY = "sbr:" + location.pathname + ":round-" + ROUND, st = { beats: {}, general: "" }, out = null;
+    try { st = JSON.parse(localStorage.getItem(KEY) || "null") || st; } catch (e) {}
+    function save() { try { localStorage.setItem(KEY, JSON.stringify(st)); return true; } catch (e) { return false; } }
+    open(NOTE_PH, GEN_PH);
+    B.forEach(function (o) {
+      var v = st.beats[o.n] || {}; o.rating = v.rating || null; o.ta.value = v.note || ""; paint(o);
+      function put() { st.beats[o.n] = { rating: o.rating, note: o.ta.value }; o.line.textContent = save() ? "Saved in this browser" : "Not saved"; }
+      o.btns.forEach(function (bt) { bt.onclick = function () { o.rating = o.rating === bt.dataset.v ? null : bt.dataset.v; paint(o); put(); }; });
+      o.ta.oninput = put;
+    });
+    gen.value = st.general || ""; gen.oninput = function () { st.general = gen.value; save(); };
+    $("how").textContent = "Notes save in this browser. Submit copies your review; paste it into the chat with Claude.";
+    submit.onclick = function () {
+      var t = tally(), lines = [];
+      B.forEach(function (o) { var v = t.beats[o.n]; if (v) lines.push("Beat " + o.n + " (" + o.b.title + "): " + (v.rating || "no rating").toUpperCase() + (v.note ? ": " + v.note : "")); });
+      var text = ["STORYBOARD REVIEW, round " + ROUND + ": " + D.title, "Reviewed " + t.reviewed + " of " + B.length + ", " + t.withNotes + " with notes.", "General: " + (gen.value.trim() || "(none)")].concat(lines).join("\n");
+      if (!out) { out = h("textarea", "out"); out.readOnly = true; out.id = "review-out"; out.setAttribute("aria-label", "Your review, to paste into the chat"); status.after(out); }
+      out.value = text;
+      function done(ok) { status.textContent = ok ? "Copied. Paste it into the chat with Claude and say done." : "Copy the text below and paste it into the chat with Claude."; if (!ok) { out.focus(); out.select(); } }
+      try { navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(false); }); } catch (e) { done(false); }
+    };
+  }
+
+  /* cloud mode: the artifact's db */
+  function cloudMode(db) {
+    var col = db.collection("notes"), genExists = false, genChain = Promise.resolve(), gt = 0;
+    function write(o, body) {
+      o.chain = o.chain.then(function () {
+        var ref = col.doc("beat-" + o.n);
+        if (o.exists) return ref.update(body);
+        return ref.set(body).then(function () { o.exists = true; });
+      }).then(function () { o.line.textContent = "Saved"; }, function (e) { o.line.textContent = e && e.code === "invalid_argument" ? "You can't review on this page." : "Not saved. Check your connection and try again."; });
+    }
+    open(NOTE_PH, GEN_PH);
+    B.forEach(function (o) {
+      o.btns.forEach(function (bt) { bt.onclick = function () { o.rating = o.rating === bt.dataset.v ? null : bt.dataset.v; paint(o); write(o, { rating: o.rating, round: ROUND, ratedAt: new Date().toISOString() }); }; });
+      o.save = function () { clearTimeout(o.timer); if (!o.dirty) return; o.dirty = false; write(o, { note: o.ta.value.trim(), noteAt: new Date().toISOString(), noteRound: ROUND }); };
+      o.ta.oninput = function () { o.dirty = true; o.line.textContent = "Typing..."; clearTimeout(o.timer); o.timer = setTimeout(o.save, 900); };
+      o.ta.onblur = o.save;
+    });
+    function saveGen() {
+      genChain = genChain.then(function () {
+        var ref = col.doc("general"), body = { note: gen.value.trim(), noteAt: new Date().toISOString(), round: ROUND };
+        if (genExists) return ref.update(body);
+        return ref.set(body).then(function () { genExists = true; });
+      }).catch(function () {});
+    }
+    gen.oninput = function () { clearTimeout(gt); gt = setTimeout(saveGen, 900); };
+    col.onSnapshot(function (snap) {
+      snap.docs.forEach(function (d) {
+        var v = d.data() || {};
+        if (d.id === "general") { genExists = true; if ((v.round == null ? 1 : v.round) === ROUND && document.activeElement !== gen && !gen.value) gen.value = v.note || ""; return; }
+        var o = B.filter(function (x) { return "beat-" + x.n === d.id; })[0];
+        if (!o) return;
+        o.exists = true;
+        o.rating = v.round === ROUND ? v.rating || null : null;
+        var fresh = (v.noteRound != null ? v.noteRound : v.round != null ? v.round : 1) === ROUND;
+        if (document.activeElement !== o.ta && !o.dirty) o.ta.value = fresh ? v.note || "" : "";
+        if (v.reply && v.replyRound === ROUND) showReply(o, v.reply);
+        paint(o);
+      });
+    }, function () { lock("Review is unavailable right now. Reload to try again."); });
+    submit.onclick = function () {
+      var t = tally(); submit.disabled = true; status.textContent = "Submitting...";
+      B.forEach(function (o) { o.save(); });
+      db.doc("review/round-" + ROUND).set({ round: ROUND, submittedAt: new Date().toISOString(), general: gen.value.trim(), reviewed: t.reviewed, withNotes: t.withNotes, total: B.length, beats: t.beats })
+        .then(function () { status.textContent = "Submitted: " + t.reviewed + " of " + B.length + " reviewed, " + t.withNotes + " with notes. Say \"done\" in the chat."; },
+              function () { status.textContent = "Not submitted. Check your connection and try again."; })
+        .then(function () { submit.disabled = false; });
+    };
+  }
+
+  B.forEach(paint);
+  (async function () {
+    var db = null, user = null;
+    try { db = await (window.claude && window.claude.use ? window.claude.use("db") : null); } catch (e) {}
+    if (!db) return localMode();
+    try { user = await window.claude.use("user"); } catch (e) {}
+    var can = user ? await user.can("data.write") : null;
+    if (can === false) return lock("View only");
+    cloudMode(db);
+  })();
+})();
+</script>
