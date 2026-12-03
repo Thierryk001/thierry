@@ -1,0 +1,8 @@
+node_modules/
+bin/
+models/
+out/
+.scratch/
+public/raw footage/
+public/screen-recordings/
+public/music pack/

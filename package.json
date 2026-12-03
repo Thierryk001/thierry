@@ -1,0 +1,31 @@
+{
+  "name": "thierry",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "dev": "remotion studio"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Thierryk001/thierry.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/Thierryk001/thierry/issues"
+  },
+  "homepage": "https://github.com/Thierryk001/thierry#readme",
+  "dependencies": {
+    "@remotion/cli": "^4.0.475",
+    "@remotion/google-fonts": "^4.0.475",
+    "react": "^19.2.3",
+    "react-dom": "^19.2.3",
+    "remotion": "^4.0.475"
+  },
+  "devDependencies": {
+    "@types/react": "^19.2.7",
+    "typescript": "^5.9.3"
+  }
+}
