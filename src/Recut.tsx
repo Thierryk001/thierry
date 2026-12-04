@@ -13,7 +13,7 @@ const BLUE = "#1f4fd1";
 const RED = "#d52b1e";
 
 // Hook runs over the first segment (0 - 5.10 s) of base.mp4.
-const HOOK_END = Math.round(5.1 * 30); // 153
+const HOOK_END = 150; // soft join into "here are the top three" at 4.93-5.03 s
 
 const money = (k: number) => `$${Math.round(k)}K`;
 
