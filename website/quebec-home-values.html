@@ -183,6 +183,71 @@ summary{cursor:pointer;font-weight:600;padding:6px 0}
 :root[data-theme=dark] .hact .btn{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.25)}
 @media(max-width:640px){.sbar{height:56px;padding-left:16px}.sbar input{font-size:17px}.sbar button{display:none}.hero.away .sbox{top:calc(env(safe-area-inset-top,0px) + 150px)}.hcard{padding:16px;border-radius:22px;bottom:calc(env(safe-area-inset-bottom,0px) + 14px)}.hfig{gap:8px}.attr{font-size:10px;max-width:70%;text-align:right}.hero.away .attr{display:none}.htop p{display:none}}
 @media(prefers-reduced-motion:reduce){.sky{animation:none;transition:none}.sbox{transition:none}}
+/* ---- liquid glass: clear, refracting at the edges, with a faint ripple; text sits on it in white ---- */
+:root{--lg-edge:rgba(255,255,255,.42);--lg-shadow:inset 0 1px 1px rgba(255,255,255,.75),inset 0 -1px 1px rgba(255,255,255,.22),inset 10px 14px 26px -18px rgba(255,255,255,.65),inset -10px -14px 26px -18px rgba(255,255,255,.35),0 18px 44px rgba(0,0,0,.28),0 2px 6px rgba(0,0,0,.14)}
+.glass,dialog.gate,dialog#prof{background:linear-gradient(165deg,rgba(255,255,255,.17),rgba(255,255,255,.04) 55%,rgba(255,255,255,.09));border:1px solid var(--lg-edge);box-shadow:var(--lg-shadow);color:#fff;-webkit-backdrop-filter:blur(3px) saturate(165%) brightness(1.04);backdrop-filter:blur(3px) saturate(165%) brightness(1.04)}
+.glass::before{content:none}
+.glass{text-shadow:0 1px 2px rgba(0,0,0,.28)}
+.sbox{left:0;right:0;margin:0 auto;top:calc(46% - 32px);transform:none}
+.hero.away .sbox{top:calc(env(safe-area-inset-top,0px) + 146px)}
+.sbar{overflow:hidden;isolation:isolate}
+.sbar svg{color:#fff;filter:drop-shadow(0 1px 2px rgba(0,0,0,.3))}
+.sbar input{color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.3)}
+.sbar input::placeholder{color:rgba(255,255,255,.82)}
+.sbox:focus-within .sbar{box-shadow:var(--lg-shadow),0 0 0 4px rgba(255,255,255,.22)}
+.sugg{position:absolute;left:0;right:0;top:100%;z-index:5;border-radius:26px;padding:8px}
+.sugg.glass{background:linear-gradient(165deg,rgba(14,52,34,.58),rgba(10,40,26,.5))}
+.hero.light .sbar.glass{background:linear-gradient(165deg,rgba(255,255,255,.14),rgba(14,52,34,.28))}
+/* ---- weight + reflection pass ---- */
+:root{--lg-edge:rgba(255,255,255,.55);--lg-shadow:inset 0 2px 1px -1px rgba(255,255,255,.95),inset 0 -2px 2px -1px rgba(255,255,255,.35),inset 0 0 0 1.5px rgba(255,255,255,.14),inset 18px 22px 30px -22px rgba(255,255,255,.75),inset -18px -22px 30px -22px rgba(255,255,255,.45),inset 0 -14px 24px -16px rgba(0,30,18,.35),0 30px 70px -10px rgba(0,0,0,.42),0 10px 22px rgba(0,0,0,.22),0 2px 4px rgba(0,0,0,.18)}
+.glass,dialog.gate,dialog#prof{border-width:1.5px;background-image:
+ radial-gradient(120% 70% at 12% -10%,rgba(255,255,255,.42),rgba(255,255,255,0) 55%),
+ linear-gradient(115deg,rgba(255,255,255,0) 30%,rgba(255,255,255,.16) 42%,rgba(255,255,255,0) 50%,rgba(255,255,255,0) 64%,rgba(255,255,255,.08) 70%,rgba(255,255,255,0) 76%),
+ radial-gradient(90% 60% at 95% 120%,rgba(255,255,255,.18),rgba(255,255,255,0) 60%),
+ linear-gradient(165deg,rgba(255,255,255,.17),rgba(255,255,255,.04) 55%,rgba(255,255,255,.09))}
+.sugg.glass{background-image:radial-gradient(120% 60% at 12% -10%,rgba(255,255,255,.3),rgba(255,255,255,0) 50%),linear-gradient(115deg,rgba(255,255,255,0) 30%,rgba(255,255,255,.12) 42%,rgba(255,255,255,0) 50%),linear-gradient(165deg,rgba(14,52,34,.6),rgba(10,40,26,.52));background-attachment:local}
+.hero.light .sbar.glass{background-image:radial-gradient(120% 90% at 10% -20%,rgba(255,255,255,.5),rgba(255,255,255,0) 55%),linear-gradient(115deg,rgba(255,255,255,0) 35%,rgba(255,255,255,.2) 45%,rgba(255,255,255,0) 52%),linear-gradient(165deg,rgba(255,255,255,.14),rgba(14,52,34,.3))}
+.sbar button,.btn.pri,dialog.gate button[type=submit]{box-shadow:inset 0 1.5px 1px rgba(255,255,255,.5),inset 0 -2px 4px rgba(0,0,0,.25),0 8px 18px -6px rgba(0,0,0,.45)}
+.sugg li{border-radius:18px}
+.sugg li small,.hcard .m,.hfig span{color:rgba(255,255,255,.8)}
+.sugg li.none{color:rgba(255,255,255,.85)}
+.sugg li[aria-selected=true],.sugg li:hover{background:rgba(255,255,255,.16);box-shadow:inset 0 1px 0 rgba(255,255,255,.4)}
+.btn,.sbar button{border-radius:999px}
+.sbar button,.btn.pri,.hact .btn.pri,.gate #gsend{background:linear-gradient(180deg,rgba(52,120,86,.92),rgba(24,66,45,.92));border:1px solid rgba(255,255,255,.3);color:#fff;text-shadow:none;box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 6px 16px rgba(0,0,0,.25)}
+.hact .btn{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.4);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.45)}
+.hcard{border-radius:30px}
+.btn{box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 1px 3px rgba(0,0,0,.08)}
+input[type=search],input[type=email],input[type=text],select{border-radius:14px}
+dialog{border-radius:30px;overflow:hidden}
+dialog::backdrop{background:rgba(4,16,10,.5);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+dialog.gate{width:min(460px,calc(100vw - 32px))}
+dialog#prof{background:linear-gradient(165deg,rgba(26,52,38,.7),rgba(10,26,18,.78));--bg:#0f2219;--ink:#f1f7f3;--mute:#b9cfc2;--rule:rgba(255,255,255,.14);--tint:rgba(255,255,255,.07);--new:#76cf98;--old:#93a2b2;--navyl:#dcb867;--link:#a6dcbb}
+#prof .dbody{overflow:auto;max-height:calc(100dvh - 140px)}
+#prof .fig svg text{stroke:#13281d}
+.x{border-radius:50%;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.4);box-shadow:inset 0 1px 0 rgba(255,255,255,.5);color:#fff}
+.gate .dbar{padding:28px 28px 0}
+.gate .dbody{padding:6px 28px 28px}
+.gate h2{font-size:27px;line-height:1.15;text-shadow:0 1px 3px rgba(0,0,0,.3)}
+.gate p,.gate .fine,.gate label.f{color:rgba(255,255,255,.85)}
+.gate input[type=email],.gate input[type=text]{min-height:50px;padding:12px 16px;border-radius:16px;border:1px solid rgba(255,255,255,.38);background:rgba(255,255,255,.1);color:#fff;box-shadow:inset 0 1px 2px rgba(0,0,0,.18)}
+.gate input::placeholder{color:rgba(255,255,255,.6)}
+.gate input:focus{outline:none;border-color:rgba(255,255,255,.75);box-shadow:0 0 0 4px rgba(255,255,255,.16)}
+.gate .check{color:rgba(255,255,255,.9);background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.28);border-radius:16px;padding:12px 14px;margin:14px 0 6px}
+.gate .check input{accent-color:#3b8a60}
+.gate #gsend{width:100%;min-height:52px;font-size:16px;margin-top:6px}
+.gate .fine{text-align:center}
+.gate .fine a{color:#fff}
+.gate .err{color:#ffd2c8}
+.pk{border:1px solid var(--rule);border-radius:22px;padding:4px 18px;background:var(--tint)}
+.scroll{border-radius:18px}
+@media(max-width:640px){
+ .hero.away .sbox{top:calc(env(safe-area-inset-top,0px) + 132px)}
+ dialog#prof{width:calc(100vw - 16px);max-width:none;height:calc(100dvh - 16px);margin:8px auto;border-radius:28px}
+ dialog.gate{width:calc(100vw - 16px);border-radius:28px;margin:auto auto calc(8px + env(safe-area-inset-bottom,0px))}
+ .gate .dbar{padding:22px 20px 0}.gate .dbody{padding:6px 20px 22px}
+ .pk{padding:4px 12px}
+}
+@media(prefers-reduced-transparency:reduce){.glass,dialog.gate,dialog#prof{-webkit-backdrop-filter:none;backdrop-filter:none;background:#143224}}
 </style>
 </head>
 <body>
@@ -194,7 +259,7 @@ summary{cursor:pointer;font-weight:600;padding:6px 0}
 <div class="shade"></div>
 <div class="htop"><h1 id="title">What is a house worth where you live?</h1><p>Search any Quebec city or town to fly there and see how its home values changed from 2015 to 2024.</p></div>
 <div class="sbox" id="sbox">
- <form class="sbar glass" id="hform" role="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg><input id="hq" type="search" placeholder="Search your city or town" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="sugg" aria-label="Search a Quebec municipality"><button type="submit">Search</button></form>
+ <form class="sbar glass" id="sbar" role="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg><input id="hq" type="search" placeholder="Search your city or town" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="sugg" aria-label="Search a Quebec municipality"><button type="submit">Search</button></form>
  <ul class="sugg glass" id="sugg" role="listbox" hidden></ul>
  <div class="hint" id="hint">Try <button type="button" data-try="Laval">Laval</button> <button type="button" data-try="Sherbrooke">Sherbrooke</button> <button type="button" data-try="Rimouski">Rimouski</button></div>
 </div>
@@ -241,7 +306,7 @@ summary{cursor:pointer;font-weight:600;padding:6px 0}
 </div>
 <label class="check"><input type="checkbox" id="gok"><span id="gconsent"></span></label>
 <div class="err" id="gerr" role="alert"></div>
-<button class="btn pri" id="gsend" type="submit">See the profile</button>
+<button class="btn pri" id="gsend" type="submit">See the full profile</button>
 <p class="fine" id="gfine"></p>
 </form></dialog>
 
@@ -399,12 +464,12 @@ function start(DATA){
  async function request(code){
   if(store.get('qhv-signed')||!(await canCollect())){openProfile(code);return}
   pending=code; const r=byCode[code];
-  $('gtitle').textContent=`See the profile of ${r.name}`;
-  $('gtext').textContent=`Enter your email to open the full profile: yearly values since 2015, condos and plexes, and how ${r.name} compares with its region. You'll also get a short monthly update about ${r.name}.`;
+  $('gtitle').textContent=`Get the full profile of ${r.name}`;
+  $('gtext').textContent=`Yearly home values since 2015, condos and plexes, and how ${r.name} compares with its region. Enter your email to open it, and get a short update on ${r.name} once a month.`;
   $('gconsent').textContent=`I agree that ${SENDER} may email me a monthly update about ${r.name}. I can unsubscribe at any time.`;
-  $('gfine').innerHTML=`Your email is used only for these updates and is never sold or shared.${PRIV?` <a href="${esc(PRIV)}" target="_blank" rel="noopener">Privacy policy</a>.`:''}`;
+  $('gfine').innerHTML=`Used only for these updates. Never sold or shared.${PRIV?` <a href="${esc(PRIV)}" target="_blank" rel="noopener">Privacy policy</a>.`:''}`;
   $('gerr').textContent=''; $('gok').checked=false;
-  gate.showModal(); setTimeout(()=>$('gemail').focus(),50);
+  gate.showModal(); lens(gate,130); setTimeout(()=>$('gemail').focus(),50);
  }
  $('gclose').addEventListener('click',()=>gate.close());
  $('gform').addEventListener('submit',async e=>{
@@ -417,7 +482,7 @@ function start(DATA){
    await saveSignup({email,firstName:name,municipality:r.name,municipalityCode:r.code,region:r.region,consent:true,consentText:$('gconsent').textContent,signedUpAt:new Date().toISOString(),page:location.href.split('#')[0]});
    store.set('qhv-signed','1'); gate.close(); openProfile(pending);
   }catch(err){$('gerr').textContent='Something went wrong. Please try again in a moment.'}
-  finally{btn.disabled=false;btn.textContent='See the profile'}
+  finally{btn.disabled=false;btn.textContent='See the full profile'}
  });
 
  /* ---- profile ---- */
@@ -465,7 +530,7 @@ function start(DATA){
   ${r.flag?`<p class="note"><b>${esc(r.flag)}.</b> ${r.flag.startsWith('Fewer')?'With so few houses, a handful of sales or new homes can move the average a lot.':'Most of the value comes from the province\'s adjustment rather than the roll itself, so treat the change with caution.'}</p>`:''}
   <p class="note">Source: Ministère des Affaires municipales et de l'Habitation, uniformized assessment-roll data by municipality, 2015 to 2024.</p>`;
   const tb=$('tobor'); if(tb)tb.addEventListener('click',()=>prof.close());
-  if(!prof.open)prof.showModal();
+  if(!prof.open){prof.showModal();lens(prof,130)}
   prof.scrollTop=0; $('pbody').scrollTop=0;
   drawLine($('pfig'),YRS,[{v:yrs.map(o=>o.q),c:'var(--old)',w:2,dash:'5 4'},{v:yrs.map(o=>o.r),c:'var(--navyl)',w:2},{v:yrs.map(o=>o.a),c:'var(--new)',w:3,pts:1}]);
  }
@@ -512,7 +577,7 @@ function start(DATA){
   e.preventDefault(); act=(act+(e.key==='ArrowDown'?1:-1)+hits.length)%hits.length;
   [...sugg.children].forEach((li,i)=>li.setAttribute('aria-selected',i===act));
  });
- $('hform').addEventListener('submit',e=>{e.preventDefault(); showSugg(); const r=hits[Math.max(act,0)]; if(r)pick(r.code)});
+ $('sbar').addEventListener('submit',e=>{e.preventDefault(); showSugg(); const r=hits[Math.max(act,0)]; if(r)pick(r.code)});
  sugg.addEventListener('mousedown',e=>e.preventDefault());
  sugg.addEventListener('click',e=>{const li=e.target.closest('[data-pick]'); if(li)pick(li.dataset.pick)});
  $('hint').addEventListener('click',e=>{const b=e.target.closest('[data-try]'); if(!b)return; hq.value=b.dataset.try; showSugg(); if(hits[0])pick(hits[0].code)});
@@ -635,6 +700,36 @@ function start(DATA){
   g.globalCompositeOperation='destination-over'; g.fillStyle='#1a2722'; g.fillRect(0,0,TW,TH);
   return {url:cv.toDataURL('image/jpeg',.86),coordinates:[[x0,y1],[x1,y1],[x1,y0],[x0,y0]]};
  }
+ /* ---- liquid glass lens: bends what is behind each glass panel at its rounded edges, plus a faint ripple (Chrome, Edge) ---- */
+ const LENS=!!(navigator.userAgentData&&navigator.userAgentData.brands.some(b=>/Chromium/.test(b.brand)))&&CSS.supports('backdrop-filter','url(#x)');
+ const lensSvg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+ lensSvg.setAttribute('width','0');lensSvg.setAttribute('height','0');lensSvg.setAttribute('aria-hidden','true');lensSvg.style.position='absolute';
+ document.body.appendChild(lensSvg);
+ const ripple=noise2(17); let lensN=0;
+ function lens(el,depth){
+  if(!LENS||!el)return;
+  const id=el.dataset.lens||(el.dataset.lens='lens'+(++lensN));
+  const make=()=>{
+   const w=Math.round(el.offsetWidth),h=Math.round(el.offsetHeight); if(w<8||h<8)return;
+   const rad=Math.min(parseFloat(getComputedStyle(el).borderTopLeftRadius)||0,w/2,h/2), band=Math.min(46,h*.46,w*.42);
+   const cv=document.createElement('canvas'); cv.width=w; cv.height=h; const g=cv.getContext('2d'), im=g.createImageData(w,h), D=im.data;
+   const sdf=(x,y)=>{const qx=Math.abs(x-w/2)-(w/2-rad),qy=Math.abs(y-h/2)-(h/2-rad);return Math.hypot(Math.max(qx,0),Math.max(qy,0))+Math.min(Math.max(qx,qy),0)-rad};
+   for(let y=0;y<h;y++)for(let x=0;x<w;x++){
+    const d=sdf(x+.5,y+.5), t=Math.max(0,1+d/band), s=t*t*t;
+    let nx=sdf(x+1.5,y+.5)-sdf(x-.5,y+.5), ny=sdf(x+.5,y+1.5)-sdf(x+.5,y-.5); const nl=Math.hypot(nx,ny)||1; nx/=nl; ny/=nl;
+    const rx=(ripple(x/38,y/38,2)-.5)*.22, ry=(ripple(x/38+7,y/38+3,2)-.5)*.22;
+    const i=(y*w+x)*4; D[i]=128+(-nx*s+rx)*127; D[i+1]=128+(-ny*s+ry)*127; D[i+2]=128; D[i+3]=255;
+   }
+   g.putImageData(im,0,0);
+   let f=document.getElementById(id); if(!f){f=document.createElementNS('http://www.w3.org/2000/svg','filter');f.id=id;lensSvg.appendChild(f)}
+   ['x','y'].forEach(a=>f.setAttribute(a,'0')); f.setAttribute('width',w); f.setAttribute('height',h);
+   f.setAttribute('filterUnits','userSpaceOnUse'); f.setAttribute('primitiveUnits','userSpaceOnUse'); f.setAttribute('color-interpolation-filters','sRGB');
+   f.innerHTML=`<feImage href="${cv.toDataURL()}" x="0" y="0" width="${w}" height="${h}" preserveAspectRatio="none" result="m"/><feDisplacementMap in="SourceGraphic" in2="m" scale="${depth}" xChannelSelector="R" yChannelSelector="G" result="d"/><feGaussianBlur in="d" stdDeviation="0.6"/>`;
+   const v=`url(#${id}) saturate(165%) brightness(1.04)`; el.style.backdropFilter=v; el.style.webkitBackdropFilter=v;
+  };
+  make(); if(!el._lensRO){let t;el._lensRO=new ResizeObserver(()=>{clearTimeout(t);t=setTimeout(make,120)});el._lensRO.observe(el)}
+ }
+ lens($('sbar'),110); new MutationObserver(()=>{if(!sugg.hidden)lens(sugg,85);if(!hcard.hidden)lens(hcard,120)}).observe(hero,{attributes:true,subtree:true,attributeFilter:['hidden']});
  /* deep link: #m-<code> */
  const fromHash=()=>{const m=location.hash.match(/^#m-(\d{5})$/); if(m&&byCode[m[1]])request(m[1])};
  window.addEventListener('hashchange',fromHash); fromHash();
