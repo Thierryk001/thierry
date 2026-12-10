@@ -4,17 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Quebec Home Value Growth</title>
+<meta name="claude:search" content="A full-screen map of Quebec under drifting clouds with a frosted-glass search bar; searching a city or town flies the map to it and shows its average house value and change from 2015 to 2024. Below are a regional chart, a sortable table of every municipality, borough figures for Montreal and a profile for each town. Like a real-estate market map or town lookup.">
 <meta name="description" content="Average single-family house values in every Quebec municipality, 2015 to 2024, from the province's uniformized assessment-roll data.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE work: a reference people search for their own town, on a future broker's website
-   IDEA a provincial statistical yearbook, with a town profile sheet behind every row
-   PICTURE region dumbbell chart; inside each profile, a 2015-2024 line chart against region and Quebec
-   COLOUR white ground, near-black ink, navy band, brick red for the town and 2024, slate for 2015
+   IDEA flying over Quebec to your own town, then its profile sheet
+   PICTURE full-screen map of Quebec under drifting clouds; search flies the camera to the town and outlines it
+   COLOUR white ground, forest green #1d4a34 bands and buttons, green for 2024 and the town, slate for 2015, gold for the region
    TYPE Source Serif 4 600 display + Inter
-   LAYOUT navy header + key figures; region chart; search table; two short lists; boroughs; method; profile and sign-up dialogs */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1117);--ink:light-dark(#141a22,#e8edf3);--mute:light-dark(#5a6573,#9aa6b4);--rule:light-dark(#e2e6eb,#252d38);--tint:light-dark(#f4f6f9,#141b24);--navy:#13294b;--navyl:light-dark(#13294b,#8fb0dd);--old:light-dark(#9aa6b4,#6c7889);--new:light-dark(#b8432f,#ef7a62);--link:light-dark(#1f4f8f,#8db6ec);--field:light-dark(#c4cbd4,#3a4554)}
+   LAYOUT map hero with glass search centred; forest key-figure band; region chart; table; lists; boroughs; method */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c120f);--ink:light-dark(#141a22,#e8edf3);--mute:light-dark(#5a6573,#9aa6b4);--rule:light-dark(#e2e6eb,#252d38);--tint:light-dark(#f2f6f3,#131c17);--forest:#1d4a34;--navy:#1d4a34;--navyl:light-dark(#a47a22,#dcb867);--old:light-dark(#9aa6b4,#6c7889);--new:light-dark(#2e7a4e,#6cc48e);--link:light-dark(#1d5a3c,#8fd0a8);--field:light-dark(#c4cbd4,#3a4554)}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -30,7 +31,7 @@ h3{font-size:17px;margin:0 0 6px}
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(13em,1fr));margin-top:32px;border-top:1px solid rgba(255,255,255,.22)}
 .kpi{padding:16px 20px 0 0}
 .kpi b{display:block;font:600 clamp(26px,3vw,34px)/1.15 "Source Serif 4",Georgia,serif;white-space:nowrap}
-.kpi span{font-size:14px;color:#c3cfdf}
+.kpi span{font-size:14px;color:#cfe3d6}
 .sub{color:var(--mute);margin:0 0 20px;max-width:72ch}
 .legend{display:flex;gap:18px;font-size:14px;color:var(--mute);flex-wrap:wrap;margin-bottom:10px}
 .legend i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px;vertical-align:-1px}
@@ -115,16 +116,83 @@ summary{cursor:pointer;font-weight:600;padding:6px 0}
  dialog.gate{height:auto;max-height:100dvh;border-radius:14px 14px 0 0;margin-bottom:0}
  .dbar{padding:calc(14px + env(safe-area-inset-top,0px)) 16px 0}.dbody{padding:8px 16px calc(24px + env(safe-area-inset-bottom,0px))}
  .fig{height:240px}}
+.hero{position:relative;height:clamp(600px,100svh,900px);background:#0f2a1f;color:#fff;overflow:hidden;isolation:isolate}
+#map{position:absolute;inset:0;z-index:0}
+.maplibregl-map{position:absolute;inset:0;overflow:hidden}
+.maplibregl-canvas-container,.maplibregl-canvas{position:absolute;left:0;top:0}
+.maplibregl-canvas{outline:none}
+.maplibregl-marker{position:absolute;top:0;left:0;will-change:transform}
+#clouds{position:absolute;top:-10%;left:-25%;width:150%;height:120%;z-index:1;pointer-events:none;opacity:.9;transition:opacity 1.6s ease,transform 1.6s ease;animation:drift 90s linear infinite alternate}
+.hero.away #clouds{opacity:.32}
+.hero.through #clouds{opacity:0;transform:scale(1.9)}
+@keyframes drift{from{translate:0 0}to{translate:14% 2%}}
+.shade{position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(180deg,rgba(8,26,18,.62) 0%,rgba(8,26,18,0) 34%,rgba(8,26,18,0) 70%,rgba(8,26,18,.5) 100%)}
+.htop{position:absolute;z-index:3;top:0;left:0;right:0;padding:calc(env(safe-area-inset-top,0px) + 28px) max(5vw,16px,env(safe-area-inset-right,0px)) 0 max(5vw,16px,env(safe-area-inset-left,0px));pointer-events:none}
+.htop h1{font-size:clamp(28px,3.6vw,44px);max-width:22ch;text-shadow:0 2px 18px rgba(0,0,0,.35)}
+.htop p{margin:10px 0 0;font-size:16px;max-width:52ch;color:#e4efe8;text-shadow:0 1px 10px rgba(0,0,0,.45)}
+.glass{position:relative;background:rgba(255,255,255,.58);-webkit-backdrop-filter:blur(22px) saturate(180%);backdrop-filter:blur(22px) saturate(180%);border:1px solid rgba(255,255,255,.7);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),inset 0 -1px 0 rgba(0,0,0,.06),0 18px 40px rgba(6,24,16,.28);color:#102218}
+.glass::before{content:"";position:absolute;inset:1px 1px 50% 1px;border-radius:inherit;background:linear-gradient(180deg,rgba(255,255,255,.75),rgba(255,255,255,0));pointer-events:none}
+.sbox{position:absolute;z-index:4;left:50%;top:46%;width:min(620px,calc(100% - 32px));transform:translate(-50%,-50%);transition:top .9s cubic-bezier(.3,.7,.2,1)}
+.hero.away .sbox{top:calc(env(safe-area-inset-top,0px) + 178px)}
+.hero.away .htop p{display:none}
+.sbox:has(.sugg:not([hidden])) .hint{visibility:hidden}
+.sbar{display:flex;align-items:center;gap:12px;border-radius:999px;padding:0 10px 0 22px;height:64px}
+.sbar svg{flex:none;width:22px;height:22px;position:relative}
+.sbar input{flex:1;height:100%;border:0;background:transparent;font:500 19px Inter,system-ui,sans-serif;color:#102218;outline:none;position:relative;min-width:0}
+.sbar input::placeholder{color:#3d5547}
+.sbar input::-webkit-search-cancel-button{display:none}
+.sbar button{position:relative;flex:none;height:44px;padding:0 18px;border:0;border-radius:999px;background:#1d4a34;color:#fff;font:600 15px Inter,sans-serif;cursor:pointer}
+.sbox:focus-within .sbar{box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 0 0 3px rgba(255,255,255,.55),0 18px 40px rgba(6,24,16,.3)}
+.sugg{list-style:none;margin:10px 0 0;padding:6px;border-radius:22px;max-height:min(340px,42svh);overflow:auto}
+.sugg li{position:relative;display:flex;justify-content:space-between;gap:12px;align-items:baseline;padding:11px 14px;border-radius:14px;cursor:pointer}
+.sugg li small{color:#3d5547;font-size:13px;white-space:nowrap}
+.sugg li[aria-selected=true],.sugg li:hover{background:rgba(29,74,52,.14)}
+.sugg li.none{cursor:default;color:#3d5547}
+.hint{position:relative;text-align:center;margin-top:12px;font-size:14px;color:#eef6f1;text-shadow:0 1px 8px rgba(0,0,0,.6)}
+.hint button{background:none;border:0;color:#fff;font:600 14px Inter,sans-serif;text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:4px}
+.hcard{position:absolute;z-index:4;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px) + 28px);width:min(620px,calc(100% - 32px));border-radius:26px;padding:20px 22px}
+.hcard h2{position:relative;font-size:clamp(24px,2.6vw,30px);margin:0}
+.hcard .m{position:relative;font-size:14px;color:#3d5547;margin-top:2px}
+.hfig{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0 16px}
+.hfig b{display:block;font:600 clamp(20px,2.4vw,26px)/1.15 "Source Serif 4",Georgia,serif;white-space:nowrap}
+.hfig span{font-size:13px;color:#3d5547}
+.hact{position:relative;display:flex;gap:10px;flex-wrap:wrap}
+.hact .btn{border-radius:999px;border-color:rgba(16,34,24,.25);background:rgba(255,255,255,.5);color:#102218}
+.hact .btn.pri{background:#1d4a34;border-color:#1d4a34;color:#fff}
+.attr{position:absolute;z-index:3;right:8px;bottom:6px;font-size:11px;color:rgba(255,255,255,.8);text-shadow:0 1px 4px rgba(0,0,0,.6);pointer-events:none;padding-right:env(safe-area-inset-right,0px)}
+.pin{font:600 12px Inter,sans-serif;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.8);white-space:nowrap;pointer-events:none}
+.pin::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:#fff;margin-right:5px;vertical-align:1px;box-shadow:0 0 6px rgba(0,0,0,.6)}
+.hero.away .pin{opacity:0}
+.pin{transition:opacity .6s}
+.kband{background:var(--forest);color:#fff}
+.kband .kpis{margin-top:0;border-top:0}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .glass{background:rgba(18,34,26,.55);border-color:rgba(255,255,255,.22);color:#eef6f1}:root:not([data-theme=light]) .glass::before{background:linear-gradient(180deg,rgba(255,255,255,.18),rgba(255,255,255,0))}:root:not([data-theme=light]) .sbar input,:root:not([data-theme=light]) .hact .btn{color:#eef6f1}:root:not([data-theme=light]) .sbar input::placeholder,:root:not([data-theme=light]) .sugg li small,:root:not([data-theme=light]) .hcard .m,:root:not([data-theme=light]) .hfig span{color:#b9cfc2}:root:not([data-theme=light]) .hact .btn{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.25)}}
+:root[data-theme=dark] .glass{background:rgba(18,34,26,.55);border-color:rgba(255,255,255,.22);color:#eef6f1}
+:root[data-theme=dark] .glass::before{background:linear-gradient(180deg,rgba(255,255,255,.18),rgba(255,255,255,0))}
+:root[data-theme=dark] .sbar input,:root[data-theme=dark] .hact .btn{color:#eef6f1}
+:root[data-theme=dark] .sbar input::placeholder,:root[data-theme=dark] .sugg li small,:root[data-theme=dark] .hcard .m,:root[data-theme=dark] .hfig span{color:#b9cfc2}
+:root[data-theme=dark] .hact .btn{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.25)}
+@media(max-width:640px){.sbar{height:56px;padding-left:16px}.sbar input{font-size:17px}.sbar button{display:none}.hero.away .sbox{top:calc(env(safe-area-inset-top,0px) + 150px)}.hcard{padding:16px;border-radius:22px;bottom:calc(env(safe-area-inset-bottom,0px) + 14px)}.hfig{gap:8px}.attr{font-size:10px;max-width:70%;text-align:right}.htop p{display:none}}
+@media(prefers-reduced-motion:reduce){#clouds{animation:none;transition:none}.sbox{transition:none}}
 </style>
 </head>
 <body>
 
 
-<header class="band"><div class="wrap">
-<h1 id="title">Single-family house values across Quebec, 2015 to 2024</h1>
-<p class="lede">The average value of a single-family house in every Quebec municipality, each year from 2015 to 2024. Source: the Ministère des Affaires municipales et de l'Habitation's assessment-roll data, adjusted to market value so towns can be compared. Click any municipality for its full profile.</p>
-<div class="kpis" id="kpis"></div>
-</div></header>
+<header class="hero" id="hero">
+<div id="map" aria-label="Map of Quebec"></div>
+<canvas id="clouds" aria-hidden="true"></canvas>
+<div class="shade"></div>
+<div class="htop"><h1 id="title">What is a house worth where you live?</h1><p>Search any Quebec city or town to fly there and see how its home values changed from 2015 to 2024.</p></div>
+<div class="sbox" id="sbox">
+ <form class="sbar glass" id="hform" role="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg><input id="hq" type="search" placeholder="Search your city or town" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="sugg" aria-label="Search a Quebec municipality"><button type="submit">Search</button></form>
+ <ul class="sugg glass" id="sugg" role="listbox" hidden></ul>
+ <div class="hint" id="hint">Try <button type="button" data-try="Laval">Laval</button> <button type="button" data-try="Sherbrooke">Sherbrooke</button> <button type="button" data-try="Rimouski">Rimouski</button></div>
+</div>
+<div class="hcard glass" id="hcard" hidden aria-live="polite"></div>
+<div class="attr" id="attr">Boundaries © Gouvernement du Québec</div>
+</header>
+<section class="band kband"><div class="wrap"><div class="kpis" id="kpis"></div></div></section>
 
 <main id="main"><p class="band loading" id="loading">Loading data…</p></main>
 
@@ -168,6 +236,7 @@ summary{cursor:pointer;font-weight:600;padding:6px 0}
 <p class="fine" id="gfine"></p>
 </form></dialog>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/maplibre-gl/4.7.1/maplibre-gl.js"></script>
 <script>
 {
 /* ---- Settings for your website ----
@@ -179,6 +248,11 @@ const SENDER='T.K.';
 const SIGNUP_ENDPOINT='';
 const PRIVACY_URL='';
 const DATA_URL='quebec-home-values-data.json';
+const MAP_URL='quebec-map.json';
+/* Satellite imagery for the map (shown on your own website; leave empty for the plain map).
+   Esri World Imagery needs an ArcGIS account for commercial use: for a business site, swap in a MapTiler or Mapbox satellite URL with your key. */
+const SATELLITE_TILES='https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}';
+const SAT_ATTRIBUTION='Imagery © Esri, Maxar, Earthstar Geographics';
 /* ----------------------------------- */
 const MTL=[["Kirkland",498100,983500,95.7,"C"],["Le Sud-Ouest",415900,853300,95.5,"B"],["Sainte-Anne-de-Bellevue",382600,740400,94.2,"C"],["Senneville",909000,1817900,91.0,"C"],["Pointe-Claire",392900,767700,90.0,"C"],["Hampstead",1092600,2137200,88.2,"C"],["Rosemont–La Petite-Patrie",497600,998200,86.8,"B"],["Beaconsfield",571900,1101700,86.5,"C"],["Baie-D'Urfé",666100,1335300,86.1,"C"],["Dollard-des-Ormeaux",433300,806800,84.3,"C"],["Pierrefonds-Roxboro",363000,673500,83.4,"B"],["Verdun",657500,1206300,82.7,"B"],["Villeray–Saint-Michel–Parc-Extension",364100,712000,82.7,"B"],["Montréal-Ouest",610200,1112900,80.2,"C"],["Mont-Royal",1082800,2000500,79.9,"C"],["Lachine",383100,701400,79.4,"B"],["Côte-des-Neiges–Notre-Dame-de-Grâce",676800,1217600,76.2,"B"],["Montréal-Est",234100,423400,75.7,"C"],["Côte-Saint-Luc",584600,1042900,74.7,"C"],["Dorval",424900,762100,74.6,"C"],["Le Plateau-Mont-Royal",737200,1324200,73.4,"B"],["Saint-Laurent",557100,996500,72.2,"B"],["Montréal-Nord",307400,535500,71.5,"B"],["Rivière-des-Prairies–Pointe-aux-Trembles",324200,563100,70.7,"B"],["Ahuntsic-Cartierville",513500,898400,70.2,"B"],["Ville-Marie",977800,1661500,69.7,"B"],["Mercier–Hochelaga-Maisonneuve",356400,623700,68.1,"B"],["Outremont",1372300,2324400,67.5,"B"],["L'Île-Bizard–Sainte-Geneviève",444700,768000,67.5,"B"],["LaSalle",423300,719300,67.2,"B"],["Anjou",393200,665100,66.8,"B"],["Westmount",1614000,2739500,66.4,"C"],["Saint-Léonard",500400,841600,63.1,"B"]];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -195,12 +269,12 @@ const $=id=>document.getElementById(id);
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
 
 /* ---- sign-up storage: website endpoint, else this page's private database on claude.ai, else off ---- */
-let dbRef=null;
-const dbReady=(async()=>{try{const c=window.claude;if(c&&c.use){dbRef=await c.use('db')}}catch(e){}return dbRef})();
+let dbRef=null,uid=null;
+const dbReady=(async()=>{try{const c=window.claude;if(c&&c.use){const [d,u]=await Promise.all([c.use('db'),c.use('user')]);uid=u?await u.id():null;if(d&&uid)dbRef=d}}catch(e){}return dbRef})();
 async function canCollect(){if(SIGNUP_ENDPOINT)return true;const t=new Promise(r=>setTimeout(()=>r(null),4000));return !!(await Promise.race([dbReady,t]))}
 async function saveSignup(rec){
  if(SIGNUP_ENDPOINT){const r=await fetch(SIGNUP_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(rec)});if(!r.ok)throw new Error('send');return}
- if(dbRef){try{await dbRef.collection('signups').add(rec)}catch(e){/* this viewer can't save here: let them through */}return}
+ if(dbRef){try{await dbRef.doc('signups/'+uid).set(rec)}catch(e){/* this viewer can't save here: let them through */}return}
  throw new Error('none');
 }
 const PRIV=PRIVACY_URL&&/^https?:\/\//.test(PRIVACY_URL)?PRIVACY_URL:'';
@@ -222,7 +296,6 @@ function start(DATA){
  ranked.forEach(r=>{regCount[r.region]=(regCount[r.region]||0)+1;r.rrank=regCount[r.region]});
  const regs=DATA.g.map(([name,n15,n24,a15,a24])=>({name,n15,n24,a15,a24,pct:p(a15,a24)})).sort((a,b)=>b.pct-a.pct);
  const qcPct=p(A15,A24), mtlR=regs.find(r=>r.name==='Montréal');
- $('title').textContent=`Single-family house values in Quebec rose ${Math.round(qcPct)}% from 2015 to 2024`;
  $('kpis').innerHTML=[
   [`${k(A15)} → ${k(A24)}`,`Quebec average, ${num(N24)} houses (+${qcPct.toFixed(0)}%)`],
   [`+${regs[0].pct.toFixed(0)}%`,`Fastest region: ${regs[0].name}`],
@@ -406,6 +479,100 @@ function start(DATA){
    s.innerHTML=g;
   };
   draw(); const ro=new ResizeObserver(draw); ro.observe(box);
+ }
+ /* ---- hero: map of Quebec, clouds, glass search ---- */
+ const hero=$('hero'), hq=$('hq'), sugg=$('sugg'), hcard=$('hcard');
+ const GEO=DATA.geo||{}, SUCC=DATA.succ||{}, geoCode=c=>SUCC[c]?SUCC[c][0]:c;
+ const fromGeo={}; rows.forEach(r=>{const g=geoCode(r.code);if(!fromGeo[g]||g===r.code)fromGeo[g]=r.code});
+ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ let map=null, hits=[], act=-1;
+ drawClouds($('clouds'));
+ function showSugg(){
+  const t=norm(hq.value.trim()); if(!t){sugg.hidden=true;hq.setAttribute('aria-expanded','false');return}
+  const a=[],b=[]; rows.forEach(r=>{const n=norm(r.name); if(n.startsWith(t))a.push(r); else if(r.key.includes(t))b.push(r)});
+  hits=[...a.sort((x,y)=>y.n24-x.n24),...b.sort((x,y)=>y.n24-x.n24)].slice(0,7); act=hits.length?0:-1;
+  sugg.innerHTML=hits.length?hits.map((r,i)=>`<li role="option" data-pick="${esc(r.code)}" aria-selected="${i===act}">${esc(r.name)}<small>${esc(r.region)}</small></li>`).join(''):'<li class="none">No municipality matches. Check the spelling.</li>';
+  sugg.hidden=false; hq.setAttribute('aria-expanded','true');
+ }
+ hq.addEventListener('input',showSugg); hq.addEventListener('focus',showSugg);
+ hq.addEventListener('blur',()=>setTimeout(()=>{sugg.hidden=true},150));
+ hq.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){sugg.hidden=true;return}
+  if(sugg.hidden||!hits.length||!/Arrow(Up|Down)/.test(e.key))return;
+  e.preventDefault(); act=(act+(e.key==='ArrowDown'?1:-1)+hits.length)%hits.length;
+  [...sugg.children].forEach((li,i)=>li.setAttribute('aria-selected',i===act));
+ });
+ $('hform').addEventListener('submit',e=>{e.preventDefault(); showSugg(); const r=hits[Math.max(act,0)]; if(r)pick(r.code)});
+ sugg.addEventListener('mousedown',e=>e.preventDefault());
+ sugg.addEventListener('click',e=>{const li=e.target.closest('[data-pick]'); if(li)pick(li.dataset.pick)});
+ $('hint').addEventListener('click',e=>{const b=e.target.closest('[data-try]'); if(!b)return; hq.value=b.dataset.try; showSugg(); if(hits[0])pick(hits[0].code)});
+ function pick(code){
+  const r=byCode[code]; if(!r)return;
+  hq.value=r.name; sugg.hidden=true; hq.blur(); $('hint').hidden=true; hero.classList.add('away');
+  hcard.innerHTML=`<h2>${esc(r.name)}</h2><div class="m">${esc(DES[r.des]||r.des)} · ${esc(r.mrc)} · ${esc(r.region)}</div>
+  <div class="hfig"><div><b>${k(r.a24)}</b><span>2024 average</span></div><div><b>${sp(r.pct)}</b><span>Since 2015</span></div><div><b>${r.rank?ord(r.rank):'–'}</b><span>${r.rank?'of '+num(ranked.length)+' in Quebec':'Not ranked'}</span></div></div>
+  <div class="hact"><button class="btn pri" type="button" data-code="${esc(r.code)}">See the full profile</button><button class="btn" type="button" id="hback">All of Quebec</button></div>
+  ${SUCC[code]?`<p class="m" style="margin:10px 0 0">Now part of ${esc(SUCC[code][1])}. The map shows today's boundaries.</p>`:''}`;
+  hcard.hidden=false; $('hback').addEventListener('click',reset);
+  fly(code);
+ }
+ function reset(){
+  hcard.hidden=true; hero.classList.remove('away'); $('hint').hidden=false; hq.value='';
+  if(map){setSel('');map.flyTo({...homeCam(),duration:reduce?0:3200,essential:true})}
+ }
+ function setSel(g){['sel-fill','sel-line'].forEach(id=>map.setFilter(id,['==',['get','c'],g]))}
+ function homeCam(){const w=hero.clientWidth;return {center:w<640?[-72.3,47.0]:[-71.6,47.9],zoom:w<640?4.7:w<1000?5.0:5.5,pitch:28,bearing:0}}
+ function fly(code){
+  const g=GEO[code]; if(!map||!g)return;
+  setSel(geoCode(code));
+  if(!reduce){hero.classList.add('through');setTimeout(()=>hero.classList.remove('through'),1800)}
+  const sb=$('sbox').getBoundingClientRect(), hb=hero.getBoundingClientRect(), cb=hcard.getBoundingClientRect();
+  const pad={top:Math.max(40,sb.bottom-hb.top+20),bottom:Math.max(40,hb.bottom-cb.top+20),left:40,right:40};
+  if(pad.top+pad.bottom>hb.height-80){pad.top=hb.height*.3;pad.bottom=hb.height*.35}
+  const cam=map.cameraForBounds([[g[2],g[3]],[g[4],g[5]]],{padding:pad,maxZoom:12.5});
+  if(!cam)return;
+  map.flyTo({center:cam.center,zoom:Math.min(cam.zoom,12.5),pitch:50,bearing:-12,duration:reduce?0:4200,curve:1.5,essential:true});
+ }
+ fetch(MAP_URL).then(r=>r.json()).then(G=>{
+  if(!window.maplibregl)return;
+  const sources={land:{type:'geojson',data:G.land},mun:{type:'geojson',data:G.munic}};
+  const layers=[{id:'bg',type:'background',paint:{'background-color':'#17404a'}},{id:'land',type:'fill',source:'land',paint:{'fill-color':'#3d6b46'}}];
+  if(SATELLITE_TILES){sources.sat={type:'raster',tiles:[SATELLITE_TILES],tileSize:256,maxzoom:19};layers.push({id:'sat',type:'raster',source:'sat'})}
+  layers.push(
+   {id:'mun-hit',type:'fill',source:'mun',paint:{'fill-color':'#000','fill-opacity':0}},
+   {id:'mun-line',type:'line',source:'mun',paint:{'line-color':'#ffffff','line-opacity':['interpolate',['linear'],['zoom'],4,0.1,8,0.4],'line-width':0.6}},
+   {id:'sel-fill',type:'fill',source:'mun',filter:['==',['get','c'],''],paint:{'fill-color':'#ffffff','fill-opacity':0.16}},
+   {id:'sel-line',type:'line',source:'mun',filter:['==',['get','c'],''],paint:{'line-color':'#ffffff','line-width':3}});
+  try{map=new maplibregl.Map({container:'map',style:{version:8,sources,layers},...homeCam(),attributionControl:false,scrollZoom:false,dragRotate:false,pitchWithRotate:false,maxPitch:60,fadeDuration:0})}catch(e){map=null;return}
+  if(matchMedia('(pointer:coarse)').matches)map.dragPan.disable();
+  map.touchZoomRotate.disableRotation();
+  map.on('error',()=>{});
+  map.on('click','mun-hit',e=>{const f=e.features&&e.features[0]; const c=f&&fromGeo[f.properties.c]; if(c)pick(c)});
+  map.on('mouseenter','mun-hit',()=>{map.getCanvas().style.cursor='pointer'});
+  map.on('mouseleave','mun-hit',()=>{map.getCanvas().style.cursor=''});
+  [['Montréal','66023'],['Québec','23027'],['Gatineau','81017'],['Sherbrooke','43027'],['Saguenay','94068'],['Trois-Rivières','37067'],['Rimouski','10043']].forEach(([n,c])=>{
+   const g=GEO[c]; if(!g)return; const el=document.createElement('div'); el.className='pin'; el.textContent=n;
+   new maplibregl.Marker({element:el,anchor:'left'}).setLngLat([g[0],g[1]]).addTo(map);
+  });
+  if(SATELLITE_TILES)$('attr').textContent+=' · '+SAT_ATTRIBUTION;
+  const m=location.hash.match(/^#m-(\d{5})$/); if(m&&byCode[m[1]])map.once('load',()=>fly(m[1]));
+ }).catch(()=>{});
+ function drawClouds(cv){
+  const draw=()=>{
+   const W=cv.clientWidth,H=cv.clientHeight; if(!W)return; const d=Math.min(devicePixelRatio||1,1.5);
+   cv.width=W*d; cv.height=H*d; const x=cv.getContext('2d'); x.scale(d,d);
+   let s=7; const rnd=()=>(s=s*16807%2147483647)/2147483647;
+   const n=Math.max(5,Math.round(W/130));
+   for(let i=0;i<n;i++){
+    const cx=rnd()*W, cy=H*(.08+rnd()*.84), sc=24+rnd()*46, puffs=8+Math.floor(rnd()*8), a=.22+rnd()*.3;
+    for(let j=0;j<puffs;j++){
+     const px=cx+(rnd()-.5)*sc*3.2, py=cy+(rnd()-.5)*sc*.9, r=sc*(.5+rnd()*.7);
+     const gr=x.createRadialGradient(px,py,0,px,py,r); gr.addColorStop(0,`rgba(255,255,255,${a})`); gr.addColorStop(.55,`rgba(255,255,255,${a*.55})`); gr.addColorStop(1,'rgba(255,255,255,0)');
+     x.fillStyle=gr; x.beginPath(); x.arc(px,py,r,0,7); x.fill();
+    }
+   }
+  };
+  draw(); let t; addEventListener('resize',()=>{clearTimeout(t);t=setTimeout(draw,200)});
  }
  /* deep link: #m-<code> */
  const fromHash=()=>{const m=location.hash.match(/^#m-(\d{5})$/); if(m&&byCode[m[1]])request(m[1])};
