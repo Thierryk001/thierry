@@ -161,7 +161,8 @@ summary{cursor:pointer;font-weight:600;padding:6px 0}
 .hact{position:relative;display:flex;gap:10px;flex-wrap:wrap}
 .hact .btn{border-radius:999px;border-color:rgba(16,34,24,.25);background:rgba(255,255,255,.5);color:#102218}
 .hact .btn.pri{background:#1d4a34;border-color:#1d4a34;color:#fff}
-.attr{position:absolute;z-index:3;right:8px;bottom:6px;font-size:11px;color:rgba(255,255,255,.8);text-shadow:0 1px 4px rgba(0,0,0,.6);pointer-events:none;padding-right:env(safe-area-inset-right,0px)}
+.attr a{color:inherit}
+.attr{position:absolute;z-index:3;right:8px;bottom:6px;font-size:11px;color:rgba(255,255,255,.8);text-shadow:0 1px 4px rgba(0,0,0,.6);padding-right:env(safe-area-inset-right,0px)}
 .pin{font:600 12px Inter,sans-serif;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.8);white-space:nowrap;pointer-events:none}
 .pin::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:#fff;margin-right:5px;vertical-align:1px;box-shadow:0 0 6px rgba(0,0,0,.6)}
 .hero.away .pin{opacity:0}
@@ -251,10 +252,9 @@ const SIGNUP_ENDPOINT='';
 const PRIVACY_URL='';
 const DATA_URL='quebec-home-values-data.json';
 const MAP_URL='quebec-map.json';
-/* Satellite imagery for the map (shown on your own website; leave empty for the plain map).
-   Esri World Imagery needs an ArcGIS account for commercial use: for a business site, swap in a MapTiler or Mapbox satellite URL with your key. */
-const SATELLITE_TILES='https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}';
-const SAT_ATTRIBUTION='Imagery © Esri, Maxar, Earthstar Geographics';
+/* MAPTILER_KEY: your key from cloud.maptiler.com (Account > API keys). With it the map shows real satellite
+   imagery and 3D hills; without it, a drawn stand-in. In MapTiler, restrict the key to your website's domain. */
+const MAPTILER_KEY='';
 /* ----------------------------------- */
 const MTL=[["Kirkland",498100,983500,95.7,"C"],["Le Sud-Ouest",415900,853300,95.5,"B"],["Sainte-Anne-de-Bellevue",382600,740400,94.2,"C"],["Senneville",909000,1817900,91.0,"C"],["Pointe-Claire",392900,767700,90.0,"C"],["Hampstead",1092600,2137200,88.2,"C"],["Rosemont–La Petite-Patrie",497600,998200,86.8,"B"],["Beaconsfield",571900,1101700,86.5,"C"],["Baie-D'Urfé",666100,1335300,86.1,"C"],["Dollard-des-Ormeaux",433300,806800,84.3,"C"],["Pierrefonds-Roxboro",363000,673500,83.4,"B"],["Verdun",657500,1206300,82.7,"B"],["Villeray–Saint-Michel–Parc-Extension",364100,712000,82.7,"B"],["Montréal-Ouest",610200,1112900,80.2,"C"],["Mont-Royal",1082800,2000500,79.9,"C"],["Lachine",383100,701400,79.4,"B"],["Côte-des-Neiges–Notre-Dame-de-Grâce",676800,1217600,76.2,"B"],["Montréal-Est",234100,423400,75.7,"C"],["Côte-Saint-Luc",584600,1042900,74.7,"C"],["Dorval",424900,762100,74.6,"C"],["Le Plateau-Mont-Royal",737200,1324200,73.4,"B"],["Saint-Laurent",557100,996500,72.2,"B"],["Montréal-Nord",307400,535500,71.5,"B"],["Rivière-des-Prairies–Pointe-aux-Trembles",324200,563100,70.7,"B"],["Ahuntsic-Cartierville",513500,898400,70.2,"B"],["Ville-Marie",977800,1661500,69.7,"B"],["Mercier–Hochelaga-Maisonneuve",356400,623700,68.1,"B"],["Outremont",1372300,2324400,67.5,"B"],["L'Île-Bizard–Sainte-Geneviève",444700,768000,67.5,"B"],["LaSalle",423300,719300,67.2,"B"],["Anjou",393200,665100,66.8,"B"],["Westmount",1614000,2739500,66.4,"C"],["Saint-Léonard",500400,841600,63.1,"B"]];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -541,7 +541,12 @@ function start(DATA){
   let ground=null; try{ground=makeGround(G.land)}catch(e){}
   const layers=[{id:'bg',type:'background',paint:{'background-color':'#1a2722'}},{id:'land',type:'fill',source:'land',paint:{'fill-color':'#2d4a30'}}];
   if(ground){sources.ground={type:'image',...ground};layers.push({id:'ground',type:'raster',source:'ground',paint:{'raster-fade-duration':0,'raster-resampling':'linear'}})}
-  if(SATELLITE_TILES){sources.sat={type:'raster',tiles:[SATELLITE_TILES],tileSize:256,maxzoom:19};layers.push({id:'sat',type:'raster',source:'sat'})}
+  const MT=MAPTILER_KEY?encodeURIComponent(MAPTILER_KEY):'';
+  if(MT){
+   sources.sat={type:'raster',tiles:['https://api.maptiler.com/tiles/satellite-v2/{z}/{x}/{y}.jpg?key='+MT],tileSize:512,maxzoom:20};
+   sources.dem={type:'raster-dem',url:'https://api.maptiler.com/tiles/terrain-rgb-v2/tiles.json?key='+MT,tileSize:256};
+   layers.push({id:'sat',type:'raster',source:'sat'});
+  }
   layers.push(
    {id:'mun-hit',type:'fill',source:'mun',paint:{'fill-color':'#000','fill-opacity':0}},
    {id:'mun-line',type:'line',source:'mun',paint:{'line-color':'#ffffff','line-opacity':['interpolate',['linear'],['zoom'],4,0.06,8,0.3],'line-width':0.6}},
@@ -558,7 +563,10 @@ function start(DATA){
    const g=GEO[c]; if(!g)return; const el=document.createElement('div'); el.className='pin'; el.textContent=n;
    new maplibregl.Marker({element:el,anchor:'left'}).setLngLat([g[0],g[1]]).addTo(map);
   });
-  if(SATELLITE_TILES)$('attr').textContent+=' · '+SAT_ATTRIBUTION;
+  if(MT){
+   map.once('load',()=>{try{map.setTerrain({source:'dem',exaggeration:1.4})}catch(e){}});
+   $('attr').innerHTML='Boundaries © Gouvernement du Québec · <a href="https://www.maptiler.com/copyright/" target="_blank" rel="noopener">© MapTiler</a> · <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a>';
+  }
   const m=location.hash.match(/^#m-(\d{5})$/); if(m&&byCode[m[1]])map.once('load',()=>fly(m[1]));
  }).catch(()=>{});
  function noise2(seed){
