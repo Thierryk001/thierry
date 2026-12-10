@@ -165,8 +165,11 @@ summary{cursor:pointer;font-weight:600;padding:6px 0}
 .attr{position:absolute;z-index:3;right:8px;bottom:6px;font-size:11px;color:rgba(255,255,255,.8);text-shadow:0 1px 4px rgba(0,0,0,.6);padding-right:env(safe-area-inset-right,0px)}
 .pin{font:600 12px Inter,sans-serif;color:#fff;text-shadow:0 1px 6px rgba(0,0,0,.8);white-space:nowrap;pointer-events:none}
 .pin::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:#fff;margin-right:5px;vertical-align:1px;box-shadow:0 0 6px rgba(0,0,0,.6)}
-.hero.away .pin{opacity:0}
+.hero.away .pin{visibility:hidden}
 .pin{transition:opacity .6s}
+.spot{display:flex;flex-direction:column;align-items:center;pointer-events:none}
+.spot span{order:-1;margin-bottom:8px;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.8);font:600 14px Inter,sans-serif;color:#102218;white-space:nowrap;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+.spot i{width:16px;height:16px;border-radius:50%;background:#1d4a34;border:3px solid #fff;box-shadow:0 0 0 6px rgba(255,255,255,.3),0 2px 8px rgba(0,0,0,.4)}
 .kband{background:var(--forest);color:#fff}
 .kband .kpis{margin-top:0;border-top:0}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) .glass{background:rgba(18,34,26,.55);border-color:rgba(255,255,255,.22);color:#eef6f1}:root:not([data-theme=light]) .glass::before{background:linear-gradient(180deg,rgba(255,255,255,.18),rgba(255,255,255,0))}:root:not([data-theme=light]) .sbar input,:root:not([data-theme=light]) .hact .btn{color:#eef6f1}:root:not([data-theme=light]) .sbar input::placeholder,:root:not([data-theme=light]) .sugg li small,:root:not([data-theme=light]) .hcard .m,:root:not([data-theme=light]) .hfig span{color:#b9cfc2}:root:not([data-theme=light]) .hact .btn{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.25)}}
@@ -193,7 +196,7 @@ summary{cursor:pointer;font-weight:600;padding:6px 0}
  <div class="hint" id="hint">Try <button type="button" data-try="Laval">Laval</button> <button type="button" data-try="Sherbrooke">Sherbrooke</button> <button type="button" data-try="Rimouski">Rimouski</button></div>
 </div>
 <div class="hcard glass" id="hcard" hidden aria-live="polite"></div>
-<div class="attr" id="attr">Boundaries © Gouvernement du Québec</div>
+<div class="attr" id="attr">© Gouvernement du Québec</div>
 </header>
 <section class="band kband"><div class="wrap"><div class="kpis" id="kpis"></div></div></section>
 
@@ -255,6 +258,8 @@ const MAP_URL='quebec-map.json';
 /* MAPTILER_KEY: your key from cloud.maptiler.com (Account > API keys). With it the map shows real satellite
    imagery and 3D hills; without it, a drawn stand-in. In MapTiler, restrict the key to your website's domain. */
 const MAPTILER_KEY='kRoJb7frLwlM9ABg28cl';
+/* MAPTILER_MAP: the map you designed in MapTiler Cloud: its ID, or its full style.json link. Empty = plain satellite. */
+const MAPTILER_MAP='';
 /* ----------------------------------- */
 const MTL=[["Kirkland",498100,983500,95.7,"C"],["Le Sud-Ouest",415900,853300,95.5,"B"],["Sainte-Anne-de-Bellevue",382600,740400,94.2,"C"],["Senneville",909000,1817900,91.0,"C"],["Pointe-Claire",392900,767700,90.0,"C"],["Hampstead",1092600,2137200,88.2,"C"],["Rosemont–La Petite-Patrie",497600,998200,86.8,"B"],["Beaconsfield",571900,1101700,86.5,"C"],["Baie-D'Urfé",666100,1335300,86.1,"C"],["Dollard-des-Ormeaux",433300,806800,84.3,"C"],["Pierrefonds-Roxboro",363000,673500,83.4,"B"],["Verdun",657500,1206300,82.7,"B"],["Villeray–Saint-Michel–Parc-Extension",364100,712000,82.7,"B"],["Montréal-Ouest",610200,1112900,80.2,"C"],["Mont-Royal",1082800,2000500,79.9,"C"],["Lachine",383100,701400,79.4,"B"],["Côte-des-Neiges–Notre-Dame-de-Grâce",676800,1217600,76.2,"B"],["Montréal-Est",234100,423400,75.7,"C"],["Côte-Saint-Luc",584600,1042900,74.7,"C"],["Dorval",424900,762100,74.6,"C"],["Le Plateau-Mont-Royal",737200,1324200,73.4,"B"],["Saint-Laurent",557100,996500,72.2,"B"],["Montréal-Nord",307400,535500,71.5,"B"],["Rivière-des-Prairies–Pointe-aux-Trembles",324200,563100,70.7,"B"],["Ahuntsic-Cartierville",513500,898400,70.2,"B"],["Ville-Marie",977800,1661500,69.7,"B"],["Mercier–Hochelaga-Maisonneuve",356400,623700,68.1,"B"],["Outremont",1372300,2324400,67.5,"B"],["L'Île-Bizard–Sainte-Geneviève",444700,768000,67.5,"B"],["LaSalle",423300,719300,67.2,"B"],["Anjou",393200,665100,66.8,"B"],["Westmount",1614000,2739500,66.4,"C"],["Saint-Léonard",500400,841600,63.1,"B"]];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -487,7 +492,7 @@ function start(DATA){
  const GEO=DATA.geo||{}, SUCC=DATA.succ||{}, geoCode=c=>SUCC[c]?SUCC[c][0]:c;
  const fromGeo={}; rows.forEach(r=>{const g=geoCode(r.code);if(!fromGeo[g]||g===r.code)fromGeo[g]=r.code});
  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
- let map=null, hits=[], act=-1;
+ let map=null, spot=null, hits=[], act=-1;
  drawSky(); {let t; addEventListener('resize',()=>{clearTimeout(t);t=setTimeout(drawSky,250)})}
  function showSugg(){
   const t=norm(hq.value.trim()); if(!t){sugg.hidden=true;hq.setAttribute('aria-expanded','false');return}
@@ -520,13 +525,13 @@ function start(DATA){
  }
  function reset(){
   hcard.hidden=true; hero.classList.remove('away'); $('hint').hidden=false; hq.value='';
-  if(map){setSel('');map.flyTo({...homeCam(),duration:reduce?0:3200,essential:true})}
+  if(spot)spot.remove();
+  if(map)map.flyTo({...homeCam(),duration:reduce?0:3200,essential:true});
  }
- function setSel(g){['sel-fill','sel-line'].forEach(id=>map.setFilter(id,['==',['get','c'],g]))}
  function homeCam(){const w=hero.clientWidth;return {center:w<640?[-72.3,47.0]:[-71.6,47.9],zoom:w<640?4.7:w<1000?5.0:5.5,pitch:28,bearing:0}}
  function fly(code){
   const g=GEO[code]; if(!map||!g)return;
-  setSel(geoCode(code));
+  if(spot){spot.getElement().querySelector('span').textContent=byCode[code].name;spot.setLngLat([g[0],g[1]]).addTo(map)}
   if(!reduce){hero.classList.add('through');setTimeout(()=>hero.classList.remove('through'),1800)}
   const sb=$('sbox').getBoundingClientRect(), hb=hero.getBoundingClientRect(), cb=hcard.getBoundingClientRect();
   const pad={top:Math.max(40,sb.bottom-hb.top+20),bottom:Math.max(40,hb.bottom-cb.top+20),left:40,right:40};
@@ -537,37 +542,38 @@ function start(DATA){
  }
  fetch(MAP_URL).then(r=>r.json()).then(G=>{
   if(!window.maplibregl)return;
-  const sources={land:{type:'geojson',data:G.land},mun:{type:'geojson',data:G.munic}};
-  let ground=null; try{ground=makeGround(G.land)}catch(e){}
-  const layers=[{id:'bg',type:'background',paint:{'background-color':'#1a2722'}},{id:'land',type:'fill',source:'land',paint:{'fill-color':'#2d4a30'}}];
-  if(ground){sources.ground={type:'image',...ground};layers.push({id:'ground',type:'raster',source:'ground',paint:{'raster-fade-duration':0,'raster-resampling':'linear'}})}
   const MT=MAPTILER_KEY?encodeURIComponent(MAPTILER_KEY):'';
-  if(MT){
-   sources.sat={type:'raster',tiles:['https://api.maptiler.com/tiles/satellite-v2/{z}/{x}/{y}.jpg?key='+MT],tileSize:512,maxzoom:20};
-   sources.dem={type:'raster-dem',url:'https://api.maptiler.com/tiles/terrain-rgb-v2/tiles.json?key='+MT,tileSize:256};
-   layers.push({id:'sat',type:'raster',source:'sat'});
+  const custom=MAPTILER_MAP?(/^https:\/\//.test(MAPTILER_MAP)?MAPTILER_MAP:(MT?'https://api.maptiler.com/maps/'+encodeURIComponent(MAPTILER_MAP)+'/style.json?key='+MT:'')):'';
+  let style=custom;
+  if(!custom){
+   const sources={land:{type:'geojson',data:G.land}};
+   let ground=null; try{ground=makeGround(G.land)}catch(e){}
+   const layers=[{id:'bg',type:'background',paint:{'background-color':'#1a2722'}},{id:'land',type:'fill',source:'land',paint:{'fill-color':'#2d4a30'}}];
+   if(ground){sources.ground={type:'image',...ground};layers.push({id:'ground',type:'raster',source:'ground',paint:{'raster-fade-duration':0,'raster-resampling':'linear'}})}
+   if(MT){sources.sat={type:'raster',tiles:['https://api.maptiler.com/tiles/satellite-v2/{z}/{x}/{y}.jpg?key='+MT],tileSize:512,maxzoom:20};layers.push({id:'sat',type:'raster',source:'sat'})}
+   style={version:8,sources,layers};
   }
-  layers.push(
-   {id:'mun-hit',type:'fill',source:'mun',paint:{'fill-color':'#000','fill-opacity':0}},
-   {id:'mun-line',type:'line',source:'mun',paint:{'line-color':'#ffffff','line-opacity':['interpolate',['linear'],['zoom'],4,0.06,8,0.3],'line-width':0.6}},
-   {id:'sel-fill',type:'fill',source:'mun',filter:['==',['get','c'],''],paint:{'fill-color':'#ffffff','fill-opacity':0.16}},
-   {id:'sel-line',type:'line',source:'mun',filter:['==',['get','c'],''],paint:{'line-color':'#ffffff','line-width':3}});
-  try{map=new maplibregl.Map({container:'map',style:{version:8,sources,layers},...homeCam(),attributionControl:false,scrollZoom:false,dragRotate:false,pitchWithRotate:false,maxPitch:60,fadeDuration:0})}catch(e){map=null;return}
+  try{map=new maplibregl.Map({container:'map',style,...homeCam(),attributionControl:false,scrollZoom:false,dragRotate:false,pitchWithRotate:false,maxPitch:60,fadeDuration:0})}catch(e){map=null;return}
   if(matchMedia('(pointer:coarse)').matches)map.dragPan.disable();
   map.touchZoomRotate.disableRotation();
   map.on('error',()=>{});
-  map.on('click','mun-hit',e=>{const f=e.features&&e.features[0]; const c=f&&fromGeo[f.properties.c]; if(c)pick(c)});
-  map.on('mouseenter','mun-hit',()=>{map.getCanvas().style.cursor='pointer'});
-  map.on('mouseleave','mun-hit',()=>{map.getCanvas().style.cursor=''});
-  [['Montréal','66023'],['Québec','23027'],['Gatineau','81017'],['Sherbrooke','43027'],['Saguenay','94068'],['Trois-Rivières','37067'],['Rimouski','10043']].forEach(([n,c])=>{
+  map.once('load',()=>{
+   /* invisible town shapes: clicking anywhere on a town picks it, nothing is drawn */
+   map.addSource('mun',{type:'geojson',data:G.munic});
+   map.addLayer({id:'mun-hit',type:'fill',source:'mun',paint:{'fill-color':'#000','fill-opacity':0}});
+   map.on('click','mun-hit',e=>{const f=e.features&&e.features[0]; const c=f&&fromGeo[f.properties.c]; if(c)pick(c)});
+   map.on('mouseenter','mun-hit',()=>{map.getCanvas().style.cursor='pointer'});
+   map.on('mouseleave','mun-hit',()=>{map.getCanvas().style.cursor=''});
+   if(MT&&!map.getTerrain()){try{if(!map.getSource('dem'))map.addSource('dem',{type:'raster-dem',url:'https://api.maptiler.com/tiles/terrain-rgb-v2/tiles.json?key='+MT,tileSize:256});map.setTerrain({source:'dem',exaggeration:1.4})}catch(e){}}
+   const m=location.hash.match(/^#m-(\d{5})$/); if(m&&byCode[m[1]])fly(m[1]);
+  });
+  if(!custom)[['Montréal','66023'],['Québec','23027'],['Gatineau','81017'],['Sherbrooke','43027'],['Saguenay','94068'],['Trois-Rivières','37067'],['Rimouski','10043']].forEach(([n,c])=>{
    const g=GEO[c]; if(!g)return; const el=document.createElement('div'); el.className='pin'; el.textContent=n;
    new maplibregl.Marker({element:el,anchor:'left'}).setLngLat([g[0],g[1]]).addTo(map);
   });
-  if(MT){
-   map.once('load',()=>{try{map.setTerrain({source:'dem',exaggeration:1.4})}catch(e){}});
-   $('attr').innerHTML='Boundaries © Gouvernement du Québec · <a href="https://www.maptiler.com/copyright/" target="_blank" rel="noopener">© MapTiler</a> · <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a>';
-  }
-  const m=location.hash.match(/^#m-(\d{5})$/); if(m&&byCode[m[1]])map.once('load',()=>fly(m[1]));
+  const se=document.createElement('div'); se.className='spot'; se.innerHTML='<i></i><span></span>';
+  spot=new maplibregl.Marker({element:se,anchor:'bottom'});
+  if(MT)$('attr').innerHTML='Data © Gouvernement du Québec · <a href="https://www.maptiler.com/copyright/" target="_blank" rel="noopener">© MapTiler</a> · <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a>';
  }).catch(()=>{});
  function noise2(seed){
   const P=new Uint8Array(512); for(let i=0;i<256;i++)P[i]=i;
