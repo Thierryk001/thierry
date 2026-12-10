@@ -170,6 +170,9 @@ summary{cursor:pointer;font-weight:600;padding:6px 0}
 .spot{display:flex;flex-direction:column;align-items:center;pointer-events:none}
 .spot span{order:-1;margin-bottom:8px;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.8);font:600 14px Inter,sans-serif;color:#102218;white-space:nowrap;box-shadow:0 6px 18px rgba(0,0,0,.25)}
 .spot i{width:16px;height:16px;border-radius:50%;background:#1d4a34;border:3px solid #fff;box-shadow:0 0 0 6px rgba(255,255,255,.3),0 2px 8px rgba(0,0,0,.4)}
+.hero.light #cshadow{opacity:.35}
+.hero.light .shade{background:linear-gradient(180deg,rgba(8,26,18,.72) 0%,rgba(8,26,18,.45) 24%,rgba(8,26,18,0) 42%,rgba(8,26,18,0) 78%,rgba(8,26,18,.25) 100%)}
+.hero.light .spot span{display:none}
 .kband{background:var(--forest);color:#fff}
 .kband .kpis{margin-top:0;border-top:0}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) .glass{background:rgba(18,34,26,.55);border-color:rgba(255,255,255,.22);color:#eef6f1}:root:not([data-theme=light]) .glass::before{background:linear-gradient(180deg,rgba(255,255,255,.18),rgba(255,255,255,0))}:root:not([data-theme=light]) .sbar input,:root:not([data-theme=light]) .hact .btn{color:#eef6f1}:root:not([data-theme=light]) .sbar input::placeholder,:root:not([data-theme=light]) .sugg li small,:root:not([data-theme=light]) .hcard .m,:root:not([data-theme=light]) .hfig span{color:#b9cfc2}:root:not([data-theme=light]) .hact .btn{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.25)}}
@@ -259,7 +262,7 @@ const MAP_URL='quebec-map.json';
    imagery and 3D hills; without it, a drawn stand-in. In MapTiler, restrict the key to your website's domain. */
 const MAPTILER_KEY='kRoJb7frLwlM9ABg28cl';
 /* MAPTILER_MAP: the map you designed in MapTiler Cloud: its ID, or its full style.json link. Empty = plain satellite. */
-const MAPTILER_MAP='';
+const MAPTILER_MAP='streets-v2';
 /* ----------------------------------- */
 const MTL=[["Kirkland",498100,983500,95.7,"C"],["Le Sud-Ouest",415900,853300,95.5,"B"],["Sainte-Anne-de-Bellevue",382600,740400,94.2,"C"],["Senneville",909000,1817900,91.0,"C"],["Pointe-Claire",392900,767700,90.0,"C"],["Hampstead",1092600,2137200,88.2,"C"],["Rosemont–La Petite-Patrie",497600,998200,86.8,"B"],["Beaconsfield",571900,1101700,86.5,"C"],["Baie-D'Urfé",666100,1335300,86.1,"C"],["Dollard-des-Ormeaux",433300,806800,84.3,"C"],["Pierrefonds-Roxboro",363000,673500,83.4,"B"],["Verdun",657500,1206300,82.7,"B"],["Villeray–Saint-Michel–Parc-Extension",364100,712000,82.7,"B"],["Montréal-Ouest",610200,1112900,80.2,"C"],["Mont-Royal",1082800,2000500,79.9,"C"],["Lachine",383100,701400,79.4,"B"],["Côte-des-Neiges–Notre-Dame-de-Grâce",676800,1217600,76.2,"B"],["Montréal-Est",234100,423400,75.7,"C"],["Côte-Saint-Luc",584600,1042900,74.7,"C"],["Dorval",424900,762100,74.6,"C"],["Le Plateau-Mont-Royal",737200,1324200,73.4,"B"],["Saint-Laurent",557100,996500,72.2,"B"],["Montréal-Nord",307400,535500,71.5,"B"],["Rivière-des-Prairies–Pointe-aux-Trembles",324200,563100,70.7,"B"],["Ahuntsic-Cartierville",513500,898400,70.2,"B"],["Ville-Marie",977800,1661500,69.7,"B"],["Mercier–Hochelaga-Maisonneuve",356400,623700,68.1,"B"],["Outremont",1372300,2324400,67.5,"B"],["L'Île-Bizard–Sainte-Geneviève",444700,768000,67.5,"B"],["LaSalle",423300,719300,67.2,"B"],["Anjou",393200,665100,66.8,"B"],["Westmount",1614000,2739500,66.4,"C"],["Saint-Léonard",500400,841600,63.1,"B"]];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -544,7 +547,7 @@ function start(DATA){
   if(!window.maplibregl)return;
   const MT=MAPTILER_KEY?encodeURIComponent(MAPTILER_KEY):'';
   const custom=MAPTILER_MAP?(/^https:\/\//.test(MAPTILER_MAP)?MAPTILER_MAP:(MT?'https://api.maptiler.com/maps/'+encodeURIComponent(MAPTILER_MAP)+'/style.json?key='+MT:'')):'';
-  let style=custom;
+  let style=custom; if(custom)hero.classList.add('light');
   if(!custom){
    const sources={land:{type:'geojson',data:G.land}};
    let ground=null; try{ground=makeGround(G.land)}catch(e){}
