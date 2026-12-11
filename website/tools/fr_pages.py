@@ -71,6 +71,8 @@ P['videos.html'] = [
     ('<h2>Videos coming soon</h2><p>New videos will appear here as soon as they are published.</p>', '<h2>Vidéos à venir</h2><p>Les nouvelles vidéos apparaîtront ici dès leur publication.</p>'),
     ('>Follow on Instagram</a>', '>Suivre sur Instagram</a>'),
     ('>Watch on Instagram</a>', '>Voir sur Instagram</a>'),
+    ("<p>These videos are hosted on Instagram. Showing them here connects your browser to Instagram, which may set cookies and collect information under its own privacy policy.</p><button class=\"gbtn solid\" type=\"button\" id=\"igload\">Show the videos</button>",
+     "<p>Ces vidéos sont hébergées sur Instagram. Les afficher ici connecte votre navigateur à Instagram, qui peut déposer des témoins et recueillir des renseignements selon sa propre politique de confidentialité.</p><button class=\"gbtn solid\" type=\"button\" id=\"igload\">Afficher les vidéos</button>"),
 ]
 
 P['calculators.html'] = [

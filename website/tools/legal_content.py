@@ -33,7 +33,7 @@ PRIVACY = {
 
 <h2>Your browser</h2>
 <p>To save you from typing it again, the site remembers in your browser's local storage the last municipality you looked at and whether you already signed up. This stays on your device and is not sent to me. You can clear it at any time in your browser settings.</p>
-<p>The fonts of this site are loaded from Google Fonts, so your browser connects to Google's servers, which receive your IP address. If videos from Instagram are shown on the Videos page, Instagram may collect information under its own policy.</p>
+<p>The fonts of this site are loaded from Google Fonts, so your browser connects to Google's servers, which receive your IP address. Videos from Instagram on the Videos page load only after you choose to show them. Instagram may then set cookies and collect information under its own policy.</p>
 
 <h2>Your rights</h2>
 <p>You may ask to see the personal information I hold about you, to correct it, or to delete it, and you may withdraw your consent at any time. Every email includes a link to unsubscribe. I answer requests within 30 days. If you are not satisfied with the answer, you may file a complaint with the Commission d'accès à l'information du Québec.</p>
@@ -70,7 +70,7 @@ PRIVACY = {
 
 <h2>Votre navigateur</h2>
 <p>Pour vous éviter de la saisir de nouveau, le site garde dans le stockage local de votre navigateur la dernière municipalité consultée et l'indication que vous êtes déjà inscrit. Ces données restent sur votre appareil et ne me sont pas transmises. Vous pouvez les effacer en tout temps dans les réglages de votre navigateur.</p>
-<p>Les polices de ce site sont chargées à partir de Google Fonts; votre navigateur se connecte donc aux serveurs de Google, qui reçoivent votre adresse IP. Si des vidéos d'Instagram sont présentées sur la page Vidéos, Instagram peut recueillir des renseignements selon sa propre politique.</p>
+<p>Les polices de ce site sont chargées à partir de Google Fonts; votre navigateur se connecte donc aux serveurs de Google, qui reçoivent votre adresse IP. Les vidéos d'Instagram de la page Vidéos ne se chargent que si vous choisissez de les afficher. Instagram peut alors déposer des témoins et recueillir des renseignements selon sa propre politique.</p>
 
 <h2>Vos droits</h2>
 <p>Vous pouvez demander à consulter les renseignements personnels que je détiens à votre sujet, à les faire corriger ou à les faire supprimer, et vous pouvez retirer votre consentement en tout temps. Chaque courriel contient un lien de désabonnement. Je réponds aux demandes dans un délai de 30 jours. Si la réponse ne vous satisfait pas, vous pouvez porter plainte auprès de la Commission d'accès à l'information du Québec.</p>

@@ -39,7 +39,10 @@
  const prof=S.instagramHandle?'https://www.instagram.com/'+encodeURIComponent(S.instagramHandle)+'/':'';
  if(!posts.length){el.innerHTML=`<div class="empty frost" style="grid-column:1/-1"><h2>Vidéos à venir</h2><p>Les nouvelles vidéos apparaîtront ici dès leur publication.</p>${prof?`<a class="gbtn solid" href="${prof}" rel="noopener">Suivre sur Instagram</a>`:''}</div>`;return}
  el.innerHTML=posts.map(u=>`<div class="card frost" style="padding:14px"><blockquote class="instagram-media" data-instgrm-permalink="${u}" data-instgrm-version="14" style="margin:0;width:100%;min-width:0;border:0;border-radius:18px"><a href="${u}" rel="noopener">Voir sur Instagram</a></blockquote></div>`).join('');
- const s=document.createElement('script');s.async=true;s.src='https://www.instagram.com/embed.js';document.body.append(s);
+ const gate=document.createElement('div');gate.className='empty frost';gate.style.cssText='grid-column:1/-1;margin-bottom:8px';
+ gate.innerHTML='<p>Ces vidéos sont hébergées sur Instagram. Les afficher ici connecte votre navigateur à Instagram, qui peut déposer des témoins et recueillir des renseignements selon sa propre politique de confidentialité.</p><button class="gbtn solid" type="button" id="igload">Afficher les vidéos</button>';
+ el.prepend(gate);
+ document.getElementById('igload').addEventListener('click',()=>{gate.remove();const s=document.createElement('script');s.async=true;s.src='https://www.instagram.com/embed.js';document.body.append(s)});
 })();
 </script>
 </body>
