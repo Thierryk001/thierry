@@ -2,7 +2,9 @@
 window.SITE = {
   name: 'T.K.',                       // your name as it should appear on the site and in the sign-up consent
   title: 'Residential Real Estate Student',
-  signupEndpoint: '',                 // where sign-ups are sent (your Mailchimp or CRM form address). Empty = sign-ups are not saved yet.
+  signupEndpoint: '',
+  questionEndpoint: '',               // where questions from the Ask me page are sent (same kind of form address). Empty = uses contactEmail instead.
+  contactEmail: '',                   // your email; if questionEndpoint is empty, the Ask me form opens the visitor's email app addressed to you                 // where sign-ups are sent (your Mailchimp or CRM form address). Empty = sign-ups are not saved yet.
   privacyUrl: '',                     // your privacy policy page (Quebec Law 25 asks for one before collecting emails)
   instagramHandle: '',                // e.g. 'yourhandle' (without the @)
   instagramPosts: [],                 // links to reels to show on the Videos page, e.g. 'https://www.instagram.com/reel/XXXX/'
@@ -28,7 +30,7 @@ function siteInit(){
   }
 
   /* navigation */
-  const links = [['index','Home'],['quebec-home-values','Neighbourhood insights'],['articles','Articles'],['videos','Videos'],['about','About me']];
+  const links = [['index','Home'],['quebec-home-values','Neighbourhood insights'],['articles','Articles'],['videos','Videos'],['about','About me'],['ask','Ask me']];
   const nav = document.createElement('nav'); nav.className = 'nav frost'; nav.setAttribute('aria-label','Main');
   const cur = inArticles ? 'articles' : here;
   nav.innerHTML = `<a class="brand" href="${root}index.html">${esc(S.name)}</a>
