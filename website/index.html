@@ -15,7 +15,7 @@ body.home{background:#f2ece1}
 .layer{position:fixed;inset:0;z-index:0;pointer-events:none}
 #bg{position:absolute;inset:0;width:100%;height:100%}
 /* the cream sheet's visible surface, drawn by the browser so its rounded edge stays sharp */
-.face{position:absolute;left:0;right:0;top:0;height:calc(100% + 80px);border-radius:34px 34px 0 0;background:#f2ece1;box-shadow:0 -14px 40px -10px rgba(0,0,0,.4);will-change:transform;transform:translateY(100vh)}
+.face{position:absolute;left:0;right:0;top:0;height:calc(100% + 80px);border-radius:34px 34px 0 0;background:#f2ece1;will-change:transform;transform:translateY(100vh)}
 .gglass{position:absolute;inset:0;width:100%;height:100%}
 .home-hero{position:sticky;top:0;z-index:2}
 .sheet{position:relative;z-index:3;min-height:100svh;padding:8px 0 1px}
@@ -113,13 +113,17 @@ body:not(.lg) .sbar,body:not(.lg) .sgo,body:not(.lg) .tile,body:not(.lg) .panel{
 (function(){
   const $ = id => document.getElementById(id), hero = $('hero'), S = window.SITE;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  /* the backdrop: green on top of the page, a short blend, then cream. Soft slow light in each band gives the glass something to bend. */
+  /* the backdrop: cream, with the green band at the very top. Soft slow light in each band gives the glass something to bend. */
   const layer = $('layer'), bg = $('bg'), g = bg.getContext('2d');
   const greenBlobs = [
     {x:.15,y:.18,r:.45,c:[14,44,28],a:.55,s:.00009},
     {x:.85,y:.30,r:.42,c:[64,118,86],a:.42,s:.00007},
     {x:.55,y:.62,r:.50,c:[20,66,42],a:.5,s:.00006},
     {x:.30,y:.80,r:.35,c:[58,108,78],a:.38,s:.00011}];
+  const heroBlobs = [
+    {x:.15,y:.25,r:.5,c:[226,212,186],a:.55,s:.00008},
+    {x:.85,y:.55,r:.45,c:[214,198,168],a:.5,s:.00006},
+    {x:.5,y:.95,r:.5,c:[250,247,240],a:.6,s:.0001}];
   const creamBlobs = [
     {x:.2,y:.3,r:.5,c:[228,218,198],a:.3,s:.00007},
     {x:.8,y:.7,r:.45,c:[250,247,240],a:.4,s:.00009}];
@@ -130,9 +134,7 @@ body:not(.lg) .sbar,body:not(.lg) .sgo,body:not(.lg) .tile,body:not(.lg) .panel{
     const S = 3, w = Math.max(2, Math.round(innerWidth / S)), h = Math.max(2, Math.round(innerHeight / S));
     if (bg.width !== w || bg.height !== h) { bg.width = w; bg.height = h }
     sheetTop = sheet.getBoundingClientRect().top;
-    const lin = g.createLinearGradient(0, 0, 0, h);
-    lin.addColorStop(0, '#1f5136'); lin.addColorStop(1, '#2a6244');
-    g.fillStyle = lin; g.fillRect(0, 0, w, h);
+    g.fillStyle = '#f2ece1'; g.fillRect(0, 0, w, h);
     const blobs = (list, top, bot) => {
       const span = bot - top, m = Math.max(w, span);
       for (const o of list) {
@@ -141,17 +143,18 @@ body:not(.lg) .sbar,body:not(.lg) .sgo,body:not(.lg) .tile,body:not(.lg) .panel{
         g.fillStyle = gr; g.fillRect(0, Math.max(0, top), w, Math.min(h, bot) - Math.max(0, top));
       }
     };
-    blobs(greenBlobs, 0, h);
+    blobs(heroBlobs, 0, h);
     const st = sheetTop / S;
     if (st < h) {
       const R = 34 / S;
-      g.save(); g.shadowColor = 'rgba(0,0,0,.35)'; g.shadowBlur = 40 / S; g.shadowOffsetY = -6 / S;
+      g.save();
       g.fillStyle = '#f2ece1'; g.beginPath();
       if (g.roundRect) g.roundRect(0, st, w, h - st + R + 2, [R, R, 0, 0]); else g.rect(0, st, w, h - st + 2);
       g.fill(); g.restore();
       g.save(); g.beginPath(); if (g.roundRect) g.roundRect(0, st, w, h - st + R + 2, [R, R, 0, 0]); else g.rect(0, st, w, h - st + 2); g.clip();
       blobs(creamBlobs, st, st + Math.max(h, sheet.offsetHeight / S)); g.restore();
     }
+    if (window.paintBand) paintBand(g, w, S);
     $('face').style.transform = `translateY(${Math.min(innerHeight, sheetTop)}px)`;
     /* hide the part of the green page that the sheet covers */
     const hb = hero.getBoundingClientRect(), cut = Math.max(0, hb.bottom - sheetTop);

@@ -38,7 +38,7 @@ function siteInit(){
     <button class="menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="navlinks"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>`;
   document.body.prepend(nav);
   const mb = $('.menu', nav); mb.addEventListener('click', () => { const o = nav.classList.toggle('open'); mb.setAttribute('aria-expanded', o) });
-  menuPill(nav);
+  topBand(nav); menuPill(nav);
   navGlass(nav, root);
 
   /* footer */
@@ -185,7 +185,7 @@ function navGlass(nav, root) {
     const row = () => links && getComputedStyle(links).flexDirection === 'row';
     const host = document.createElement('div'); host.className = 'navglass'; host.setAttribute('aria-hidden', 'true'); document.body.appendChild(host);
     const items = [
-      {el: nav, tint: [1,1,1,.08], bezel: 20},
+      {el: nav, tint: [1,1,1,.2], bezel: 20},
       {get el() { return links && nav.classList.contains('open') && !row() ? links : null }, tint: [.95,.95,.93,.5], bezel: 7},
       {el: pill, tint: [1,1,1,.16], bezel: 14}];
     let g = null; try { g = createGlass({host, items, source: () => src.canvas, sourceBox: src.box, alwaysUpload: true, maxDpr: 1.5}) } catch (e) {}
@@ -200,7 +200,7 @@ function ambientCanvas() {
   const amb = document.querySelector('.ambient'); if (!amb) return null;
   const cv = document.createElement('canvas'); cv.className = 'ambient-cv'; amb.appendChild(cv); amb.classList.add('has-cv');
   const g = cv.getContext('2d'), reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const blobs = document.body.classList.contains('cream') ? [
+  const blobs = true ? [
     {x:.08,y:.05,r:.55,c:[226,212,186],a:.7,s:.00006},
     {x:.95,y:.35,r:.5,c:[217,199,163],a:.6,s:.00008},
     {x:.45,y:1.0,r:.5,c:[236,226,208],a:.8,s:.00005}] : [
@@ -217,7 +217,23 @@ function ambientCanvas() {
       const gr = g.createRadialGradient(x, y, 0, x, y, r); gr.addColorStop(0, `rgba(${o.c},${o.a})`); gr.addColorStop(1, `rgba(${o.c},0)`);
       g.fillStyle = gr; g.fillRect(0, 0, w, h);
     }
+    paintBand(g, w, S);
     if (!reduce) requestAnimationFrame(paint);
   })(0);
   return {canvas: cv, box: () => ({left: 0, top: 0, width: innerWidth, height: innerHeight})};
 }
+
+/* the green band at the very top of every page, behind the name and the menu, with a sharp edge; the rest of the page is cream */
+function topBand(nav) {
+  const band = document.createElement('div'); band.className = 'topband'; band.setAttribute('aria-hidden', 'true');
+  document.body.appendChild(band);
+  const set = () => { const b = nav.getBoundingClientRect(); document.documentElement.style.setProperty('--band', Math.round(b.bottom + 12) + 'px') };
+  set(); addEventListener('resize', set); if (document.fonts) document.fonts.ready.then(set);
+}
+window.bandHeight = () => parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--band')) || 80;
+/* paints the band into a canvas the glass reads from (w = canvas width, s = canvas scale) */
+window.paintBand = (g, w, s) => {
+  const h = bandHeight() / s, lin = g.createLinearGradient(0, 0, 0, h);
+  lin.addColorStop(0, '#1f5136'); lin.addColorStop(1, '#2a6244');
+  g.fillStyle = lin; g.fillRect(0, 0, w, h);
+};
