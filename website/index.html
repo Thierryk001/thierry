@@ -111,10 +111,10 @@ body:not(.lg) .sbar,body:not(.lg) .sgo,body:not(.lg) .tile,body:not(.lg) .panel{
   /* the backdrop: green on top of the page, a short blend, then cream. Soft slow light in each band gives the glass something to bend. */
   const layer = $('layer'), bg = $('bg'), g = bg.getContext('2d');
   const greenBlobs = [
-    {x:.15,y:.18,r:.45,c:[38,84,60],a:.55,s:.00009},
-    {x:.85,y:.30,r:.42,c:[150,184,160],a:.55,s:.00007},
-    {x:.55,y:.62,r:.50,c:[52,100,74],a:.45,s:.00006},
-    {x:.30,y:.80,r:.35,c:[132,170,145],a:.45,s:.00011}];
+    {x:.15,y:.18,r:.45,c:[28,66,45],a:.6,s:.00009},
+    {x:.85,y:.30,r:.42,c:[118,156,131],a:.5,s:.00007},
+    {x:.55,y:.62,r:.50,c:[36,80,56],a:.5,s:.00006},
+    {x:.30,y:.80,r:.35,c:[104,142,117],a:.45,s:.00011}];
   const creamBlobs = [
     {x:.2,y:.3,r:.5,c:[230,218,194],a:.6,s:.00007},
     {x:.8,y:.7,r:.45,c:[250,246,236],a:.8,s:.00009}];
@@ -124,7 +124,7 @@ body:not(.lg) .sbar,body:not(.lg) .sgo,body:not(.lg) .tile,body:not(.lg) .panel{
     const y0 = scrollY, heroH = hero.offsetHeight, gEnd = heroH - 40, cStart = heroH + 90;   /* page y where green ends and cream begins */
     const toC = y => (y - y0) / S;
     const lin = g.createLinearGradient(0, toC(0), 0, toC(cStart));
-    lin.addColorStop(0, '#5b8a6c'); lin.addColorStop(gEnd / cStart, '#7ea58b'); lin.addColorStop(1, '#f3eee3');
+    lin.addColorStop(0, '#4a785c'); lin.addColorStop(gEnd / cStart, '#6b9479'); lin.addColorStop(1, '#f3eee3');
     g.fillStyle = lin; g.fillRect(0, 0, w, h);
     const band = (blobs, top, bot) => {
       const a = Math.max(0, toC(top)), b = Math.min(h, toC(bot)); if (b <= a) return;
@@ -141,7 +141,7 @@ body:not(.lg) .sbar,body:not(.lg) .sgo,body:not(.lg) .tile,body:not(.lg) .panel{
     band(creamBlobs, cStart, document.documentElement.scrollHeight);
     /* soften the edge of each band so the blend stays a short, gentle mix */
     const fa = toC(gEnd - 60), fb = toC(cStart);
-    if (fb > 0 && fa < h) { const fg = g.createLinearGradient(0, fa, 0, fb); fg.addColorStop(0, 'rgba(126,165,139,0)'); fg.addColorStop(.5, 'rgba(190,205,188,.55)'); fg.addColorStop(1, 'rgba(243,238,227,0)'); g.fillStyle = fg; g.fillRect(0, fa, w, fb - fa) }
+    if (fb > 0 && fa < h) { const fg = g.createLinearGradient(0, fa, 0, fb); fg.addColorStop(0, 'rgba(107,148,121,0)'); fg.addColorStop(.5, 'rgba(176,196,180,.55)'); fg.addColorStop(1, 'rgba(243,238,227,0)'); g.fillStyle = fg; g.fillRect(0, fa, w, fb - fa) }
   }
   const T_GLASS = [1,1,1,.05], T_TILE = [1,1,1,.06], T_SGO = [1,1,1,.10], T_PANEL = [.97,.97,.96,.38], T_BTN = [1,1,1,.38];
   const items = [
