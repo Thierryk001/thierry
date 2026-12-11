@@ -23,14 +23,13 @@ body.home{background:#f3eee3}
 .hero-in h1{font:600 clamp(28px,3.4vw,40px)/1.1 var(--serif);color:#111;margin:34px 0 0;max-width:22ch}
 .hero-in .sub{font-size:clamp(16px,1.5vw,18px);color:#151515;margin:12px 0 0;max-width:46ch}
 .sbox{position:relative;width:100%;margin-top:30px}
-.sbar{display:flex;align-items:center;gap:8px}
-.sfield{flex:1;display:flex;align-items:center;height:64px;padding:0 24px;border-radius:999px;box-shadow:0 24px 50px -18px rgba(0,0,0,.35)}
-.sfield input{flex:1;height:100%;border:0;background:transparent;font:500 18px var(--sans);color:#111;outline:none}
-.sfield input::placeholder{color:#2b2b2b}
-.sgo{flex:none;height:64px;padding:0 30px;border:0;border-radius:999px;background:transparent;font:600 16px var(--sans);letter-spacing:.02em;color:#111;cursor:pointer;box-shadow:0 24px 50px -18px rgba(0,0,0,.35);transition:transform .15s ease}
+.sbar{display:flex;align-items:center;gap:8px;height:66px;padding:0 11px 0 26px;border-radius:999px;box-shadow:0 24px 50px -20px rgba(0,0,0,.3)}
+.sbar input{flex:1;height:100%;border:0;background:transparent;font:500 18px var(--sans);color:#111;outline:none}
+.sbar input::placeholder{color:#1f1f1f}
+.sgo{flex:none;height:44px;padding:0 26px;border:0;border-radius:999px;background:transparent;font:600 16px var(--sans);letter-spacing:.02em;color:#111;cursor:pointer;transition:transform .15s ease}
 .sgo:hover{transform:translateY(-1px)}.sgo:active{transform:scale(.97)}
 .sgo:focus-visible{outline:3px solid rgba(0,0,0,.5);outline-offset:3px}
-.sbox:focus-within .sfield{box-shadow:0 24px 50px -18px rgba(0,0,0,.35),0 0 0 2px rgba(0,0,0,.25)}
+.sbox:focus-within .sbar{box-shadow:0 24px 50px -20px rgba(0,0,0,.3),0 0 0 2px rgba(0,0,0,.22)}
 .sugg.frost{background:rgba(250,248,243,.96)}
 .sugg{position:absolute;z-index:6;left:0;right:0;top:calc(100% + 10px);list-style:none;margin:0;padding:8px;text-align:left;max-height:min(360px,46svh);overflow:auto;border-radius:26px}
 .sugg li{display:flex;justify-content:space-between;gap:12px;padding:11px 16px;border-radius:18px;cursor:pointer;color:#111}
@@ -46,7 +45,7 @@ body.home{background:#f3eee3}
 .tile b{font:600 23px/1.1 var(--serif);color:#111}
 .tile span{font-size:14px;color:#1c1c1c;line-height:1.45}
 @media (max-width:900px){.tiles{grid-template-columns:repeat(2,1fr)}}
-@media (max-width:520px){.sfield{height:58px;padding:0 18px}.sgo{height:58px;padding:0 20px}.sfield input{font-size:16px}}
+@media (max-width:520px){.sbar{height:60px;padding:0 10px 0 18px}.sgo{height:40px;padding:0 18px}.sbar input{font-size:16px}}
 @media (max-width:420px){.tile{min-height:110px;padding:16px}.tile b{font-size:20px}.tile span{font-size:13px}}
 .below{padding:56px max(4vw,16px) 0;max-width:1100px;margin:0 auto;display:grid;gap:20px;grid-template-columns:1.1fr .9fr}
 .panel{border-radius:30px;box-shadow:0 24px 60px -26px rgba(0,0,0,.3)}
@@ -60,7 +59,7 @@ body.lg .panel,body.lg .nav.frost,body.lg .foot.frost,body.lg .panel .gbtn{backg
 body.lg .nav.lgnav .gglass{position:absolute;inset:0;z-index:-1;border-radius:999px}
 body.lg .nav.frost,body.lg .foot.frost{box-shadow:0 20px 50px -24px rgba(0,0,0,.3)}
 body.lg .panel .gbtn{box-shadow:0 10px 24px -12px rgba(0,0,0,.35)}
-body:not(.lg) .sfield,body:not(.lg) .sgo,body:not(.lg) .tile,body:not(.lg) .panel{background:rgba(255,252,245,.62);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px)}
+body:not(.lg) .sbar,body:not(.lg) .sgo,body:not(.lg) .tile,body:not(.lg) .panel{background:rgba(255,252,245,.62);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px)}
 </style>
 </head>
 <body class="home no-ambient">
@@ -74,7 +73,7 @@ body:not(.lg) .sfield,body:not(.lg) .sgo,body:not(.lg) .tile,body:not(.lg) .pane
     <p class="sub">I study real estate every day and share what I learn about where you live. No cost, no catch.</p>
     <div class="sbox" id="sbox">
       <form class="sbar" id="sbar" role="search" autocomplete="off">
-        <div class="sfield" id="sfield"><input id="hq" type="search" placeholder="Search your town or a topic" aria-label="Search your city, neighbourhood or a topic" role="combobox" aria-expanded="false" aria-controls="sugg" aria-autocomplete="list"></div>
+        <input id="hq" type="search" placeholder="Search your town or a topic" aria-label="Search your city, neighbourhood or a topic" role="combobox" aria-expanded="false" aria-controls="sugg" aria-autocomplete="list">
         <button class="sgo" id="sgo" type="submit">Search</button>
       </form>
       <ul class="sugg frost" id="sugg" role="listbox" hidden></ul>
@@ -144,10 +143,10 @@ body:not(.lg) .sfield,body:not(.lg) .sgo,body:not(.lg) .tile,body:not(.lg) .pane
     const fa = toC(gEnd - 60), fb = toC(cStart);
     if (fb > 0 && fa < h) { const fg = g.createLinearGradient(0, fa, 0, fb); fg.addColorStop(0, 'rgba(126,165,139,0)'); fg.addColorStop(.5, 'rgba(190,205,188,.55)'); fg.addColorStop(1, 'rgba(243,238,227,0)'); g.fillStyle = fg; g.fillRect(0, fa, w, fb - fa) }
   }
-  const T_GLASS = [.98,.98,.97,.22], T_TILE = [.98,.98,.97,.36], T_PANEL = [.97,.97,.96,.38], T_BTN = [1,1,1,.38];
+  const T_GLASS = [1,1,1,.05], T_TILE = [1,1,1,.06], T_SGO = [1,1,1,.10], T_PANEL = [.97,.97,.96,.38], T_BTN = [1,1,1,.38];
   const items = [
-    {el: $('sfield'), tint: T_GLASS, bezel: 24, group: 1},
-    {el: $('sgo'), tint: T_BTN, bezel: 22, group: 1},
+    {el: $('sbar'), tint: T_GLASS, bezel: 12},
+    {el: $('sgo'), tint: T_SGO, bezel: 16},
     ...[...document.querySelectorAll('.tile')].map(el => ({el, tint: T_TILE, bezel: 22})),
     {el: $('why'), tint: T_PANEL, bezel: 24},
     {el: $('lookbtn'), tint: T_BTN, bezel: 18},
@@ -163,7 +162,7 @@ body:not(.lg) .sfield,body:not(.lg) .sgo,body:not(.lg) .tile,body:not(.lg) .pane
     if (sub) items.push({el: sub, tint: T_BTN, bezel: 18});
     if (foot) items.splice(items.findIndex(i => i.el === $('why')), 0, {el: foot, tint: T_PANEL, bezel: 24});
     /* the menu bar floats above the page, so it gets its own glass on top of the content */
-    if (nav && glass) { nav.classList.add('lgnav'); try { createGlass({host: nav, before: nav.firstChild, items: [{el: nav, tint: [.98,.98,.97,.4], bezel: 22}], source: () => bg, sourceBox: () => layer.getBoundingClientRect(), alwaysUpload: true, maxDpr: 1.5}) } catch (e) {} }
+    if (nav && glass) { nav.classList.add('lgnav'); try { createGlass({host: nav, before: nav.firstChild, items: [{el: nav, tint: [1,1,1,.08], bezel: 20}], source: () => bg, sourceBox: () => layer.getBoundingClientRect(), alwaysUpload: true, maxDpr: 1.5}) } catch (e) {} }
   });
   (function loop(t) { paint(reduce ? 0 : t); requestAnimationFrame(loop) })(0);
 

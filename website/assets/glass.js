@@ -35,7 +35,7 @@ void main(){
  for(int i=0;i<MAX;i++){if(i>=uN)break;if(abs(uP[i].z-g)>.5)continue;
   vec4 s=uS[i];vec2 h=s.zw*.5,c=s.xy+h;float di=sdb(p-c,h,uP[i].x);
   float w=1./(1.+exp(clamp(di/6.,-30.,30.)))+1e-4;vec2 qn=(p-c)/h;
-  mag+=w*(p-c)*(-.03-.05*min(dot(qn,qn),2.));T+=w*uT[i];B+=w*uP[i].y;ws+=w;}
+  mag+=w*qn*min(h.x,h.y)*(-.03-.05*min(dot(qn,qn),2.));T+=w*uT[i];B+=w*uP[i].y;ws+=w;}
  mag/=ws;T/=ws;B/=ws;
  float dist=max(-d,0.),u=clamp(dist/B,.002,1.);
  vec2 n=vec2(0.,-1.);
