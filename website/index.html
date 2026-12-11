@@ -6,95 +6,99 @@
 <title>Thierry Knafo, Residential Real Estate Student | Quebec Home Values</title>
 <meta name="description" content="Free home values for every Quebec city and neighbourhood, from 2015 to 2024, shared by a residential real estate student. Search your town, read articles and watch short videos.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Source+Serif+4:opsz,wght@8..60,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/site.css">
 <link rel="stylesheet" href="assets/chrome.css">
 <style>
-.home-hero{position:relative;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:calc(env(safe-area-inset-top,0px) + 110px) max(4vw,16px) 56px;overflow:hidden;isolation:isolate;
-  background:linear-gradient(180deg,#e9e2d1,#cfdccf)}
-#bg{position:absolute;inset:0;width:100%;height:100%;z-index:0}
-.veil{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(244,239,228,.72) 0%,rgba(244,239,228,.2) 30%,rgba(244,239,228,0) 55%,rgba(244,239,228,.55) 100%)}
-.gglass{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}
-.hero-in{position:relative;z-index:4;width:min(760px,100%);text-align:center;display:flex;flex-direction:column;align-items:center}
-.who-name{margin:0;font:600 clamp(46px,8vw,92px)/1 var(--serif);font-variation-settings:"opsz" 60;letter-spacing:-.025em;color:var(--forest);text-shadow:0 2px 30px rgba(244,239,228,.95)}
-.who-role{display:flex;align-items:center;gap:12px;margin:16px 0 0;font:600 clamp(12px,1.35vw,15px) var(--sans);letter-spacing:.2em;text-transform:uppercase;color:#8a6a35;text-shadow:0 1px 14px rgba(244,239,228,.95)}
-.who-role::before,.who-role::after{content:"";width:clamp(22px,5vw,56px);height:1px;background:linear-gradient(90deg,transparent,#b48d4f)}
-.who-role::after{background:linear-gradient(90deg,#b48d4f,transparent)}
-.who-role svg{width:20px;height:20px;flex:none}
-@media (max-width:520px){.who-role{gap:8px;letter-spacing:.12em;font-size:12px;white-space:nowrap}.who-role::before,.who-role::after{display:none}.who-role svg{width:17px;height:17px}}
-.hero-in h1{font-size:clamp(24px,3.2vw,36px);color:var(--forest);margin:30px 0 0;max-width:20ch;text-shadow:0 1px 24px rgba(244,239,228,.9)}
-.hero-in .sub{font-size:clamp(16px,1.6vw,19px);color:#24352b;margin:14px 0 0;max-width:46ch;text-shadow:0 1px 14px rgba(244,239,228,.95)}
-.badge.frost{box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 8px 20px -10px rgba(29,52,40,.4)}
+/* one fixed layer behind the whole page: green on top, cream below, and the liquid glass drawn over it */
+body.home{background:#f3eee3}
+.layer{position:fixed;inset:0;z-index:0;pointer-events:none}
+#bg{position:absolute;inset:0;width:100%;height:100%}
+.gglass{position:absolute;inset:0;width:100%;height:100%}
+.home-hero,.below,body.home .foot{position:relative;z-index:2}
+.home-hero{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:calc(env(safe-area-inset-top,0px) + 110px) max(4vw,16px) 64px}
+.hero-in{width:min(760px,100%);text-align:center;display:flex;flex-direction:column;align-items:center;color:#111}
+.who-name{margin:0;font:600 clamp(54px,9vw,104px)/.95 var(--serif);letter-spacing:-.01em;color:#111}
+.who-role{margin:14px 0 0;font:500 clamp(11px,1.25vw,14px) var(--sans);letter-spacing:.32em;text-transform:uppercase;color:#111;padding-left:.32em}
+.hero-in h1{font:600 clamp(28px,3.4vw,40px)/1.1 var(--serif);color:#111;margin:34px 0 0;max-width:22ch}
+.hero-in .sub{font-size:clamp(16px,1.5vw,18px);color:#151515;margin:12px 0 0;max-width:46ch}
 .sbox{position:relative;width:100%;margin-top:30px}
-.sbar{display:flex;align-items:center;gap:10px;height:66px;padding:0 9px 0 22px;border-radius:999px;background:transparent;box-shadow:0 26px 60px -14px rgba(29,52,40,.45),0 8px 18px -6px rgba(29,52,40,.2)}
-.sbar svg{flex:none;color:var(--forest)}
-.sbar input{flex:1;height:100%;border:0;background:transparent;font:500 18px var(--sans);color:var(--ink);outline:none}
-.sbar input::placeholder{color:#3f5146}
-.sbox:focus-within .sbar{box-shadow:0 26px 60px -14px rgba(29,52,40,.45),0 0 0 3px rgba(45,106,75,.3)}
-.sugg.frost{background:rgba(250,247,240,.94)}
+.sbar{display:flex;align-items:center;gap:8px}
+.sfield{flex:1;display:flex;align-items:center;height:64px;padding:0 24px;border-radius:999px;box-shadow:0 24px 50px -18px rgba(0,0,0,.35)}
+.sfield input{flex:1;height:100%;border:0;background:transparent;font:500 18px var(--sans);color:#111;outline:none}
+.sfield input::placeholder{color:#2b2b2b}
+.sgo{flex:none;height:64px;padding:0 30px;border:0;border-radius:999px;background:transparent;font:600 16px var(--sans);letter-spacing:.02em;color:#111;cursor:pointer;box-shadow:0 24px 50px -18px rgba(0,0,0,.35);transition:transform .15s ease}
+.sgo:hover{transform:translateY(-1px)}.sgo:active{transform:scale(.97)}
+.sgo:focus-visible{outline:3px solid rgba(0,0,0,.5);outline-offset:3px}
+.sbox:focus-within .sfield{box-shadow:0 24px 50px -18px rgba(0,0,0,.35),0 0 0 2px rgba(0,0,0,.25)}
+.sugg.frost{background:rgba(250,248,243,.96)}
 .sugg{position:absolute;z-index:6;left:0;right:0;top:calc(100% + 10px);list-style:none;margin:0;padding:8px;text-align:left;max-height:min(360px,46svh);overflow:auto;border-radius:26px}
-.sugg li{display:flex;justify-content:space-between;gap:12px;padding:11px 16px;border-radius:18px;cursor:pointer}
-.sugg li small{color:var(--mute);white-space:nowrap}
-.sugg li[aria-selected=true],.sugg li:hover{background:rgba(255,255,255,.6)}
-.sugg .k{font:600 11px var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--gold);padding:8px 16px 2px;cursor:default}
+.sugg li{display:flex;justify-content:space-between;gap:12px;padding:11px 16px;border-radius:18px;cursor:pointer;color:#111}
+.sugg li small{color:#444;white-space:nowrap}
+.sugg li[aria-selected=true],.sugg li:hover{background:rgba(0,0,0,.05)}
+.sugg .k{font:600 11px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:#555;padding:8px 16px 2px;cursor:default}
 .sugg .k:hover{background:none}
-.tiles{position:relative;z-index:3;margin-top:28px;width:min(980px,100%);display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-.tile{display:flex;flex-direction:column;gap:6px;padding:20px 20px 18px;min-height:132px;border-radius:26px;text-decoration:none;color:var(--ink);text-align:left;
-  box-shadow:0 22px 50px -18px rgba(29,52,40,.45),0 6px 14px -8px rgba(29,52,40,.2);transition:transform .2s ease}
+.tiles{margin-top:30px;width:min(980px,100%);display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.tile{display:flex;flex-direction:column;gap:8px;padding:22px 22px 20px;min-height:124px;border-radius:26px;text-decoration:none;color:#111;text-align:left;
+  box-shadow:0 22px 50px -18px rgba(0,0,0,.32);transition:transform .2s ease}
 .tile:hover{transform:translateY(-3px)}
-.tile:focus-visible{outline:3px solid var(--forest-2);outline-offset:3px}
-.tile svg{width:26px;height:26px;color:var(--forest)}
-.tile b{font:600 18px var(--serif);color:var(--forest);margin-top:4px}
-.tile span{font-size:14px;color:#33443a;line-height:1.4}
+.tile:focus-visible{outline:3px solid rgba(0,0,0,.5);outline-offset:3px}
+.tile b{font:600 23px/1.1 var(--serif);color:#111}
+.tile span{font-size:14px;color:#1c1c1c;line-height:1.45}
 @media (max-width:900px){.tiles{grid-template-columns:repeat(2,1fr)}}
-@media (max-width:420px){.tile{min-height:118px;padding:16px}.tile b{font-size:16px}.tile span{font-size:13px}.sbar{height:60px}}
-.attr{position:absolute;z-index:3;right:12px;bottom:8px;font-size:11px;color:#4d5c52}
-.attr a{color:inherit}
+@media (max-width:520px){.sfield{height:58px;padding:0 18px}.sgo{height:58px;padding:0 20px}.sfield input{font-size:16px}}
+@media (max-width:420px){.tile{min-height:110px;padding:16px}.tile b{font-size:20px}.tile span{font-size:13px}}
 .below{padding:56px max(4vw,16px) 0;max-width:1100px;margin:0 auto;display:grid;gap:20px;grid-template-columns:1.1fr .9fr}
+.panel{border-radius:30px;box-shadow:0 24px 60px -26px rgba(0,0,0,.3)}
 .below .why{padding:clamp(24px,4vw,40px)}
-.below .why h2{font-size:clamp(26px,3vw,34px);color:var(--forest)}
-.below .why p{color:var(--mute);margin:12px 0 0;font-size:17px}
+.below .why h2{font-size:clamp(30px,3.4vw,40px);color:#111}
+.below .why p{color:#2a2a2a;margin:12px 0 0;font-size:17px}
+.ask-row{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center;justify-content:space-between}
 @media (max-width:860px){.below{grid-template-columns:1fr}}
+/* while the WebGL glass is running, the CSS glass steps aside so the two do not stack */
+body.lg .panel,body.lg .nav.frost,body.lg .foot.frost,body.lg .panel .gbtn{background:transparent;-webkit-backdrop-filter:none;backdrop-filter:none}
+body.lg .nav.lgnav .gglass{position:absolute;inset:0;z-index:-1;border-radius:999px}
+body.lg .nav.frost,body.lg .foot.frost{box-shadow:0 20px 50px -24px rgba(0,0,0,.3)}
+body.lg .panel .gbtn{box-shadow:0 10px 24px -12px rgba(0,0,0,.35)}
+body:not(.lg) .sfield,body:not(.lg) .sgo,body:not(.lg) .tile,body:not(.lg) .panel{background:rgba(255,252,245,.62);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px)}
 </style>
 </head>
-<body class="no-ambient">
+<body class="home no-ambient">
 <a class="skip" href="#hq">Skip to search</a>
-<div class="ambient" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="layer" id="layer" aria-hidden="true"><canvas id="bg"></canvas></div>
 <header class="home-hero" id="hero">
-  <canvas id="bg" aria-hidden="true"></canvas>
   <div class="hero-in">
     <p class="who-name">Thierry Knafo</p>
-    <p class="who-role"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c2 2 10 2 12 0v-5"/><path d="M22 9v6"/></svg>Residential Real Estate Student</p>
+    <p class="who-role">Residential Real Estate Student</p>
     <h1>Free home values for every Quebec neighbourhood</h1>
     <p class="sub">I study real estate every day and share what I learn about where you live. No cost, no catch.</p>
     <div class="sbox" id="sbox">
       <form class="sbar" id="sbar" role="search" autocomplete="off">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
-        <input id="hq" type="search" placeholder="Search your town or a topic" aria-label="Search your city, neighbourhood or a topic" role="combobox" aria-expanded="false" aria-controls="sugg" aria-autocomplete="list">
-        <button class="gbtn solid" type="submit">Search</button>
+        <div class="sfield" id="sfield"><input id="hq" type="search" placeholder="Search your town or a topic" aria-label="Search your city, neighbourhood or a topic" role="combobox" aria-expanded="false" aria-controls="sugg" aria-autocomplete="list"></div>
+        <button class="sgo" id="sgo" type="submit">Search</button>
       </form>
       <ul class="sugg frost" id="sugg" role="listbox" hidden></ul>
     </div>
   </div>
   <nav class="tiles" aria-label="Sections">
-    <a class="tile" href="quebec-home-values.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><b>Your neighbourhood's insights</b><span>See how home values changed where you live.</span></a>
-    <a class="tile" href="articles.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M5 4h11l3 3v13H5z"/><path d="M8 10h8M8 14h8M8 18h5"/></svg><b>Articles</b><span>Plain-language reads on the Quebec market.</span></a>
-    <a class="tile" href="videos.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="4"/><path d="M10 9.5v5l4.5-2.5z"/></svg><b>Videos</b><span>Short reels, one neighbourhood at a time.</span></a>
-    <a class="tile" href="about.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><b>About me</b><span>Who I am and why I do this for free.</span></a>
+    <a class="tile" href="quebec-home-values.html"><b>Your neighbourhood's insights</b><span>See how home values changed where you live.</span></a>
+    <a class="tile" href="articles.html"><b>Articles</b><span>Plain-language reads on the Quebec market.</span></a>
+    <a class="tile" href="videos.html"><b>Videos</b><span>Short reels, one neighbourhood at a time.</span></a>
+    <a class="tile" href="about.html"><b>About me</b><span>Who I am and why I do this for free.</span></a>
   </nav>
 </header>
 
 <section class="below">
-  <div class="why frost">
+  <div class="why panel" id="why">
     <div class="eyebrow">Why this exists</div>
     <h2>Real numbers, explained simply</h2>
     <p>Every figure here comes from Quebec's official municipal assessment rolls. I turn them into something you can actually use: how values moved in your town, how it compares with your region, and what changed this year.</p>
-    <p><a class="gbtn" href="quebec-home-values.html">Look up your neighbourhood</a></p>
+    <p><a class="gbtn" id="lookbtn" href="quebec-home-values.html">Look up your neighbourhood</a></p>
   </div>
-  <div class="frost" data-signup="home"></div>
-  <div class="why frost" style="grid-column:1/-1;display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center;justify-content:space-between">
+  <div class="panel" id="supanel" data-signup="home"></div>
+  <div class="why panel ask-row" id="askpanel">
     <div><div class="eyebrow">Ask me</div><h2>Have a question? Just ask.</h2><p style="margin-top:8px">I'm a student, and I answer every question personally, in plain language.</p></div>
-    <a class="gbtn solid" href="ask.html">Ask a question</a>
+    <a class="gbtn" id="askbtn" href="ask.html">Ask a question</a>
   </div>
 </section>
 
@@ -105,30 +109,63 @@
 (function(){
   const $ = id => document.getElementById(id), hero = $('hero'), S = window.SITE;
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  /* soft moving forest-and-cream light behind the glass */
-  const bg = $('bg'), g = bg.getContext('2d');
-  const blobs = [
-    {x:.18,y:.22,r:.55,c:[45,106,75],a:.75,sx:.00009,sy:.00007},
-    {x:.85,y:.30,r:.50,c:[217,199,163],a:.85,sx:.00006,sy:.00010},
-    {x:.55,y:.95,r:.60,c:[79,138,105],a:.55,sx:.00008,sy:.00005},
-    {x:.70,y:.60,r:.35,c:[29,74,52],a:.45,sx:.00011,sy:.00008},
-    {x:.10,y:.85,r:.40,c:[233,220,196],a:.8,sx:.00007,sy:.00012}];
+  /* the backdrop: green on top of the page, a short blend, then cream. Soft slow light in each band gives the glass something to bend. */
+  const layer = $('layer'), bg = $('bg'), g = bg.getContext('2d');
+  const greenBlobs = [
+    {x:.15,y:.18,r:.45,c:[38,84,60],a:.55,s:.00009},
+    {x:.85,y:.30,r:.42,c:[150,184,160],a:.55,s:.00007},
+    {x:.55,y:.62,r:.50,c:[52,100,74],a:.45,s:.00006},
+    {x:.30,y:.80,r:.35,c:[132,170,145],a:.45,s:.00011}];
+  const creamBlobs = [
+    {x:.2,y:.3,r:.5,c:[230,218,194],a:.6,s:.00007},
+    {x:.8,y:.7,r:.45,c:[250,246,236],a:.8,s:.00009}];
   function paint(t) {
-    const w = bg.width = Math.max(2, Math.round(hero.clientWidth / 3)), h = bg.height = Math.max(2, Math.round(hero.clientHeight / 3));
-    g.fillStyle = '#efe7d6'; g.fillRect(0, 0, w, h);
-    const m = Math.max(w, h);
-    for (const b of blobs) {
-      const x = (b.x + .08 * Math.sin(t * b.sx * 6.28)) * w, y = (b.y + .06 * Math.cos(t * b.sy * 6.28)) * h, r = b.r * m;
-      const gr = g.createRadialGradient(x, y, 0, x, y, r);
-      gr.addColorStop(0, `rgba(${b.c},${b.a})`); gr.addColorStop(1, `rgba(${b.c},0)`);
-      g.fillStyle = gr; g.fillRect(0, 0, w, h);
-    }
+    const S = 3, w = Math.max(2, Math.round(innerWidth / S)), h = Math.max(2, Math.round(innerHeight / S));
+    if (bg.width !== w || bg.height !== h) { bg.width = w; bg.height = h }
+    const y0 = scrollY, heroH = hero.offsetHeight, gEnd = heroH - 40, cStart = heroH + 90;   /* page y where green ends and cream begins */
+    const toC = y => (y - y0) / S;
+    const lin = g.createLinearGradient(0, toC(0), 0, toC(cStart));
+    lin.addColorStop(0, '#5b8a6c'); lin.addColorStop(gEnd / cStart, '#7ea58b'); lin.addColorStop(1, '#f3eee3');
+    g.fillStyle = lin; g.fillRect(0, 0, w, h);
+    const band = (blobs, top, bot) => {
+      const a = Math.max(0, toC(top)), b = Math.min(h, toC(bot)); if (b <= a) return;
+      g.save(); g.beginPath(); g.rect(0, a, w, b - a); g.clip();
+      const span = (bot - top) / S, m = Math.max(w, span);
+      for (const o of blobs) {
+        const x = (o.x + .07 * Math.sin(t * o.s * 6.28)) * w, y = toC(top) + (o.y + .05 * Math.cos(t * o.s * 5)) * span, r = o.r * m;
+        const gr = g.createRadialGradient(x, y, 0, x, y, r); gr.addColorStop(0, `rgba(${o.c},${o.a})`); gr.addColorStop(1, `rgba(${o.c},0)`);
+        g.fillStyle = gr; g.fillRect(0, a, w, b - a);
+      }
+      g.restore();
+    };
+    band(greenBlobs, 0, gEnd);
+    band(creamBlobs, cStart, document.documentElement.scrollHeight);
+    /* soften the edge of each band so the blend stays a short, gentle mix */
+    const fa = toC(gEnd - 60), fb = toC(cStart);
+    if (fb > 0 && fa < h) { const fg = g.createLinearGradient(0, fa, 0, fb); fg.addColorStop(0, 'rgba(126,165,139,0)'); fg.addColorStop(.5, 'rgba(190,205,188,.55)'); fg.addColorStop(1, 'rgba(243,238,227,0)'); g.fillStyle = fg; g.fillRect(0, fa, w, fb - fa) }
   }
+  const T_GLASS = [.98,.98,.97,.22], T_TILE = [.98,.98,.97,.36], T_PANEL = [.97,.97,.96,.38], T_BTN = [1,1,1,.38];
+  const items = [
+    {el: $('sfield'), tint: T_GLASS, bezel: 24, group: 1},
+    {el: $('sgo'), tint: T_BTN, bezel: 22, group: 1},
+    ...[...document.querySelectorAll('.tile')].map(el => ({el, tint: T_TILE, bezel: 22})),
+    {el: $('why'), tint: T_PANEL, bezel: 24},
+    {el: $('lookbtn'), tint: T_BTN, bezel: 18},
+    {el: $('supanel'), tint: T_PANEL, bezel: 24},
+    {el: $('askpanel'), tint: T_PANEL, bezel: 24},
+    {el: $('askbtn'), tint: T_BTN, bezel: 18}];
   let glass = null;
-  const items = [{el: $('sbar'), tint: [.99,.97,.92,.30], bezel: 24}, ...[...document.querySelectorAll('.tile')].map(el => ({el, tint: [.99,.97,.92,.42], bezel: 22}))];
-  try { glass = createGlass({host: hero, before: document.querySelector('.hero-in'), items, source: () => bg, alwaysUpload: true}) } catch (e) {}
-  if (!glass) items.forEach(i => i.el.classList.add('frost'));
-  (function loop(t) { paint(reduce ? 0 : t); if (!reduce) requestAnimationFrame(loop) })(0);
+  try { glass = createGlass({host: layer, items, source: () => bg, alwaysUpload: true, maxDpr: 1.5}) } catch (e) {}
+  if (glass) document.body.classList.add('lg');
+  /* the menu bar, footer and sign-up button are added by site.js once the page is ready */
+  document.addEventListener('DOMContentLoaded', () => {
+    const nav = document.querySelector('.nav'), foot = document.querySelector('.foot'), sub = document.querySelector('#supanel button[type=submit]');
+    if (sub) items.push({el: sub, tint: T_BTN, bezel: 18});
+    if (foot) items.splice(items.findIndex(i => i.el === $('why')), 0, {el: foot, tint: T_PANEL, bezel: 24});
+    /* the menu bar floats above the page, so it gets its own glass on top of the content */
+    if (nav && glass) { nav.classList.add('lgnav'); try { createGlass({host: nav, before: nav.firstChild, items: [{el: nav, tint: [.98,.98,.97,.4], bezel: 22}], source: () => bg, sourceBox: () => layer.getBoundingClientRect(), alwaysUpload: true, maxDpr: 1.5}) } catch (e) {} }
+  });
+  (function loop(t) { paint(reduce ? 0 : t); requestAnimationFrame(loop) })(0);
 
   /* search: towns, articles and pages */
   const norm = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[-'’]/g, ' ').replace(/\s+/g, ' ').trim();
