@@ -28,10 +28,10 @@ function siteInit(){
   /* background colour for frosted glass (not on pages that have their own hero) */
 
   /* navigation */
-  const links = FR ? [['index','Accueil'],['quebec-home-values','Valeurs par quartier'],['calculators','Calculateurs'],['articles','Articles'],['videos','Vidéos'],['about','À propos'],['ask','Questions']]
-    : [['index','Home'],['quebec-home-values','Neighbourhood insights'],['calculators','Calculators'],['articles','Articles'],['videos','Videos'],['about','About me'],['ask','Ask me']];
+  const links = FR ? [['quebec-home-values','Votre quartier'],['mortgage-calculator','Versement hypothécaire'],['rental-calculator','Immeuble locatif'],['articles','Blogue'],['videos','Vidéos'],['about','À propos'],['ask','Questions']]
+    : [['quebec-home-values','Your neighbourhood'],['mortgage-calculator','Mortgage payment'],['rental-calculator','Rental property'],['articles','Blog'],['videos','Videos'],['about','About me'],['ask','Ask me']];
   const nav = document.createElement('nav'); nav.className = 'nav frost'; nav.setAttribute('aria-label', T('Main', 'Menu principal'));
-  const cur = inArticles ? 'articles' : /-calculator$/.test(here) ? 'calculators' : here;
+  const cur = inArticles ? 'articles' : here;
   nav.innerHTML = `<a class="brand" href="${root}index.html"><b>${esc(S.name)}</b><small>${T('Residential Real Estate Student', 'Étudiant en courtage immobilier résidentiel')}</small></a>
     <div class="links" id="navlinks">${links.map(([h,t]) => `<a href="${root}${h}.html"${h===cur?' aria-current="page"':''}>${t}</a>`).join('')}${langSwitch('lsin')}</div>
     <div class="tools">${langSwitch()}<button class="menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="navlinks"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div>`;
@@ -41,7 +41,7 @@ function siteInit(){
 
   /* footer */
   const foot = document.createElement('footer'); foot.className = 'foot frost';
-  foot.innerHTML = `<div class="links">${links.map(([h,t]) => `<a href="${root}${h}.html">${t}</a>`).join('')}${S.instagramHandle?`<a href="https://www.instagram.com/${encodeURIComponent(S.instagramHandle)}/" rel="noopener">Instagram</a>`:''}${S.privacyUrl?`<a href="${esc(S.privacyUrl)}">${T('Privacy','Confidentialité')}</a>`:''}</div>
+  foot.innerHTML = `${S.instagramHandle||S.privacyUrl?`<div class="links">${S.instagramHandle?`<a href="https://www.instagram.com/${encodeURIComponent(S.instagramHandle)}/" rel="noopener">Instagram</a>`:''}${S.privacyUrl?`<a href="${esc(S.privacyUrl)}">${T('Privacy','Confidentialité')}</a>`:''}</div>`:''}
     <p class="disc">${FR ? `L'auteur de ce site est étudiant en courtage immobilier résidentiel, et non courtier immobilier titulaire d'un permis. Rien sur ce site n'est un service de courtage, une évaluation ou un conseil d'achat ou de vente. Les valeurs proviennent des rôles d'évaluation foncière municipaux (valeurs uniformisées publiées par le ministère des Affaires municipales et de l'Habitation) et ne sont pas des prix de vente.` : `The author of this site is a residential real estate student, not a licensed real estate broker. Nothing on this site is a brokerage service, an appraisal or advice to buy or sell. Home values come from Quebec's municipal assessment rolls (uniformized values published by the Ministère des Affaires municipales et de l'Habitation) and are not sale prices.`}</p>`;
   document.body.append(foot);
 

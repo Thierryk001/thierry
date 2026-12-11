@@ -63,4 +63,4 @@
 .foot .links{display:flex;gap:6px 20px;flex-wrap:wrap}
 .foot a{color:var(--ink);text-decoration:none;font-weight:500}
 .foot a:hover{color:var(--accent)}
-.foot .disc{margin:0;max-width:90ch;font-size:13px;line-height:1.6}
+.foot .disc{margin:0;max-width:90ch;font-size:12px;line-height:1.6;color:#8a8a8a}

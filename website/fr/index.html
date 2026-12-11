@@ -23,8 +23,8 @@
 <link rel="stylesheet" href="../assets/site.css">
 <link rel="stylesheet" href="../assets/chrome.css">
 <style>
-/* home: a headline, one sentence, the search, a short list of sections and the sign-up. Nothing else. */
-.home-main{max-width:760px}
+/* home: a headline and the search. Nothing else. */
+.home-main{max-width:760px;min-height:calc(100svh - 160px);display:flex;flex-direction:column;justify-content:center;padding-top:calc(env(safe-area-inset-top,0px) + 96px)}
 .hero h1{font-size:clamp(38px,6.4vw,60px);line-height:1.06;max-width:16ch}
 .hero .sub{margin:18px 0 0;font-size:19px;color:var(--mute);max-width:46ch}
 .sbox{position:relative;margin-top:36px}
@@ -56,7 +56,6 @@
 <main class="page home-main" id="main">
 <header class="hero" id="hero">
   <h1>La valeur des propriétés de chaque quartier du Québec, gratuitement</h1>
-  <p class="sub">J'étudie l'immobilier chaque jour et je partage gratuitement ce que j'apprends sur votre milieu de vie.</p>
   <div class="sbox" id="sbox">
     <form class="sbar" id="sbar" role="search" autocomplete="off">
       <input id="hq" type="search" placeholder="Rechercher une municipalité ou un sujet" aria-label="Rechercher une ville, un quartier ou un sujet" role="combobox" aria-expanded="false" aria-controls="sugg" aria-autocomplete="list">
@@ -65,13 +64,6 @@
     <ul class="sugg" id="sugg" role="listbox" hidden></ul>
   </div>
 </header>
-<nav class="tiles" aria-label="Sections du site">
-  <a class="tile" href="quebec-home-values.html"><b>Valeurs par quartier</b><span>Voyez l'évolution de la valeur des propriétés dans votre secteur.</span></a>
-  <a class="tile" href="articles.html"><b>Articles</b><span>Des articles clairs sur le marché immobilier québécois.</span></a>
-  <a class="tile" href="calculators.html"><b>Calculateurs</b><span>Versement hypothécaire et flux de trésorerie locatif.</span></a>
-  <a class="tile" href="ask.html"><b>Questions</b><span>Je réponds personnellement à chaque question, en termes clairs.</span></a>
-</nav>
-<section class="signup-home" id="supanel" data-signup="home"></section>
 </main>
 
 <script src="../assets/site.js"></script>
@@ -81,7 +73,7 @@
   const $ = id => document.getElementById(id);
   /* search: towns, articles and pages */
   const norm = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[-'’]/g, ' ').replace(/\s+/g, ' ').trim();
-  const pages = [['Valeurs par quartier','quebec-home-values.html','valeur maisons carte prix evaluation'],['Calculateur hypothécaire','mortgage-calculator.html','hypotheque versement calculateur taxe de bienvenue droits de mutation frais tps tvq maison neuve premier acheteur'],['Calculateur pour immeuble locatif','rental-calculator.html','revenus locatifs flux de tresorerie calculateur duplex triplex plex investissement'],['Articles','articles.html','blogue lecture nouvelles marche'],['Vidéos','videos.html','instagram reels'],['À propos','about.html','qui etudiant contact']];
+  const pages = [['Votre quartier','quebec-home-values.html','valeurs par quartier valeur maisons carte prix evaluation'],['Versement hypothécaire','mortgage-calculator.html','hypotheque versement calculateur taxe de bienvenue droits de mutation frais tps tvq maison neuve premier acheteur'],['Immeuble locatif','rental-calculator.html','immeuble locatif revenus locatifs flux de tresorerie calculateur duplex triplex plex investissement'],['Blogue','articles.html','articles blogue lecture nouvelles marche'],['Vidéos','videos.html','instagram reels'],['À propos','about.html','qui etudiant contact']];
   let towns = null, loading = null;
   const load = () => loading || (loading = fetch('../quebec-home-values-data.json').then(r => r.json()).then(D => { towns = D.d.map(r => ({c: r[0], n: r[1], r: r[3], k: norm(r[1]), p: +r[5] || 0})).sort((a, b) => b.p - a.p) }).catch(() => { towns = [] }));
   const input = $('hq'), list = $('sugg');
@@ -91,7 +83,7 @@
     const k = norm(q); if (!k) return [];
     const out = [];
     if (towns) { const a = towns.filter(t => t.k.startsWith(k)), b = towns.filter(t => !t.k.startsWith(k) && t.k.includes(k)); [...a, ...b].slice(0, 6).forEach(t => out.push({type: 'Municipalités', label: t.n, sub: t.r, go: () => { try { localStorage.setItem('qhv-town', JSON.stringify({c: t.c, n: t.n})) } catch (e) {} location.href = 'quebec-home-values.html#m-' + t.c }})) }
-    (window.ARTICLES || []).filter(a => norm(a.title + ' ' + a.summary + ' ' + a.tags.join(' ')).includes(k)).slice(0, 3).forEach(a => out.push({type: 'Articles', label: a.title, sub: '', go: () => location.href = 'articles/' + a.slug + '.html'}));
+    (window.ARTICLES || []).filter(a => norm(a.title + ' ' + a.summary + ' ' + a.tags.join(' ')).includes(k)).slice(0, 3).forEach(a => out.push({type: 'Blogue', label: a.title, sub: '', go: () => location.href = 'articles/' + a.slug + '.html'}));
     pages.filter(([t,,w]) => norm(t + ' ' + w).includes(k)).forEach(([t, h]) => out.push({type: 'Pages du site', label: t, sub: '', go: () => location.href = h}));
     return out;
   }

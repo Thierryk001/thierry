@@ -23,8 +23,8 @@
 <link rel="stylesheet" href="assets/site.css">
 <link rel="stylesheet" href="assets/chrome.css">
 <style>
-/* home: a headline, one sentence, the search, a short list of sections and the sign-up. Nothing else. */
-.home-main{max-width:760px}
+/* home: a headline and the search. Nothing else. */
+.home-main{max-width:760px;min-height:calc(100svh - 160px);display:flex;flex-direction:column;justify-content:center;padding-top:calc(env(safe-area-inset-top,0px) + 96px)}
 .hero h1{font-size:clamp(38px,6.4vw,60px);line-height:1.06;max-width:16ch}
 .hero .sub{margin:18px 0 0;font-size:19px;color:var(--mute);max-width:46ch}
 .sbox{position:relative;margin-top:36px}
@@ -56,7 +56,6 @@
 <main class="page home-main" id="main">
 <header class="hero" id="hero">
   <h1>Free home values for every Quebec neighbourhood</h1>
-  <p class="sub">I study real estate every day and share what I learn about where you live, free of charge.</p>
   <div class="sbox" id="sbox">
     <form class="sbar" id="sbar" role="search" autocomplete="off">
       <input id="hq" type="search" placeholder="Search your town or a topic" aria-label="Search your city, neighbourhood or a topic" role="combobox" aria-expanded="false" aria-controls="sugg" aria-autocomplete="list">
@@ -65,13 +64,6 @@
     <ul class="sugg" id="sugg" role="listbox" hidden></ul>
   </div>
 </header>
-<nav class="tiles" aria-label="Sections">
-  <a class="tile" href="quebec-home-values.html"><b>Your neighbourhood's insights</b><span>See how home values changed where you live.</span></a>
-  <a class="tile" href="articles.html"><b>Articles</b><span>Clear articles on the Quebec real estate market.</span></a>
-  <a class="tile" href="calculators.html"><b>Calculators</b><span>Mortgage payment and rental cash flow.</span></a>
-  <a class="tile" href="ask.html"><b>Ask me</b><span>I answer every question personally, in plain language.</span></a>
-</nav>
-<section class="signup-home" id="supanel" data-signup="home"></section>
 </main>
 
 <script src="assets/site.js"></script>
@@ -81,7 +73,7 @@
   const $ = id => document.getElementById(id);
   /* search: towns, articles and pages */
   const norm = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[-'’]/g, ' ').replace(/\s+/g, ' ').trim();
-  const pages = [['Neighbourhood insights','quebec-home-values.html','home values map prices'],['Mortgage calculator','mortgage-calculator.html','mortgage payment calculator welcome tax closing costs gst qst new home first-time buyer'],['Rental calculator','rental-calculator.html','rental income cash flow calculator duplex triplex plex investment'],['Articles','articles.html','blog read news market'],['Videos','videos.html','instagram reels'],['About me','about.html','who student contact']];
+  const pages = [['Your neighbourhood','quebec-home-values.html','neighbourhood insights home values map prices'],['Mortgage payment','mortgage-calculator.html','mortgage payment calculator welcome tax closing costs gst qst new home first-time buyer'],['Rental property','rental-calculator.html','rental property income cash flow calculator duplex triplex plex investment'],['Blog','articles.html','articles blog read news market'],['Videos','videos.html','instagram reels'],['About me','about.html','who student contact']];
   let towns = null, loading = null;
   const load = () => loading || (loading = fetch('quebec-home-values-data.json').then(r => r.json()).then(D => { towns = D.d.map(r => ({c: r[0], n: r[1], r: r[3], k: norm(r[1]), p: +r[5] || 0})).sort((a, b) => b.p - a.p) }).catch(() => { towns = [] }));
   const input = $('hq'), list = $('sugg');
@@ -91,7 +83,7 @@
     const k = norm(q); if (!k) return [];
     const out = [];
     if (towns) { const a = towns.filter(t => t.k.startsWith(k)), b = towns.filter(t => !t.k.startsWith(k) && t.k.includes(k)); [...a, ...b].slice(0, 6).forEach(t => out.push({type: 'Towns', label: t.n, sub: t.r, go: () => { try { localStorage.setItem('qhv-town', JSON.stringify({c: t.c, n: t.n})) } catch (e) {} location.href = 'quebec-home-values.html#m-' + t.c }})) }
-    (window.ARTICLES || []).filter(a => norm(a.title + ' ' + a.summary + ' ' + a.tags.join(' ')).includes(k)).slice(0, 3).forEach(a => out.push({type: 'Articles', label: a.title, sub: '', go: () => location.href = 'articles/' + a.slug + '.html'}));
+    (window.ARTICLES || []).filter(a => norm(a.title + ' ' + a.summary + ' ' + a.tags.join(' ')).includes(k)).slice(0, 3).forEach(a => out.push({type: 'Blog', label: a.title, sub: '', go: () => location.href = 'articles/' + a.slug + '.html'}));
     pages.filter(([t,,w]) => norm(t + ' ' + w).includes(k)).forEach(([t, h]) => out.push({type: 'Pages', label: t, sub: '', go: () => location.href = h}));
     return out;
   }
