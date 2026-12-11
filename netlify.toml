@@ -1,0 +1,10 @@
+# Netlify: publish the website folder as is (no build step).
+[build]
+  publish = "website"
+
+# The build scripts in website/tools are not part of the site.
+[[redirects]]
+  from = "/tools/*"
+  to = "/404.html"
+  status = 404
+  force = true
