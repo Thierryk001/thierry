@@ -1,6 +1,6 @@
 /* ================= YOUR SETTINGS: edit these ================= */
 window.SITE = {
-  name: 'T.K.',                       // your name as it should appear on the site and in the sign-up consent
+  name: 'Thierry Knafo',                       // your name as it should appear on the site and in the sign-up consent
   title: 'Residential Real Estate Student',
   signupEndpoint: '',
   questionEndpoint: '',               // where questions from the Ask me page are sent (same kind of form address). Empty = uses contactEmail instead.
@@ -33,7 +33,7 @@ function siteInit(){
   const links = [['index','Home'],['quebec-home-values','Neighbourhood insights'],['articles','Articles'],['videos','Videos'],['about','About me'],['ask','Ask me']];
   const nav = document.createElement('nav'); nav.className = 'nav frost'; nav.setAttribute('aria-label','Main');
   const cur = inArticles ? 'articles' : here;
-  nav.innerHTML = `<a class="brand" href="${root}index.html">${esc(S.name)}</a>
+  nav.innerHTML = `<a class="brand" href="${root}index.html"><b>${esc(S.name)}</b><small>Residential Real Estate Student</small></a>
     <div class="links" id="navlinks">${links.map(([h,t]) => `<a href="${root}${h}.html"${h===cur?' aria-current="page"':''}>${t}</a>`).join('')}</div>
     <button class="menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="navlinks"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>`;
   document.body.prepend(nav);

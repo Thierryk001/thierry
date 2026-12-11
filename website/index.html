@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Free Quebec Home Values by Neighbourhood</title>
+<title>Thierry Knafo, Residential Real Estate Student | Quebec Home Values</title>
 <meta name="description" content="Free home values for every Quebec city and neighbourhood, from 2015 to 2024, shared by a residential real estate student. Search your town, read articles and watch short videos.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -16,7 +16,13 @@
 .veil{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(244,239,228,.72) 0%,rgba(244,239,228,.2) 30%,rgba(244,239,228,0) 55%,rgba(244,239,228,.55) 100%)}
 .gglass{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}
 .hero-in{position:relative;z-index:4;width:min(760px,100%);text-align:center;display:flex;flex-direction:column;align-items:center}
-.hero-in h1{font-size:clamp(32px,4.8vw,54px);color:var(--forest);margin:18px 0 0;max-width:20ch;text-shadow:0 1px 24px rgba(244,239,228,.9)}
+.who-name{margin:0;font:600 clamp(46px,8vw,92px)/1 var(--serif);font-variation-settings:"opsz" 60;letter-spacing:-.025em;color:var(--forest);text-shadow:0 2px 30px rgba(244,239,228,.95)}
+.who-role{display:flex;align-items:center;gap:12px;margin:16px 0 0;font:600 clamp(12px,1.35vw,15px) var(--sans);letter-spacing:.2em;text-transform:uppercase;color:#8a6a35;text-shadow:0 1px 14px rgba(244,239,228,.95)}
+.who-role::before,.who-role::after{content:"";width:clamp(22px,5vw,56px);height:1px;background:linear-gradient(90deg,transparent,#b48d4f)}
+.who-role::after{background:linear-gradient(90deg,#b48d4f,transparent)}
+.who-role svg{width:20px;height:20px;flex:none}
+@media (max-width:520px){.who-role{gap:8px;letter-spacing:.12em;font-size:12px;white-space:nowrap}.who-role::before,.who-role::after{display:none}.who-role svg{width:17px;height:17px}}
+.hero-in h1{font-size:clamp(24px,3.2vw,36px);color:var(--forest);margin:30px 0 0;max-width:20ch;text-shadow:0 1px 24px rgba(244,239,228,.9)}
 .hero-in .sub{font-size:clamp(16px,1.6vw,19px);color:#24352b;margin:14px 0 0;max-width:46ch;text-shadow:0 1px 14px rgba(244,239,228,.95)}
 .badge.frost{box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 8px 20px -10px rgba(29,52,40,.4)}
 .sbox{position:relative;width:100%;margin-top:30px}
@@ -57,7 +63,8 @@
 <header class="home-hero" id="hero">
   <canvas id="bg" aria-hidden="true"></canvas>
   <div class="hero-in">
-    <span class="badge frost"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c2 2 10 2 12 0v-5"/><path d="M22 9v6"/></svg>Residential Real Estate Student</span>
+    <p class="who-name">Thierry Knafo</p>
+    <p class="who-role"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c2 2 10 2 12 0v-5"/><path d="M22 9v6"/></svg>Residential Real Estate Student</p>
     <h1>Free home values for every Quebec neighbourhood</h1>
     <p class="sub">I study real estate every day and share what I learn about where you live. No cost, no catch.</p>
     <div class="sbox" id="sbox">
