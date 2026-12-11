@@ -234,6 +234,7 @@ window.followGlassHost = function (container, cls) {
 function glassLook(el) {
   if (el.matches('.badge')) return {el, tint: [1,1,1,.5], bezel: 10};
   if (el.matches('a.frost,.card')) return {el, tint: [1,1,1,.62], bezel: 22};
+  if (el.matches('.prose,.related')) return {el, tint: [1,1,1,.82], bezel: 28};   /* long reading: frosted glass with a stronger tint */
   return {el, tint: [1,1,1,.7], bezel: 24};
 }
 /* touch screens: the menu bar, its buttons and the reading panels get glass images that scroll natively */

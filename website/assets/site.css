@@ -83,5 +83,5 @@ a.card:hover{transform:translateY(-3px)}
 
 /* Forest and mist: a small gold rule before section labels, the only use of gold */
 .eyebrow::before{content:"";display:inline-block;width:18px;height:2px;margin-right:8px;vertical-align:middle;background:var(--goldacc)}
-/* article text sits on more solid panels so reading stays crisp */
-.prose,.related{background:rgba(255,255,255,.92)}
+/* long reading: frosted glass with a stronger blur and tint so the text stays crisp */
+.prose,.related{background:rgba(255,255,255,.8);-webkit-backdrop-filter:blur(36px) saturate(140%);backdrop-filter:blur(36px) saturate(140%)}
