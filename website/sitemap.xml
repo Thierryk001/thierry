@@ -197,18 +197,18 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/articles/brrrr-strategy-quebec.html"/>
   </url>
   <url>
-    <loc>https://www.example.com/articles/quebec-home-values-2015-2024.html</loc>
+    <loc>https://www.example.com/articles/quebec-home-values-2017-2024.html</loc>
     <lastmod>2026-12-11</lastmod>
-    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/articles/quebec-home-values-2015-2024.html"/>
-    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/articles/valeur-des-maisons-au-quebec-2015-2024.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/articles/quebec-home-values-2015-2024.html"/>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/articles/quebec-home-values-2017-2024.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/articles/valeur-des-maisons-au-quebec-2017-2024.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/articles/quebec-home-values-2017-2024.html"/>
   </url>
   <url>
-    <loc>https://www.example.com/fr/articles/valeur-des-maisons-au-quebec-2015-2024.html</loc>
+    <loc>https://www.example.com/fr/articles/valeur-des-maisons-au-quebec-2017-2024.html</loc>
     <lastmod>2026-12-11</lastmod>
-    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/articles/quebec-home-values-2015-2024.html"/>
-    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/articles/valeur-des-maisons-au-quebec-2015-2024.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/articles/quebec-home-values-2015-2024.html"/>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/articles/quebec-home-values-2017-2024.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/articles/valeur-des-maisons-au-quebec-2017-2024.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/articles/quebec-home-values-2017-2024.html"/>
   </url>
   <url>
     <loc>https://www.example.com/home-values/les-iles-de-la-madeleine.html</loc>

@@ -598,30 +598,30 @@ faq=[
 ])
 
 A['values'] = dict(
-slug='quebec-home-values-2015-2024',
+slug='quebec-home-values-2017-2024',
 eyebrow='Quebec market',
-title='How much did Quebec home values rise from 2015 to 2024?',
-seo='How Much Did Quebec Home Values Rise From 2015 to 2024?',
-desc="The average single-family house on Quebec's assessment rolls went from $259,854 in 2015 to $464,670 in 2024, up 78.8%. Here is when it happened and which regions rose most.",
-summary='The average single-family house in Quebec went from $259,854 to $464,670 on the assessment rolls. Most of that rise happened after 2021, and some regions moved far more than others.',
+title='How much did Quebec home values rise from 2017 to 2024?',
+seo='How Much Did Quebec Home Values Rise From 2017 to 2024?',
+desc="The average single-family house on Quebec's assessment rolls went from $266,551 in 2017 to $465,061 in 2024, up 74.5%. Here is when it happened and which regions rose most.",
+summary='The average single-family house in Quebec went from $266,551 to $465,061 on the assessment rolls. Most of that rise happened after 2021, and some regions moved far more than others.',
 tags=['Quebec', 'Laurentides', 'Lanaudière', 'Montérégie', 'Laval', 'Montréal', 'Capitale-Nationale'],
 related=['assessment', 'brrrr'],
 byline=True,
 body='''
-<p>In 2015, the average single-family house in Quebec was valued at <strong>$259,854</strong> on the municipal assessment rolls. By 2024, it was <strong>$464,670</strong>. That is $204,816 more, an increase of <strong>78.8%</strong> in nine years.</p>
+<p>In 2017, the average single-family house in Quebec was valued at <strong>$266,551</strong> on the municipal assessment rolls. By 2024, it was <strong>$465,061</strong>. That is $198,510 more, an increase of <strong>74.5%</strong> in seven years.</p>
 
 <h2>Most of the rise came after 2021</h2>
-<p>From 2015 to 2021, the provincial average rose only 14.7%. From 2021 to 2024 it rose 55.9%. The biggest single jump was in 2023, up 20.3% in one year.</p>
-<div class="tablewrap"><table><thead><tr><th>Year</th><th>Average house value</th><th>Change from the year before</th></tr></thead><tbody><tr><td>2015</td><td>$259,854</td><td></td></tr><tr><td>2016</td><td>$263,582</td><td>+1.4%</td></tr><tr><td>2017</td><td>$266,438</td><td>+1.1%</td></tr><tr><td>2018</td><td>$269,754</td><td>+1.2%</td></tr><tr><td>2019</td><td>$275,206</td><td>+2.0%</td></tr><tr><td>2020</td><td>$286,403</td><td>+4.1%</td></tr><tr><td>2021</td><td>$298,135</td><td>+4.1%</td></tr><tr><td>2022</td><td>$327,388</td><td>+9.8%</td></tr><tr><td>2023</td><td>$393,784</td><td>+20.3%</td></tr><tr><td>2024</td><td>$464,670</td><td>+18.0%</td></tr></tbody></table></div>
+<p>From 2017 to 2021, the provincial average rose only 11.9%. From 2021 to 2024 it rose 55.9%. The biggest single jump was in 2023, up 20.3% in one year.</p>
+<div class="tablewrap"><table><thead><tr><th>Year</th><th>Average house value</th><th>Change from the year before</th></tr></thead><tbody><tr><td>2017</td><td>$266,551</td><td></td></tr><tr><td>2018</td><td>$269,932</td><td>+1.3%</td></tr><tr><td>2019</td><td>$275,435</td><td>+2.0%</td></tr><tr><td>2020</td><td>$286,600</td><td>+4.1%</td></tr><tr><td>2021</td><td>$298,341</td><td>+4.1%</td></tr><tr><td>2022</td><td>$327,618</td><td>+9.8%</td></tr><tr><td>2023</td><td>$394,107</td><td>+20.3%</td></tr><tr><td>2024</td><td>$465,061</td><td>+18.0%</td></tr></tbody></table></div>
 
-<h2>Some regions moved twice as fast as others</h2>
-<p>Laurentides, Lanaudière and Montérégie led the province, each up about 97%. At the other end, Côte-Nord rose 12.9%. Montréal still has the highest average, at $925,599 in 2024.</p>
-<div class="tablewrap"><table><thead><tr><th>Region</th><th>2015</th><th>2024</th><th>Change</th></tr></thead><tbody><tr><td>Laurentides</td><td>$260,243</td><td>$512,737</td><td>+97.0%</td></tr><tr><td>Lanaudière</td><td>$230,407</td><td>$453,658</td><td>+96.9%</td></tr><tr><td>Montérégie</td><td>$286,256</td><td>$563,238</td><td>+96.8%</td></tr><tr><td>Laval</td><td>$327,766</td><td>$627,295</td><td>+91.4%</td></tr><tr><td>Estrie</td><td>$221,656</td><td>$423,828</td><td>+91.2%</td></tr><tr><td>Outaouais</td><td>$244,578</td><td>$458,558</td><td>+87.5%</td></tr><tr><td>Montréal</td><td>$495,165</td><td>$925,599</td><td>+86.9%</td></tr><tr><td>Centre-du-Québec</td><td>$162,339</td><td>$290,957</td><td>+79.2%</td></tr><tr><td>Mauricie</td><td>$154,473</td><td>$267,995</td><td>+73.5%</td></tr><tr><td>Gaspésie–Îles-de-la-Madeleine</td><td>$122,059</td><td>$208,901</td><td>+71.1%</td></tr><tr><td>Abitibi-Témiscamingue</td><td>$180,347</td><td>$279,488</td><td>+55.0%</td></tr><tr><td>Bas-Saint-Laurent</td><td>$146,462</td><td>$222,198</td><td>+51.7%</td></tr><tr><td>Chaudière-Appalaches</td><td>$190,834</td><td>$270,717</td><td>+41.9%</td></tr><tr><td>Capitale-Nationale</td><td>$278,053</td><td>$373,132</td><td>+34.2%</td></tr><tr><td>Saguenay–Lac-Saint-Jean</td><td>$183,437</td><td>$243,665</td><td>+32.8%</td></tr><tr><td>Nord-du-Québec</td><td>$139,609</td><td>$184,579</td><td>+32.2%</td></tr><tr><td>Côte-Nord</td><td>$170,635</td><td>$192,583</td><td>+12.9%</td></tr></tbody></table></div>
+<h2>Some regions moved far faster than others</h2>
+<p>Laurentides, Lanaudière and Montérégie led the province, each up about 92%. At the other end, Côte-Nord rose 17.7%. Montréal still has the highest average, at $925,892 in 2024.</p>
+<div class="tablewrap"><table><thead><tr><th>Region</th><th>2017</th><th>2024</th><th>Change</th></tr></thead><tbody><tr><td>Laurentides</td><td>$266,218</td><td>$513,448</td><td>+92.9%</td></tr><tr><td>Lanaudière</td><td>$236,000</td><td>$454,065</td><td>+92.4%</td></tr><tr><td>Montérégie</td><td>$293,956</td><td>$563,762</td><td>+91.8%</td></tr><tr><td>Estrie</td><td>$228,010</td><td>$424,677</td><td>+86.3%</td></tr><tr><td>Laval</td><td>$337,588</td><td>$627,297</td><td>+85.8%</td></tr><tr><td>Outaouais</td><td>$249,815</td><td>$458,669</td><td>+83.6%</td></tr><tr><td>Montréal</td><td>$510,482</td><td>$925,892</td><td>+81.4%</td></tr><tr><td>Centre-du-Québec</td><td>$172,281</td><td>$291,035</td><td>+68.9%</td></tr><tr><td>Mauricie</td><td>$159,885</td><td>$268,012</td><td>+67.6%</td></tr><tr><td>Gaspésie–Îles-de-la-Madeleine</td><td>$127,077</td><td>$208,908</td><td>+64.4%</td></tr><tr><td>Abitibi-Témiscamingue</td><td>$188,234</td><td>$280,042</td><td>+48.8%</td></tr><tr><td>Bas-Saint-Laurent</td><td>$153,220</td><td>$222,158</td><td>+45.0%</td></tr><tr><td>Chaudière-Appalaches</td><td>$199,876</td><td>$271,056</td><td>+35.6%</td></tr><tr><td>Saguenay–Lac-Saint-Jean</td><td>$183,124</td><td>$243,662</td><td>+33.1%</td></tr><tr><td>Capitale-Nationale</td><td>$281,794</td><td>$373,301</td><td>+32.5%</td></tr><tr><td>Nord-du-Québec</td><td>$139,533</td><td>$183,615</td><td>+31.6%</td></tr><tr><td>Côte-Nord</td><td>$163,515</td><td>$192,529</td><td>+17.7%</td></tr></tbody></table></div>
 
 <h2>What these numbers are, and what they are not</h2>
-<p>These are uniformized assessment values, meaning the value on each municipality's assessment roll, adjusted by the province so that every town can be compared for the same year. They are not sale prices, and they can trail a fast-moving market. They are still the only source that covers every single municipality in Quebec the same way, which makes them good for comparing places over time.</p>
+<p>These are uniformized assessment values, meaning the value on each municipality's assessment roll multiplied by the comparative factor set by the province, so that every town can be compared for the same year. They are not sale prices, and they can trail a fast-moving market. They are still the only source that covers every municipality in Quebec the same way, which makes them useful for comparing places over time.</p>
 
 <p><a class="gbtn solid" href="{page:quebec-home-values}">See your own town</a></p>
-<p class="note">Source: Ministère des Affaires municipales et de l'Habitation, uniformized assessment-roll data, 2015 to 2024. Averages cover single-family houses.</p>
+<p class="note">Source: author's calculations from the open assessment-roll data and comparative factors of the Ministère des Affaires municipales et de l'Habitation (CC BY 4.0), 2017 to 2024. Averages cover single-family houses.</p>
 ''',
 faq=[])
