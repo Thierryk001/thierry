@@ -1,5 +1,5 @@
 /* Shared pieces used on every page, including the insights page: frosted glass, glass buttons, nav, sign-up, footer */
-:where(.frost,.gbtn,.badge,.nav,.foot,.nudge,.signup){--forest:#111;--forest-2:#2d6a4b;--forest-3:#4f8a69;--ink:#111;--mute:#3b3b3b;--gold:#2a2a2a;
+:where(.frost,.gbtn,.badge,.nav,.foot,.nudge,.signup){--forest:#1F5A3D;--forest-2:#2d6a4b;--forest-3:#4f8a69;--ink:#132018;--mute:#3b4a41;--gold:#2a2a2a;
   --frost:rgba(255,255,255,.72);--frost-strong:rgba(255,255,255,.9);--shadow:0 24px 60px -24px rgba(29,52,40,.35),0 6px 16px -8px rgba(29,52,40,.18);
   --r-lg:30px;--r-pill:999px;--serif:"Cormorant Garamond","Source Serif 4",Georgia,serif;--sans:Inter,system-ui,sans-serif;font-family:var(--sans);color:var(--ink)}
 /* frosted (matte) glass: where people read */
@@ -92,7 +92,6 @@
 .ambient-cv{position:absolute;inset:0;width:100%;height:100%}
 /* green band at the top of every page, sharp bottom edge */
 .topband{position:fixed;left:0;right:0;top:0;height:var(--band,80px);z-index:48;pointer-events:none;background:linear-gradient(180deg,#1f5136,#2a6244)}
-.ambient i:nth-child(1),.ambient i:nth-child(3){display:none}
 /* EN | FR language switch in the menu bar */
 .nav .langsw{flex:none;display:grid;place-items:center;min-width:44px;height:40px;padding:0 12px;border-radius:var(--r-pill);font:600 13px var(--sans);letter-spacing:.08em;color:var(--ink);text-decoration:none;border:1px solid rgba(0,0,0,.14);margin-left:4px}
 .nav .langsw:hover{background:rgba(255,255,255,.5)}
@@ -141,3 +140,11 @@ body.lgc .lgp{background:transparent;-webkit-backdrop-filter:none;backdrop-filte
   .nav .tools .langsw:active,.nav .tools .menu:active,.nav.open .tools .menu{background:rgba(255,255,255,.38)}
 }
 @media (max-width:1000px){.nav .links a[aria-current=page]{background:rgba(0,0,0,.06);box-shadow:none}}
+
+/* Forest and mist: white text on the green top bar (about 5.4:1 against the band) */
+.nav .brand,.nav .brand b{color:#fff}
+.nav .brand small{color:rgba(255,255,255,.92)}
+.nav .tools,.nav .tools .langsw,.nav .tools .menu{color:#fff}
+@media (min-width:1001px){.nav .links a,.nav .links a[aria-current=page],.nav .links a.lsin{color:#fff}}
+@media (max-width:1000px){.nav .links a{color:#132018}}
+.foot a{color:#1F5A3D}

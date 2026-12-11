@@ -269,22 +269,20 @@ function contentGlass(src) {
   let t = 0; new MutationObserver(() => { clearTimeout(t); t = setTimeout(refresh, 60) }).observe(document.body, {childList: true, subtree: true});
 }
 
-/* the page background as a slowly moving canvas: cream with soft forest-green and sand light */
+/* the page background: cool white with a still, soft mist of mint, sage and a little green */
 function ambientCanvas() {
   const amb = document.querySelector('.ambient'); if (!amb) return null;
   const cv = document.createElement('canvas'); cv.className = 'ambient-cv'; amb.appendChild(cv); amb.classList.add('has-cv');
   const g = cv.getContext('2d'), reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const blobs = true ? [
-    {x:.08,y:.05,r:.55,c:[226,212,186],a:.7,s:.00006},
-    {x:.95,y:.35,r:.5,c:[217,199,163],a:.6,s:.00008},
-    {x:.45,y:1.0,r:.5,c:[236,226,208],a:.8,s:.00005}] : [
-    {x:.05,y:.05,r:.55,c:[31,81,54],a:.55,s:.00006},
-    {x:.95,y:.35,r:.5,c:[217,199,163],a:.6,s:.00008},
-    {x:.45,y:1.0,r:.5,c:[58,108,78],a:.35,s:.00005}];
-  (function paint(t) {
+  const blobs = [
+    {x:.08,y:.12,r:.62,c:[207,229,216],a:.8,s:0},
+    {x:.95,y:.45,r:.58,c:[169,203,183],a:.6,s:0},
+    {x:.45,y:1.05,r:.6,c:[31,90,61],a:.12,s:0}];
+  const paintOnce = () => paint(0);
+  function paint(t) {
     const S = 3, w = Math.max(2, Math.round(innerWidth / S)), h = Math.max(2, Math.round(innerHeight / S));
     if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h }
-    g.fillStyle = '#f2ece1'; g.fillRect(0, 0, w, h);
+    g.fillStyle = '#F3F6F4'; g.fillRect(0, 0, w, h);
     const m = Math.max(w, h);
     for (const o of blobs) {
       const x = (o.x + .06 * Math.sin(t * o.s * 6.28)) * w, y = (o.y + .05 * Math.cos(t * o.s * 5)) * h, r = o.r * m;
@@ -292,8 +290,10 @@ function ambientCanvas() {
       g.fillStyle = gr; g.fillRect(0, 0, w, h);
     }
     paintBand(g, w, S);
-    if (!reduce) requestAnimationFrame(paint);
-  })(0);
+  }
+  paint(0);
+  /* the mist is still: it is painted once and again only when the window size changes */
+  addEventListener('resize', () => { const S = 3; if (cv.width !== Math.max(2, Math.round(innerWidth / S)) || cv.height !== Math.max(2, Math.round(innerHeight / S))) paintOnce() });
   return {canvas: cv, box: () => ({left: 0, top: 0, width: innerWidth, height: innerHeight})};
 }
 

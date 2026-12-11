@@ -125,7 +125,7 @@ window.glassSkin = (function () {
   function backdrop(kind) {
     const g = src.getContext('2d');
     if (kind === 'green') { const l = g.createLinearGradient(0, 0, 0, 64); l.addColorStop(0, '#1f5136'); l.addColorStop(1, '#2a6244'); g.fillStyle = l }
-    else g.fillStyle = '#f2ece1';
+    else g.fillStyle = '#F3F6F4';
     g.fillRect(0, 0, 8, 64);
   }
   function image(w, h, rad, o) {

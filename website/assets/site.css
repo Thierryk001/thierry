@@ -1,9 +1,9 @@
 /* Shared look: forest green + cream, frosted glass for reading, clear glass for buttons */
 :root{
   color-scheme:light;
-  --cream:#f4efe4;--cream-2:#ebe2d0;--sand:#d9c7a3;
-  --forest:#111;--green:#1d4a34;--forest-2:#2d6a4b;--forest-3:#4f8a69;
-  --ink:#111;--mute:#3b3b3b;--line:rgba(29,74,52,.14);
+  --cream:#F3F6F4;--cream-2:#E4EEE8;--sand:#CFE5D8;--mint:#CFE5D8;--sage:#A9CBB7;--accent:#1F5A3D;--goldacc:#C9A227;
+  --forest:#132018;--green:#1d4a34;--forest-2:#2d6a4b;--forest-3:#4f8a69;
+  --ink:#132018;--mute:#3b3b3b;--line:rgba(29,74,52,.14);
   --gold:#2a2a2a;
   --frost:rgba(255,255,255,.72);--frost-strong:rgba(255,255,255,.9);
   --shadow:0 24px 60px -24px rgba(29,52,40,.35),0 6px 16px -8px rgba(29,52,40,.18);
@@ -13,17 +13,17 @@
 *{box-sizing:border-box;min-width:0}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.6 var(--sans);overflow-x:clip}
-a{color:var(--forest)}
+a{color:var(--accent)}
 h1,h2,h3{font-family:var(--serif);font-weight:600;letter-spacing:-.01em;line-height:1.12;margin:0}
 img{max-width:100%}
 .skip{position:absolute;left:-999px}.skip:focus{left:16px;top:16px;z-index:100;background:var(--cream);padding:8px 14px;border-radius:12px}
 
 /* soft moving colour behind frosted panels, so the glass has something to blur */
 .ambient{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;background:var(--cream)}
-.ambient i{position:absolute;border-radius:50%;filter:blur(60px);opacity:.55;animation:float 38s ease-in-out infinite alternate}
-.ambient i:nth-child(1){width:52vmax;height:52vmax;left:-14vmax;top:-18vmax;background:radial-gradient(circle,#2d6a4b 0,rgba(45,106,75,0) 68%)}
-.ambient i:nth-child(2){width:46vmax;height:46vmax;right:-16vmax;top:18vh;background:radial-gradient(circle,#d9c7a3 0,rgba(217,199,163,0) 66%);animation-duration:46s}
-.ambient i:nth-child(3){width:40vmax;height:40vmax;left:20vw;bottom:-22vmax;background:radial-gradient(circle,#4f8a69 0,rgba(79,138,105,0) 66%);animation-duration:52s;opacity:.4}
+.ambient i{position:absolute;border-radius:50%;filter:blur(90px);opacity:.6}
+.ambient i:nth-child(1){width:52vmax;height:52vmax;left:-14vmax;top:-18vmax;background:radial-gradient(circle,#CFE5D8 0,rgba(207,229,216,0) 70%)}
+.ambient i:nth-child(2){width:46vmax;height:46vmax;right:-16vmax;top:18vh;background:radial-gradient(circle,#A9CBB7 0,rgba(169,203,183,0) 70%)}
+.ambient i:nth-child(3){width:40vmax;height:40vmax;left:20vw;bottom:-22vmax;background:radial-gradient(circle,#1F5A3D 0,rgba(31,90,61,0) 70%);opacity:.12}
 @keyframes float{to{transform:translate(6vmax,4vmax) scale(1.08)}}
 @media (prefers-reduced-motion:reduce){.ambient i{animation:none}}
 
@@ -80,3 +80,8 @@ a.card:hover{transform:translateY(-3px)}
 .related a{display:block;padding:14px 18px;border-radius:18px;background:rgba(255,255,255,.45);border:1px solid var(--line);text-decoration:none;color:var(--ink);font-weight:500}
 .related a:hover{background:rgba(255,255,255,.7)}
 .related small{display:block;color:var(--mute);font-weight:400;font-size:14px;margin-top:2px}
+
+/* Forest and mist: a small gold rule before section labels, the only use of gold */
+.eyebrow::before{content:"";display:inline-block;width:18px;height:2px;margin-right:8px;vertical-align:middle;background:var(--goldacc)}
+/* article text sits on more solid panels so reading stays crisp */
+.prose,.related{background:rgba(255,255,255,.92)}
