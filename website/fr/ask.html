@@ -79,7 +79,7 @@
 <script>
 (function(){
  const S=window.SITE,f=document.getElementById('qform'),msg=f.querySelector('.msg');
- document.getElementById('uptext').textContent=`Envoyez-moi aussi des mises à jour sur mon quartier. J'accepte que ${S.name} m'écrive par courriel et je peux me désabonner en tout temps.`;
+ document.getElementById('uptext').textContent=`Envoyez-moi aussi des mises à jour sur l'immobilier au Québec. J'accepte que ${S.name} m'écrive par courriel et je peux me désabonner en tout temps.`;
  try{const t=JSON.parse(localStorage.getItem('qhv-town'));if(t&&t.n)f.town.value=t.n}catch(e){}
  f.addEventListener('submit',async e=>{
   e.preventDefault();
@@ -95,9 +95,10 @@
     if(rec.wantsUpdates)try{localStorage.setItem('qhv-subscribed',JSON.stringify({at:rec.at,town:rec.town}))}catch(e){}}
    catch(err){b.disabled=false;msg.textContent='L\'envoi n\'a pas fonctionné. Veuillez réessayer.'}
   }else if(S.contactEmail){
-   const body=`${q}\n\n${rec.name?'Nom : '+rec.name+'\n':''}${rec.town?'Municipalité : '+rec.town+'\n':''}${rec.wantsUpdates?'Veuillez aussi m\'envoyer des mises à jour sur mon quartier.\n':''}`;
+   const body=`${q}\n\n${rec.name?'Nom : '+rec.name+'\n':''}${rec.town?'Municipalité : '+rec.town+'\n':''}${rec.wantsUpdates?'Veuillez aussi m\'envoyer des mises à jour sur l\'immobilier au Québec.\n':''}`;
+   if(rec.wantsUpdates&&window.siteSignup)window.siteSignup(rec).then(()=>{try{localStorage.setItem('qhv-subscribed',JSON.stringify({at:rec.at,town:rec.town}))}catch(e){}}).catch(()=>{});
    location.href='mailto:'+encodeURIComponent(S.contactEmail)+'?subject='+encodeURIComponent('Question sur l\'immobilier'+(rec.town?' ('+rec.town+')':''))+'&body='+encodeURIComponent(body);
-   msg.textContent='Votre application de courriel devrait s\'ouvrir avec votre question prête à être envoyée.';
+   msg.textContent='Votre application de courriel devrait s\'ouvrir avec votre question prête à être envoyée.'+(rec.wantsUpdates?' Pour les mises à jour, consultez votre boîte de réception afin de confirmer votre inscription.':'');
   }else{msg.textContent='Le formulaire de questions n\'est pas encore branché.'}
  });
 })();

@@ -387,7 +387,7 @@ def main():
     # privacy policy (Quebec Law 25); the contact address and providers come from the settings in assets/site.js
     fill_js = ('<script>addEventListener("DOMContentLoaded",()=>{const S=window.SITE||{},e=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",\'"\':"&quot;"}[c]));'
                'if(S.contactEmail)document.querySelectorAll("[data-contact]").forEach(x=>x.innerHTML=`<a href="mailto:${e(S.contactEmail)}">${e(S.contactEmail)}</a>`);'
-               'if(S.dataProviders)document.querySelectorAll("[data-providers]").forEach(x=>x.textContent=S.dataProviders)})</script>')
+               '{const P=(document.documentElement.lang||"").startsWith("fr")&&S.dataProvidersFr||S.dataProviders;if(P)document.querySelectorAll("[data-providers]").forEach(x=>x.textContent=P)}})</script>')
     for L in 'en', 'fr':
         P = legal_content.PRIVACY[L]
         date = '11 décembre 2026' if L == 'fr' else 'December 11, 2026'

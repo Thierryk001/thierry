@@ -79,7 +79,7 @@
 <script>
 (function(){
  const S=window.SITE,f=document.getElementById('qform'),msg=f.querySelector('.msg');
- document.getElementById('uptext').textContent=`Also send me updates about my neighbourhood. I agree that ${S.name} may email me, and I can unsubscribe at any time.`;
+ document.getElementById('uptext').textContent=`Also send me updates about Quebec real estate. I agree that ${S.name} may email me, and I can unsubscribe at any time.`;
  try{const t=JSON.parse(localStorage.getItem('qhv-town'));if(t&&t.n)f.town.value=t.n}catch(e){}
  f.addEventListener('submit',async e=>{
   e.preventDefault();
@@ -95,9 +95,10 @@
     if(rec.wantsUpdates)try{localStorage.setItem('qhv-subscribed',JSON.stringify({at:rec.at,town:rec.town}))}catch(e){}}
    catch(err){b.disabled=false;msg.textContent='That did not go through. Please try again.'}
   }else if(S.contactEmail){
-   const body=`${q}\n\n${rec.name?'Name: '+rec.name+'\n':''}${rec.town?'Town: '+rec.town+'\n':''}${rec.wantsUpdates?'Please also send me neighbourhood updates.\n':''}`;
+   const body=`${q}\n\n${rec.name?'Name: '+rec.name+'\n':''}${rec.town?'Town: '+rec.town+'\n':''}${rec.wantsUpdates?'Please also send me updates about Quebec real estate.\n':''}`;
+   if(rec.wantsUpdates&&window.siteSignup)window.siteSignup(rec).then(()=>{try{localStorage.setItem('qhv-subscribed',JSON.stringify({at:rec.at,town:rec.town}))}catch(e){}}).catch(()=>{});
    location.href='mailto:'+encodeURIComponent(S.contactEmail)+'?subject='+encodeURIComponent('Real estate question'+(rec.town?' ('+rec.town+')':''))+'&body='+encodeURIComponent(body);
-   msg.textContent='Your email app should open with your question ready to send.';
+   msg.textContent='Your email app should open with your question ready to send.'+(rec.wantsUpdates?' For the updates, check your inbox to confirm your subscription.':'');
   }else{msg.textContent='Questions are not connected yet.'}
  });
 })();

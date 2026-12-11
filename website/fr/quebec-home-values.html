@@ -229,7 +229,6 @@ summary{cursor:pointer;font-weight:600;padding:6px 0}
 <form class="dbody" id="gform" novalidate>
 <p id="gtext"></p>
 <div class="row2">
- <div><label class="f" for="gname">Prénom (facultatif)</label><input id="gname" type="text" autocomplete="given-name" maxlength="60"></div>
  <div><label class="f" for="gemail">Courriel</label><input id="gemail" type="email" autocomplete="email" required maxlength="160"></div>
 </div>
 <label class="check"><input type="checkbox" id="gok"><span id="gconsent"></span></label>
@@ -269,7 +268,7 @@ let dbRef=null,uid=null;
 const dbReady=(async()=>{try{const c=window.claude;if(c&&c.use){const [d,u]=await Promise.all([c.use('db'),c.use('user')]);uid=u?await u.id():null;if(d&&uid)dbRef=d}}catch(e){}return dbRef})();
 async function canCollect(){if(SIGNUP_ENDPOINT)return true;const t=new Promise(r=>setTimeout(()=>r(null),4000));return !!(await Promise.race([dbReady,t]))}
 async function saveSignup(rec){
- if(SIGNUP_ENDPOINT){const r=await fetch(SIGNUP_ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(rec)});if(!r.ok)throw new Error('send');return}
+ if(SIGNUP_ENDPOINT&&window.siteSignup){await window.siteSignup(rec);return}
  if(dbRef){try{await dbRef.doc('signups/'+uid).set(rec)}catch(e){/* this viewer can't save here: let them through */}return}
  throw new Error('none');
 }
@@ -386,21 +385,21 @@ function start(DATA){
   if(store.get('qhv-signed')||!(await canCollect())){openProfile(code);return}
   pending=code; const r=byCode[code];
   $('gtitle').textContent=`Obtenir le profil complet de ${r.name}`;
-  $('gtext').textContent=`Valeurs annuelles depuis 2017, copropriétés et plex, et comparaison de ${r.name} avec sa région. Entrez votre courriel pour y accéder; je vous enverrai une brève mise à jour chaque fois qu'un changement survient à ${r.name}.`;
-  $('gconsent').textContent=`J'accepte que ${SENDER} m'envoie par courriel des mises à jour sur ${r.name}. Je peux me désabonner en tout temps.`;
-  $('gfine').innerHTML=`Utilisé uniquement pour ces mises à jour. Jamais vendu ni communiqué à des tiers.${PRIV?` <a href="${esc(PRIV)}" target="_blank" rel="noopener">Politique de confidentialité</a>.`:''}`;
+  $('gtext').textContent=`Valeurs annuelles depuis 2017, copropriétés et plex, et comparaison de ${r.name} avec sa région. Entrez votre courriel pour y accéder; je vous enverrai à l'occasion des mises à jour sur l'immobilier au Québec.`;
+  $('gconsent').textContent=`J'accepte que ${SENDER} m'envoie par courriel des mises à jour sur l'immobilier au Québec. Je peux me désabonner en tout temps.`;
+  $('gfine').innerHTML=`Utilisé uniquement pour ces mises à jour et jamais vendu. Vous recevrez un courriel pour confirmer votre inscription.${PRIV?` <a href="${esc(PRIV)}" target="_blank" rel="noopener">Politique de confidentialité</a>.`:''}`;
   $('gerr').textContent=''; $('gok').checked=false;
   gate.showModal(); setTimeout(()=>$('gemail').focus(),50);
  }
  $('gclose').addEventListener('click',()=>gate.close());
  $('gform').addEventListener('submit',async e=>{
   e.preventDefault();
-  const email=$('gemail').value.trim(), name=$('gname').value.trim();
+  const email=$('gemail').value.trim();
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){$('gerr').textContent='Veuillez entrer une adresse courriel valide.';return}
   if(!$('gok').checked){$('gerr').textContent='Veuillez cocher la case pour accepter les mises à jour.';return}
   const r=byCode[pending]; const btn=$('gsend'); btn.disabled=true; btn.textContent='Enregistrement…';
   try{
-   await saveSignup({email,firstName:name,municipality:r.name,municipalityCode:r.code,region:r.region,consent:true,consentText:$('gconsent').textContent,signedUpAt:new Date().toISOString(),page:location.href.split('#')[0]});
+   await saveSignup({email,municipality:r.name,municipalityCode:r.code,region:r.region,consent:true,consentText:$('gconsent').textContent,signedUpAt:new Date().toISOString(),page:location.href.split('#')[0]});
    store.set('qhv-signed','1'); try{localStorage.setItem('qhv-subscribed',JSON.stringify({at:Date.now(),town:r.name}))}catch(e){} gate.close(); openProfile(pending);
   }catch(err){$('gerr').textContent='Une erreur est survenue. Veuillez réessayer dans un moment.'}
   finally{btn.disabled=false;btn.textContent='Voir le profil complet'}

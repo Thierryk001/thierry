@@ -10,36 +10,50 @@ PRIVACY = {
   h1='Privacy policy',
   body='''
 <p class="note">In effect since {date}.</p>
-<p>This policy explains how this website handles personal information, in accordance with Quebec's Act respecting the protection of personal information in the private sector.</p>
+<p>This policy explains how this website handles personal information, in accordance with Quebec's Act respecting the protection of personal information in the private sector (as amended by Law 25) and Canada's anti-spam legislation. It describes what the site actually does.</p>
 
 <h2>Person in charge</h2>
-<p>The person in charge of the protection of personal information is Thierry Knafo, the author of this site. Contact: <span data-contact>a contact address will be published here before any form on this site is connected</span>.</p>
+<p>The person in charge of the protection of personal information is Thierry Knafo, the author of this site. For any question, request or complaint about your personal information, write to <span data-contact>the contact address published on this page</span>.</p>
 
 <h2>What is collected, and only if you choose to send it</h2>
 <ul>
-<li><strong>Updates by email:</strong> your email address, your first name if you give it, the municipality or neighbourhood you chose, and a record of your consent (the text you agreed to, the date and the page).</li>
-<li><strong>Ask me:</strong> your email address, your name if you give it, your municipality if you give it, and your question.</li>
+<li><strong>Updates by email:</strong> your email address. When you sign up, Brevo sends you an email asking you to confirm, and keeps the date and time of your sign-up and of your confirmation as proof of your consent.</li>
+<li><strong>Email activity:</strong> the emails I send through Brevo can show whether an email was opened and which links were clicked. Brevo records this with a small invisible image and with links that pass through its servers.</li>
+<li><strong>Ask me:</strong> the form opens your own email app with your question ready to send. What you send reaches me by email: your email address, your name if you give it, your municipality if you give it, and your question.</li>
 </ul>
-<p>Nothing else is collected about you. There are no advertising or analytics trackers and no cookies set by this site.</p>
+<p>Personal information is collected only from you, through these forms, and only with your consent. Nothing else is collected about you. This site does not set cookies and uses no advertising or analytics trackers.</p>
 
 <h2>Why it is used</h2>
-<p>Only to send you the updates you asked for and to answer your question. Your information is never sold, rented or traded, and it is not used to offer you real estate brokerage services.</p>
+<p>Your email address is used only to send you the updates you asked for. Email activity is used only to see, overall, which topics interest readers, so that future updates are more useful. Questions are used only to answer you.</p>
+<p>Your information is never sold, rented or traded. It is not used to build a profile of you, to make automated decisions about you, or to offer you real estate brokerage services.</p>
 
 <h2>Who receives it</h2>
-<p>Your information is stored and sent through the following service providers, which act on my behalf: <span data-providers>none at this time. The forms are not yet connected, so nothing you type in them is stored</span>. If a provider keeps information outside Quebec, I first assess whether it will be protected adequately, as the law requires.</p>
+<p>Your information is stored and sent through the following service providers, which act on my behalf and only according to my instructions: <span data-providers>none at this time</span>. Questions sent by email are kept in my email account. The company that hosts this website may keep technical logs, such as IP addresses and the pages requested, to keep the site secure and working.</p>
+<p>Your information is not disclosed to anyone else, except where the law requires it.</p>
+
+<h2>Information kept outside Quebec</h2>
+<p>Brevo stores information in the European Union. Before using a provider that keeps information outside Quebec, I assess whether the information will receive adequate protection, as the law requires, and the provider is bound by a written agreement that protects it.</p>
 
 <h2>How long it is kept</h2>
-<p>Your email address is kept until you unsubscribe or ask me to delete it. Questions are deleted within 12 months after they are answered.</p>
+<p>Your email address and your email activity are kept until you unsubscribe or ask me to delete them. After you unsubscribe, your address may be kept on a list of unsubscribed addresses, only to make sure you are not emailed again. Questions and their answers are deleted within 12 months after the answer.</p>
+
+<h2>Security</h2>
+<p>Only I have access to your information. My accounts are protected by strong passwords and two-step verification, and the providers I use apply their own security measures. If a confidentiality incident creates a risk of serious injury, I will notify the people concerned and the Commission d'accès à l'information, and every incident is recorded in a register, as the law requires.</p>
 
 <h2>Your browser</h2>
-<p>To save you from typing it again, the site remembers in your browser's local storage the last municipality you looked at and whether you already signed up. This stays on your device and is not sent to me. You can clear it at any time in your browser settings.</p>
+<p>This site does not set cookies. To save you from typing it again, it keeps in your browser's local storage the last municipality you looked at, whether you already signed up, and whether you closed the sign-up reminder. During a visit, it also keeps the time the visit started, so the reminder does not appear right away. This information stays on your device and is not sent to me. You can clear it at any time in your browser settings.</p>
 <p>The fonts of this site are loaded from Google Fonts, so your browser connects to Google's servers, which receive your IP address. Videos from Instagram on the Videos page load only after you choose to show them. Instagram may then set cookies and collect information under its own policy.</p>
+<p>You can stop email activity from being recorded by turning off images in your email app.</p>
+
+<h2>Children</h2>
+<p>This site is not intended for children. A person under 14 should not send personal information without the consent of a parent or guardian.</p>
 
 <h2>Your rights</h2>
-<p>You may ask to see the personal information I hold about you, to correct it, or to delete it, and you may withdraw your consent at any time. Every email includes a link to unsubscribe. I answer requests within 30 days. If you are not satisfied with the answer, you may file a complaint with the Commission d'accès à l'information du Québec.</p>
+<p>You may ask to see the personal information I hold about you, to have it corrected, or to have it deleted. You may also ask to receive it in a structured, commonly used technological format. You may withdraw your consent at any time, and every email includes a link to unsubscribe.</p>
+<p>To make a request, write to the contact address above. I may ask you to confirm your identity. Requests are free, and I answer within 30 days. If you are not satisfied with the answer, you may file a complaint with the <a href="https://www.cai.gouv.qc.ca/">Commission d'accès à l'information du Québec</a>.</p>
 
 <h2>Changes</h2>
-<p>If this policy changes, the new version is published on this page with its date.</p>
+<p>If this policy changes, the new version is published on this page with its date. If a change affects how your information is used, I will tell you by email before it applies.</p>
 '''),
  'fr': dict(
   title='Politique de confidentialité | Thierry Knafo',
@@ -47,35 +61,49 @@ PRIVACY = {
   h1='Politique de confidentialité',
   body='''
 <p class="note">En vigueur depuis le {date}.</p>
-<p>Cette politique explique la façon dont ce site traite les renseignements personnels, conformément à la Loi sur la protection des renseignements personnels dans le secteur privé du Québec.</p>
+<p>Cette politique explique la façon dont ce site traite les renseignements personnels, conformément à la Loi sur la protection des renseignements personnels dans le secteur privé du Québec (modifiée par la Loi 25) et à la Loi canadienne anti-pourriel. Elle décrit ce que le site fait réellement.</p>
 
 <h2>Personne responsable</h2>
-<p>La personne responsable de la protection des renseignements personnels est Thierry Knafo, l'auteur de ce site. Pour la joindre : <span data-contact>une adresse sera publiée ici avant qu'un formulaire de ce site soit branché</span>.</p>
+<p>La personne responsable de la protection des renseignements personnels est Thierry Knafo, l'auteur de ce site. Pour toute question, demande ou plainte au sujet de vos renseignements personnels, écrivez à <span data-contact>l'adresse publiée sur cette page</span>.</p>
 
 <h2>Ce qui est recueilli, seulement si vous choisissez de l'envoyer</h2>
 <ul>
-<li><strong>Mises à jour par courriel :</strong> votre adresse courriel, votre prénom si vous le donnez, la municipalité ou le quartier choisi, et une preuve de votre consentement (le texte accepté, la date et la page).</li>
-<li><strong>Questions :</strong> votre adresse courriel, votre nom si vous le donnez, votre municipalité si vous la donnez, et votre question.</li>
+<li><strong>Mises à jour par courriel :</strong> votre adresse courriel. Lors de votre inscription, Brevo vous envoie un courriel pour la confirmer et conserve la date et l'heure de votre inscription et de votre confirmation comme preuve de votre consentement.</li>
+<li><strong>Activité liée aux courriels :</strong> les courriels que j'envoie au moyen de Brevo peuvent indiquer si un courriel a été ouvert et quels liens ont été cliqués. Brevo enregistre ces données au moyen d'une petite image invisible et de liens qui passent par ses serveurs.</li>
+<li><strong>Questions :</strong> le formulaire ouvre votre propre application de courriel avec votre question prête à être envoyée. Ce que vous envoyez me parvient par courriel : votre adresse courriel, votre nom si vous le donnez, votre municipalité si vous la donnez, et votre question.</li>
 </ul>
-<p>Aucun autre renseignement n'est recueilli à votre sujet. Ce site n'utilise aucun traceur publicitaire ou analytique et ne dépose aucun témoin (cookie).</p>
+<p>Les renseignements personnels sont recueillis uniquement auprès de vous, au moyen de ces formulaires, et seulement avec votre consentement. Aucun autre renseignement n'est recueilli à votre sujet. Ce site ne dépose aucun témoin (cookie) et n'utilise aucun traceur publicitaire ou analytique.</p>
 
 <h2>À quoi ils servent</h2>
-<p>Uniquement à vous envoyer les mises à jour demandées et à répondre à votre question. Vos renseignements ne sont jamais vendus, loués ni échangés, et ils ne servent pas à vous offrir des services de courtage immobilier.</p>
+<p>Votre adresse courriel sert uniquement à vous envoyer les mises à jour demandées. L'activité liée aux courriels sert uniquement à voir, de façon globale, quels sujets intéressent les lecteurs, afin que les prochaines mises à jour soient plus utiles. Les questions servent uniquement à vous répondre.</p>
+<p>Vos renseignements ne sont jamais vendus, loués ni échangés. Ils ne servent pas à établir votre profil, à prendre des décisions automatisées à votre sujet ni à vous offrir des services de courtage immobilier.</p>
 
 <h2>Qui les reçoit</h2>
-<p>Vos renseignements sont conservés et transmis au moyen des fournisseurs de services suivants, qui agissent pour mon compte : <span data-providers>aucun pour le moment. Les formulaires ne sont pas encore branchés; rien de ce que vous y inscrivez n'est conservé</span>. Si un fournisseur conserve des renseignements à l'extérieur du Québec, j'évalue d'abord s'ils bénéficieront d'une protection adéquate, comme l'exige la loi.</p>
+<p>Vos renseignements sont conservés et transmis au moyen des fournisseurs de services suivants, qui agissent pour mon compte et uniquement selon mes instructions : <span data-providers>aucun pour le moment</span>. Les questions envoyées par courriel sont conservées dans mon compte de courriel. L'entreprise qui héberge ce site peut conserver des journaux techniques, comme les adresses IP et les pages demandées, afin d'assurer la sécurité et le bon fonctionnement du site.</p>
+<p>Vos renseignements ne sont communiqués à personne d'autre, sauf si la loi l'exige.</p>
+
+<h2>Renseignements conservés à l'extérieur du Québec</h2>
+<p>Brevo conserve les renseignements dans l'Union européenne. Avant de recourir à un fournisseur qui conserve des renseignements à l'extérieur du Québec, j'évalue si ces renseignements bénéficieront d'une protection adéquate, comme l'exige la loi, et le fournisseur est lié par une entente écrite qui les protège.</p>
 
 <h2>Durée de conservation</h2>
-<p>Votre adresse courriel est conservée jusqu'à ce que vous vous désabonniez ou que vous demandiez sa suppression. Les questions sont supprimées dans les 12 mois suivant la réponse.</p>
+<p>Votre adresse courriel et l'activité liée à vos courriels sont conservées jusqu'à ce que vous vous désabonniez ou que vous en demandiez la suppression. Après votre désabonnement, votre adresse peut être conservée dans une liste d'adresses désabonnées, uniquement pour éviter de vous écrire de nouveau. Les questions et leurs réponses sont supprimées dans les 12 mois suivant la réponse.</p>
+
+<h2>Sécurité</h2>
+<p>Je suis la seule personne qui a accès à vos renseignements. Mes comptes sont protégés par des mots de passe robustes et une vérification en deux étapes, et les fournisseurs auxquels je fais appel appliquent leurs propres mesures de sécurité. Si un incident de confidentialité présente un risque de préjudice sérieux, j'en avise les personnes concernées et la Commission d'accès à l'information, et chaque incident est inscrit dans un registre, comme l'exige la loi.</p>
 
 <h2>Votre navigateur</h2>
-<p>Pour vous éviter de la saisir de nouveau, le site garde dans le stockage local de votre navigateur la dernière municipalité consultée et l'indication que vous êtes déjà inscrit. Ces données restent sur votre appareil et ne me sont pas transmises. Vous pouvez les effacer en tout temps dans les réglages de votre navigateur.</p>
+<p>Ce site ne dépose aucun témoin. Pour vous éviter de la saisir de nouveau, il garde dans le stockage local de votre navigateur la dernière municipalité consultée, l'indication que vous êtes déjà inscrit et le fait que vous avez fermé le rappel d'inscription. Pendant une visite, il garde aussi l'heure du début de la visite, afin que le rappel ne s'affiche pas tout de suite. Ces données restent sur votre appareil et ne me sont pas transmises. Vous pouvez les effacer en tout temps dans les réglages de votre navigateur.</p>
 <p>Les polices de ce site sont chargées à partir de Google Fonts; votre navigateur se connecte donc aux serveurs de Google, qui reçoivent votre adresse IP. Les vidéos d'Instagram de la page Vidéos ne se chargent que si vous choisissez de les afficher. Instagram peut alors déposer des témoins et recueillir des renseignements selon sa propre politique.</p>
+<p>Vous pouvez empêcher l'enregistrement de l'activité liée aux courriels en désactivant les images dans votre application de courriel.</p>
+
+<h2>Enfants</h2>
+<p>Ce site ne s'adresse pas aux enfants. Une personne de moins de 14 ans ne devrait pas transmettre de renseignements personnels sans le consentement d'un parent ou d'un tuteur.</p>
 
 <h2>Vos droits</h2>
-<p>Vous pouvez demander à consulter les renseignements personnels que je détiens à votre sujet, à les faire corriger ou à les faire supprimer, et vous pouvez retirer votre consentement en tout temps. Chaque courriel contient un lien de désabonnement. Je réponds aux demandes dans un délai de 30 jours. Si la réponse ne vous satisfait pas, vous pouvez porter plainte auprès de la Commission d'accès à l'information du Québec.</p>
+<p>Vous pouvez demander à consulter les renseignements personnels que je détiens à votre sujet, à les faire corriger ou à les faire supprimer. Vous pouvez aussi demander à les recevoir dans un format technologique structuré et couramment utilisé. Vous pouvez retirer votre consentement en tout temps, et chaque courriel contient un lien de désabonnement.</p>
+<p>Pour faire une demande, écrivez à l'adresse indiquée plus haut. Je pourrais vous demander de confirmer votre identité. Les demandes sont gratuites, et j'y réponds dans un délai de 30 jours. Si la réponse ne vous satisfait pas, vous pouvez porter plainte auprès de la <a href="https://www.cai.gouv.qc.ca/">Commission d'accès à l'information du Québec</a>.</p>
 
 <h2>Modifications</h2>
-<p>Si cette politique change, la nouvelle version est publiée sur cette page avec sa date.</p>
+<p>Si cette politique change, la nouvelle version est publiée sur cette page avec sa date. Si un changement touche l'utilisation de vos renseignements, je vous en informerai par courriel avant qu'il s'applique.</p>
 '''),
 }
