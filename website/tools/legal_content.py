@@ -28,7 +28,7 @@ PRIVACY = {
 <p>Your information is never sold, rented or traded. It is not used to build a profile of you, to make automated decisions about you, or to offer you real estate brokerage services.</p>
 
 <h2>Who receives it</h2>
-<p>Your information is stored and sent through the following service providers, which act on my behalf and only according to my instructions: <span data-providers>none at this time</span>. Questions sent by email are kept in my email account. The company that hosts this website may keep technical logs, such as IP addresses and the pages requested, to keep the site secure and working.</p>
+<p>Your information is stored and sent through the following service providers, which act on my behalf and only according to my instructions: <span data-providers>none at this time</span>. Questions sent by email are kept in my email account. The company that hosts this website may keep technical logs, such as IP addresses and the pages requested, to keep the site secure and working. These logs may be kept outside Quebec, including in the United States.</p>
 <p>Your information is not disclosed to anyone else, except where the law requires it.</p>
 
 <h2>Information kept outside Quebec</h2>
@@ -38,7 +38,7 @@ PRIVACY = {
 <p>Your email address and your email activity are kept until you unsubscribe or ask me to delete them. After you unsubscribe, your address may be kept on a list of unsubscribed addresses, only to make sure you are not emailed again. Questions and their answers are deleted within 12 months after the answer.</p>
 
 <h2>Security</h2>
-<p>Only I have access to your information. My accounts are protected by strong passwords and two-step verification, and the providers I use apply their own security measures. If a confidentiality incident creates a risk of serious injury, I will notify the people concerned and the Commission d'accès à l'information, and every incident is recorded in a register, as the law requires.</p>
+<p>Only I have access to your information. My accounts are protected by passwords, and the providers I use apply their own security measures. If a confidentiality incident creates a risk of serious injury, I will notify the people concerned and the Commission d'accès à l'information, and every incident is recorded in a register, as the law requires.</p>
 
 <h2>Your browser</h2>
 <p>This site does not set cookies. To save you from typing it again, it keeps in your browser's local storage the last municipality you looked at, whether you already signed up, and whether you closed the sign-up reminder. During a visit, it also keeps the time the visit started, so the reminder does not appear right away. This information stays on your device and is not sent to me. You can clear it at any time in your browser settings.</p>
@@ -79,7 +79,7 @@ PRIVACY = {
 <p>Vos renseignements ne sont jamais vendus, loués ni échangés. Ils ne servent pas à établir votre profil, à prendre des décisions automatisées à votre sujet ni à vous offrir des services de courtage immobilier.</p>
 
 <h2>Qui les reçoit</h2>
-<p>Vos renseignements sont conservés et transmis au moyen des fournisseurs de services suivants, qui agissent pour mon compte et uniquement selon mes instructions : <span data-providers>aucun pour le moment</span>. Les questions envoyées par courriel sont conservées dans mon compte de courriel. L'entreprise qui héberge ce site peut conserver des journaux techniques, comme les adresses IP et les pages demandées, afin d'assurer la sécurité et le bon fonctionnement du site.</p>
+<p>Vos renseignements sont conservés et transmis au moyen des fournisseurs de services suivants, qui agissent pour mon compte et uniquement selon mes instructions : <span data-providers>aucun pour le moment</span>. Les questions envoyées par courriel sont conservées dans mon compte de courriel. L'entreprise qui héberge ce site peut conserver des journaux techniques, comme les adresses IP et les pages demandées, afin d'assurer la sécurité et le bon fonctionnement du site. Ces journaux peuvent être conservés à l'extérieur du Québec, notamment aux États-Unis.</p>
 <p>Vos renseignements ne sont communiqués à personne d'autre, sauf si la loi l'exige.</p>
 
 <h2>Renseignements conservés à l'extérieur du Québec</h2>
@@ -89,7 +89,7 @@ PRIVACY = {
 <p>Votre adresse courriel et l'activité liée à vos courriels sont conservées jusqu'à ce que vous vous désabonniez ou que vous en demandiez la suppression. Après votre désabonnement, votre adresse peut être conservée dans une liste d'adresses désabonnées, uniquement pour éviter de vous écrire de nouveau. Les questions et leurs réponses sont supprimées dans les 12 mois suivant la réponse.</p>
 
 <h2>Sécurité</h2>
-<p>Je suis la seule personne qui a accès à vos renseignements. Mes comptes sont protégés par des mots de passe robustes et une vérification en deux étapes, et les fournisseurs auxquels je fais appel appliquent leurs propres mesures de sécurité. Si un incident de confidentialité présente un risque de préjudice sérieux, j'en avise les personnes concernées et la Commission d'accès à l'information, et chaque incident est inscrit dans un registre, comme l'exige la loi.</p>
+<p>Je suis la seule personne qui a accès à vos renseignements. Mes comptes sont protégés par des mots de passe, et les fournisseurs auxquels je fais appel appliquent leurs propres mesures de sécurité. Si un incident de confidentialité présente un risque de préjudice sérieux, j'en avise les personnes concernées et la Commission d'accès à l'information, et chaque incident est inscrit dans un registre, comme l'exige la loi.</p>
 
 <h2>Votre navigateur</h2>
 <p>Ce site ne dépose aucun témoin. Pour vous éviter de la saisir de nouveau, il garde dans le stockage local de votre navigateur la dernière municipalité consultée, l'indication que vous êtes déjà inscrit et le fait que vous avez fermé le rappel d'inscription. Pendant une visite, il garde aussi l'heure du début de la visite, afin que le rappel ne s'affiche pas tout de suite. Ces données restent sur votre appareil et ne me sont pas transmises. Vous pouvez les effacer en tout temps dans les réglages de votre navigateur.</p>
