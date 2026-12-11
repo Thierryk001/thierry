@@ -3,12 +3,25 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<!--seo-->
+<title>About Thierry Knafo, Residential Real Estate Student</title>
+<meta name="description" content="Thierry Knafo is a residential real estate brokerage student in Quebec who shares official data on home values in a clear and accessible form, free of charge.">
+<link rel="canonical" href="https://www.example.com/about.html">
+<link rel="alternate" hreflang="en-CA" href="https://www.example.com/about.html">
+<link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/about.html">
+<link rel="alternate" hreflang="x-default" href="https://www.example.com/about.html">
+<meta name="alt-lang" content="fr/about.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="About Thierry Knafo, Residential Real Estate Student">
+<meta property="og:description" content="Thierry Knafo is a residential real estate brokerage student in Quebec who shares official data on home values in a clear and accessible form, free of charge.">
+<meta property="og:url" content="https://www.example.com/about.html">
+<meta property="og:locale" content="en_CA">
+<meta property="og:locale:alternate" content="fr_CA">
+<!--/seo-->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Source+Serif+4:opsz,wght@8..60,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/site.css">
 <link rel="stylesheet" href="assets/chrome.css">
-<title>About Thierry Knafo</title>
-<meta name="description" content="A residential real estate student in Quebec sharing free, clear information about home values in every neighbourhood.">
 </head>
 <body>
 <main class="page" id="main">
@@ -16,12 +29,12 @@
   <div class="photo"><img src="assets/me.jpg" alt="Thierry Knafo" width="200" height="250" onerror="this.remove()"><span class="mono" aria-hidden="true"></span></div>
   <div>
     <div class="eyebrow">About me</div>
-    <h1 class="nm"></h1>
+    <h1 class="nm">Thierry Knafo</h1>
     <span class="badge frost" style="margin:10px 0 6px">Residential Real Estate Student</span>
-    <p>I'm studying residential real estate in Quebec, and I'm proud of it. Every week I learn how homes are valued, what moves prices and what people should know before they buy or sell.</p>
-    <p>I built this site to share that for free. I could be studying right now. Instead, I'm turning the province's own numbers into something anyone can understand: what homes are worth in your town, how that has changed, and what it means.</p>
-    <p>If you want, I'll keep you posted when something changes in your neighbourhood. No spam, just a short note when there is something worth knowing.</p>
-    <p>Have a question about buying, selling or what your home is worth? <a href="ask.html">Ask me</a>. I answer every one myself.</p>
+    <p>I am studying residential real estate brokerage in Quebec. Every week I learn how homes are valued, what influences prices and what people should know before they buy or sell.</p>
+    <p>I built this site to share that knowledge free of charge. It presents the province's official figures in a form anyone can understand: what homes are worth in your town, how values have changed, and what it means.</p>
+    <p>If you wish, I can notify you when something changes in your neighbourhood. You will receive a brief update only when there is something worth knowing.</p>
+    <p>Do you have a question about buying, selling or the value of your home? <a href="ask.html">Send it to me</a>. I answer every question personally.</p>
   </div>
 </section>
 <div class="frost" style="margin-top:24px" data-signup="about"></div>
@@ -32,6 +45,6 @@
 .photo{position:relative;width:200px;height:250px;border-radius:36px;overflow:hidden;background:linear-gradient(160deg,#2d6a4b,#1d4a34);display:grid;place-items:center;box-shadow:inset 0 1px 0 rgba(255,255,255,.4),var(--shadow)}
 .photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;z-index:1}.mono{font:600 64px var(--serif);color:#f4efe4}
 @media(max-width:640px){.about{grid-template-columns:1fr}.photo{width:160px;height:200px;border-radius:28px}.mono{font-size:44px}}</style>
-<script>(function(){const n=SITE.name;document.querySelector('.nm').textContent='Hi, I\'m '+n;document.querySelector('.mono').textContent=n.split(/\s+/).filter(Boolean).map(w=>w[0]).slice(0,2).join('').toUpperCase()})()</script>
+<script>(function(){const n=SITE.name;document.querySelector('.nm').textContent=n;document.querySelector('.mono').textContent=n.split(/\s+/).filter(Boolean).map(w=>w[0]).slice(0,2).join('').toUpperCase()})()</script>
 </body>
 </html>

@@ -93,3 +93,11 @@
 /* green band at the top of every page, sharp bottom edge */
 .topband{position:fixed;left:0;right:0;top:0;height:var(--band,80px);z-index:48;pointer-events:none;background:linear-gradient(180deg,#1f5136,#2a6244)}
 .ambient i:nth-child(1),.ambient i:nth-child(3){display:none}
+/* EN | FR language switch in the menu bar */
+.nav .langsw{flex:none;display:grid;place-items:center;min-width:44px;height:40px;padding:0 12px;border-radius:var(--r-pill);font:600 13px var(--sans);letter-spacing:.08em;color:var(--ink);text-decoration:none;border:1px solid rgba(0,0,0,.14);margin-left:4px}
+.nav .langsw:hover{background:rgba(255,255,255,.5)}
+.nav .langsw:focus-visible{outline:3px solid rgba(0,0,0,.5);outline-offset:2px}
+@media (max-width:1180px) and (min-width:1001px){.nav .langsw{min-width:40px;padding:0 9px}}
+/* the French subtitle is longer: tighten it so it never runs under the language switch on phones */
+@media (max-width:520px){html[lang^="fr"] .nav .brand small{letter-spacing:.06em;font-size:8.5px}}
+@media (max-width:360px){html[lang^="fr"] .nav .brand small{letter-spacing:.02em;font-size:8px}}

@@ -3,12 +3,14 @@
    Update the tables when the rules change (welcome-tax brackets change every January 1). */
 (function () {
   const QC = {};
-  QC.money = new Intl.NumberFormat('en-CA', {style: 'currency', currency: 'CAD', maximumFractionDigits: 0});
-  QC.money2 = new Intl.NumberFormat('en-CA', {style: 'currency', currency: 'CAD', minimumFractionDigits: 2, maximumFractionDigits: 2});
+  const FR = /^fr/i.test(document.documentElement.lang || ''), LOC = FR ? 'fr-CA' : 'en-CA', T = (en, fr) => FR ? fr : en;
+  QC.fr = FR; QC.t = T;
+  QC.money = new Intl.NumberFormat(LOC, {style: 'currency', currency: 'CAD', maximumFractionDigits: 0});
+  QC.money2 = new Intl.NumberFormat(LOC, {style: 'currency', currency: 'CAD', minimumFractionDigits: 2, maximumFractionDigits: 2});
   QC.m = x => QC.money.format(Math.round(x) || 0);
   QC.m2 = x => QC.money2.format(x || 0);
   QC.signed = x => (x < 0 ? '− ' : '+ ') + QC.money2.format(Math.abs(x));
-  QC.pct = (x, d = 2) => (x * 100).toFixed(d).replace(/\.?0+$/, '') + '%';
+  QC.pct = (x, d = 2) => { const v = (x * 100).toFixed(d).replace(/\.?0+$/, ''); return FR ? v.replace('.', ',') + '\u00a0%' : v + '%' };
   QC.esc = s => String(s).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
 
   /* ---------- Mortgage math (Interest Act: fixed rates compounded twice a year) ---------- */
@@ -49,17 +51,17 @@
     r.down = down;
     const base = price - down, ltv = price > 0 ? Math.round(base / price * 10000) / 10000 : 0;
     r.min = QC.minDown(price, units, owner); r.base = base; r.ltv = ltv;
-    if (price > 0 && down + .5 < r.min) r.warn.push(`The minimum down payment for this property is about ${QC.m(Math.ceil(r.min))} (${QC.pct(r.min / price, 1)}). The numbers are still shown so you can compare.`);
+    if (price > 0 && down + .5 < r.min) r.warn.push(T(`The minimum down payment for this property is about ${QC.m(Math.ceil(r.min))} (${QC.pct(r.min / price, 1)}). The numbers are still shown so you can compare.`, `La mise de fonds minimale pour cette propriété est d'environ ${QC.m(Math.ceil(r.min))} (${QC.pct(r.min / price, 1)}). Les chiffres restent affichés pour que vous puissiez comparer.`));
     r.insured = owner && price < 1500000 && ltv > .80;
     r.prem = 0; r.premRate = 0; r.premTax = 0; r.premTaxRate = QC.premiumTaxRate(year);
     if (r.insured) {
       const pr = QC.premiumRate(ltv);
-      if (pr === null) r.warn.push('Borrowing more than 95% of the price cannot be insured, so no lender will offer this loan.');
+      if (pr === null) r.warn.push(T('Borrowing more than 95% of the price cannot be insured, so no lender will offer this loan.', 'Un emprunt de plus de 95\u00a0% du prix ne peut pas être assuré, donc aucun prêteur n\'offrira ce prêt.'));
       else { r.premRate = pr + (years > 25 ? .002 : 0); r.prem = base * r.premRate; r.premTax = r.prem * r.premTaxRate }
-      if (years > 25 && !ftb && !newBuild) r.warn.push('With less than 20% down, a 30-year amortization is only allowed for first-time buyers or a newly built home. Otherwise the maximum is 25 years.');
-      if (units >= 3 && ltv > .90) r.warn.push('With 3 or 4 units, an insured loan goes up to 90% of the price (10% down).');
+      if (years > 25 && !ftb && !newBuild) r.warn.push(T('With less than 20% down, a 30-year amortization is only allowed for first-time buyers or a newly built home. Otherwise the maximum is 25 years.', 'Avec moins de 20\u00a0% de mise de fonds, un amortissement de 30 ans n\'est permis que pour les premiers acheteurs ou une maison neuve. Sinon, le maximum est de 25 ans.'));
+      if (units >= 3 && ltv > .90) r.warn.push(T('With 3 or 4 units, an insured loan goes up to 90% of the price (10% down).', 'Avec 3 ou 4 logements, un prêt assuré peut aller jusqu\'à 90\u00a0% du prix (10\u00a0% de mise de fonds).'));
     }
-    if (!owner && ltv > .80) r.warn.push('For a rental property you will not live in, lenders generally ask for at least 20% down, and the loan cannot be insured the usual way.');
+    if (!owner && ltv > .80) r.warn.push(T('For a rental property you will not live in, lenders generally ask for at least 20% down, and the loan cannot be insured the usual way.', 'Pour un immeuble locatif que vous n\'habiterez pas, les prêteurs exigent généralement au moins 20\u00a0% de mise de fonds, et le prêt ne peut pas être assuré de la façon habituelle.'));
     r.loan = base + r.prem;
     r.i = QC.monthlyRate(ratePct);
     r.pay = QC.payment(r.loan, ratePct, years);
@@ -115,30 +117,30 @@
   QC.row = (label, value, o = {}) => `<div class="row${o.cls ? ' ' + o.cls : ''}"><span>${label}</span><b>${value}</b>${o.bar != null ? `<span class="bar"><i style="width:${Math.max(0, Math.min(100, o.bar)).toFixed(1)}%"></i></span>` : ''}${o.why ? `<span class="why">${o.why}</span>` : ''}</div>`;
 
   /* a bar chart drawn in SVG. series: [{key, color, label}], stacked; line: optional {key, color, label} on its own scale */
-  QC.chart = (data, {series, line, xLabel = 'Year', signed = false, width = 720}) => {
-    const W = Math.max(300, Math.round(width)), H = Math.round(Math.max(240, Math.min(320, W * .42))), L = W < 500 ? 46 : 62, R = line ? L + 4 : 16, T = 16, B = 36, w = W - L - R, h = H - T - B;
+  QC.chart = (data, {series, line, xLabel = T('Year', 'Année'), signed = false, width = 720}) => {
+    const W = Math.max(300, Math.round(width)), H = Math.round(Math.max(240, Math.min(320, W * .42))), L = W < 500 ? 46 : 62, R = line ? L + 4 : 16, TM = 16, B = 36, w = W - L - R, h = H - TM - B;
     const tot = d => series.reduce((a, s) => a + (d[s.key] || 0), 0);
     let max = Math.max(1, ...data.map(d => Math.max(0, tot(d)))), min = signed ? Math.min(0, ...data.map(tot)) : 0;
     const nice = v => { if (v === 0) return 0; const s = Math.sign(v), a = Math.abs(v), p = Math.pow(10, Math.floor(Math.log10(a))), m = a / p; return s * (m <= 1 ? 1 : m <= 2 ? 2 : m <= 2.5 ? 2.5 : m <= 5 ? 5 : 10) * p };
     max = nice(max); if (min < 0) min = -nice(-min);
     if (signed) { const a = Math.max(max, -min, 1); max = a; min = -a }   /* zero in the middle, so it lines up with the line's zero */
-    const y = v => T + h - (v - min) / (max - min) * h, n = data.length, bw = w / n;
-    const fmt = v => { const a = Math.abs(v); return (v < 0 ? '−' : '') + (a >= 1e6 ? '$' + (a / 1e6).toFixed(a % 1e6 ? 1 : 0) + 'M' : a >= 1e3 ? '$' + Math.round(a / 1e3) + 'k' : '$' + Math.round(a)) };
-    let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Chart by year" preserveAspectRatio="xMidYMid meet">`;
+    const y = v => TM + h - (v - min) / (max - min) * h, n = data.length, bw = w / n;
+    const fmt = v => { const a = Math.abs(v); return (v < 0 ? '−' : '') + (FR ? (a >= 1e6 ? (a / 1e6).toFixed(a % 1e6 ? 1 : 0).replace('.', ',') + '\u00a0M$' : a >= 1e3 ? Math.round(a / 1e3) + '\u00a0k$' : Math.round(a) + '\u00a0$') : (a >= 1e6 ? '$' + (a / 1e6).toFixed(a % 1e6 ? 1 : 0) + 'M' : a >= 1e3 ? '$' + Math.round(a / 1e3) + 'k' : '$' + Math.round(a))) };
+    let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${T('Chart by year', 'Graphique par année')}" preserveAspectRatio="xMidYMid meet">`;
     for (let k = 0; k <= 4; k++) { const v = min + (max - min) * k / 4, yy = y(v); s += `<line x1="${L}" x2="${W - R}" y1="${yy}" y2="${yy}" stroke="rgba(0,0,0,${v === 0 && min < 0 ? .35 : .08})"/><text x="${L - 8}" y="${yy + 4}" text-anchor="end">${fmt(v)}</text>` }
     data.forEach((d, k) => {
       let acc = 0; const x = L + k * bw + bw * .16, bwi = bw * .68;
       for (const se of series) {
         const v = d[se.key] || 0; if (!v) continue;
-        if (signed) { const col = typeof se.color === 'function' ? se.color(v) : se.color; s += `<rect x="${x}" y="${Math.min(y(0), y(v))}" width="${bwi}" height="${Math.abs(y(v) - y(0))}" fill="${col}" rx="2"><title>Year ${d.year}: ${se.label} ${QC.m(v)}</title></rect>` }
-        else { s += `<rect x="${x}" y="${y(acc + v)}" width="${bwi}" height="${y(acc) - y(acc + v)}" fill="${se.color}"><title>Year ${d.year}: ${se.label} ${QC.m(v)}</title></rect>`; acc += v }
+        if (signed) { const col = typeof se.color === 'function' ? se.color(v) : se.color; s += `<rect x="${x}" y="${Math.min(y(0), y(v))}" width="${bwi}" height="${Math.abs(y(v) - y(0))}" fill="${col}" rx="2"><title>${T('Year ' + d.year + ': ', 'Année ' + d.year + '\u00a0: ')}${se.label} ${QC.m(v)}</title></rect>` }
+        else { s += `<rect x="${x}" y="${y(acc + v)}" width="${bwi}" height="${y(acc) - y(acc + v)}" fill="${se.color}"><title>${T('Year ' + d.year + ': ', 'Année ' + d.year + '\u00a0: ')}${se.label} ${QC.m(v)}</title></rect>`; acc += v }
       }
       const step = bw < 16 ? 5 : bw < 30 ? 2 : 1;
       if (d.year % step === 0 || d.year === 1) s += `<text x="${L + k * bw + bw / 2}" y="${H - B + 18}" text-anchor="middle">${d.year}</text>`;
     });
     if (line) {
       const lmax = nice(Math.max(1, ...data.map(d => Math.abs(d[line.key] || 0)))), lmin = line.signed ? -lmax : 0;
-      const ly = v => T + h - (v - lmin) / (lmax - lmin) * h;
+      const ly = v => TM + h - (v - lmin) / (lmax - lmin) * h;
       const pts = data.map((d, k) => `${(L + k * bw + bw / 2).toFixed(1)},${ly(d[line.key] || 0).toFixed(1)}`).join(' ');
       s += `<polyline points="${pts}" fill="none" stroke="${line.color}" stroke-width="2.5" stroke-linejoin="round"/>`;
       for (let k = 0; k <= 4; k++) { const v = lmin + (lmax - lmin) * k / 4; s += `<text x="${W - 2}" y="${ly(v) + 4}" text-anchor="end">${fmt(v)}</text>` }
@@ -149,7 +151,7 @@
 
   /* expanding "see more" panels: <button data-open="id"> + <div class="more" id="id"><div>...</div></div> */
   QC.openers = () => document.querySelectorAll('[data-open]').forEach(b => {
-    const box = document.getElementById(b.dataset.open), lbl = b.querySelector('.lbl'), shut = lbl ? lbl.textContent : '', open = b.dataset.close || 'Hide';
+    const box = document.getElementById(b.dataset.open), lbl = b.querySelector('.lbl'), shut = lbl ? lbl.textContent : '', open = b.dataset.close || T('Hide', 'Masquer');
     b.setAttribute('aria-controls', box.id); b.setAttribute('aria-expanded', 'false');
     b.addEventListener('click', () => {
       const o = !box.classList.contains('on');

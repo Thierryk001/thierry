@@ -1,0 +1,213 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://www.example.com/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/fr/</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/quebec-home-values.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/quebec-home-values.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/quebec-home-values.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/quebec-home-values.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/fr/quebec-home-values.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/quebec-home-values.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/quebec-home-values.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/quebec-home-values.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/calculators.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/calculators.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/calculators.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/calculators.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/fr/calculators.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/calculators.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/calculators.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/calculators.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/mortgage-calculator.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/mortgage-calculator.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/mortgage-calculator.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/mortgage-calculator.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/fr/mortgage-calculator.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/mortgage-calculator.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/mortgage-calculator.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/mortgage-calculator.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/rental-calculator.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/rental-calculator.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/rental-calculator.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/rental-calculator.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/fr/rental-calculator.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/rental-calculator.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/rental-calculator.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/rental-calculator.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/articles.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/articles.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/articles.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/articles.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/fr/articles.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/articles.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/articles.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/articles.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/videos.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/videos.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/videos.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/videos.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/fr/videos.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/videos.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/videos.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/videos.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/about.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/about.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/about.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/about.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/fr/about.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/about.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/about.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/about.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/ask.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/ask.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/ask.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/ask.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/fr/ask.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/ask.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/ask.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/ask.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/articles/sale-without-legal-warranty.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/articles/sale-without-legal-warranty.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/articles/vente-sans-garantie-legale.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/articles/sale-without-legal-warranty.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/fr/articles/vente-sans-garantie-legale.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/articles/sale-without-legal-warranty.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/articles/vente-sans-garantie-legale.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/articles/sale-without-legal-warranty.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/articles/declarations-by-the-seller.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/articles/declarations-by-the-seller.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/articles/declarations-du-vendeur.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/articles/declarations-by-the-seller.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/fr/articles/declarations-du-vendeur.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/articles/declarations-by-the-seller.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/articles/declarations-du-vendeur.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/articles/declarations-by-the-seller.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/articles/asking-price-vs-municipal-assessment.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/articles/asking-price-vs-municipal-assessment.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/articles/prix-demande-et-evaluation-municipale.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/articles/asking-price-vs-municipal-assessment.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/fr/articles/prix-demande-et-evaluation-municipale.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/articles/asking-price-vs-municipal-assessment.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/articles/prix-demande-et-evaluation-municipale.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/articles/asking-price-vs-municipal-assessment.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/articles/certificate-of-location.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/articles/certificate-of-location.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/articles/certificat-de-localisation.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/articles/certificate-of-location.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/fr/articles/certificat-de-localisation.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/articles/certificate-of-location.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/articles/certificat-de-localisation.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/articles/certificate-of-location.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/articles/brrrr-strategy-quebec.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/articles/brrrr-strategy-quebec.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/articles/strategie-brrrr-quebec.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/articles/brrrr-strategy-quebec.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/fr/articles/strategie-brrrr-quebec.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/articles/brrrr-strategy-quebec.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/articles/strategie-brrrr-quebec.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/articles/brrrr-strategy-quebec.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/articles/quebec-home-values-2015-2024.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/articles/quebec-home-values-2015-2024.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/articles/valeur-des-maisons-au-quebec-2015-2024.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/articles/quebec-home-values-2015-2024.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/fr/articles/valeur-des-maisons-au-quebec-2015-2024.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/articles/quebec-home-values-2015-2024.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/articles/valeur-des-maisons-au-quebec-2015-2024.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/articles/quebec-home-values-2015-2024.html"/>
+  </url>
+</urlset>

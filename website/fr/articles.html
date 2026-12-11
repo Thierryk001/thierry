@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<!--seo-->
+<title>Articles sur l&#x27;immobilier au Québec | Thierry Knafo</title>
+<meta name="description" content="Articles sur le marché immobilier québécois : garantie légale, Déclarations du vendeur, évaluation municipale, certificat de localisation, valeur des propriétés et stratégies d&#x27;investissement.">
+<link rel="canonical" href="https://www.example.com/fr/articles.html">
+<link rel="alternate" hreflang="en-CA" href="https://www.example.com/articles.html">
+<link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/articles.html">
+<link rel="alternate" hreflang="x-default" href="https://www.example.com/articles.html">
+<meta name="alt-lang" content="../articles.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Articles sur l&#x27;immobilier au Québec | Thierry Knafo">
+<meta property="og:description" content="Articles sur le marché immobilier québécois : garantie légale, Déclarations du vendeur, évaluation municipale, certificat de localisation, valeur des propriétés et stratégies d&#x27;investissement.">
+<meta property="og:url" content="https://www.example.com/fr/articles.html">
+<meta property="og:locale" content="fr_CA">
+<meta property="og:locale:alternate" content="en_CA">
+<!--/seo-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Source+Serif+4:opsz,wght@8..60,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/chrome.css">
+</head>
+<body>
+<main class="page" id="main">
+<header class="page-head frost"><div class="eyebrow">Articles</div><h1>Comprendre le marché immobilier québécois</h1><p>Des articles clairs fondés sur des données et des sources officielles, mis à jour à mesure que les règles et les chiffres évoluent.</p></header>
+<p class="note" id="qnote" hidden></p>
+<div class="grid" id="list"></div>
+<div class="frost" style="margin-top:24px" data-signup="articles"></div>
+</main>
+<script src="../assets/site.js"></script>
+<script src="../assets/articles.js"></script>
+<script>
+(function(){
+ const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+ const q=new URLSearchParams(location.search).get('q')||'', list=document.getElementById('list');
+ let a=window.ARTICLES||[]; if(q){const k=norm(q);const m=a.filter(x=>norm(x.title+' '+x.summary+' '+x.tags.join(' ')).includes(k));const n=document.getElementById('qnote');n.hidden=false;n.textContent=m.length?`Articles portant sur « ${q} »`:`Aucun article ne porte encore sur « ${q} ». Voici l'ensemble des articles publiés.`;if(m.length)a=m}
+ const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+ const fmt=d=>new Date(d+'T12:00:00').toLocaleDateString('fr-CA',{year:'numeric',month:'long',day:'numeric'});
+ list.innerHTML=a.length?a.map(x=>`<a class="card frost" href="articles/${x.slug}.html"><span class="meta">${fmt(x.date)}</span><h2>${esc(x.title)}</h2><p>${esc(x.summary)}</p></a>`).join(''):'<div class="empty frost"><h2>Premier article à venir</h2></div>';
+})();
+</script>
+</body>
+</html>

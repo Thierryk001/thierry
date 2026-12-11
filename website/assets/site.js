@@ -19,8 +19,10 @@ function siteInit(){
   const store = {get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}}, set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
   const here = (location.pathname.split('/').pop() || 'index.html').replace(/\.html$/,'') || 'index';
   const inArticles = /\/articles\/[^/]+$/.test(location.pathname);
-  const root = inArticles ? '../' : '';
-  window.siteRoot = root;
+  const FR = /^fr/i.test(document.documentElement.lang || ''), T = (en, fr) => FR ? fr : en;
+  /* pages link within their own language folder; shared files (assets) sit at the site root */
+  const root = inArticles ? '../' : '', aroot = root + (FR ? '../' : '');
+  window.siteRoot = root; window.assetRoot = aroot; window.siteFR = FR;
   const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
   /* background colour for frosted glass (not on pages that have their own hero) */
@@ -30,21 +32,22 @@ function siteInit(){
   }
 
   /* navigation */
-  const links = [['index','Home'],['quebec-home-values','Neighbourhood insights'],['calculators','Calculators'],['articles','Articles'],['videos','Videos'],['about','About me'],['ask','Ask me']];
-  const nav = document.createElement('nav'); nav.className = 'nav frost'; nav.setAttribute('aria-label','Main');
+  const links = FR ? [['index','Accueil'],['quebec-home-values','Valeurs par quartier'],['calculators','Calculateurs'],['articles','Articles'],['videos','Vidéos'],['about','À propos'],['ask','Questions']]
+    : [['index','Home'],['quebec-home-values','Neighbourhood insights'],['calculators','Calculators'],['articles','Articles'],['videos','Videos'],['about','About me'],['ask','Ask me']];
+  const nav = document.createElement('nav'); nav.className = 'nav frost'; nav.setAttribute('aria-label', T('Main', 'Menu principal'));
   const cur = inArticles ? 'articles' : /-calculator$/.test(here) ? 'calculators' : here;
-  nav.innerHTML = `<a class="brand" href="${root}index.html"><b>${esc(S.name)}</b><small>Residential Real Estate Student</small></a>
+  nav.innerHTML = `<a class="brand" href="${root}index.html"><b>${esc(S.name)}</b><small>${T('Residential Real Estate Student', 'Étudiant en courtage immobilier résidentiel')}</small></a>
     <div class="links" id="navlinks">${links.map(([h,t]) => `<a href="${root}${h}.html"${h===cur?' aria-current="page"':''}>${t}</a>`).join('')}</div>
-    <button class="menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="navlinks"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>`;
+    ${langSwitch()}<button class="menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="navlinks"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>`;
   document.body.prepend(nav);
   const mb = $('.menu', nav); mb.addEventListener('click', () => { const o = nav.classList.toggle('open'); mb.setAttribute('aria-expanded', o) });
   topBand(nav); menuPill(nav);
-  navGlass(nav, root);
+  navGlass(nav, aroot);
 
   /* footer */
   const foot = document.createElement('footer'); foot.className = 'foot frost';
-  foot.innerHTML = `<div class="links">${links.map(([h,t]) => `<a href="${root}${h}.html">${t}</a>`).join('')}${S.instagramHandle?`<a href="https://www.instagram.com/${encodeURIComponent(S.instagramHandle)}/" rel="noopener">Instagram</a>`:''}${S.privacyUrl?`<a href="${esc(S.privacyUrl)}">Privacy</a>`:''}</div>
-    <p class="disc">${esc(S.name)} is a residential real estate student, not a licensed real estate broker. Nothing on this site is a brokerage service, an appraisal or advice to buy or sell. Home values come from Quebec's municipal assessment rolls (uniformized values published by the Ministère des Affaires municipales et de l'Habitation) and are not sale prices.</p>`;
+  foot.innerHTML = `<div class="links">${links.map(([h,t]) => `<a href="${root}${h}.html">${t}</a>`).join('')}${S.instagramHandle?`<a href="https://www.instagram.com/${encodeURIComponent(S.instagramHandle)}/" rel="noopener">Instagram</a>`:''}${S.privacyUrl?`<a href="${esc(S.privacyUrl)}">${T('Privacy','Confidentialité')}</a>`:''}</div>
+    <p class="disc">${FR ? `${esc(S.name)} est étudiant en courtage immobilier résidentiel, et non courtier immobilier titulaire d'un permis. Rien sur ce site n'est un service de courtage, une évaluation ou un conseil d'achat ou de vente. Les valeurs proviennent des rôles d'évaluation foncière municipaux (valeurs uniformisées publiées par le ministère des Affaires municipales et de l'Habitation) et ne sont pas des prix de vente.` : `${esc(S.name)} is a residential real estate student, not a licensed real estate broker. Nothing on this site is a brokerage service, an appraisal or advice to buy or sell. Home values come from Quebec's municipal assessment rolls (uniformized values published by the Ministère des Affaires municipales et de l'Habitation) and are not sale prices.`}</p>`;
   document.body.append(foot);
 
   /* sign-up: same form used inline and in the slide-up card */
@@ -57,29 +60,29 @@ function siteInit(){
   function signupForm(source){
     const t = townNow(), town = t && t.n ? t.n : '';
     const wrap = document.createElement('div'); wrap.className = 'signup';
-    const head = town ? `Want to know what's happening in ${esc(town)}?` : `Want to know what's happening in your neighbourhood?`;
+    const head = FR ? (town ? `Suivez l'évolution de ${esc(town)}` : `Suivez l'évolution de votre quartier`) : town ? `Stay informed about ${esc(town)}` : `Stay informed about your neighbourhood`;
     wrap.innerHTML = `<h3>${head}</h3>
-      <p>I keep an eye on the numbers. When something changes ${town?'in '+esc(town):'where you live'}, I'll send you a short, clear note.</p>
+      <p>${FR ? `Je suis les chiffres de près. Lorsqu'un changement survient ${town?'à '+esc(town):'dans votre secteur'}, je vous transmets une mise à jour brève et claire.` : `I follow the figures closely. When something changes ${town?'in '+esc(town):'where you live'}, I will send you a brief, clear update.`}</p>
       <form novalidate>
-        <div class="su-row"><input type="email" name="email" placeholder="Your email" autocomplete="email" required aria-label="Your email">
-        ${town?'':'<input type="text" name="town" placeholder="Your city or neighbourhood" autocomplete="address-level2" aria-label="Your city or neighbourhood">'}</div>
-        <label class="c"><input type="checkbox" name="ok" required><span>I agree that ${esc(S.name)} may email me updates about ${town?esc(town):'my neighbourhood'}. I can unsubscribe at any time.${S.privacyUrl?` <a href="${esc(S.privacyUrl)}">Privacy policy</a>.`:''}</span></label>
-        <button class="gbtn solid" type="submit">Keep me posted</button>
+        <div class="su-row"><input type="email" name="email" placeholder="${T('Your email','Votre courriel')}" autocomplete="email" required aria-label="${T('Your email','Votre courriel')}">
+        ${town?'':`<input type="text" name="town" placeholder="${T('Your city or neighbourhood','Votre ville ou quartier')}" autocomplete="address-level2" aria-label="${T('Your city or neighbourhood','Votre ville ou quartier')}">`}</div>
+        <label class="c"><input type="checkbox" name="ok" required><span>${FR ? `J'accepte que ${esc(S.name)} m'envoie par courriel des mises à jour sur ${town?esc(town):'mon quartier'}. Je peux me désabonner en tout temps.` : `I agree that ${esc(S.name)} may email me updates about ${town?esc(town):'my neighbourhood'}. I can unsubscribe at any time.`}${S.privacyUrl?` <a href="${esc(S.privacyUrl)}">${T('Privacy policy','Politique de confidentialité')}</a>.`:''}</span></label>
+        <button class="gbtn solid" type="submit">${T('Subscribe to updates','Recevoir les mises à jour')}</button>
         <p class="su-msg" role="status" aria-live="polite"></p>
-        <p class="su-fine">Only used for these updates. Never sold or shared.</p>
+        <p class="su-fine">${T('Only used for these updates. Never sold or shared.','Utilisé uniquement pour ces mises à jour. Jamais vendu ni communiqué à des tiers.')}</p>
       </form>`;
     const f = $('form', wrap), msg = $('.su-msg', wrap);
     f.addEventListener('submit', async e => {
       e.preventDefault();
       const email = f.email.value.trim();
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { msg.textContent = 'Please enter a valid email.'; f.email.focus(); return }
-      if (!f.ok.checked) { msg.textContent = 'Please tick the box so I can email you.'; return }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { msg.textContent = T('Please enter a valid email.', 'Veuillez entrer un courriel valide.'); f.email.focus(); return }
+      if (!f.ok.checked) { msg.textContent = T('Please tick the box so I can email you.', 'Veuillez cocher la case pour que je puisse vous écrire.'); return }
       const tw = town || (f.town ? f.town.value.trim() : '');
       const rec = {email, town: tw, code: t && t.c || '', source, consent: $('label.c span', wrap).textContent, page: location.pathname, at: new Date().toISOString()};
-      const b = $('button[type=submit]', f); b.disabled = true; msg.textContent = 'Sending…';
-      try { await send(rec); store.set('qhv-subscribed', {at: rec.at, town: tw}); msg.textContent = `Thank you. You'll hear from me${tw?' about '+tw:''}.`; f.querySelectorAll('input').forEach(i => i.disabled = true); b.textContent = 'Done';
+      const b = $('button[type=submit]', f); b.disabled = true; msg.textContent = T('Sending…', 'Envoi…');
+      try { await send(rec); store.set('qhv-subscribed', {at: rec.at, town: tw}); msg.textContent = FR ? `Merci. Vous recevrez les mises à jour${tw?' sur '+tw:''}.` : `Thank you. You will receive updates${tw?' about '+tw:''}.`; f.querySelectorAll('input').forEach(i => i.disabled = true); b.textContent = T('Subscribed', 'Inscription confirmée');
         setTimeout(() => nudge && nudge.classList.remove('show'), 2600) }
-      catch (err) { b.disabled = false; msg.textContent = err.message === 'not-connected' ? 'Sign-ups are not connected yet.' : 'That did not go through. Please try again.' }
+      catch (err) { b.disabled = false; msg.textContent = err.message === 'not-connected' ? T('Sign-ups are not connected yet.', 'Les inscriptions ne sont pas encore branchées.') : T('That did not go through. Please try again.', 'L\'envoi n\'a pas fonctionné. Veuillez réessayer.') }
     });
     return wrap;
   }
@@ -96,13 +99,19 @@ function siteInit(){
       const inl = [...document.querySelectorAll('[data-signup]')].some(el => { const r = el.getBoundingClientRect(); return r.top < innerHeight && r.bottom > 0 });
       if (inl) return;
       const hc = document.getElementById('hcard'); if (hc && !hc.hidden && hc.offsetWidth) return;  /* the town card already offers the full profile sign-up */
-      nudge = document.createElement('aside'); nudge.className = 'nudge frost'; nudge.setAttribute('aria-label','Neighbourhood updates');
-      const x = document.createElement('button'); x.className = 'x'; x.type = 'button'; x.setAttribute('aria-label','Close'); x.textContent = '×';
+      nudge = document.createElement('aside'); nudge.className = 'nudge frost'; nudge.setAttribute('aria-label', T('Neighbourhood updates', 'Mises à jour sur votre quartier'));
+      const x = document.createElement('button'); x.className = 'x'; x.type = 'button'; x.setAttribute('aria-label', T('Close', 'Fermer')); x.textContent = '×';
       x.addEventListener('click', () => { nudge.classList.remove('show'); store.set('qhv-nudge-closed', Date.now()) });
       nudge.append(x, signupForm('slide-up')); document.body.append(nudge);
       requestAnimationFrame(() => requestAnimationFrame(() => nudge.classList.add('show')));
     }, wait);
   }
+}
+/* EN | FR switch: goes to the same page in the other language (the build script writes its address in <meta name="alt-lang">) */
+function langSwitch() {
+  const m = document.querySelector('meta[name="alt-lang"]'); if (!m) return '';
+  const fr = /^fr/i.test(document.documentElement.lang || '');
+  return `<a class="langsw" href="${m.content}" hreflang="${fr ? 'en-CA' : 'fr-CA'}" lang="${fr ? 'en' : 'fr'}" aria-label="${fr ? 'Read this page in English' : 'Lire cette page en français'}">${fr ? 'EN' : 'FR'}</a>`;
 }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', siteInit); else siteInit();
 

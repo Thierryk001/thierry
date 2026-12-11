@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<!--seo-->
+<title>Calculateur pour immeuble locatif au Québec : flux de trésorerie mensuel | Thierry Knafo</title>
+<meta name="description" content="Estimez le flux de trésorerie mensuel d&#x27;un immeuble locatif au Québec après l&#x27;inoccupation, les dépenses et l&#x27;hypothèque, les fonds requis pour l&#x27;acquérir et les principaux ratios.">
+<link rel="canonical" href="https://www.example.com/fr/rental-calculator.html">
+<link rel="alternate" hreflang="en-CA" href="https://www.example.com/rental-calculator.html">
+<link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/rental-calculator.html">
+<link rel="alternate" hreflang="x-default" href="https://www.example.com/rental-calculator.html">
+<meta name="alt-lang" content="../rental-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Calculateur pour immeuble locatif au Québec : flux de trésorerie mensuel | Thierry Knafo">
+<meta property="og:description" content="Estimez le flux de trésorerie mensuel d&#x27;un immeuble locatif au Québec après l&#x27;inoccupation, les dépenses et l&#x27;hypothèque, les fonds requis pour l&#x27;acquérir et les principaux ratios.">
+<meta property="og:url" content="https://www.example.com/fr/rental-calculator.html">
+<meta property="og:locale" content="fr_CA">
+<meta property="og:locale:alternate" content="en_CA">
+<!--/seo-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Source+Serif+4:opsz,wght@8..60,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/chrome.css">
+<link rel="stylesheet" href="../assets/calc.css">
+</head>
+<body class="cream">
+<main class="page" id="main">
+<header class="page-head frost">
+  <div class="eyebrow">Calculateur 2 de 2</div>
+  <h1>Calculateur pour immeuble locatif au Québec</h1>
+  <p>Déterminez si un duplex, un triplex ou un autre immeuble locatif pourrait générer ou coûter de l'argent chaque mois, après les inoccupations, les dépenses d'exploitation et le prêt hypothécaire. Chaque résultat est une estimation à des fins d'apprentissage. Les valeurs de départ ne sont qu'un exemple; remplacez-les par les chiffres réels de l'immeuble qui vous intéresse.</p>
+</header>
+
+<section class="calc" aria-label="Calculateur pour immeuble locatif">
+  <form class="inputs frost" id="form" novalidate>
+    <h3>L'immeuble et le prêt</h3>
+    <div class="two">
+      <label class="f">Prix d'achat<span class="box pre" data-pre="$"><input id="price" type="number" inputmode="decimal" min="0" step="1000" value="750000"></span></label>
+      <label class="f">Nombre de logements<span class="box"><select id="units"><option>1</option><option>2</option><option selected>3</option><option>4</option></select></span></label>
+    </div>
+    <label class="chk"><input id="own" type="checkbox"> J'habiterai l'un des logements</label>
+    <label class="chk"><input id="ftb" type="checkbox"> Je suis un premier acheteur</label>
+    <div class="two">
+      <label class="f">Mise de fonds<span class="box pre" data-pre="$"><input id="down" type="number" inputmode="decimal" min="0" step="1000" value="150000"></span></label>
+      <label class="f">Taux d'intérêt<span class="box suf" data-suf="% / an"><input id="rate" type="number" inputmode="decimal" min="0" max="30" step="0.05" value="4.75"></span><small>Exemple. Utilisez le taux de votre prêteur.</small></label>
+    </div>
+    <label class="f">Amortissement<span class="box"><select id="am"></select></span></label>
+
+    <div class="grp">Revenus</div>
+    <label class="f">Loyers mensuels totaux<span class="box pre" data-pre="$"><input id="rent" type="number" inputmode="decimal" min="0" step="25" value="4200"></span><small>L'ensemble des logements loués, selon les baux en vigueur. Si vous habitez un logement, excluez le vôtre.</small></label>
+    <div class="two">
+      <label class="f">Autres revenus mensuels<span class="box pre" data-pre="$"><input id="other" type="number" inputmode="decimal" min="0" step="10" value="0"></span><small>Stationnement, rangement, buanderie.</small></label>
+      <label class="f">Inoccupation et loyers impayés<span class="box suf" data-suf="%"><input id="vac" type="number" inputmode="decimal" min="0" max="100" step="0.5" value="3"></span><small>Part de l'année pendant laquelle un logement est inoccupé.</small></label>
+    </div>
+
+    <div class="grp">Dépenses d'exploitation</div>
+    <div class="two">
+      <label class="f">Taxes municipales<span class="box pre suf" data-pre="$" data-suf="/ an"><input id="mtax" type="number" inputmode="decimal" min="0" step="50" value="5400"></span></label>
+      <label class="f">Taxes scolaires<span class="box pre suf" data-pre="$" data-suf="/ an"><input id="stax" type="number" inputmode="decimal" min="0" step="10" value="700"></span></label>
+    </div>
+    <div class="two">
+      <label class="f">Assurance de l'immeuble<span class="box pre suf" data-pre="$" data-suf="/ an"><input id="ins" type="number" inputmode="decimal" min="0" step="50" value="2400"></span></label>
+      <label class="f">Services payés par le propriétaire<span class="box pre suf" data-pre="$" data-suf="/ mois"><input id="util" type="number" inputmode="decimal" min="0" step="10" value="150"></span><small>Chauffage, électricité, eau, si le propriétaire les paie.</small></label>
+    </div>
+    <div class="two">
+      <label class="f">Entretien et réparations<span class="box suf" data-suf="% des loyers"><input id="maint" type="number" inputmode="decimal" min="0" max="100" step="0.5" value="5"></span></label>
+      <label class="f">Gestion immobilière<span class="box suf" data-suf="% des loyers"><input id="mgmt" type="number" inputmode="decimal" min="0" max="100" step="0.5" value="0"></span><small>0 si vous gérez l'immeuble vous-même.</small></label>
+    </div>
+    <div class="two">
+      <label class="f">Frais de copropriété<span class="box pre suf" data-pre="$" data-suf="/ mois"><input id="condo" type="number" inputmode="decimal" min="0" step="10" value="0"></span></label>
+      <label class="f">Autres frais<span class="box pre suf" data-pre="$" data-suf="/ mois"><input id="oth" type="number" inputmode="decimal" min="0" step="10" value="50"></span><small>Déneigement, entretien du terrain, permis.</small></label>
+    </div>
+
+    <div class="grp">Frais d'acquisition</div>
+    <div class="two">
+      <label class="f">Municipalité<span class="box"><select id="place"><option value="montreal">Montréal</option><option value="quebec">Ailleurs au Québec</option></select></span></label>
+      <label class="f">Année de prise de possession<span class="box"><select id="year"><option>2026</option><option selected>2027</option></select></span></label>
+    </div>
+    <div class="two">
+      <label class="f">Notaire<span class="box pre" data-pre="$"><input id="notary" type="number" inputmode="decimal" min="0" step="50" value="2000"></span><small>Exemple. Obtenez une soumission.</small></label>
+      <label class="f">Inspection<span class="box pre" data-pre="$"><input id="insp" type="number" inputmode="decimal" min="0" step="50" value="900"></span><small>Exemple. Obtenez une soumission.</small></label>
+    </div>
+
+    <div class="grp">Pour les années à venir (facultatif)</div>
+    <div class="two">
+      <label class="f">Hausse annuelle des loyers<span class="box suf" data-suf="%"><input id="rg" type="number" inputmode="decimal" min="0" max="20" step="0.1" value="0"></span><small>0 conserve les loyers actuels. Consultez les règles sur les hausses de loyer ci-dessous.</small></label>
+      <label class="f">Hausse annuelle des dépenses<span class="box suf" data-suf="%"><input id="eg" type="number" inputmode="decimal" min="0" max="20" step="0.1" value="0"></span><small>Taxes, assurance et services.</small></label>
+    </div>
+  </form>
+
+  <div class="results frost" aria-live="polite">
+    <span class="tag">Estimation</span>
+    <div class="big" id="cf">$0</div>
+    <p class="sub" id="cfsub">par mois</p>
+    <div class="rows" id="rows"></div>
+    <div class="warn" id="warn"></div>
+    <h3 style="margin-top:24px">L'interprétation des résultats</h3>
+    <div class="rows" id="ratios"></div>
+    <h3 style="margin-top:24px">Liquidités requises pour l'acquisition</h3>
+    <div class="rows" id="cash"></div>
+    <button class="gbtn open-btn" type="button" data-open="life" data-close="Masquer les résultats annuels"><span class="lbl">Voir les résultats année par année</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+  </div>
+</section>
+
+<div class="more" id="life"><div>
+  <section class="life frost" aria-labelledby="life-title">
+    <span class="tag">Estimation</span>
+    <h2 id="life-title" style="margin-top:10px">L'immeuble sur toute la durée du prêt</h2>
+    <p id="life-sub"></p>
+    <div class="totals" id="totals"></div>
+    <h3>Flux de trésorerie annuel</h3>
+    <div class="legend" style="margin-top:8px"><span style="--c:#1d4a34">Excédent de l'année</span><span style="--c:#8a2c22">Somme à ajouter pendant l'année</span><span style="--c:#111">Total cumulé (échelle de droite)</span></div>
+    <div class="chartbox" id="chart"></div>
+    <div class="tablewrap"><table id="table"></table></div>
+    <p class="fine">Éléments non inclus : l'impôt sur le profit, la variation de la valeur de l'immeuble, les rénovations majeures et les changements de taux au renouvellement. L'avoir propre comprend ici seulement votre mise de fonds et le capital remboursé; si l'immeuble prend ou perd de la valeur, votre avoir réel varie d'autant.</p>
+  </section>
+</div></div>
+
+<section class="learn frost" aria-labelledby="learn-title">
+  <div class="eyebrow">Comprendre les règles</div>
+  <h2 id="learn-title">Ce que tout acheteur d'immeuble locatif au Québec devrait savoir</h2>
+
+  <h3>1. Le calcul du flux de trésorerie</h3>
+  <p><b>Revenus perçus</b> = loyers + autres revenus − inoccupation. <b>Revenu net d'exploitation</b> = revenus perçus − dépenses d'exploitation. C'est ce que l'immeuble rapporte avant le prêt hypothécaire. <b>Flux de trésorerie</b> = revenu net d'exploitation − versement hypothécaire. Une partie de chaque versement rembourse le prêt; un léger flux de trésorerie négatif peut donc tout de même bâtir de l'avoir propre, mais il s'agit d'une somme à ajouter chaque mois.</p>
+  <p><b>Taux de capitalisation</b> = revenu net d'exploitation annuel ÷ prix. Il permet de comparer des immeubles sans tenir compte du financement. <b>Rendement sur liquidités investies</b> = flux de trésorerie annuel ÷ liquidités investies.</p>
+
+  <h3>2. La mise de fonds et le financement</h3>
+  <ul>
+    <li><b>Vous l'habitez, 2 logements :</b> comme pour une maison, 5 % de la première tranche de 500 000 $ et 10 % du reste, avec l'assurance prêt hypothécaire.</li>
+    <li><b>Vous l'habitez, 3 ou 4 logements :</b> une mise de fonds d'au moins 10 %, avec l'assurance prêt hypothécaire.</li>
+    <li><b>Vous ne l'habitez pas :</b> généralement une mise de fonds d'au moins 20 %, sans l'assurance prêt hypothécaire habituelle.</li>
+    <li>Les prêteurs ne comptent habituellement qu'une partie des loyers dans votre revenu, et ils appliquent la simulation de crise : le plus élevé de 5,25 % ou de votre taux + 2 points.</li>
+  </ul>
+
+  <h3>3. Les frais d'acquisition</h3>
+  <p>Les droits de mutation s'appliquent aussi aux immeubles locatifs. À Montréal, les taux augmentent avec le prix (jusqu'à 4 % au-delà de 3 113 000 $). Le crédit du Québec pour premiers acheteurs (jusqu'à 5 875 $) ne s'applique que si l'immeuble devient votre résidence principale. Il peut s'agir d'une maison, d'un condo, d'un duplex ou d'un triplex. Ajoutez les frais de notaire, l'inspection et, si le prêt est assuré, la taxe du Québec sur la prime (9 %, 9,975 % à compter de 2027), payée comptant.</p>
+  <p>Un immeuble locatif <b>neuf</b> est assujetti à la TPS (5 %) et à la TVQ (9,975 %). Des remboursements distincts existent pour les immeubles d'habitation locatifs neufs. Les règles diffèrent de celles qui visent une propriété que vous habitez; consultez un comptable.</p>
+
+  <h3>4. Les loyers et les baux au Québec</h3>
+  <ul>
+    <li>Le locataire conserve le droit au maintien dans les lieux. Lors de l'achat, les baux en vigueur se poursuivent avec vous à titre de nouveau locateur.</li>
+    <li>Pour augmenter le loyer, vous transmettez un avis au moment du renouvellement. Si le locataire refuse, le <b>Tribunal administratif du logement</b> (TAL) peut fixer la hausse. C'est pourquoi il faut planifier à partir des baux actuels, et non des loyers espérés.</li>
+    <li>Pour un immeuble habité depuis 5 ans ou moins, le bail peut prévoir que le locataire ne peut pas demander au TAL de fixer le loyer. Depuis 2024, le bail doit alors indiquer le loyer maximal pour ces 5 années.</li>
+    <li>La reprise d'un logement pour l'habiter soi-même, ou l'éviction d'un locataire pour subdiviser le logement ou en changer l'affectation, est strictement encadrée et exige un avis. Consultez les règles du TAL avant de compter sur cette possibilité.</li>
+  </ul>
+
+  <h3>5. L'impôt sur le profit</h3>
+  <ul>
+    <li>Le revenu de location net s'ajoute à votre revenu et est imposé au fédéral et au Québec. Les intérêts hypothécaires sont déductibles; la part du versement qui rembourse le capital ne l'est pas.</li>
+    <li>Vous pouvez déduire l'amortissement de l'immeuble (déduction pour amortissement), mais une partie pourrait devoir être récupérée à la vente.</li>
+    <li>À la vente, la moitié du gain en capital est imposable. Le logement que vous habitez peut être couvert par l'exemption pour résidence principale; les logements loués ne le sont pas.</li>
+  </ul>
+
+  <p class="fine">Sources : SCHL, règles de mise de fonds et primes; BSIF, ligne directrice B-20; Loi concernant les droits sur les mutations immobilières et Ville de Montréal, « How property transfer duties are calculated » (mis à jour le 24 novembre 2026); gouvernement du Québec, crédit d'impôt remboursable pour l'accès à la propriété; Code civil du Québec, bail d'un logement; Tribunal administratif du logement; Agence du revenu du Canada, guide sur les revenus de location. Les règles changent; vérifiez auprès d'un prêteur, d'un notaire ou d'un comptable avant de prendre une décision. Je suis étudiant en courtage immobilier résidentiel, et non courtier hypothécaire ni courtier immobilier titulaire d'un permis.</p>
+</section>
+
+<p style="margin:20px 0 0"><a class="gbtn" href="mortgage-calculator.html">Retour au calculateur hypothécaire</a></p>
+</main>
+
+<script src="../assets/site.js"></script>
+<script src="../assets/qc-calc.js"></script>
+<script>
+(function(){
+  const $ = id => document.getElementById(id), {m, m2, pct, row, esc} = QC;
+  const num = id => { const v = parseFloat($(id).value); return isFinite(v) && v >= 0 ? v : 0 };
+  for (let y = 5; y <= 30; y += 5) { const o = document.createElement('option'); o.value = y; o.textContent = y + ' ans'; if (y === 25) o.selected = true; $('am').appendChild(o) }
+  document.querySelectorAll('#form input,#form select').forEach(el => { el.addEventListener('input', calc); el.addEventListener('change', calc) });
+  QC.openers();
+
+  function calc() {
+    const price = num('price'), down = num('down'), units = +$('units').value, owner = $('own').checked, ftb = $('ftb').checked;
+    const years = +$('am').value, ratePct = num('rate'), year = +$('year').value, place = $('place').value;
+    const r = QC.mortgage({price, down, ratePct, years, units, owner, ftb, year});
+    const rent = num('rent'), other = num('other'), vacP = Math.min(100, num('vac')) / 100, maintP = num('maint') / 100, mgmtP = num('mgmt') / 100;
+    const fixedM = num('mtax') / 12 + num('stax') / 12 + num('ins') / 12 + num('util') + num('condo') + num('oth');
+
+    /* one month, for a given rent level and expense level */
+    const month = (rentLvl, otherLvl, fixedLvl) => {
+      const gross = rentLvl + otherLvl, vac = gross * vacP, eff = gross - vac;
+      const maint = rentLvl * maintP, mgmt = eff * mgmtP, opex = fixedLvl + maint + mgmt;
+      return {gross, vac, eff, maint, mgmt, opex, noi: eff - opex};
+    };
+    const mo = month(rent, other, fixedM);
+    const cf = mo.noi - r.pay;
+
+    $('cf').textContent = (cf < 0 ? '−' : '+') + m2(Math.abs(cf));
+    $('cf').className = 'big ' + (cf < 0 ? 'neg' : 'pos');
+    $('cfsub').textContent = cf < 0 ? 'par mois à ajouter de votre poche' : 'par mois d\'excédent';
+    const scale = Math.max(mo.gross, 1);
+    let h = '';
+    h += row('Loyers', m2(rent), {bar: rent / scale * 100});
+    if (other) h += row('Autres revenus', '+ ' + m2(other), {bar: other / scale * 100});
+    if (mo.vac) h += row(`Inoccupation (${pct(num('vac') / 100, 2)})`, '− ' + m2(mo.vac), {cls: 'minus', bar: mo.vac / scale * 100});
+    h += row('Revenus perçus', m2(mo.eff), {cls: 'total'});
+    const exp = [
+      ['Taxes municipales', num('mtax') / 12, 'Montant annuel ÷ 12.'], ['Taxes scolaires', num('stax') / 12, 'Montant annuel ÷ 12.'],
+      ['Assurance de l\'immeuble', num('ins') / 12, 'Montant annuel ÷ 12.'], ['Services', num('util'), ''],
+      ['Entretien et réparations', mo.maint, `${pct(num('maint') / 100, 2)} des loyers.`], ['Gestion immobilière', mo.mgmt, `${pct(num('mgmt') / 100, 2)} des loyers perçus.`],
+      ['Frais de copropriété', num('condo'), ''], ['Autres frais', num('oth'), '']].filter(e => e[1] > 0);
+    for (const [l, v, w] of exp) h += row(l, '− ' + m2(v), {cls: 'minus', bar: v / scale * 100, why: w});
+    h += row('Revenu net d\'exploitation', (mo.noi < 0 ? '− ' : '') + m2(Math.abs(mo.noi)), {cls: 'total', why: 'Ce que l\'immeuble rapporte avant le prêt hypothécaire.'});
+    h += row('Versement hypothécaire', '− ' + m2(r.pay), {cls: 'minus', bar: r.pay / scale * 100, why: `${m(r.loan)} sur ${years} ans à ${pct(ratePct / 100, 3)}${r.prem ? `, y compris une prime d'assurance de ${m(r.prem)}` : ''}.`});
+    h += row('Flux de trésorerie mensuel', (cf < 0 ? '− ' : '+ ') + m2(Math.abs(cf)), {cls: 'total'});
+    $('rows').innerHTML = h;
+    const warn = r.warn.slice();
+    if (ftb && !owner) warn.push('Le crédit pour premiers acheteurs relatif aux droits de mutation ne s\'applique que si vous habitez l\'immeuble à titre de résidence principale.');
+    $('warn').innerHTML = warn.map(esc).join('<br><br>');
+
+    /* buying costs */
+    const wt = QC.welcomeTax(price, place, year);
+    const credit = ftb && owner && units <= 3 ? QC.welcomeCredit(wt.tax) : 0;
+    let c = '', cash = 0;
+    const add = (l, v, why) => { if (v > 0) { c += row(l, m(v), {why}); cash += v } };
+    add('Mise de fonds', r.down);
+    add('Droits de mutation', wt.tax, `${place === 'montreal' ? 'Taux de Montréal' : 'Taux provinciaux'} ${year} sur le prix. Si l'évaluation × le facteur comparatif est plus élevée, les droits sont calculés sur ce montant.`);
+    add(`Taxe du Québec sur la prime d'assurance (${pct(r.premTaxRate, 3)})`, r.premTax, 'Payée comptant chez le notaire.');
+    add('Notaire', num('notary'), 'Votre estimation.');
+    add('Inspection', num('insp'), 'Votre estimation.');
+    c += row('Total des liquidités requises', m(cash), {cls: 'total'});
+    if (credit) c += row('Crédit du Québec relatif aux droits de mutation (plus tard)', '− ' + m(credit), {cls: 'plus', why: 'Crédit remboursable pour les premiers acheteurs qui habitent l\'immeuble.'});
+    if (ftb && owner && units === 4) c += row('Crédit relatif aux droits de mutation', 'Vérifiez l\'admissibilité', {why: 'La description officielle mentionne les maisons, les condos, les duplex et les triplex.'});
+    $('cash').innerHTML = c;
+
+    const cashIn = cash - credit;
+    let k = '';
+    k += row('Part du premier versement qui rembourse le capital', m2(Math.max(0, r.pay - r.loan * r.i)), {why: 'Cette somme accroît votre avoir propre; ce n\'est donc pas de l\'argent perdu.'});
+    k += row('Taux de capitalisation', price ? pct(mo.noi * 12 / price, 2) : '–', {why: 'Revenu net d\'exploitation annuel ÷ prix. Ne tient pas compte du financement.'});
+    k += row('Rendement sur liquidités investies', cashIn ? pct(cf * 12 / cashIn, 2) : '–', {why: 'Flux de trésorerie annuel ÷ toutes les liquidités investies pour l\'acquisition.'});
+    k += row('Loyer d\'équilibre', m2(Math.max(0, (r.pay + fixedM - other * (1 - vacP) * (1 - mgmtP)) / Math.max(.01, (1 - vacP) * (1 - mgmtP) - maintP))), {why: 'Total des loyers mensuels pour lequel le flux de trésorerie est exactement de 0 $.'});
+    $('ratios').innerHTML = k;
+
+    /* year by year */
+    const rg = num('rg') / 100, eg = num('eg') / 100;
+    let cum = 0;
+    const yrs = r.sched.map(s => {
+      const g = Math.pow(1 + rg, s.year - 1), e = Math.pow(1 + eg, s.year - 1);
+      const mm = month(rent * g, other * g, fixedM * e);
+      const inc = mm.eff * 12, ex = mm.opex * 12, cfy = inc - ex - s.paid;
+      cum += cfy;
+      return {year: s.year, income: inc, expenses: ex, paid: s.paid, interest: s.interest, principal: s.principal, cf: cfy, cum, balance: s.balance, equity: r.down + (r.loan - s.balance)};
+    });
+    const sum = k => yrs.reduce((a, y) => a + y[k], 0);
+    $('life-sub').textContent = `${years} ans avec ${rg ? 'des loyers en hausse de ' + pct(rg, 1) + ' par année' : 'les loyers actuels'} et ${eg ? 'des dépenses en hausse de ' + pct(eg, 1) + ' par année' : 'les dépenses actuelles'}, si le taux hypothécaire ne changeait jamais.`;
+    const t = (label, v, note) => `<div><small>${label}</small><b>${v}</b>${note ? `<span>${note}</span>` : ''}</div>`;
+    let T = '';
+    T += t('Loyers perçus', m(sum('income')), 'après inoccupation');
+    T += t('Dépenses d\'exploitation', m(sum('expenses')), 'taxes, assurance, réparations et autres');
+    T += t('Versements hypothécaires', m(sum('paid')), `dont ${m(sum('interest'))} en intérêts`);
+    T += t('Flux de trésorerie total', (cum < 0 ? '−' : '') + m(Math.abs(cum)), cum < 0 ? 'sommes que vous auriez ajoutées au fil des ans' : 'excédent accumulé au fil des ans');
+    T += t('Liquidités investies à l\'acquisition', m(cashIn), 'mise de fonds et frais d\'acquisition');
+    T += t('Avoir propre à la fin', m(r.down + r.loan), 'mise de fonds + prêt entièrement remboursé, avant toute variation de valeur');
+    $('totals').innerHTML = T;
+    $('chart').innerHTML = QC.chart(yrs, {series: [{key: 'cf', color: v => v < 0 ? '#8a2c22' : '#1d4a34', label: 'Flux de trésorerie'}], signed: true, width: $('chart').clientWidth || 720, line: {key: 'cum', color: '#111', signed: true}});
+    const sg = v => (v < 0 ? '−' : '') + m(Math.abs(v));
+    $('table').innerHTML = `<thead><tr><th>Année</th><th>Loyers perçus</th><th>Dépenses</th><th>Versements hypothécaires</th><th>Flux de trésorerie</th><th>Total cumulé</th><th>Solde du prêt</th><th>Avoir propre</th></tr></thead><tbody>${yrs.map(y => `<tr><td>${y.year}</td><td>${m(y.income)}</td><td>${m(y.expenses)}</td><td>${m(y.paid)}</td><td>${sg(y.cf)}</td><td>${sg(y.cum)}</td><td>${m(y.balance)}</td><td>${m(y.equity)}</td></tr>`).join('')}</tbody><tfoot><tr><td>Total</td><td>${m(sum('income'))}</td><td>${m(sum('expenses'))}</td><td>${m(sum('paid'))}</td><td>${sg(cum)}</td><td></td><td></td><td></td></tr></tfoot>`;
+  }
+  calc();
+  let rw = innerWidth; addEventListener('resize', () => { if (Math.abs(innerWidth - rw) > 40) { rw = innerWidth; calc() } });
+})();
+</script>
+</body>
+</html>

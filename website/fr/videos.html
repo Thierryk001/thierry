@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<!--seo-->
+<title>Vidéos sur l&#x27;immobilier au Québec | Thierry Knafo</title>
+<meta name="description" content="Courtes vidéos sur la valeur des propriétés dans les municipalités et les quartiers du Québec, présentées par un étudiant en courtage immobilier résidentiel.">
+<link rel="canonical" href="https://www.example.com/fr/videos.html">
+<link rel="alternate" hreflang="en-CA" href="https://www.example.com/videos.html">
+<link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/videos.html">
+<link rel="alternate" hreflang="x-default" href="https://www.example.com/videos.html">
+<meta name="alt-lang" content="../videos.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Vidéos sur l&#x27;immobilier au Québec | Thierry Knafo">
+<meta property="og:description" content="Courtes vidéos sur la valeur des propriétés dans les municipalités et les quartiers du Québec, présentées par un étudiant en courtage immobilier résidentiel.">
+<meta property="og:url" content="https://www.example.com/fr/videos.html">
+<meta property="og:locale" content="fr_CA">
+<meta property="og:locale:alternate" content="en_CA">
+<!--/seo-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Source+Serif+4:opsz,wght@8..60,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/chrome.css">
+</head>
+<body>
+<main class="page" id="main">
+<header class="page-head frost"><div class="eyebrow">Vidéos</div><h1>Un quartier à la fois</h1><p>De courtes vidéos sur la valeur des propriétés partout au Québec et sur les facteurs qui l'influencent.</p></header>
+<div class="grid" id="vids"></div>
+</main>
+<script src="../assets/site.js"></script>
+<script>
+(function(){
+ const S=window.SITE, el=document.getElementById('vids');
+ const posts=(S.instagramPosts||[]).filter(u=>/^https:\/\/www\.instagram\.com\/(reel|p)\/[\w-]+\/?/.test(u));
+ const prof=S.instagramHandle?'https://www.instagram.com/'+encodeURIComponent(S.instagramHandle)+'/':'';
+ if(!posts.length){el.innerHTML=`<div class="empty frost" style="grid-column:1/-1"><h2>Vidéos à venir</h2><p>Les nouvelles vidéos apparaîtront ici dès leur publication.</p>${prof?`<a class="gbtn solid" href="${prof}" rel="noopener">Suivre sur Instagram</a>`:''}</div>`;return}
+ el.innerHTML=posts.map(u=>`<div class="card frost" style="padding:14px"><blockquote class="instagram-media" data-instgrm-permalink="${u}" data-instgrm-version="14" style="margin:0;width:100%;min-width:0;border:0;border-radius:18px"><a href="${u}" rel="noopener">Voir sur Instagram</a></blockquote></div>`).join('');
+ const s=document.createElement('script');s.async=true;s.src='https://www.instagram.com/embed.js';document.body.append(s);
+})();
+</script>
+</body>
+</html>

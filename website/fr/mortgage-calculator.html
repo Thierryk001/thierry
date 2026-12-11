@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<!--seo-->
+<title>Calculateur hypothécaire au Québec : versements, droits de mutation et frais de clôture</title>
+<meta name="description" content="Estimez le versement hypothécaire mensuel au Québec, les fonds requis à la signature, les droits de mutation (taxe de bienvenue), la TPS et la TVQ sur une maison neuve, ainsi que le coût total du prêt.">
+<link rel="canonical" href="https://www.example.com/fr/mortgage-calculator.html">
+<link rel="alternate" hreflang="en-CA" href="https://www.example.com/mortgage-calculator.html">
+<link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/mortgage-calculator.html">
+<link rel="alternate" hreflang="x-default" href="https://www.example.com/mortgage-calculator.html">
+<meta name="alt-lang" content="../mortgage-calculator.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Calculateur hypothécaire au Québec : versements, droits de mutation et frais de clôture">
+<meta property="og:description" content="Estimez le versement hypothécaire mensuel au Québec, les fonds requis à la signature, les droits de mutation (taxe de bienvenue), la TPS et la TVQ sur une maison neuve, ainsi que le coût total du prêt.">
+<meta property="og:url" content="https://www.example.com/fr/mortgage-calculator.html">
+<meta property="og:locale" content="fr_CA">
+<meta property="og:locale:alternate" content="en_CA">
+<!--/seo-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Source+Serif+4:opsz,wght@8..60,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/chrome.css">
+<link rel="stylesheet" href="../assets/calc.css">
+</head>
+<body class="cream">
+<main class="page" id="main">
+<header class="page-head frost">
+  <div class="eyebrow">Calculateur 1 de 2</div>
+  <h1>Calculateur de versement hypothécaire pour le Québec</h1>
+  <p>Consultez votre versement mensuel, toutes les sommes requises le jour de la signature et le coût de la propriété sur toute la durée du prêt. Chaque résultat est une estimation à des fins d'apprentissage. Votre prêteur, votre notaire et votre comptable vous fourniront les chiffres exacts.</p>
+</header>
+
+<section class="calc" aria-label="Calculateur hypothécaire">
+  <form class="inputs frost" id="form" novalidate>
+    <h3>La propriété et le prêt</h3>
+    <label class="f">Prix d'achat<span class="box pre" data-pre="$"><input id="price" type="number" inputmode="decimal" min="0" step="1000" value="450000"></span><small>Pour une propriété neuve achetée d'un constructeur, entrez le prix avant la TPS et la TVQ.</small></label>
+    <div class="two">
+      <label class="f">Mise de fonds<span class="box pre" data-pre="$"><input id="down" type="number" inputmode="decimal" min="0" step="1000" value="45000"></span></label>
+      <label class="f">ou en pourcentage<span class="box suf" data-suf="%"><input id="downp" type="number" inputmode="decimal" min="0" max="100" step="0.5" value="10"></span></label>
+    </div>
+    <div class="two">
+      <label class="f">Taux d'intérêt<span class="box suf" data-suf="% / an"><input id="rate" type="number" inputmode="decimal" min="0" max="30" step="0.05" value="4.5"></span><small>Exemple seulement. Utilisez le taux que vous offre votre prêteur.</small></label>
+      <label class="f">Amortissement<span class="box"><select id="am"></select></span><small>La durée totale de remboursement du prêt.</small></label>
+    </div>
+    <label class="chk"><input id="ftb" type="checkbox"> Je suis un premier acheteur</label>
+    <label class="chk"><input id="nb" type="checkbox"> Il s'agit d'une propriété neuve achetée d'un constructeur</label>
+    <label class="chk" id="incl-wrap" hidden><input id="incl" type="checkbox"> Le prix du constructeur inclut déjà la TPS et la TVQ</label>
+
+    <div class="grp">Lieu et date</div>
+    <div class="two">
+      <label class="f">Municipalité<span class="box"><select id="place"><option value="montreal">Montréal</option><option value="quebec">Ailleurs au Québec</option></select></span><small>Détermine les taux des droits de mutation.</small></label>
+      <label class="f">Année de prise de possession<span class="box"><select id="year"><option>2026</option><option selected>2027</option></select></span><small>Les tranches des droits de mutation changent chaque 1<sup>er</sup> janvier.</small></label>
+    </div>
+    <label class="f" id="assess-wrap">Évaluation municipale (facultatif)<span class="box pre" data-pre="$"><input id="assess" type="number" inputmode="decimal" min="0" step="1000" placeholder="Selon le rôle d'évaluation"></span><small>Les droits de mutation sont calculés sur le plus élevé du prix et de l'évaluation × le facteur comparatif de la municipalité.</small></label>
+
+    <div class="grp">Frais d'acquisition (obtenez vos propres soumissions)</div>
+    <div class="two">
+      <label class="f">Notaire<span class="box pre" data-pre="$"><input id="notary" type="number" inputmode="decimal" min="0" step="50" value="2000"></span><small>Exemple. Les honoraires varient selon le notaire et le dossier.</small></label>
+      <label class="f">Inspection<span class="box pre" data-pre="$"><input id="insp" type="number" inputmode="decimal" min="0" step="50" value="800"></span><small>Exemple. Demandez une soumission aux inspecteurs.</small></label>
+    </div>
+
+    <div class="grp">Autres frais mensuels de propriété (facultatif)</div>
+    <div class="two">
+      <label class="f">Taxes municipales et scolaires<span class="box pre suf" data-pre="$" data-suf="/ an"><input id="ptax" type="number" inputmode="decimal" min="0" step="50" value="0"></span></label>
+      <label class="f">Assurance habitation<span class="box pre suf" data-pre="$" data-suf="/ an"><input id="hins" type="number" inputmode="decimal" min="0" step="50" value="0"></span></label>
+    </div>
+    <div class="two">
+      <label class="f">Frais de copropriété<span class="box pre suf" data-pre="$" data-suf="/ mois"><input id="condo" type="number" inputmode="decimal" min="0" step="10" value="0"></span></label>
+      <label class="f">Chauffage et électricité<span class="box pre suf" data-pre="$" data-suf="/ mois"><input id="heat" type="number" inputmode="decimal" min="0" step="10" value="0"></span></label>
+    </div>
+  </form>
+
+  <div class="results frost" aria-live="polite">
+    <span class="tag">Estimation</span>
+    <div class="big" id="pay">$0</div>
+    <p class="sub" id="paysub">par mois</p>
+    <div class="rows" id="rows"></div>
+    <div class="warn" id="warn"></div>
+    <h3 style="margin-top:24px">Liquidités requises le jour de la signature</h3>
+    <div class="rows" id="cash"></div>
+    <div id="back-wrap"><h3 style="margin-top:24px">Sommes qui peuvent vous être remboursées</h3><div class="rows" id="back"></div></div>
+    <h3 style="margin-top:24px">Votre première année de versements</h3>
+    <div class="split" aria-hidden="true"><i class="p" id="sp"></i><i class="n" id="si"></i></div>
+    <div class="legend"><span style="--c:#1d4a34" id="lp">Capital</span><span style="--c:#a8746a" id="li">Intérêts</span></div>
+    <button class="gbtn open-btn" type="button" data-open="life" data-close="Masquer le coût total"><span class="lbl">Voir le coût total sur la durée du prêt</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+  </div>
+</section>
+
+<div class="more" id="life"><div>
+  <section class="life frost" aria-labelledby="life-title">
+    <span class="tag">Estimation</span>
+    <h2 id="life-title" style="margin-top:10px">Ce que vous payez sur toute la durée du prêt</h2>
+    <p id="life-sub"></p>
+    <div class="totals" id="totals"></div>
+    <h3>Chaque année : la part des intérêts et la part qui rembourse le prêt</h3>
+    <div class="legend" style="margin-top:8px"><span style="--c:#1d4a34">Capital (rembourse le prêt)</span><span style="--c:#a8746a">Intérêts (le coût de l'emprunt)</span><span style="--c:#111">Solde restant dû (échelle de droite)</span></div>
+    <div class="chartbox" id="chart"></div>
+    <div class="tablewrap"><table id="table"></table></div>
+    <p class="fine">Ce calcul suppose le même taux pendant toute la période d'amortissement. En réalité, un terme dure habituellement de 1 à 5 ans et le taux est renégocié à chaque renouvellement; le total réel peut donc être plus élevé ou plus bas. Verser un peu plus chaque mois, ou effectuer les remboursements anticipés permis par votre contrat, réduit le total des intérêts.</p>
+  </section>
+</div></div>
+
+<section class="learn frost" aria-labelledby="learn-title">
+  <div class="eyebrow">Comprendre les règles</div>
+  <h2 id="learn-title">Tous les frais liés à l'achat d'une propriété au Québec</h2>
+
+  <h3>1. Le calcul du versement</h3>
+  <p>La Loi sur l'intérêt du Canada exige que le taux des prêts hypothécaires à taux fixe soit composé deux fois par année (semestriellement), et non mensuellement. Un taux de 4,50 % correspond à un taux mensuel d'environ 0,3715 %, de sorte que les versements sont légèrement inférieurs à ceux qu'afficherait un calculateur américain. Au début, la majeure partie de chaque versement sert à payer les intérêts; à mesure que le solde diminue, une plus grande part rembourse le prêt.</p>
+  <p><b>Terme et amortissement.</b> L'amortissement est la durée nécessaire pour tout rembourser (souvent 25 ans). Le terme est la période pendant laquelle votre taux et vos conditions sont fixés (habituellement de 1 à 5 ans). À la fin de chaque terme, le prêt est renouvelé, possiblement à un taux différent.</p>
+
+  <h3>2. La mise de fonds minimale</h3>
+  <table>
+    <tr><th>Prix de la propriété</th><th>Mise de fonds minimale</th></tr>
+    <tr><td>500 000 $ ou moins</td><td>5 % du prix</td></tr>
+    <tr><td>De 500 000 $ à 1 499 999 $</td><td>5 % de la première tranche de 500 000 $ + 10 % du reste</td></tr>
+    <tr><td>1 500 000 $ ou plus</td><td>20 % du prix</td></tr>
+  </table>
+  <p>Ces règles visent une propriété de 1 ou 2 logements que vous habiterez. Pour 3 ou 4 logements dont vous occupez l'un, le minimum est de 10 %. Pour une propriété que vous n'habiterez pas, prévoyez au moins 20 %.</p>
+
+  <h3>3. L'assurance prêt hypothécaire et la taxe du Québec sur la prime</h3>
+  <p>Avec une mise de fonds de moins de 20 %, le prêt doit être assuré (SCHL, Sagen ou Canada Guaranty). L'assurance protège le prêteur, et non l'emprunteur. La prime correspond à un pourcentage du prêt et est habituellement ajoutée au prêt hypothécaire :</p>
+  <table>
+    <tr><th>Vous empruntez</th><th>Prime</th></tr>
+    <tr><td>De 80,01 % à 85 % du prix</td><td>2,80 %</td></tr>
+    <tr><td>De 85,01 % à 90 %</td><td>3,10 %</td></tr>
+    <tr><td>De 90,01 % à 95 %</td><td>4,00 %</td></tr>
+    <tr><td>Amortissement de plus de 25 ans</td><td>+ 0,20 %</td></tr>
+  </table>
+  <p>Au Québec, une taxe provinciale s'applique à la prime : 9 %, puis 9,975 % pour les primes payées à compter du 1<sup>er</sup> janvier 2027. Elle ne peut pas être ajoutée au prêt hypothécaire; elle est donc payée comptant chez le notaire. Un prêt assuré n'est possible que pour une propriété de moins de 1 500 000 $. Un amortissement de 30 ans avec une mise de fonds de moins de 20 % n'est permis que pour les premiers acheteurs et pour les propriétés neuves (depuis le 15 décembre 2024).</p>
+
+  <h3>4. La simulation de crise</h3>
+  <p>Même si votre taux est plus bas, le prêteur vérifie que vous pourriez effectuer le versement au plus élevé des taux suivants : <b>5,25 %</b> ou <b>votre taux + 2 points</b>. Le calculateur affiche ce versement de qualification. Les prêteurs le comparent ensuite à votre revenu, en y ajoutant les taxes foncières, le chauffage et vos autres dettes.</p>
+
+  <h3>5. Les droits de mutation immobilière (la « taxe de bienvenue »)</h3>
+  <p>Presque tous les acheteurs les paient une fois, quelques semaines après la vente. La municipalité envoie le compte. À Montréal, il est payable dans les 30 jours suivant la date de facturation. Les droits sont calculés sur le plus élevé des montants suivants : le prix payé, le prix inscrit dans l'acte de vente ou l'évaluation municipale multipliée par le facteur comparatif de la municipalité (Montréal : 1,00 en 2026, 1,04 en 2027). La TPS et la TVQ ne sont pas incluses dans la base.</p>
+  <div id="wt-table"></div>
+  <p>Hors de Montréal, les municipalités appliquent les tranches provinciales, et certaines ajoutent un taux plus élevé au-delà de 500 000 $ (jusqu'à 3 %). La Ville de Québec, par exemple, applique 2,5 % de 500 000 $ à 750 000 $ et 3 % au-delà. Certains transferts peuvent être exonérés, par exemple entre conjoints ou entre parents et enfants. Renseignez-vous auprès de votre municipalité.</p>
+
+  <h3>6. L'aide aux premiers acheteurs</h3>
+  <ul>
+    <li><b>Crédit d'impôt remboursable du Québec pour l'accès à la propriété</b> (propriétés achetées à compter du 1<sup>er</sup> janvier 2026) : il rembourse 100 % de la première tranche de 5 000 $ des droits de mutation et 25 % de la tranche suivante de 3 500 $, soit jusqu'à <b>5 875 $</b>. Vous ne devez pas avoir habité, pendant l'année de l'achat ou les 4 années précédentes, un logement dont vous ou votre conjoint étiez propriétaire. La propriété doit être votre résidence principale et peut être une maison, un condo, un duplex ou un triplex. Lorsque le crédit dépasse 1 000 $, vous pouvez le demander par anticipation (à compter d'octobre 2026) plutôt que d'attendre votre déclaration de revenus.</li>
+    <li><b>Crédit d'impôt du Québec pour l'achat d'une première habitation :</b> 10 000 $ × 14 % = jusqu'à <b>1 400 $</b> de réduction de votre impôt du Québec.</li>
+    <li><b>Montant fédéral pour l'achat d'une première habitation :</b> 10 000 $ au taux fédéral le plus bas. Pour un résident du Québec, après l'abattement du Québec, il vaut environ <b>1 169 $</b>.</li>
+    <li><b>CELIAPP :</b> épargnez jusqu'à 8 000 $ par année, 40 000 $ au total. Les cotisations sont déductibles et le retrait pour votre première habitation est libre d'impôt.</li>
+    <li><b>Régime d'accession à la propriété (RAP) :</b> empruntez jusqu'à 60 000 $ de votre REER et remboursez-le sur 15 ans, à compter de la deuxième année suivant le retrait.</li>
+  </ul>
+
+  <h3>7. L'achat d'une propriété neuve : la TPS et la TVQ</h3>
+  <p>Une propriété existante n'est pas assujettie aux taxes de vente. Une propriété <b>neuve</b> achetée d'un constructeur, ou ayant fait l'objet de rénovations majeures, est taxable : <b>TPS de 5 %</b> et <b>TVQ de 9,975 %</b>, soit 14,975 % en sus du prix. Sur un condo neuf de 450 000 $, cela représente 67 388 $ avant les remboursements. Les remboursements suivants existent :</p>
+  <table>
+    <tr><th>Remboursement</th><th>Montant</th><th>Admissibilité</th></tr>
+    <tr><td>Remboursement de la TPS pour habitations neuves</td><td>36 % de la TPS, jusqu'à 6 300 $</td><td>Prix jusqu'à 350 000 $, réduit graduellement jusqu'à zéro à 450 000 $</td></tr>
+    <tr><td>Remboursement de la TVQ pour habitations neuves</td><td>50 % de la TVQ, jusqu'à 9 975 $</td><td>Prix jusqu'à 200 000 $, réduit graduellement jusqu'à zéro à 300 000 $</td></tr>
+    <tr><td>Remboursement fédéral de la TPS pour les acheteurs d'une première habitation</td><td>100 % de la TPS, jusqu'à 50 000 $</td><td>Premiers acheteurs, propriétés jusqu'à 1 000 000 $, réduit graduellement jusqu'à zéro à 1 500 000 $. Conventions d'achat signées à compter du 20 mars 2025 et avant 2031. Loi adoptée le 12 mars 2026.</td></tr>
+  </table>
+  <div class="callout"><b>Aucun remboursement de la TVQ pour premiers acheteurs pour l'instant.</b> Dans son discours d'ouverture du 26 novembre 2026, le gouvernement du Québec a annoncé un remboursement de la TVQ pouvant atteindre 45 000 $ sur les propriétés neuves. Les modalités ne sont pas publiées et la mesure n'a pas encore force de loi; ce calculateur ne l'inclut donc pas. Je mettrai cette page à jour lorsque Revenu Québec publiera les règles.</div>
+  <p>De nombreux constructeurs annoncent un prix « taxes incluses » et vous font céder les remboursements en leur faveur; lisez donc attentivement le contrat. Au Québec, la plupart des maisons et des condos neufs sont aussi couverts par la garantie obligatoire des bâtiments résidentiels neufs (GCR), qui protège votre acompte et couvre certaines malfaçons.</p>
+
+  <h3>8. Les autres frais souvent oubliés</h3>
+  <ul>
+    <li><b>Notaire :</b> l'acte de vente, l'acte d'hypothèque et les frais de publication au registre foncier.</li>
+    <li><b>Ajustements :</b> si le vendeur a déjà payé les taxes municipales ou scolaires de l'année, vous lui remboursez votre part chez le notaire.</li>
+    <li><b>Assurance habitation :</b> le prêteur l'exige dès la date de signature.</li>
+    <li><b>Copropriété :</b> les frais mensuels, le fonds de prévoyance et d'éventuelles cotisations spéciales.</li>
+    <li><b>Déménagement et installation :</b> déménageurs, électroménagers, branchements.</li>
+  </ul>
+
+  <p class="fine">Sources : Loi sur l'intérêt (L.R.C. 1985, ch. I-15); SCHL, primes d'assurance prêt hypothécaire et règles de mise de fonds; ministère des Finances du Canada (amortissement de 30 ans, 15 décembre 2024; remboursement de la TPS pour les acheteurs d'une première habitation); BSIF, ligne directrice B-20 (taux de qualification); Loi concernant les droits sur les mutations immobilières et Ville de Montréal, « How property transfer duties are calculated » (mis à jour le 24 novembre 2026); gouvernement du Québec, crédit d'impôt remboursable pour l'accès à la propriété, explication technique; Revenu Québec, remboursement de la TVQ pour habitations neuves (FP-2190.AC, IN-205); Agence du revenu du Canada, remboursement de la TPS pour habitations neuves, CELIAPP et Régime d'accession à la propriété. Les règles changent; vérifiez auprès d'un prêteur, d'un notaire ou d'un comptable avant de prendre une décision. Je suis étudiant en courtage immobilier résidentiel, et non courtier hypothécaire ni courtier immobilier titulaire d'un permis.</p>
+</section>
+
+<p style="margin:20px 0 0"><a class="gbtn" href="rental-calculator.html">Suivant : le calculateur pour immeuble locatif</a></p>
+</main>
+
+<script src="../assets/site.js"></script>
+<script src="../assets/qc-calc.js"></script>
+<script>
+(function(){
+  const $ = id => document.getElementById(id), {m, m2, pct, row, esc} = QC;
+  const num = id => { const v = parseFloat($(id).value); return isFinite(v) && v >= 0 ? v : 0 };
+  for (let y = 5; y <= 30; y += 5) { const o = document.createElement('option'); o.value = y; o.textContent = y + ' ans'; if (y === 25) o.selected = true; $('am').appendChild(o) }
+
+  let lastEdit = 'down';
+  $('down').addEventListener('input', () => { lastEdit = 'down'; calc() });
+  $('downp').addEventListener('input', () => { lastEdit = 'pct'; calc() });
+  document.querySelectorAll('#form input,#form select').forEach(el => { if (el.id !== 'down' && el.id !== 'downp') { el.addEventListener('input', calc); el.addEventListener('change', calc) } });
+  QC.openers();
+
+  function calc() {
+    const price = num('price'), year = +$('year').value, place = $('place').value, years = +$('am').value, ratePct = num('rate');
+    const ftb = $('ftb').checked, nb = $('nb').checked, incl = nb && $('incl').checked;
+    $('incl-wrap').hidden = !nb;
+    let down;
+    if (lastEdit === 'pct') { down = price * Math.min(100, num('downp')) / 100; $('down').value = Math.round(down) }
+    else { down = num('down'); $('downp').value = price > 0 ? Math.round(down / price * 1000) / 10 : 0 }
+    const r = QC.mortgage({price, down, ratePct, years, ftb, newBuild: nb, year});
+
+    /* monthly */
+    const extra = num('ptax') / 12 + num('hins') / 12 + num('condo') + num('heat');
+    $('pay').textContent = m2(r.pay);
+    $('paysub').textContent = `versement hypothécaire par mois, sur ${years} ans à ${pct(ratePct / 100, 3)}`;
+    let h = '';
+    h += row('Prix d\'achat', m(price));
+    h += row('Mise de fonds', `${m(r.down)} (${price ? pct(r.down / price, 1) : pct(0)})`, {why: `Minimum pour ce prix : ${m(Math.ceil(r.min))}.`});
+    h += row('Prêt avant l\'assurance', m(r.base), {why: `Vous empruntez ${pct(r.ltv, 2)} du prix.`});
+    if (r.insured && r.premRate) h += row(`Prime d'assurance prêt hypothécaire (${pct(r.premRate, 2)})`, '+ ' + m(r.prem), {why: 'Exigée avec une mise de fonds de moins de 20 %. Ajoutée au prêt, elle porte donc aussi intérêt.'});
+    else if (price > 0 && r.ltv <= .80) h += row('Prime d\'assurance prêt hypothécaire', m(0), {why: 'Non exigée avec une mise de fonds de 20 % ou plus.'});
+    h += row('Prêt hypothécaire total', m(r.loan), {cls: 'total'});
+    h += row('Versement hypothécaire mensuel', m2(r.pay), {why: `Taux mensuel de ${pct(r.i, 4)} (votre taux de ${pct(ratePct / 100, 3)} composé deux fois par année).`});
+    h += row(`Versement selon la simulation de crise à ${pct(r.qualRate / 100, 2)}`, m2(r.qualPay), {why: 'Les prêteurs vérifient que vous pourriez assumer ce versement plus élevé avant de vous approuver.'});
+    if (extra > 0) {
+      if (num('ptax')) h += row('Taxes municipales et scolaires', '+ ' + m2(num('ptax') / 12));
+      if (num('hins')) h += row('Assurance habitation', '+ ' + m2(num('hins') / 12));
+      if (num('condo')) h += row('Frais de copropriété', '+ ' + m2(num('condo')));
+      if (num('heat')) h += row('Chauffage et électricité', '+ ' + m2(num('heat')));
+      h += row('Coût mensuel total de la propriété', m2(r.pay + extra), {cls: 'total'});
+    }
+    $('rows').innerHTML = h;
+    $('warn').innerHTML = r.warn.map(esc).join('<br><br>');
+
+    /* welcome tax */
+    const assess = num('assess'), factor = place === 'montreal' ? QC.mtlFactor[year] : 1;
+    const wtBase = Math.max(price, assess * factor);
+    const wt = QC.welcomeTax(wtBase, place, year);
+    const credit = ftb ? QC.welcomeCredit(wt.tax) : 0;
+    const nt = nb ? QC.newHomeTax(price, ftb) : null;
+
+    /* closing day */
+    let c = '', cash = 0;
+    const add = (l, v, why) => { if (v > 0) { c += row(l, m(v), {why}); cash += v } };
+    add('Mise de fonds', r.down, 'Provient de votre épargne, de votre CELIAPP ou de votre REER.');
+    if (nt && !incl) {
+      add('TPS (5 %)', nt.gst, 'Taxe de vente sur une propriété neuve.');
+      add('TVQ (9,975 %)', nt.qst, 'Taxe de vente du Québec sur une propriété neuve.');
+      const reb = nt.gstReb + nt.qstReb + nt.fthb;
+      if (reb > 0) { c += row('Remboursements (habituellement crédités par le constructeur)', '− ' + m(reb), {cls: 'plus', why: [nt.gstReb && `Remboursement de la TPS pour habitations neuves ${m(nt.gstReb)}`, nt.qstReb && `Remboursement de la TVQ pour habitations neuves ${m(nt.qstReb)}`, nt.fthb && `Remboursement de la TPS pour les acheteurs d'une première habitation ${m(nt.fthb)}`].filter(Boolean).join(' · ') + '.'}); cash -= reb }
+    }
+    add(`Taxe du Québec sur la prime d'assurance (${pct(r.premTaxRate, 3)})`, r.premTax, 'Payée comptant chez le notaire. Elle ne peut pas être ajoutée au prêt hypothécaire.');
+    add('Notaire', num('notary'), 'Votre estimation.');
+    add('Inspection', num('insp'), 'Votre estimation.');
+    add('Droits de mutation', wt.tax, `${place === 'montreal' ? 'Taux de Montréal' : 'Taux provinciaux'} ${year} sur ${m(wtBase)}${wtBase > price ? ' (l\'évaluation × ' + factor.toFixed(2).replace('.', ',') + ' est supérieure au prix)' : ''}. Facturés quelques semaines après l\'achat.`);
+    c += row('Total des liquidités requises', m(cash), {cls: 'total'});
+    if (nt && incl) c += row('TPS et TVQ', 'Incluses dans le prix', {why: 'Le constructeur a inclus les taxes. Vérifiez si vous lui avez cédé les remboursements.'});
+    $('cash').innerHTML = c;
+
+    let b = '';
+    if (ftb) {
+      b += row('Crédit du Québec pour l\'accès à la propriété', m(credit), {cls: 'plus', why: 'Remboursable : 100 % de la première tranche de 5 000 $ des droits de mutation + 25 % de la tranche suivante de 3 500 $. Résidence principale seulement.'});
+      b += row('Crédit d\'impôt du Québec pour l\'achat d\'une première habitation', 'jusqu\'à ' + m(1400), {cls: 'plus', why: 'Réduit l\'impôt du Québec à payer.'});
+      b += row('Montant fédéral pour l\'achat d\'une première habitation', 'environ ' + m(1169), {cls: 'plus', why: 'Réduit votre impôt fédéral (résident du Québec).'});
+    }
+    $('back').innerHTML = b; $('back-wrap').hidden = !b;
+
+    /* first year */
+    const y1 = r.sched[0] || {interest: 0, principal: 0}, tot = y1.interest + y1.principal || 1;
+    $('sp').style.width = (y1.principal / tot * 100) + '%'; $('si').style.width = (y1.interest / tot * 100) + '%';
+    $('lp').textContent = `Capital ${m(y1.principal)}`; $('li').textContent = `Intérêts ${m(y1.interest)}`;
+
+    /* lifetime */
+    const closingExtra = cash - r.down;
+    const everything = r.down + r.totalPaid + closingExtra - credit;
+    $('life-sub').textContent = `Un prêt hypothécaire de ${m(r.loan)} à ${pct(ratePct / 100, 3)} sur ${years} ans, si le taux ne changeait jamais.`;
+    const t = (label, v, note) => `<div><small>${label}</small><b>${v}</b>${note ? `<span>${note}</span>` : ''}</div>`;
+    let T = '';
+    T += t('Total des versements hypothécaires', m(r.totalPaid), `${years * 12} versements de ${m2(r.pay)}`);
+    T += t('Dont les intérêts', m(r.totalInt), `${r.loan ? pct(r.totalInt / r.loan, 0) : pct(0)} du montant emprunté`);
+    T += t('Dont le capital remboursé', m(r.loan), r.prem ? `comprend la prime d'assurance de ${m(r.prem)}` : 'le montant emprunté');
+    T += t('Coût total de la propriété', m(everything), `mise de fonds + tous les versements + frais d'acquisition${credit ? ' − le crédit pour les droits de mutation' : ''}${extra ? '. Sans les frais mensuels de propriété' : ''}`);
+    if (extra) T += t(`Frais de propriété sur ${years} ans`, m(extra * 12 * years), 'taxes, assurance, frais et chauffage aux montants actuels');
+    $('totals').innerHTML = T;
+    $('chart').innerHTML = QC.chart(r.sched, {series: [{key: 'principal', color: '#1d4a34', label: 'Capital'}, {key: 'interest', color: '#a8746a', label: 'Intérêts'}], width: $('chart').clientWidth || 720, line: {key: 'balance', color: '#111'}});
+    let ci = 0, rowsT = r.sched.map(y => { ci += y.interest; return `<tr><td>${y.year}</td><td>${m(y.paid)}</td><td>${m(y.interest)}</td><td>${m(y.principal)}</td><td>${m(y.balance)}</td><td>${m(ci)}</td></tr>` }).join('');
+    $('table').innerHTML = `<thead><tr><th>Année</th><th>Versements</th><th>Intérêts</th><th>Capital</th><th>Solde dû</th><th>Intérêts cumulés</th></tr></thead><tbody>${rowsT}</tbody><tfoot><tr><td>Total</td><td>${m(r.totalPaid)}</td><td>${m(r.totalInt)}</td><td>${m(r.loan)}</td><td>${m(0)}</td><td></td></tr></tfoot>`;
+
+    /* welcome-tax bracket table for the chosen place and year */
+    const rowsW = wt.steps.map(s => `<tr><td>${s.lo ? m(s.lo) : m(0)} ${s.hi === Infinity ? 'et plus' : 'à ' + m(s.hi)}</td><td>${pct(s.rate, 1)}</td><td>${m(s.part)}</td><td>${m2(s.tax)}</td></tr>`).join('');
+    $('wt-table').innerHTML = `<p style="margin-bottom:0"><b>Vos droits de mutation, tranche par tranche</b> (taux ${place === 'montreal' ? 'de Montréal' : 'provinciaux'}, ${year}) :</p><div class="tablewrap" style="max-width:640px"><table style="min-width:460px;margin:0"><thead><tr><th>Tranche</th><th>Taux</th><th>Votre montant dans la tranche</th><th>Droits</th></tr></thead><tbody>${rowsW}</tbody><tfoot><tr><td>Total</td><td></td><td>${m(wtBase)}</td><td>${m2(wt.tax)}</td></tr></tfoot></table></div>`;
+  }
+  calc();
+  let rw = innerWidth; addEventListener('resize', () => { if (Math.abs(innerWidth - rw) > 40) { rw = innerWidth; calc() } });
+})();
+</script>
+</body>
+</html>

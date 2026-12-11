@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<!--seo-->
+<title>À propos de Thierry Knafo, étudiant en courtage immobilier résidentiel</title>
+<meta name="description" content="Thierry Knafo est étudiant en courtage immobilier résidentiel au Québec. Il présente gratuitement, sous une forme claire et accessible, les données officielles sur la valeur des propriétés.">
+<link rel="canonical" href="https://www.example.com/fr/about.html">
+<link rel="alternate" hreflang="en-CA" href="https://www.example.com/about.html">
+<link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/about.html">
+<link rel="alternate" hreflang="x-default" href="https://www.example.com/about.html">
+<meta name="alt-lang" content="../about.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="À propos de Thierry Knafo, étudiant en courtage immobilier résidentiel">
+<meta property="og:description" content="Thierry Knafo est étudiant en courtage immobilier résidentiel au Québec. Il présente gratuitement, sous une forme claire et accessible, les données officielles sur la valeur des propriétés.">
+<meta property="og:url" content="https://www.example.com/fr/about.html">
+<meta property="og:locale" content="fr_CA">
+<meta property="og:locale:alternate" content="en_CA">
+<!--/seo-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Source+Serif+4:opsz,wght@8..60,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/chrome.css">
+</head>
+<body>
+<main class="page" id="main">
+<section class="frost about">
+  <div class="photo"><img src="../assets/me.jpg" alt="Thierry Knafo" width="200" height="250" onerror="this.remove()"><span class="mono" aria-hidden="true"></span></div>
+  <div>
+    <div class="eyebrow">À propos</div>
+    <h1 class="nm">Thierry Knafo</h1>
+    <span class="badge frost" style="margin:10px 0 6px">Étudiant en courtage immobilier résidentiel</span>
+    <p>J'étudie le courtage immobilier résidentiel au Québec. Chaque semaine, j'apprends comment les propriétés sont évaluées, ce qui influence les prix et ce qu'il faut savoir avant d'acheter ou de vendre.</p>
+    <p>J'ai créé ce site pour partager ces connaissances gratuitement. Il présente les données officielles de la province sous une forme accessible à tous : la valeur des propriétés dans votre municipalité, leur évolution et ce qu'elle signifie.</p>
+    <p>Si vous le souhaitez, je peux vous aviser lorsqu'un changement survient dans votre quartier. Vous recevrez une brève mise à jour seulement lorsqu'il y a une information utile à communiquer.</p>
+    <p>Vous avez une question sur l'achat, la vente ou la valeur de votre propriété? <a href="ask.html">Écrivez-moi</a>. Je réponds personnellement à chaque question.</p>
+  </div>
+</section>
+<div class="frost" style="margin-top:24px" data-signup="about"></div>
+</main>
+<script src="../assets/site.js"></script>
+<style>.about{display:grid;grid-template-columns:200px 1fr;gap:clamp(20px,4vw,44px);padding:clamp(24px,4vw,48px);align-items:start}
+.about h1{font-size:clamp(32px,4vw,44px);color:var(--forest)}.about p{font-size:18px;line-height:1.7;margin:12px 0 0;max-width:62ch}
+.photo{position:relative;width:200px;height:250px;border-radius:36px;overflow:hidden;background:linear-gradient(160deg,#2d6a4b,#1d4a34);display:grid;place-items:center;box-shadow:inset 0 1px 0 rgba(255,255,255,.4),var(--shadow)}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;z-index:1}.mono{font:600 64px var(--serif);color:#f4efe4}
+@media(max-width:640px){.about{grid-template-columns:1fr}.photo{width:160px;height:200px;border-radius:28px}.mono{font-size:44px}}</style>
+<script>(function(){const n=SITE.name;document.querySelector('.nm').textContent=n;document.querySelector('.mono').textContent=n.split(/\s+/).filter(Boolean).map(w=>w[0]).slice(0,2).join('').toUpperCase()})()</script>
+</body>
+</html>

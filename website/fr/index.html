@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<!--seo-->
+<title>Valeur des propriétés au Québec par municipalité et par quartier | Thierry Knafo</title>
+<meta name="description" content="La valeur des propriétés de chaque municipalité du Québec de 2015 à 2024, avec des articles, des calculateurs et des vidéos, présentée par Thierry Knafo, étudiant en courtage immobilier résidentiel.">
+<link rel="canonical" href="https://www.example.com/fr/">
+<link rel="alternate" hreflang="en-CA" href="https://www.example.com/">
+<link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/">
+<link rel="alternate" hreflang="x-default" href="https://www.example.com/">
+<meta name="alt-lang" content="../index.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Valeur des propriétés au Québec par municipalité et par quartier | Thierry Knafo">
+<meta property="og:description" content="La valeur des propriétés de chaque municipalité du Québec de 2015 à 2024, avec des articles, des calculateurs et des vidéos, présentée par Thierry Knafo, étudiant en courtage immobilier résidentiel.">
+<meta property="og:url" content="https://www.example.com/fr/">
+<meta property="og:locale" content="fr_CA">
+<meta property="og:locale:alternate" content="en_CA">
+<!--/seo-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Source+Serif+4:opsz,wght@8..60,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="stylesheet" href="../assets/chrome.css">
+<style>
+/* one fixed layer behind the whole page: green on top, cream below, and the liquid glass drawn over it */
+body.home{background:#f2ece1}
+.layer{position:fixed;inset:0;z-index:0;pointer-events:none}
+#bg{position:absolute;inset:0;width:100%;height:100%}
+/* the cream sheet's visible surface, drawn by the browser so its rounded edge stays sharp */
+.face{position:absolute;left:0;right:0;top:0;height:calc(100% + 80px);border-radius:34px 34px 0 0;background:#f2ece1;will-change:transform;transform:translateY(100vh)}
+.gglass{position:absolute;inset:0;width:100%;height:100%}
+.home-hero{position:sticky;top:0;z-index:2}
+.sheet{position:relative;z-index:3;min-height:100svh;padding:8px 0 1px}
+.below,body.home .foot{position:relative}
+.home-hero{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:calc(env(safe-area-inset-top,0px) + 110px) max(4vw,16px) 64px}
+.hero-in{width:min(760px,100%);text-align:center;display:flex;flex-direction:column;align-items:center;color:#111}
+.who-name{margin:0;font:600 clamp(54px,9vw,104px)/.95 var(--serif);letter-spacing:-.01em;color:#111}
+.who-role{margin:14px 0 0;font:500 clamp(11px,1.25vw,14px) var(--sans);letter-spacing:.32em;text-transform:uppercase;color:#111;padding-left:.32em}
+.hero-in h1{font:600 clamp(28px,3.4vw,40px)/1.1 var(--serif);color:#111;margin:34px 0 0;max-width:22ch}
+.hero-in .sub{font-size:clamp(16px,1.5vw,18px);color:#151515;margin:12px 0 0;max-width:46ch}
+.sbox{position:relative;width:100%;margin-top:30px}
+.sbar{display:flex;align-items:center;gap:8px;height:66px;padding:0 11px 0 26px;border-radius:999px;box-shadow:0 24px 50px -20px rgba(0,0,0,.3)}
+.sbar input{flex:1;height:100%;border:0;background:transparent;font:500 18px var(--sans);color:#111;outline:none}
+.sbar input::placeholder{color:#1f1f1f}
+.sgo{flex:none;height:44px;padding:0 26px;border:0;border-radius:999px;background:transparent;font:600 16px var(--sans);letter-spacing:.02em;color:#111;cursor:pointer;transition:transform .15s ease}
+.sgo:hover{transform:translateY(-1px)}.sgo:active{transform:scale(.97)}
+.sgo:focus-visible{outline:3px solid rgba(0,0,0,.5);outline-offset:3px}
+.sbox:focus-within .sbar{box-shadow:0 24px 50px -20px rgba(0,0,0,.3),0 0 0 2px rgba(0,0,0,.22)}
+.sugg.frost{background:rgba(250,248,243,.96)}
+.sugg{position:absolute;z-index:6;left:0;right:0;top:calc(100% + 10px);list-style:none;margin:0;padding:8px;text-align:left;max-height:min(360px,46svh);overflow:auto;border-radius:26px}
+.sugg li{display:flex;justify-content:space-between;gap:12px;padding:11px 16px;border-radius:18px;cursor:pointer;color:#111}
+.sugg li small{color:#444;white-space:nowrap}
+.sugg li[aria-selected=true],.sugg li:hover{background:rgba(0,0,0,.05)}
+.sugg .k{font:600 11px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:#555;padding:8px 16px 2px;cursor:default}
+.sugg .k:hover{background:none}
+.tiles{margin-top:30px;width:min(980px,100%);display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.tile{display:flex;flex-direction:column;gap:8px;padding:22px 22px 20px;min-height:124px;border-radius:26px;text-decoration:none;color:#111;text-align:left;
+  box-shadow:0 22px 50px -18px rgba(0,0,0,.32);transition:transform .2s ease}
+.tile:hover{transform:translateY(-3px)}
+.tile:focus-visible{outline:3px solid rgba(0,0,0,.5);outline-offset:3px}
+.tile b{font:600 23px/1.1 var(--serif);color:#111}
+.tile span{font-size:14px;color:#1c1c1c;line-height:1.45}
+@media (max-width:900px){.tiles{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:520px){.sbar{height:60px;padding:0 10px 0 18px}.sgo{height:40px;padding:0 18px}.sbar input{font-size:16px}}
+@media (max-width:420px){.tile{min-height:110px;padding:16px}.tile b{font-size:20px}.tile span{font-size:13px}}
+.below{padding:56px max(4vw,16px) 0;max-width:1100px;margin:0 auto;display:grid;gap:20px;grid-template-columns:1.1fr .9fr}
+.panel{border-radius:30px;box-shadow:0 24px 60px -26px rgba(0,0,0,.3)}
+.below .why{padding:clamp(24px,4vw,40px)}
+.below .why h2{font-size:clamp(30px,3.4vw,40px);color:#111}
+.below .why p{color:#2a2a2a;margin:12px 0 0;font-size:17px}
+.ask-row{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center;justify-content:space-between}
+@media (max-width:860px){.below{grid-template-columns:1fr}}
+/* while the WebGL glass is running, the CSS glass steps aside so the two do not stack */
+body.lg .panel,body.lg .nav.frost,body.lg .foot.frost,body.lg .panel .gbtn{background:transparent;-webkit-backdrop-filter:none;backdrop-filter:none}
+body.lg .nav.frost,body.lg .foot.frost{box-shadow:0 20px 50px -24px rgba(0,0,0,.3)}
+body.lg .panel .gbtn{box-shadow:0 10px 24px -12px rgba(0,0,0,.35)}
+body:not(.lg) .sbar,body:not(.lg) .sgo,body:not(.lg) .tile,body:not(.lg) .panel{background:rgba(255,252,245,.62);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px)}
+</style>
+</head>
+<body class="home no-ambient">
+<a class="skip" href="#hq">Passer à la recherche</a>
+<div class="layer" id="layer" aria-hidden="true"><canvas id="bg"></canvas><div class="face" id="face"></div></div>
+<header class="home-hero" id="hero">
+  <div class="hero-in">
+    <p class="who-name">Thierry Knafo</p>
+    <p class="who-role">Étudiant en courtage immobilier résidentiel</p>
+    <h1>La valeur des propriétés de chaque quartier du Québec, gratuitement</h1>
+    <p class="sub">J'étudie l'immobilier chaque jour et je partage gratuitement ce que j'apprends sur votre milieu de vie.</p>
+    <div class="sbox" id="sbox">
+      <form class="sbar" id="sbar" role="search" autocomplete="off">
+        <input id="hq" type="search" placeholder="Rechercher une municipalité ou un sujet" aria-label="Rechercher une ville, un quartier ou un sujet" role="combobox" aria-expanded="false" aria-controls="sugg" aria-autocomplete="list">
+        <button class="sgo" id="sgo" type="submit">Rechercher</button>
+      </form>
+      <ul class="sugg frost" id="sugg" role="listbox" hidden></ul>
+    </div>
+  </div>
+  <nav class="tiles" aria-label="Sections du site">
+    <a class="tile" href="quebec-home-values.html"><b>Valeurs par quartier</b><span>Voyez l'évolution de la valeur des propriétés dans votre secteur.</span></a>
+    <a class="tile" href="articles.html"><b>Articles</b><span>Des articles clairs sur le marché immobilier québécois.</span></a>
+    <a class="tile" href="videos.html"><b>Vidéos</b><span>De courtes vidéos, un quartier à la fois.</span></a>
+    <a class="tile" href="about.html"><b>À propos</b><span>Qui je suis et pourquoi ce site est gratuit.</span></a>
+  </nav>
+</header>
+
+<div class="sheet" id="sheet">
+<section class="below">
+  <div class="why panel" id="why">
+    <div class="eyebrow">La raison d'être du site</div>
+    <h2>Des données officielles, expliquées simplement</h2>
+    <p>Chaque chiffre présenté ici provient des rôles d'évaluation foncière municipaux officiels du Québec. Je les présente sous une forme utile : l'évolution des valeurs dans votre municipalité, la comparaison avec votre région et les changements de l'année.</p>
+    <p><a class="gbtn" id="lookbtn" href="quebec-home-values.html">Consulter les données de votre quartier</a></p>
+  </div>
+  <div class="panel" id="supanel" data-signup="home"></div>
+  <div class="why panel ask-row" id="askpanel">
+    <div><div class="eyebrow">Questions</div><h2>Vous avez une question?</h2><p style="margin-top:8px">Je réponds personnellement à chaque question, en termes clairs.</p></div>
+    <a class="gbtn" id="askbtn" href="ask.html">Poser une question</a>
+  </div>
+</section>
+</div>
+
+<script src="../assets/site.js"></script>
+<script src="../assets/articles.js"></script>
+<script src="../assets/glass.js"></script>
+<script>
+(function(){
+  const $ = id => document.getElementById(id), hero = $('hero'), S = window.SITE;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /* the backdrop: cream, with the green band at the very top. Soft slow light in each band gives the glass something to bend. */
+  const layer = $('layer'), bg = $('bg'), g = bg.getContext('2d');
+  const greenBlobs = [
+    {x:.15,y:.18,r:.45,c:[14,44,28],a:.55,s:.00009},
+    {x:.85,y:.30,r:.42,c:[64,118,86],a:.42,s:.00007},
+    {x:.55,y:.62,r:.50,c:[20,66,42],a:.5,s:.00006},
+    {x:.30,y:.80,r:.35,c:[58,108,78],a:.38,s:.00011}];
+  const heroBlobs = [
+    {x:.15,y:.25,r:.5,c:[226,212,186],a:.55,s:.00008},
+    {x:.85,y:.55,r:.45,c:[214,198,168],a:.5,s:.00006},
+    {x:.5,y:.95,r:.5,c:[250,247,240],a:.6,s:.0001}];
+  const creamBlobs = [
+    {x:.2,y:.3,r:.5,c:[228,218,198],a:.3,s:.00007},
+    {x:.8,y:.7,r:.45,c:[250,247,240],a:.4,s:.00009}];
+  /* The green page stays put; the cream page is a sheet that slides up over it as you scroll, so the two colours never blend. */
+  const sheet = $('sheet');
+  let sheetTop = 1e5;
+  function paint(t) {
+    const S = 3, w = Math.max(2, Math.round(innerWidth / S)), h = Math.max(2, Math.round(innerHeight / S));
+    if (bg.width !== w || bg.height !== h) { bg.width = w; bg.height = h }
+    sheetTop = sheet.getBoundingClientRect().top;
+    g.fillStyle = '#f2ece1'; g.fillRect(0, 0, w, h);
+    const blobs = (list, top, bot) => {
+      const span = bot - top, m = Math.max(w, span);
+      for (const o of list) {
+        const x = (o.x + .07 * Math.sin(t * o.s * 6.28)) * w, y = top + (o.y + .05 * Math.cos(t * o.s * 5)) * span, r = o.r * m;
+        const gr = g.createRadialGradient(x, y, 0, x, y, r); gr.addColorStop(0, `rgba(${o.c},${o.a})`); gr.addColorStop(1, `rgba(${o.c},0)`);
+        g.fillStyle = gr; g.fillRect(0, Math.max(0, top), w, Math.min(h, bot) - Math.max(0, top));
+      }
+    };
+    blobs(heroBlobs, 0, h);
+    const st = sheetTop / S;
+    if (st < h) {
+      const R = 34 / S;
+      g.save();
+      g.fillStyle = '#f2ece1'; g.beginPath();
+      if (g.roundRect) g.roundRect(0, st, w, h - st + R + 2, [R, R, 0, 0]); else g.rect(0, st, w, h - st + 2);
+      g.fill(); g.restore();
+      g.save(); g.beginPath(); if (g.roundRect) g.roundRect(0, st, w, h - st + R + 2, [R, R, 0, 0]); else g.rect(0, st, w, h - st + 2); g.clip();
+      blobs(creamBlobs, st, st + Math.max(h, sheet.offsetHeight / S)); g.restore();
+    }
+    if (window.paintBand) paintBand(g, w, S);
+    $('face').style.transform = `translateY(${Math.min(innerHeight, sheetTop)}px)`;
+    /* hide the part of the green page that the sheet covers */
+    const hb = hero.getBoundingClientRect(), cut = Math.max(0, hb.bottom - sheetTop);
+    hero.style.clipPath = cut > 0 ? `inset(0 0 ${cut}px 0)` : '';
+  }
+  const underSheet = () => sheetTop;
+  const T_GLASS = [1,1,1,.05], T_TILE = [1,1,1,.06], T_SGO = [1,1,1,.10], T_PANEL = [.93,.91,.87,.55], T_BTN = [.95,.935,.9,.5];
+  const items = [
+    {el: $('sbar'), tint: T_GLASS, bezel: 12, clip: underSheet},
+    {el: $('sgo'), tint: T_SGO, bezel: 16, clip: underSheet},
+    ...[...document.querySelectorAll('.tile')].map(el => ({el, tint: T_TILE, bezel: 22, clip: underSheet})),
+    {el: $('why'), tint: T_PANEL, bezel: 24},
+    {el: $('lookbtn'), tint: T_BTN, bezel: 18},
+    {el: $('supanel'), tint: T_PANEL, bezel: 24},
+    {el: $('askpanel'), tint: T_PANEL, bezel: 24},
+    {el: $('askbtn'), tint: T_BTN, bezel: 18}];
+  let glass = null;
+  try { glass = createGlass({host: layer, items, source: () => bg, alwaysUpload: true, maxDpr: 1.5}) } catch (e) {}
+  if (glass) { document.body.classList.add('lg'); window.NAV_GLASS_SOURCE = {canvas: bg, box: () => layer.getBoundingClientRect()} }
+  /* the menu bar, footer and sign-up button are added by site.js once the page is ready */
+  document.addEventListener('DOMContentLoaded', () => {
+    const nav = document.querySelector('.nav'), foot = document.querySelector('.foot'), sub = document.querySelector('#supanel button[type=submit]');
+    if (sub) items.push({el: sub, tint: T_BTN, bezel: 18});
+    if (foot) sheet.appendChild(foot);
+    if (foot) items.splice(items.findIndex(i => i.el === $('why')), 0, {el: foot, tint: T_PANEL, bezel: 24});
+    if (glass) setupMotion(nav);
+  });
+
+  /* ---------- glass that moves: a glass bubble under the mouse, a soft bounce on tap, and a pill you can drag along the menu ---------- */
+  function setupMotion(nav) {
+    const fine = matchMedia('(pointer:fine)').matches;
+
+    /* soft "jelly" bounce when something is pressed */
+    const squish = el => { if (reduce || !el.animate) return; el.animate([{transform: 'scale(1)'}, {transform: 'scale(.94,.92)', offset: .25}, {transform: 'scale(1.03,1.04)', offset: .55}, {transform: 'scale(.99)', offset: .8}, {transform: 'scale(1)'}], {duration: 520, easing: 'ease-out'}) };
+    document.addEventListener('pointerdown', e => { const el = e.target.closest('.tile,#sgo,.panel .gbtn'); if (el) squish(el) });
+
+  }
+  const pin = () => { hero.style.top = Math.min(0, innerHeight - hero.offsetHeight) + 'px' }; pin(); addEventListener('resize', pin);
+  (function loop(t) { paint(reduce ? 0 : t); requestAnimationFrame(loop) })(0);
+
+  /* search: towns, articles and pages */
+  const norm = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[-'’]/g, ' ').replace(/\s+/g, ' ').trim();
+  const pages = [['Valeurs par quartier','quebec-home-values.html','valeur maisons carte prix evaluation'],['Calculateur hypothécaire','mortgage-calculator.html','hypotheque versement calculateur taxe de bienvenue droits de mutation frais tps tvq maison neuve premier acheteur'],['Calculateur pour immeuble locatif','rental-calculator.html','revenus locatifs flux de tresorerie calculateur duplex triplex plex investissement'],['Articles','articles.html','blogue lecture nouvelles marche'],['Vidéos','videos.html','instagram reels'],['À propos','about.html','qui etudiant contact']];
+  let towns = null, loading = null;
+  const load = () => loading || (loading = fetch('../quebec-home-values-data.json').then(r => r.json()).then(D => { towns = D.d.map(r => ({c: r[0], n: r[1], r: r[3], k: norm(r[1]), p: +r[5] || 0})).sort((a, b) => b.p - a.p) }).catch(() => { towns = [] }));
+  const input = $('hq'), list = $('sugg');
+  if (innerWidth < 520) input.placeholder = 'Municipalité ou sujet'; let hits = [], act = -1;
+  input.addEventListener('focus', load, {once: true});
+  function find(q) {
+    const k = norm(q); if (!k) return [];
+    const out = [];
+    if (towns) { const a = towns.filter(t => t.k.startsWith(k)), b = towns.filter(t => !t.k.startsWith(k) && t.k.includes(k)); [...a, ...b].slice(0, 6).forEach(t => out.push({type: 'Municipalités', label: t.n, sub: t.r, go: () => { try { localStorage.setItem('qhv-town', JSON.stringify({c: t.c, n: t.n})) } catch (e) {} location.href = 'quebec-home-values.html#m-' + t.c }})) }
+    (window.ARTICLES || []).filter(a => norm(a.title + ' ' + a.summary + ' ' + a.tags.join(' ')).includes(k)).slice(0, 3).forEach(a => out.push({type: 'Articles', label: a.title, sub: '', go: () => location.href = 'articles/' + a.slug + '.html'}));
+    pages.filter(([t,,w]) => norm(t + ' ' + w).includes(k)).forEach(([t, h]) => out.push({type: 'Pages du site', label: t, sub: '', go: () => location.href = h}));
+    return out;
+  }
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  function render() {
+    if (!input.value.trim()) { list.hidden = true; input.setAttribute('aria-expanded', 'false'); return }
+    let html = '', last = '';
+    hits.forEach((h, i) => { if (h.type !== last) { html += `<li class="k" role="presentation">${h.type}</li>`; last = h.type } html += `<li role="option" id="o${i}" data-i="${i}" aria-selected="${i === act}">${esc(h.label)}<small>${esc(h.sub)}</small></li>` });
+    if (!hits.length) html = `<li class="k" role="presentation">${towns ? 'Aucun résultat. Essayez le nom d\'une municipalité.' : 'Chargement des municipalités…'}</li>`;
+    list.innerHTML = html; list.hidden = false; input.setAttribute('aria-expanded', 'true');
+    input.setAttribute('aria-activedescendant', act >= 0 ? 'o' + act : '');
+  }
+  const update = () => { hits = find(input.value); act = hits.length ? 0 : -1; render() };
+  input.addEventListener('input', () => { if (!towns) load().then(update); update() });
+  input.addEventListener('keydown', e => {
+    if (e.key === 'ArrowDown' && hits.length) { e.preventDefault(); act = (act + 1) % hits.length; render() }
+    else if (e.key === 'ArrowUp' && hits.length) { e.preventDefault(); act = (act - 1 + hits.length) % hits.length; render() }
+    else if (e.key === 'Escape') { list.hidden = true; input.setAttribute('aria-expanded', 'false') }
+  });
+  list.addEventListener('mousedown', e => { const li = e.target.closest('li[data-i]'); if (li) { e.preventDefault(); hits[+li.dataset.i].go() } });
+  $('sbar').addEventListener('submit', async e => { e.preventDefault(); if (!towns) { await load(); update() } if (hits[act]) hits[act].go(); else if (input.value.trim()) location.href = 'articles.html?q=' + encodeURIComponent(input.value.trim()) });
+  document.addEventListener('click', e => { if (!$('sbox').contains(e.target)) list.hidden = true });
+})();
+</script>
+</body>
+</html>
