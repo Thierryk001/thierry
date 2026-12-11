@@ -9,7 +9,7 @@ P = {}
 
 P['index.html'] = [
     ('<a class="skip" href="#hq">Skip to search</a>', '<a class="skip" href="#hq">Passer à la recherche</a>'),
-    ('<h1>Free home values for every Quebec neighbourhood</h1>', '<h1>La valeur des propriétés de chaque quartier du Québec, gratuitement</h1>'),
+    ('<h1>Your starting point for real estate all over Québec</h1>', '<h1>Votre point de départ en immobilier partout au Québec</h1>'),
     ('placeholder="Search your town or a topic" aria-label="Search your city, neighbourhood or a topic"', 'placeholder="Rechercher une municipalité ou un sujet" aria-label="Rechercher une ville, un quartier ou un sujet"'),
     ('<button class="sgo" id="sgo" type="submit">Search</button>', '<button class="sgo" id="sgo" type="submit">Rechercher</button>'),
     ("const pages = [['Your neighbourhood','quebec-home-values.html','neighbourhood insights home values map prices'],['Mortgage payment','mortgage-calculator.html','mortgage payment calculator welcome tax closing costs gst qst new home first-time buyer'],['Rental property','rental-calculator.html','rental property income cash flow calculator duplex triplex plex investment'],['Blog','articles.html','articles blog read news market'],['Videos','videos.html','instagram reels'],['About me','about.html','who student contact']];",
