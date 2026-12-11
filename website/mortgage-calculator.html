@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <!--seo-->
-<title>Quebec Mortgage Calculator: Payments, Welcome Tax and Closing Costs</title>
+<title>Quebec Mortgage Calculator for Payments, Welcome Tax and Closing Costs</title>
 <meta name="description" content="Estimate a monthly mortgage payment in Quebec, the funds required at closing, the transfer duties (welcome tax), GST and QST on a new home, and the total cost of the loan.">
 <link rel="canonical" href="https://www.example.com/mortgage-calculator.html">
 <link rel="alternate" hreflang="en-CA" href="https://www.example.com/mortgage-calculator.html">
@@ -12,7 +12,7 @@
 <link rel="alternate" hreflang="x-default" href="https://www.example.com/mortgage-calculator.html">
 <meta name="alt-lang" content="fr/mortgage-calculator.html">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Quebec Mortgage Calculator: Payments, Welcome Tax and Closing Costs">
+<meta property="og:title" content="Quebec Mortgage Calculator for Payments, Welcome Tax and Closing Costs">
 <meta property="og:description" content="Estimate a monthly mortgage payment in Quebec, the funds required at closing, the transfer duties (welcome tax), GST and QST on a new home, and the total cost of the loan.">
 <meta property="og:url" content="https://www.example.com/mortgage-calculator.html">
 <meta property="og:locale" content="en_CA">
@@ -35,13 +35,13 @@
 <section class="calc" aria-label="Mortgage calculator">
   <form class="inputs frost" id="form" novalidate>
     <h3>The home and the loan</h3>
-    <label class="f">Purchase price<span class="box pre" data-pre="$"><input id="price" type="number" inputmode="decimal" min="0" step="1000" value="450000"></span><small>For a new home bought from a builder, enter the price before GST and QST.</small></label>
+    <label class="f">Purchase price<span class="box pre" data-pre="$"><input id="price" type="number" inputmode="decimal" enterkeyhint="go" min="0" step="1000" placeholder="0"></span><small>For a new home bought from a builder, enter the price before GST and QST.</small></label>
     <div class="two">
-      <label class="f">Down payment<span class="box pre" data-pre="$"><input id="down" type="number" inputmode="decimal" min="0" step="1000" value="45000"></span></label>
-      <label class="f">or as a percentage<span class="box suf" data-suf="%"><input id="downp" type="number" inputmode="decimal" min="0" max="100" step="0.5" value="10"></span></label>
+      <label class="f">Down payment<span class="box pre" data-pre="$"><input id="down" type="number" inputmode="decimal" enterkeyhint="go" min="0" step="1000" placeholder="0"></span></label>
+      <label class="f">or as a percentage<span class="box suf" data-suf="%"><input id="downp" type="number" inputmode="decimal" enterkeyhint="go" min="0" max="100" step="0.5" placeholder="0"></span></label>
     </div>
     <div class="two">
-      <label class="f">Interest rate<span class="box suf" data-suf="% / yr"><input id="rate" type="number" inputmode="decimal" min="0" max="30" step="0.05" value="4.5"></span><small>Example only. Use the rate your lender offers you.</small></label>
+      <label class="f">Interest rate<span class="box suf" data-suf="% / yr"><input id="rate" type="number" inputmode="decimal" enterkeyhint="go" min="0" max="30" step="0.05" placeholder="0"></span><small>Example only. Use the rate your lender offers you.</small></label>
       <label class="f">Amortization<span class="box"><select id="am"></select></span><small>The total time to pay off the loan.</small></label>
     </div>
     <label class="chk"><input id="ftb" type="checkbox"> I'm a first-time buyer</label>
@@ -53,23 +53,24 @@
       <label class="f">Municipality<span class="box"><select id="place"><option value="montreal">Montréal</option><option value="quebec">Elsewhere in Quebec</option></select></span><small>Sets the welcome tax rates.</small></label>
       <label class="f">Year you take ownership<span class="box"><select id="year"><option>2026</option><option selected>2027</option></select></span><small>Welcome tax brackets change every January 1.</small></label>
     </div>
-    <label class="f" id="assess-wrap">Municipal assessment (optional)<span class="box pre" data-pre="$"><input id="assess" type="number" inputmode="decimal" min="0" step="1000" placeholder="From the assessment roll"></span><small>The welcome tax uses the highest of the price and the assessment × the city's comparative factor.</small></label>
+    <label class="f" id="assess-wrap">Municipal assessment (optional)<span class="box pre" data-pre="$"><input id="assess" type="number" inputmode="decimal" enterkeyhint="go" min="0" step="1000" placeholder="From the assessment roll"></span><small>The welcome tax uses the highest of the price and the assessment × the city's comparative factor.</small></label>
 
     <div class="grp">Closing costs (get your own quotes)</div>
     <div class="two">
-      <label class="f">Notary<span class="box pre" data-pre="$"><input id="notary" type="number" inputmode="decimal" min="0" step="50" value="2000"></span><small>Example. Fees vary by notary and file.</small></label>
-      <label class="f">Inspection<span class="box pre" data-pre="$"><input id="insp" type="number" inputmode="decimal" min="0" step="50" value="800"></span><small>Example. Ask inspectors for a quote.</small></label>
+      <label class="f">Notary<span class="box pre" data-pre="$"><input id="notary" type="number" inputmode="decimal" enterkeyhint="go" min="0" step="50" placeholder="0"></span><small>Example. Fees vary by notary and file.</small></label>
+      <label class="f">Inspection<span class="box pre" data-pre="$"><input id="insp" type="number" inputmode="decimal" enterkeyhint="go" min="0" step="50" placeholder="0"></span><small>Example. Ask inspectors for a quote.</small></label>
     </div>
 
     <div class="grp">Other monthly costs of owning (optional)</div>
     <div class="two">
-      <label class="f">Municipal + school taxes<span class="box pre suf" data-pre="$" data-suf="/ yr"><input id="ptax" type="number" inputmode="decimal" min="0" step="50" value="0"></span></label>
-      <label class="f">Home insurance<span class="box pre suf" data-pre="$" data-suf="/ yr"><input id="hins" type="number" inputmode="decimal" min="0" step="50" value="0"></span></label>
+      <label class="f">Municipal + school taxes<span class="box pre suf" data-pre="$" data-suf="/ yr"><input id="ptax" type="number" inputmode="decimal" enterkeyhint="go" min="0" step="50" placeholder="0"></span></label>
+      <label class="f">Home insurance<span class="box pre suf" data-pre="$" data-suf="/ yr"><input id="hins" type="number" inputmode="decimal" enterkeyhint="go" min="0" step="50" placeholder="0"></span></label>
     </div>
     <div class="two">
-      <label class="f">Condo fees<span class="box pre suf" data-pre="$" data-suf="/ mo"><input id="condo" type="number" inputmode="decimal" min="0" step="10" value="0"></span></label>
-      <label class="f">Heating and electricity<span class="box pre suf" data-pre="$" data-suf="/ mo"><input id="heat" type="number" inputmode="decimal" min="0" step="10" value="0"></span></label>
+      <label class="f">Condo fees<span class="box pre suf" data-pre="$" data-suf="/ mo"><input id="condo" type="number" inputmode="decimal" enterkeyhint="go" min="0" step="10" placeholder="0"></span></label>
+      <label class="f">Heating and electricity<span class="box pre suf" data-pre="$" data-suf="/ mo"><input id="heat" type="number" inputmode="decimal" enterkeyhint="go" min="0" step="10" placeholder="0"></span></label>
     </div>
+    <button class="gbtn solid calc-go" type="submit">Calculate</button>
   </form>
 
   <div class="results frost" aria-live="polite">
@@ -178,6 +179,8 @@
 <script>
 (function(){
   const $ = id => document.getElementById(id), {m, m2, pct, row, esc} = QC;
+  /* the Calculate button (and Enter on a keyboard): recalculate, close the phone keyboard and bring the results into view */
+  document.getElementById('form').addEventListener('submit', e => { e.preventDefault(); calc(); if (document.activeElement) document.activeElement.blur(); const r = document.querySelector('.results'); if (r) r.scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start'}) });
   const num = id => { const v = parseFloat($(id).value); return isFinite(v) && v >= 0 ? v : 0 };
   for (let y = 5; y <= 30; y += 5) { const o = document.createElement('option'); o.value = y; o.textContent = y + ' years'; if (y === 25) o.selected = true; $('am').appendChild(o) }
 
@@ -192,8 +195,8 @@
     const ftb = $('ftb').checked, nb = $('nb').checked, incl = nb && $('incl').checked;
     $('incl-wrap').hidden = !nb;
     let down;
-    if (lastEdit === 'pct') { down = price * Math.min(100, num('downp')) / 100; $('down').value = Math.round(down) }
-    else { down = num('down'); $('downp').value = price > 0 ? Math.round(down / price * 1000) / 10 : 0 }
+    if (lastEdit === 'pct') { down = price * Math.min(100, num('downp')) / 100; $('down').value = down > 0 ? Math.round(down) : '' }
+    else { down = num('down'); $('downp').value = price > 0 && down > 0 ? Math.round(down / price * 1000) / 10 : '' }
     const r = QC.mortgage({price, down, ratePct, years, ftb, newBuild: nb, year});
 
     /* monthly */

@@ -21,7 +21,7 @@ window.ARTICLES_BY_LANG = {
    "slug": "declarations-by-the-seller",
    "title": "What Is the DS (Declarations by the Seller) and Why Does It Matter So Much?",
    "date": "2026-12-11",
-   "summary": "One of the most important documents a buyer receives in a brokered Quebec sale: what the DS contains, when it is mandatory, why it matters and what its limits are.",
+   "summary": "One of the most important documents a buyer receives in a brokered Quebec sale. This article covers what the DS contains, when it is mandatory, why it matters and what its limits are.",
    "tags": [
     "DS",
     "DV",
@@ -65,7 +65,7 @@ window.ARTICLES_BY_LANG = {
   },
   {
    "slug": "brrrr-strategy-quebec",
-   "title": "Buy, Renovate, Refinance, Repeat: How the BRRRR Strategy Really Works in Quebec",
+   "title": "How the BRRRR Strategy (Buy, Renovate, Refinance, Repeat) Really Works in Quebec",
    "date": "2026-12-11",
    "summary": "Acquire, improve, rent, then refinance to recover capital for the next purchase. How it operates in Quebec, which rules apply, and what investors should weigh first.",
    "tags": [
@@ -116,7 +116,7 @@ window.ARTICLES_BY_LANG = {
    "slug": "declarations-du-vendeur",
    "title": "Qu'est-ce que la DV (Déclarations du vendeur) et pourquoi est-elle si importante?",
    "date": "2026-12-11",
-   "summary": "L'un des documents les plus importants que reçoit l'acheteur lors d'une vente avec courtier au Québec : son contenu, les cas où il est obligatoire, son utilité et ses limites.",
+   "summary": "L'un des documents les plus importants que reçoit l'acheteur lors d'une vente avec courtier au Québec. Cet article présente son contenu, les cas où il est obligatoire, son utilité et ses limites.",
    "tags": [
     "DV",
     "DS",
@@ -161,7 +161,7 @@ window.ARTICLES_BY_LANG = {
   },
   {
    "slug": "strategie-brrrr-quebec",
-   "title": "Acheter, rénover, refinancer, répéter : le fonctionnement réel de la stratégie BRRRR au Québec",
+   "title": "Le fonctionnement réel de la stratégie BRRRR (acheter, rénover, refinancer, répéter) au Québec",
    "date": "2026-12-11",
    "summary": "Acheter, améliorer, louer, puis refinancer pour récupérer du capital en vue du prochain achat. Son fonctionnement au Québec, les règles applicables et les éléments à considérer avant de l'utiliser.",
    "tags": [

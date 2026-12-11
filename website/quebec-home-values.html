@@ -308,9 +308,8 @@ dialog#prof{background:linear-gradient(165deg,rgba(26,52,38,.7),rgba(10,26,18,.7
 <div class="shade"></div>
 <div class="htop"><h1 id="title">What is a house worth where you live?</h1><p>Search any Quebec city or town to fly there and see how its home values changed from 2015 to 2024.</p></div>
 <div class="sbox" id="sbox">
- <form class="sbar glass" id="sbar" role="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg><input id="hq" type="search" placeholder="Search your city or town" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="sugg" aria-label="Search a Quebec municipality"><button type="submit">Search</button></form>
+ <form class="sbar glass" id="sbar" role="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg><input id="hq" type="search" placeholder="Your city or town" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="sugg" aria-label="Search a Quebec municipality"><button type="submit">Search</button></form>
  <ul class="sugg glass" id="sugg" role="listbox" hidden></ul>
- <div class="hint" id="hint">Try <button type="button" data-try="Laval">Laval</button> <button type="button" data-try="Sherbrooke">Sherbrooke</button> <button type="button" data-try="Rimouski">Rimouski</button></div>
 </div>
 <div class="hcard glass" id="hcard" hidden aria-live="polite"></div>
 <div class="attr" id="attr">© Gouvernement du Québec</div>
@@ -322,8 +321,8 @@ dialog#prof{background:linear-gradient(165deg,rgba(26,52,38,.7),rgba(10,26,18,.7
 <section class="band method"><div class="wrap two">
 <div>
 <h2>How the figures are built</h2>
-<p><b>What is counted.</b> Every property recorded on the municipal assessment roll as a single dwelling that is not a condominium: detached, semi-detached and row houses. Condos and buildings with 2 to 5 units are shown separately in each profile.</p>
-<p><b>The value.</b> For each municipality and year, the total taxable value of these houses is divided by their number. The province publishes these values "uniformized": each roll is multiplied by the comparative factor the Ministère approves every year, which brings rolls made at different dates to a comparable market level.</p>
+<p><b>What is counted.</b> Every property recorded on the municipal assessment roll as a single dwelling that is not a condominium, meaning detached, semi-detached and row houses. Condos and buildings with 2 to 5 units are shown separately in each profile.</p>
+<p><b>The value.</b> For each municipality and year, the total taxable value of these houses is divided by their number. The province publishes these values "uniformized", meaning each roll is multiplied by the comparative factor the Ministère approves every year, which brings rolls made at different dates to a comparable market level.</p>
 <p><b>The change.</b> The later average compared with the earlier one. It is an average of all houses on the roll each year, so new construction is included.</p>
 </div>
 <div>
@@ -630,10 +629,9 @@ function start(DATA){
  $('sbar').addEventListener('submit',e=>{e.preventDefault(); showSugg(); const r=hits[Math.max(act,0)]; if(r)pick(r.code)});
  sugg.addEventListener('mousedown',e=>e.preventDefault());
  sugg.addEventListener('click',e=>{const li=e.target.closest('[data-pick]'); if(li)pick(li.dataset.pick)});
- $('hint').addEventListener('click',e=>{const b=e.target.closest('[data-try]'); if(!b)return; hq.value=b.dataset.try; showSugg(); if(hits[0])pick(hits[0].code)});
  function pick(code){
   const r=byCode[code]; if(!r)return;
-  hq.value=r.name; sugg.hidden=true; hq.blur(); $('hint').hidden=true; hero.classList.add('away');
+  hq.value=r.name; sugg.hidden=true; hq.blur(); hero.classList.add('away');
   hcard.innerHTML=`<h2>${esc(r.name)}</h2><div class="m">${esc(DES[r.des]||r.des)} · ${esc(r.mrc)} · ${esc(r.region)}</div>
   <div class="hfig"><div><b>${k(r.a24)}</b><span>2024 average</span></div><div><b>${sp(r.pct)}</b><span>Since 2015</span></div><div><b>${r.rank?ord(r.rank):'–'}</b><span>${r.rank?'of '+num(ranked.length)+' in Quebec':'Not ranked'}</span></div></div>
   <div class="hact"><button class="btn pri" type="button" data-code="${esc(r.code)}">See the full profile</button><button class="btn" type="button" id="hback">All of Quebec</button></div>
@@ -642,7 +640,7 @@ function start(DATA){
   fly(code);
  }
  function reset(){
-  hcard.hidden=true; hero.classList.remove('away'); $('hint').hidden=false; hq.value='';
+  hcard.hidden=true; hero.classList.remove('away'); hq.value='';
   if(spot)spot.remove();
   if(map)map.flyTo({...homeCam(),duration:reduce?0:3200,essential:true});
  }

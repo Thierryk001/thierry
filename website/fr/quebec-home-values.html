@@ -307,9 +307,8 @@ dialog#prof{background:linear-gradient(165deg,rgba(26,52,38,.7),rgba(10,26,18,.7
 <div class="shade"></div>
 <div class="htop"><h1 id="title">Quelle est la valeur des maisons dans votre municipalité?</h1><p>Recherchez une ville ou une municipalité du Québec pour vous y rendre sur la carte et voir l'évolution de la valeur des maisons de 2015 à 2024.</p></div>
 <div class="sbox" id="sbox">
- <form class="sbar glass" id="sbar" role="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg><input id="hq" type="search" placeholder="Votre ville ou municipalité" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="sugg" aria-label="Rechercher une municipalité du Québec"><button type="submit">Rechercher</button></form>
+ <form class="sbar glass" id="sbar" role="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg><input id="hq" type="search" placeholder="Ville ou municipalité" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="sugg" aria-label="Rechercher une municipalité du Québec"><button type="submit">Rechercher</button></form>
  <ul class="sugg glass" id="sugg" role="listbox" hidden></ul>
- <div class="hint" id="hint">Exemples : <button type="button" data-try="Laval">Laval</button> <button type="button" data-try="Sherbrooke">Sherbrooke</button> <button type="button" data-try="Rimouski">Rimouski</button></div>
 </div>
 <div class="hcard glass" id="hcard" hidden aria-live="polite"></div>
 <div class="attr" id="attr">© Gouvernement du Québec</div>
@@ -321,8 +320,8 @@ dialog#prof{background:linear-gradient(165deg,rgba(26,52,38,.7),rgba(10,26,18,.7
 <section class="band method"><div class="wrap two">
 <div>
 <h2>Méthode de calcul des données</h2>
-<p><b>Ce qui est compté.</b> Toutes les propriétés inscrites au rôle d'évaluation municipal comme logement unique qui n'est pas une copropriété : maisons isolées, jumelées et en rangée. Les copropriétés et les immeubles de 2 à 5 logements sont présentés séparément dans chaque profil.</p>
-<p><b>La valeur.</b> Pour chaque municipalité et chaque année, la valeur imposable totale de ces maisons est divisée par leur nombre. La province publie ces valeurs « uniformisées » : chaque rôle est multiplié par le facteur comparatif que le Ministère approuve chaque année, ce qui ramène des rôles établis à des dates différentes à un niveau de marché comparable.</p>
+<p><b>Ce qui est compté.</b> Toutes les propriétés inscrites au rôle d'évaluation municipal comme logement unique qui n'est pas une copropriété, c'est-à-dire les maisons isolées, jumelées et en rangée. Les copropriétés et les immeubles de 2 à 5 logements sont présentés séparément dans chaque profil.</p>
+<p><b>La valeur.</b> Pour chaque municipalité et chaque année, la valeur imposable totale de ces maisons est divisée par leur nombre. La province publie ces valeurs « uniformisées », c'est-à-dire que chaque rôle est multiplié par le facteur comparatif que le Ministère approuve chaque année, ce qui ramène des rôles établis à des dates différentes à un niveau de marché comparable.</p>
 <p><b>La variation.</b> La moyenne la plus récente comparée à la plus ancienne. Il s'agit de la moyenne de toutes les maisons inscrites au rôle chaque année; les nouvelles constructions sont donc incluses.</p>
 </div>
 <div>
@@ -629,10 +628,9 @@ function start(DATA){
  $('sbar').addEventListener('submit',e=>{e.preventDefault(); showSugg(); const r=hits[Math.max(act,0)]; if(r)pick(r.code)});
  sugg.addEventListener('mousedown',e=>e.preventDefault());
  sugg.addEventListener('click',e=>{const li=e.target.closest('[data-pick]'); if(li)pick(li.dataset.pick)});
- $('hint').addEventListener('click',e=>{const b=e.target.closest('[data-try]'); if(!b)return; hq.value=b.dataset.try; showSugg(); if(hits[0])pick(hits[0].code)});
  function pick(code){
   const r=byCode[code]; if(!r)return;
-  hq.value=r.name; sugg.hidden=true; hq.blur(); $('hint').hidden=true; hero.classList.add('away');
+  hq.value=r.name; sugg.hidden=true; hq.blur(); hero.classList.add('away');
   hcard.innerHTML=`<h2>${esc(r.name)}</h2><div class="m">${esc(DES[r.des]||r.des)} · ${esc(r.mrc)} · ${esc(r.region)}</div>
   <div class="hfig"><div><b>${k(r.a24)}</b><span>Moyenne 2024</span></div><div><b>${sp(r.pct)}</b><span>Depuis 2015</span></div><div><b>${r.rank?ord(r.rank):'–'}</b><span>${r.rank?'sur '+num(ranked.length)+' au Québec':'Non classée'}</span></div></div>
   <div class="hact"><button class="btn pri" type="button" data-code="${esc(r.code)}">Voir le profil complet</button><button class="btn" type="button" id="hback">Tout le Québec</button></div>
@@ -641,7 +639,7 @@ function start(DATA){
   fly(code);
  }
  function reset(){
-  hcard.hidden=true; hero.classList.remove('away'); $('hint').hidden=false; hq.value='';
+  hcard.hidden=true; hero.classList.remove('away'); hq.value='';
   if(spot)spot.remove();
   if(map)map.flyTo({...homeCam(),duration:reduce?0:3200,essential:true});
  }

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <!--seo-->
-<title>Calculateur hypothécaire au Québec : versements, droits de mutation et frais de clôture</title>
+<title>Calculateur hypothécaire au Québec pour les versements, les droits de mutation et les frais de clôture</title>
 <meta name="description" content="Estimez le versement hypothécaire mensuel au Québec, les fonds requis à la signature, les droits de mutation (taxe de bienvenue), la TPS et la TVQ sur une maison neuve, ainsi que le coût total du prêt.">
 <link rel="canonical" href="https://www.example.com/fr/mortgage-calculator.html">
 <link rel="alternate" hreflang="en-CA" href="https://www.example.com/mortgage-calculator.html">
@@ -12,7 +12,7 @@
 <link rel="alternate" hreflang="x-default" href="https://www.example.com/mortgage-calculator.html">
 <meta name="alt-lang" content="../mortgage-calculator.html">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Calculateur hypothécaire au Québec : versements, droits de mutation et frais de clôture">
+<meta property="og:title" content="Calculateur hypothécaire au Québec pour les versements, les droits de mutation et les frais de clôture">
 <meta property="og:description" content="Estimez le versement hypothécaire mensuel au Québec, les fonds requis à la signature, les droits de mutation (taxe de bienvenue), la TPS et la TVQ sur une maison neuve, ainsi que le coût total du prêt.">
 <meta property="og:url" content="https://www.example.com/fr/mortgage-calculator.html">
 <meta property="og:locale" content="fr_CA">
@@ -35,13 +35,13 @@
 <section class="calc" aria-label="Calculateur hypothécaire">
   <form class="inputs frost" id="form" novalidate>
     <h3>La propriété et le prêt</h3>
-    <label class="f">Prix d'achat<span class="box pre" data-pre="$"><input id="price" type="number" inputmode="decimal" min="0" step="1000" value="450000"></span><small>Pour une propriété neuve achetée d'un constructeur, entrez le prix avant la TPS et la TVQ.</small></label>
+    <label class="f">Prix d'achat<span class="box pre" data-pre="$"><input id="price" type="number" inputmode="decimal" enterkeyhint="go" min="0" step="1000" placeholder="0"></span><small>Pour une propriété neuve achetée d'un constructeur, entrez le prix avant la TPS et la TVQ.</small></label>
     <div class="two">
-      <label class="f">Mise de fonds<span class="box pre" data-pre="$"><input id="down" type="number" inputmode="decimal" min="0" step="1000" value="45000"></span></label>
-      <label class="f">ou en pourcentage<span class="box suf" data-suf="%"><input id="downp" type="number" inputmode="decimal" min="0" max="100" step="0.5" value="10"></span></label>
+      <label class="f">Mise de fonds<span class="box pre" data-pre="$"><input id="down" type="number" inputmode="decimal" enterkeyhint="go" min="0" step="1000" placeholder="0"></span></label>
+      <label class="f">ou en pourcentage<span class="box suf" data-suf="%"><input id="downp" type="number" inputmode="decimal" enterkeyhint="go" min="0" max="100" step="0.5" placeholder="0"></span></label>
     </div>
     <div class="two">
-      <label class="f">Taux d'intérêt<span class="box suf" data-suf="% / an"><input id="rate" type="number" inputmode="decimal" min="0" max="30" step="0.05" value="4.5"></span><small>Exemple seulement. Utilisez le taux que vous offre votre prêteur.</small></label>
+      <label class="f">Taux d'intérêt<span class="box suf" data-suf="% / an"><input id="rate" type="number" inputmode="decimal" enterkeyhint="go" min="0" max="30" step="0.05" placeholder="0"></span><small>Exemple seulement. Utilisez le taux que vous offre votre prêteur.</small></label>
       <label class="f">Amortissement<span class="box"><select id="am"></select></span><small>La durée totale de remboursement du prêt.</small></label>
     </div>
     <label class="chk"><input id="ftb" type="checkbox"> Je suis un premier acheteur</label>
@@ -53,23 +53,24 @@
       <label class="f">Municipalité<span class="box"><select id="place"><option value="montreal">Montréal</option><option value="quebec">Ailleurs au Québec</option></select></span><small>Détermine les taux des droits de mutation.</small></label>
       <label class="f">Année de prise de possession<span class="box"><select id="year"><option>2026</option><option selected>2027</option></select></span><small>Les tranches des droits de mutation changent chaque 1<sup>er</sup> janvier.</small></label>
     </div>
-    <label class="f" id="assess-wrap">Évaluation municipale (facultatif)<span class="box pre" data-pre="$"><input id="assess" type="number" inputmode="decimal" min="0" step="1000" placeholder="Selon le rôle d'évaluation"></span><small>Les droits de mutation sont calculés sur le plus élevé du prix et de l'évaluation × le facteur comparatif de la municipalité.</small></label>
+    <label class="f" id="assess-wrap">Évaluation municipale (facultatif)<span class="box pre" data-pre="$"><input id="assess" type="number" inputmode="decimal" enterkeyhint="go" min="0" step="1000" placeholder="Selon le rôle d'évaluation"></span><small>Les droits de mutation sont calculés sur le plus élevé du prix et de l'évaluation × le facteur comparatif de la municipalité.</small></label>
 
     <div class="grp">Frais d'acquisition (obtenez vos propres soumissions)</div>
     <div class="two">
-      <label class="f">Notaire<span class="box pre" data-pre="$"><input id="notary" type="number" inputmode="decimal" min="0" step="50" value="2000"></span><small>Exemple. Les honoraires varient selon le notaire et le dossier.</small></label>
-      <label class="f">Inspection<span class="box pre" data-pre="$"><input id="insp" type="number" inputmode="decimal" min="0" step="50" value="800"></span><small>Exemple. Demandez une soumission aux inspecteurs.</small></label>
+      <label class="f">Notaire<span class="box pre" data-pre="$"><input id="notary" type="number" inputmode="decimal" enterkeyhint="go" min="0" step="50" placeholder="0"></span><small>Exemple. Les honoraires varient selon le notaire et le dossier.</small></label>
+      <label class="f">Inspection<span class="box pre" data-pre="$"><input id="insp" type="number" inputmode="decimal" enterkeyhint="go" min="0" step="50" placeholder="0"></span><small>Exemple. Demandez une soumission aux inspecteurs.</small></label>
     </div>
 
     <div class="grp">Autres frais mensuels de propriété (facultatif)</div>
     <div class="two">
-      <label class="f">Taxes municipales et scolaires<span class="box pre suf" data-pre="$" data-suf="/ an"><input id="ptax" type="number" inputmode="decimal" min="0" step="50" value="0"></span></label>
-      <label class="f">Assurance habitation<span class="box pre suf" data-pre="$" data-suf="/ an"><input id="hins" type="number" inputmode="decimal" min="0" step="50" value="0"></span></label>
+      <label class="f">Taxes municipales et scolaires<span class="box pre suf" data-pre="$" data-suf="/ an"><input id="ptax" type="number" inputmode="decimal" enterkeyhint="go" min="0" step="50" placeholder="0"></span></label>
+      <label class="f">Assurance habitation<span class="box pre suf" data-pre="$" data-suf="/ an"><input id="hins" type="number" inputmode="decimal" enterkeyhint="go" min="0" step="50" placeholder="0"></span></label>
     </div>
     <div class="two">
-      <label class="f">Frais de copropriété<span class="box pre suf" data-pre="$" data-suf="/ mois"><input id="condo" type="number" inputmode="decimal" min="0" step="10" value="0"></span></label>
-      <label class="f">Chauffage et électricité<span class="box pre suf" data-pre="$" data-suf="/ mois"><input id="heat" type="number" inputmode="decimal" min="0" step="10" value="0"></span></label>
+      <label class="f">Frais de copropriété<span class="box pre suf" data-pre="$" data-suf="/ mois"><input id="condo" type="number" inputmode="decimal" enterkeyhint="go" min="0" step="10" placeholder="0"></span></label>
+      <label class="f">Chauffage et électricité<span class="box pre suf" data-pre="$" data-suf="/ mois"><input id="heat" type="number" inputmode="decimal" enterkeyhint="go" min="0" step="10" placeholder="0"></span></label>
     </div>
+    <button class="gbtn solid calc-go" type="submit">Calculer</button>
   </form>
 
   <div class="results frost" aria-live="polite">
@@ -178,6 +179,8 @@
 <script>
 (function(){
   const $ = id => document.getElementById(id), {m, m2, pct, row, esc} = QC;
+  /* the Calculate button (and Enter on a keyboard): recalculate, close the phone keyboard and bring the results into view */
+  document.getElementById('form').addEventListener('submit', e => { e.preventDefault(); calc(); if (document.activeElement) document.activeElement.blur(); const r = document.querySelector('.results'); if (r) r.scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start'}) });
   const num = id => { const v = parseFloat($(id).value); return isFinite(v) && v >= 0 ? v : 0 };
   for (let y = 5; y <= 30; y += 5) { const o = document.createElement('option'); o.value = y; o.textContent = y + ' ans'; if (y === 25) o.selected = true; $('am').appendChild(o) }
 
@@ -192,8 +195,8 @@
     const ftb = $('ftb').checked, nb = $('nb').checked, incl = nb && $('incl').checked;
     $('incl-wrap').hidden = !nb;
     let down;
-    if (lastEdit === 'pct') { down = price * Math.min(100, num('downp')) / 100; $('down').value = Math.round(down) }
-    else { down = num('down'); $('downp').value = price > 0 ? Math.round(down / price * 1000) / 10 : 0 }
+    if (lastEdit === 'pct') { down = price * Math.min(100, num('downp')) / 100; $('down').value = down > 0 ? Math.round(down) : '' }
+    else { down = num('down'); $('downp').value = price > 0 && down > 0 ? Math.round(down / price * 1000) / 10 : '' }
     const r = QC.mortgage({price, down, ratePct, years, ftb, newBuild: nb, year});
 
     /* monthly */

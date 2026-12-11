@@ -32,24 +32,24 @@ SEO = {
    "Valeur moyenne des maisons unifamiliales dans chaque municipalité du Québec de 2015 à 2024, selon les données uniformisées des rôles d'évaluation de la province. Recherchez une ville ou une municipalité.")),
  'calculators.html': (
   ('Quebec Mortgage and Rental Property Calculators | Thierry Knafo',
-   'Two educational calculators for Quebec: a mortgage payment calculator with closing costs and the full cost of the loan, and a rental property cash-flow calculator.'),
+   'Two educational calculators for Quebec, a mortgage payment calculator with closing costs and the full cost of the loan, and a rental property cash-flow calculator.'),
   ('Calculateurs hypothécaire et pour immeuble locatif au Québec | Thierry Knafo',
-   "Deux calculateurs éducatifs pour le Québec : un calculateur de versements hypothécaires incluant les frais de clôture et le coût total du prêt, et un calculateur de flux de trésorerie pour immeuble locatif.")),
+   "Deux calculateurs éducatifs pour le Québec, soit un calculateur de versements hypothécaires incluant les frais de clôture et le coût total du prêt, et un calculateur de flux de trésorerie pour immeuble locatif.")),
  'mortgage-calculator.html': (
-  ('Quebec Mortgage Calculator: Payments, Welcome Tax and Closing Costs',
+  ('Quebec Mortgage Calculator for Payments, Welcome Tax and Closing Costs',
    'Estimate a monthly mortgage payment in Quebec, the funds required at closing, the transfer duties (welcome tax), GST and QST on a new home, and the total cost of the loan.'),
-  ('Calculateur hypothécaire au Québec : versements, droits de mutation et frais de clôture',
+  ('Calculateur hypothécaire au Québec pour les versements, les droits de mutation et les frais de clôture',
    "Estimez le versement hypothécaire mensuel au Québec, les fonds requis à la signature, les droits de mutation (taxe de bienvenue), la TPS et la TVQ sur une maison neuve, ainsi que le coût total du prêt.")),
  'rental-calculator.html': (
-  ('Quebec Rental Property Calculator: Monthly Cash Flow | Thierry Knafo',
+  ('Quebec Rental Property Calculator for Monthly Cash Flow | Thierry Knafo',
    'Estimate the monthly cash flow of a rental property in Quebec after vacancies, expenses and the mortgage, the funds required to purchase it, and the key ratios.'),
-  ('Calculateur pour immeuble locatif au Québec : flux de trésorerie mensuel | Thierry Knafo',
+  ('Calculateur de flux de trésorerie mensuel pour immeuble locatif au Québec | Thierry Knafo',
    "Estimez le flux de trésorerie mensuel d'un immeuble locatif au Québec après l'inoccupation, les dépenses et l'hypothèque, les fonds requis pour l'acquérir et les principaux ratios.")),
  'articles.html': (
   ('Quebec Real Estate Articles | Thierry Knafo',
-   'Articles on the Quebec real estate market: the legal warranty, the Declarations by the seller, municipal assessments, the certificate of location, home values and investment strategies.'),
+   'Articles on the Quebec real estate market, including the legal warranty, the Declarations by the seller, municipal assessments, the certificate of location, home values and investment strategies.'),
   ('Articles sur l\'immobilier au Québec | Thierry Knafo',
-   "Articles sur le marché immobilier québécois : garantie légale, Déclarations du vendeur, évaluation municipale, certificat de localisation, valeur des propriétés et stratégies d'investissement.")),
+   "Articles sur le marché immobilier québécois, notamment la garantie légale, Déclarations du vendeur, évaluation municipale, certificat de localisation, valeur des propriétés et stratégies d'investissement.")),
  'videos.html': (
   ('Quebec Real Estate Videos | Thierry Knafo',
    'Short videos on home values in Quebec municipalities and neighbourhoods, presented by a residential real estate student.'),

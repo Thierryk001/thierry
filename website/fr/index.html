@@ -32,6 +32,7 @@ body.home{background:#f2ece1}
 /* the cream sheet scrolls with the page itself (no script), so on a phone it never lags behind a fast swipe */
 .sheet{position:relative;z-index:3;min-height:100svh;padding:8px 0 1px;background:#f2ece1;border-radius:34px 34px 0 0}
 .below,body.home .foot{position:relative;z-index:1}
+.sbar,.sgo,.tile,.panel,.panel .gbtn{position:relative}
 .home-hero{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:calc(env(safe-area-inset-top,0px) + 110px) max(4vw,16px) 64px}
 .hero-in{width:min(760px,100%);text-align:center;display:flex;flex-direction:column;align-items:center;color:#111}
 .who-name{margin:0;font:600 clamp(54px,9vw,104px)/.95 var(--serif);letter-spacing:-.01em;color:#111}
@@ -108,7 +109,7 @@ body:not(.lg) .sbar,body:not(.lg) .sgo,body:not(.lg) .tile,body:not(.lgs) .panel
   <div class="why panel" id="why">
     <div class="eyebrow">La raison d'être du site</div>
     <h2>Des données officielles, expliquées simplement</h2>
-    <p>Chaque chiffre présenté ici provient des rôles d'évaluation foncière municipaux officiels du Québec. Je les présente sous une forme utile : l'évolution des valeurs dans votre municipalité, la comparaison avec votre région et les changements de l'année.</p>
+    <p>Chaque chiffre présenté ici provient des rôles d'évaluation foncière municipaux officiels du Québec. Je les présente sous une forme utile, en montrant l'évolution des valeurs dans votre municipalité, la comparaison avec votre région et les changements de l'année.</p>
     <p><a class="gbtn" id="lookbtn" href="quebec-home-values.html">Consulter votre quartier</a></p>
   </div>
   <div class="panel" id="supanel" data-signup="home"></div>
@@ -183,6 +184,19 @@ body:not(.lg) .sbar,body:not(.lg) .sgo,body:not(.lg) .tile,body:not(.lgs) .panel
     {el: $('askpanel'), tint: T_PANEL, bezel: 24},
     {el: $('askbtn'), tint: T_BTN, bezel: 18}];
   let glass = null, sglass = null;
+  /* phones and tablets: every glass shape is drawn once as an image that scrolls with the page, and the
+     backdrop is painted once instead of on every frame, so nothing is redrawn while scrolling */
+  const COARSE = matchMedia('(pointer: coarse)').matches;
+  if (COARSE && window.glassSkin && glassSkin.ok) {
+    const skin = list => list.forEach(it => it.el && glassSkin.apply(it.el, {tint: it.tint, bezel: it.bezel, kind: 'cream'}));
+    skin(items); skin(sheetItems); document.body.classList.add('lg', 'lgs');
+    document.addEventListener('DOMContentLoaded', () => {
+      const foot = document.querySelector('.foot'), sub = document.querySelector('#supanel button[type=submit]');
+      if (foot) sheet.appendChild(foot);
+      skin([{el: foot, tint: T_PANEL, bezel: 24}, {el: sub, tint: T_BTN, bezel: 18}]);
+      setupMotion(null);
+    });
+  } else
   try { glass = createGlass({host: layer, items, source: () => bg, alwaysUpload: true, maxDpr: 1.5}) } catch (e) {}
   if (glass) { document.body.classList.add('lg'); window.NAV_GLASS_SOURCE = {canvas: bg, box: () => layer.getBoundingClientRect()} }
   if (glass) {
@@ -209,7 +223,8 @@ body:not(.lg) .sbar,body:not(.lg) .sgo,body:not(.lg) .tile,body:not(.lgs) .panel
 
   }
   const pin = () => { hero.style.top = Math.min(0, innerHeight - hero.offsetHeight) + 'px' }; pin(); addEventListener('resize', pin);
-  (function loop(t) { paint(reduce ? 0 : t); requestAnimationFrame(loop) })(0);
+  if (glass) (function loop(t) { paint(reduce ? 0 : t); requestAnimationFrame(loop) })(0);
+  else { paint(0); addEventListener('resize', () => paint(0)) }
 
   /* search: towns, articles and pages */
   const norm = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[-'’]/g, ' ').replace(/\s+/g, ' ').trim();
@@ -217,7 +232,7 @@ body:not(.lg) .sbar,body:not(.lg) .sgo,body:not(.lg) .tile,body:not(.lgs) .panel
   let towns = null, loading = null;
   const load = () => loading || (loading = fetch('../quebec-home-values-data.json').then(r => r.json()).then(D => { towns = D.d.map(r => ({c: r[0], n: r[1], r: r[3], k: norm(r[1]), p: +r[5] || 0})).sort((a, b) => b.p - a.p) }).catch(() => { towns = [] }));
   const input = $('hq'), list = $('sugg');
-  if (innerWidth < 520) input.placeholder = 'Municipalité ou sujet'; let hits = [], act = -1;
+  if (innerWidth < 520) input.placeholder = 'Ville ou sujet'; let hits = [], act = -1;
   input.addEventListener('focus', load, {once: true});
   function find(q) {
     const k = norm(q); if (!k) return [];

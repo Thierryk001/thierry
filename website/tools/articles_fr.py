@@ -7,7 +7,7 @@ A['warranty'] = dict(
 slug='vente-sans-garantie-legale',
 eyebrow='Achat et vente',
 title='Pourquoi tant de propriétés au Québec sont-elles vendues sans garantie légale?',
-seo='Vente sans garantie légale au Québec : ce que cela signifie | Thierry Knafo',
+seo='Ce que signifie une vente sans garantie légale au Québec | Thierry Knafo',
 desc="Ce que signifie une vente « sans garantie légale, aux risques et périls de l'acheteur » selon le Code civil du Québec, pourquoi elle est plus fréquente et quels recours conserve l'acheteur.",
 summary="Ce que signifient les mentions « vente sans garantie légale » et « aux risques et périls de l'acheteur » selon le Code civil du Québec, pourquoi cette clause est de plus en plus courante et ses effets pour l'acheteur et le vendeur.",
 tags=['garantie légale', 'legal warranty', 'vices cachés', 'risques et périls', 'achat', 'vente', 'inspection', 'Code civil'],
@@ -23,7 +23,7 @@ body='''
 </ul></div>
 
 <h2>Qu'est-ce que la garantie légale?</h2>
-<p>Selon le Code civil du Québec, le vendeur a deux obligations principales : délivrer le bien et le garantir. Cette garantie s'appelle la <strong>garantie légale</strong> et comporte deux volets.</p>
+<p>Selon le Code civil du Québec, le vendeur a deux obligations principales, soit délivrer le bien et le garantir. Cette garantie s'appelle la <strong>garantie légale</strong> et comporte deux volets.</p>
 <ul>
 <li><strong>Garantie du droit de propriété :</strong> le vendeur est propriétaire du bien, et celui-ci n'est grevé d'aucun droit non dénoncé, empiétement, hypothèque impayée ou restriction de droit public, autres que ceux qui ont été déclarés.</li>
 <li><strong>Garantie de qualité :</strong> le bien est exempt de <strong>vices cachés</strong>. Un vice caché est un problème grave qui existait avant la vente, que l'acheteur ignorait et qu'un acheteur prudent et diligent n'aurait pas décelé lors d'une inspection ordinaire.</li>
@@ -32,13 +32,13 @@ body='''
 <p>Cette protection s'applique automatiquement. Elle n'a pas besoin d'être inscrite au contrat pour exister.</p>
 
 <h2>Que signifie une « vente sans garantie légale »?</h2>
-<p>Le Code civil permet aux parties d'<strong>ajouter aux effets de la garantie légale, de les diminuer ou de l'exclure</strong> par convention. Lorsque le vendeur l'exclut, une clause est insérée dans la promesse d'achat, puis dans l'acte de vente. La formulation la plus courante est : « La présente vente est faite sans garantie légale de qualité, aux risques et périls de l'acheteur. »</p>
+<p>Le Code civil permet aux parties d'<strong>ajouter aux effets de la garantie légale, de les diminuer ou de l'exclure</strong> par convention. Lorsque le vendeur l'exclut, une clause est insérée dans la promesse d'achat, puis dans l'acte de vente. La formulation la plus courante est « La présente vente est faite sans garantie légale de qualité, aux risques et périls de l'acheteur. »</p>
 <p>On distingue deux formes principales :</p>
 <ul>
 <li><strong>L'exclusion partielle.</strong> Le vendeur exclut la garantie seulement pour certains éléments, comme une piscine, un foyer, le système de chauffage ou les électroménagers. L'acheteur peut aussi renoncer à la garantie uniquement à l'égard du vendeur immédiat, tout en conservant ses recours contre les propriétaires antérieurs.</li>
 <li><strong>L'exclusion totale « aux risques et périls de l'acheteur ».</strong> L'acheteur accepte le bien dans l'état où il se trouve et renonce à la garantie de qualité à l'égard du vendeur.</li>
 </ul>
-<p>Une limite importante s'applique : les <strong>vendeurs professionnels</strong>, comme les constructeurs et les promoteurs, ne peuvent pas exclure ni limiter la garantie légale. Les courtiers immobiliers ne sont pas considérés comme des vendeurs professionnels.</p>
+<p>Une limite importante s'applique. Les <strong>vendeurs professionnels</strong>, comme les constructeurs et les promoteurs, ne peuvent pas exclure ni limiter la garantie légale. Les courtiers immobiliers ne sont pas considérés comme des vendeurs professionnels.</p>
 
 <h2>Pourquoi ce type de vente est-il devenu plus courant?</h2>
 <p>La tendance est documentée. Un rapport de JLR Solutions foncières, cité par Centris, indique que la part des ventes sans garantie légale est passée de 17 % des transactions en 2014 à 26 % en 2020, puis à 32 % au cours des cinq premiers mois de 2021. Ces chiffres correspondent à cette période.</p>
@@ -88,7 +88,7 @@ body='''
 <ol>
 <li>Faire faire une inspection préachat, en gardant à l'esprit qu'il s'agit d'une inspection <strong>visuelle</strong> qui ne permet pas de voir derrière les murs.</li>
 <li>Prendre au sérieux chaque signe d'alerte du rapport d'inspection.</li>
-<li>Faire appel à des spécialistes au besoin : ingénieur en structure, inspection par caméra du drain d'égout, analyses pour la moisissure ou la pyrite.</li>
+<li>Au besoin, faire appel à un ingénieur en structure, faire inspecter le drain d'égout par caméra ou faire analyser la présence de moisissure ou de pyrite.</li>
 <li>Examiner les <em>Déclarations du vendeur</em> et poser par écrit des questions sur tout point qui n'est pas clair.</li>
 <li>Prévoir un budget pour les réparations imprévues.</li>
 <li>Demander si une exclusion partielle est possible au lieu d'une exclusion totale.</li>
@@ -126,9 +126,9 @@ A['ds'] = dict(
 slug='declarations-du-vendeur',
 eyebrow='Achat et vente',
 title="Qu'est-ce que la DV (Déclarations du vendeur) et pourquoi est-elle si importante?",
-seo='Déclarations du vendeur (DV) au Québec : le guide | Thierry Knafo',
+seo='Guide des Déclarations du vendeur (DV) au Québec | Thierry Knafo',
 desc="Ce que contient le formulaire Déclarations du vendeur (DV, ou DS en anglais), quand l'OACIQ le rend obligatoire, pourquoi il compte pour l'acheteur et le vendeur, et quelles sont ses limites.",
-summary="L'un des documents les plus importants que reçoit l'acheteur lors d'une vente avec courtier au Québec : son contenu, les cas où il est obligatoire, son utilité et ses limites.",
+summary="L'un des documents les plus importants que reçoit l'acheteur lors d'une vente avec courtier au Québec. Cet article présente son contenu, les cas où il est obligatoire, son utilité et ses limites.",
 tags=['DV', 'DS', 'Déclarations du vendeur', 'Declarations by the seller', 'OACIQ', 'achat', 'vente', 'inspection'],
 related=['warranty', 'certificate', 'brrrr'],
 body='''
@@ -152,7 +152,7 @@ body='''
 <li>un immeuble résidentiel de <strong>moins de cinq logements</strong>, comme une maison unifamiliale, un duplex, un triplex ou un quadruplex;</li>
 <li>une quote-part d'un immeuble principalement résidentiel détenu en <strong>copropriété indivise</strong>.</li>
 </ul>
-<p>Pour un immeuble en <strong>copropriété divise</strong> (communément appelé condominium), le courtier doit utiliser un autre formulaire : <em>Déclarations du vendeur sur l'immeuble – Copropriété divise</em> (DSD dans sa version anglaise).</p>
+<p>Pour un immeuble en <strong>copropriété divise</strong> (communément appelé condominium), le courtier doit utiliser un autre formulaire, intitulé <em>Déclarations du vendeur sur l'immeuble – Copropriété divise</em> (DSD dans sa version anglaise).</p>
 <p>Cas particuliers :</p>
 <ul>
 <li><strong>Successions :</strong> le liquidateur qui vend l'immeuble d'une personne décédée doit tout de même remplir le formulaire au meilleur de sa connaissance. Les questions auxquelles il ne peut pas répondre sont laissées en blanc et expliquées à la section D15.</li>
@@ -216,14 +216,14 @@ body='''
 <h2>Exemple illustratif</h2>
 <p><em>L'exemple suivant est hypothétique.</em></p>
 <p>Un acheteur fait l'acquisition d'un duplex dans Rosemont. À la section D4, le vendeur a coché « oui » pour une infiltration d'eau et a écrit à la section D15 : « Fuite au sous-sol au printemps 2020, dans le coin près de la porte arrière. Réparée par un entrepreneur, facture jointe. »</p>
-<p>Fort de ces renseignements, l'acheteur prend trois mesures : il demande la facture, demande à l'inspecteur de vérifier ce coin à l'aide d'un humidimètre et demande si le drain français faisait partie des travaux. L'inspecteur constate que l'endroit est sec. L'acheteur va de l'avant en toute confiance et, si une nouvelle fuite survient au même endroit, il dispose d'une trace écrite de ce que le vendeur a déclaré.</p>
+<p>Fort de ces renseignements, l'acheteur prend trois mesures. Il demande la facture, demande à l'inspecteur de vérifier ce coin à l'aide d'un humidimètre et demande si le drain français faisait partie des travaux. L'inspecteur constate que l'endroit est sec. L'acheteur va de l'avant en toute confiance et, si une nouvelle fuite survient au même endroit, il dispose d'une trace écrite de ce que le vendeur a déclaré.</p>
 <p>Si le vendeur avait coché « non » tout en connaissant la fuite, cette réponse écrite pourrait devenir un élément de preuve important.</p>
 
 <h2>Comment examiner une DV</h2>
 <ol>
 <li><strong>Lire chaque page.</strong> Prévoir suffisamment de temps pour un examen complet.</li>
-<li><strong>Repérer chaque « oui ».</strong> Chacun mérite un suivi : quand le problème est survenu, quelle était sa gravité, qui l'a réparé et s'il existe une facture.</li>
-<li><strong>Examiner les cases vides et les réponses « je ne sais pas ».</strong> En demander la raison : succession, achat récent ou autre motif.</li>
+<li><strong>Repérer chaque « oui ».</strong> Chacun mérite un suivi pour savoir quand le problème est survenu, quelle était sa gravité, qui l'a réparé et s'il existe une facture.</li>
+<li><strong>Examiner les cases vides et les réponses « je ne sais pas ».</strong> En demander la raison, qui peut être une succession, un achat récent ou un autre motif.</li>
 <li><strong>Lire attentivement la section D15.</strong> Elle contient les précisions sur les réponses.</li>
 <li><strong>Demander des documents :</strong> factures, garanties, permis et rapports d'inspection antérieurs.</li>
 <li><strong>Remettre la DV à l'inspecteur en bâtiment avant l'inspection,</strong> et non après.</li>
@@ -253,7 +253,7 @@ slug='prix-demande-et-evaluation-municipale',
 eyebrow='Prix et évaluation',
 title="Pourquoi le prix demandé diffère-t-il de l'évaluation municipale?",
 seo="Prix demandé et évaluation municipale au Québec | Thierry Knafo",
-desc="Pourquoi le prix demandé d'une propriété au Québec peut différer de son évaluation municipale : date de référence, évaluation de masse, stratégie de prix et rôle de l'évaluation dans les droits de mutation.",
+desc="Pourquoi le prix demandé d'une propriété au Québec peut différer de son évaluation municipale, notamment la date de référence, évaluation de masse, stratégie de prix et rôle de l'évaluation dans les droits de mutation.",
 summary="Une propriété peut être inscrite à 599 000 $ alors que son évaluation indique 480 000 $. Les deux chiffres mesurent des choses différentes, à des moments différents et à des fins différentes.",
 tags=['évaluation foncière', 'assessment', 'rôle d\'évaluation', 'prix demandé', 'droits de mutation', 'taxe de bienvenue', 'Montréal', 'taxes foncières'],
 related=['values', 'brrrr', 'certificate'],
@@ -264,7 +264,7 @@ body='''
 <li>Au Québec, elle reflète les conditions du marché environ <strong>18 mois avant</strong> l'entrée en vigueur du rôle d'évaluation, et le rôle demeure ensuite généralement en vigueur pendant <strong>trois ans</strong>.</li>
 <li>À la fin de la période du rôle, l'évaluation peut donc reposer sur des données du marché qui datent de trois ou quatre ans.</li>
 <li>Le prix demandé est fixé par le vendeur, habituellement sur les conseils d'un courtier, en fonction des conditions actuelles du marché et de sa stratégie.</li>
-<li>Le chiffre qui compte en définitive est le <strong>prix de vente</strong> : le montant qu'un acheteur accepte réellement de payer.</li>
+<li>Le chiffre qui compte en définitive est le <strong>prix de vente</strong>, soit le montant qu'un acheteur accepte réellement de payer.</li>
 </ul></div>
 
 <h2>Qu'est-ce que l'évaluation municipale?</h2>
@@ -272,7 +272,7 @@ body='''
 <p>La loi exige que le rôle indique la <strong>valeur réelle</strong> de chaque propriété. Le gouvernement du Québec la définit comme la valeur d'échange de la propriété sur un marché libre et ouvert à la concurrence, c'est-à-dire le prix le plus probable lors d'une vente normale entre des parties raisonnablement informées.</p>
 <p>Cette notion s'apparente à la valeur marchande. La différence tient au <strong>moment</strong> et à la <strong>manière</strong> dont la valeur est mesurée.</p>
 
-<h2>Raison 1 : l'évaluation repose sur une date de référence antérieure</h2>
+<h2>1. L'évaluation repose sur une date de référence antérieure</h2>
 <p>C'est le facteur le plus important. L'évaluateur tient compte des conditions du marché et de l'état de la propriété au <strong>1er juillet du deuxième exercice précédant l'entrée en vigueur du rôle</strong>, soit environ 18 mois plus tôt.</p>
 <p>Le rôle actuel de Montréal l'illustre bien :</p>
 <ul>
@@ -284,7 +284,7 @@ body='''
 <p>À titre indicatif, la Ville de Montréal a indiqué que le nouveau rôle a fait augmenter les valeurs moyennes de <strong>12,2 %</strong> pour l'ensemble des immeubles et de <strong>9,6 %</strong> pour les immeubles résidentiels de cinq logements et moins, par rapport au rôle précédent.</p>
 <p>Dans les municipalités de 5 000 habitants ou plus, le rôle est renouvelé tous les trois ans. Les plus petites municipalités peuvent attendre jusqu'à six ans entre deux mises à jour complètes.</p>
 
-<h2>Raison 2 : l'évaluation est une évaluation de masse</h2>
+<h2>2. L'évaluation est une évaluation de masse</h2>
 <p>Une municipalité doit évaluer des milliers de propriétés à la fois. La Ville de Montréal explique que ses évaluateurs utilisent trois méthodes :</p>
 <ul>
 <li><strong>La comparaison :</strong> l'analyse des prix de vente de propriétés semblables.</li>
@@ -293,11 +293,11 @@ body='''
 </ul>
 <p>Les évaluateurs ont le droit d'inspecter les propriétés, mais ils ne peuvent pas examiner chaque rénovation, chaque finition et chaque défaut de chaque maison. Deux maisons d'une même rue, l'une avec une cuisine neuve et l'autre avec une cuisine de 1985, peuvent recevoir des évaluations semblables. Un acheteur, en revanche, voit ces différences et en tient compte dans le prix qu'il paie.</p>
 
-<h2>Raison 3 : le prix demandé reflète une stratégie</h2>
+<h2>3. Le prix demandé reflète une stratégie</h2>
 <p>Le prix demandé est choisi par le vendeur, habituellement sur les conseils d'un courtier. Il repose sur les ventes comparables récentes, la demande actuelle, l'état de la propriété et les objectifs du vendeur. Certains vendeurs fixent un prix légèrement élevé pour se laisser une marge de négociation; d'autres fixent un prix légèrement bas pour attirer davantage de visites et, possiblement, plusieurs offres.</p>
 <p>Le prix demandé est un point de départ. Le prix de vente est celui que le marché confirme.</p>
 
-<h2>Raison 4 : les conditions du marché varient</h2>
+<h2>4. Les conditions du marché varient</h2>
 <p>Les moyennes masquent des écarts importants. Certains quartiers et types de propriétés s'apprécient plus rapidement que la moyenne, tandis que d'autres tirent de l'arrière. Un plex recherché près d'une station de métro peut évoluer de façon très différente d'une copropriété située dans un immeuble où de nombreuses unités sont à vendre.</p>
 
 <h2>Là où l'évaluation compte encore</h2>
@@ -333,7 +333,7 @@ body='''
 
 <h2>Exemple illustratif</h2>
 <p><em>L'exemple suivant est hypothétique.</em></p>
-<p>Au printemps 2027, un acheteur s'intéresse à une maison jumelée à Verdun inscrite à 649 000 $. L'évaluation 2026-2028 indique 560 000 $.</p>
+<p>Au printemps 2027, un acheteur s'intéresse à une maison jumelée à Verdun inscrite à 649 000 $. L'évaluation de 2026 à 2028 indique 560 000 $.</p>
 <p>L'acheteur note que l'évaluation reflète le marché au 1er juillet 2024. Son courtier lui fournit les ventes récentes de maisons jumelées comparables situées à proximité, vendues entre 620 000 $ et 660 000 $ au cours des six mois précédents. La maison a aussi une toiture neuve, dont l'évaluation ne tient peut-être pas pleinement compte.</p>
 <p>L'écart de 89 000 $ n'est pas, en soi, un signe d'alerte. Il s'explique en grande partie par le décalage dans le temps et par les caractéristiques propres à la propriété. L'acheteur fonde son offre sur les ventes comparables récentes plutôt que sur l'évaluation.</p>
 <p>À l'inverse, une propriété inscrite <strong>sous</strong> son évaluation n'est pas automatiquement une aubaine. Le marché s'est peut-être affaibli, ou la propriété présente peut-être des problèmes dont le rôle ne tient pas compte.</p>
@@ -368,7 +368,7 @@ A['certificate'] = dict(
 slug='certificat-de-localisation',
 eyebrow='Achat et vente',
 title="Qu'est-ce qu'un certificat de localisation au Québec, et pourquoi est-il important?",
-seo='Certificat de localisation au Québec : ce qu\'il révèle | Thierry Knafo',
+seo='Ce que révèle un certificat de localisation au Québec | Thierry Knafo',
 desc="Ce qu'est un certificat de localisation au Québec, ce qu'il peut révéler, combien de temps il demeure utile, qui le paie, les délais de préparation et pourquoi l'assurance titres ne le remplace pas.",
 summary="Il peut révéler qu'un cabanon empiète sur le terrain voisin, qu'une propriété se trouve en zone inondable ou qu'une terrasse n'est pas conforme à la réglementation municipale.",
 tags=['certificat de localisation', 'certificate of location', 'arpenteur-géomètre', 'land surveyor', 'notaire', 'achat', 'vente'],
@@ -377,7 +377,7 @@ body='''
 <p class="lead">Le certificat de localisation est l'un des documents les plus techniques d'une transaction immobilière au Québec, et l'un des plus importants. Il peut révéler qu'un cabanon empiète sur le terrain voisin, qu'une propriété se trouve en zone inondable ou qu'une terrasse n'est pas conforme à la réglementation municipale. Cet article explique ce qu'est le certificat, ce qu'il couvre et pourquoi il est important tant pour l'acheteur que pour le vendeur.</p>
 <div class="keys"><h2>Points clés</h2><ul>
 <li>Le certificat de localisation est un rapport accompagné d'un plan, préparé par un <strong>arpenteur-géomètre</strong>.</li>
-<li>Il exprime l'opinion de l'arpenteur-géomètre sur la <strong>situation actuelle</strong> de la propriété : ses limites, ses bâtiments, ses servitudes et sa conformité aux règles applicables.</li>
+<li>Il exprime l'opinion de l'arpenteur-géomètre sur la <strong>situation actuelle</strong> de la propriété, y compris ses limites, ses bâtiments, ses servitudes et sa conformité aux règles applicables.</li>
 <li>Aucune loi ne fixe de date d'expiration, mais les notaires et les courtiers exigent un certificat de <strong>moins de 10 ans</strong> qui reflète la propriété <strong>dans son état actuel</strong>.</li>
 <li>C'est normalement le vendeur qui le fournit et qui en assume le coût.</li>
 <li>Sa préparation prend en moyenne de <strong>quatre à six semaines</strong>; il est donc préférable de le commander tôt.</li>
@@ -405,7 +405,7 @@ body='''
 <li><strong>La propriété est-elle grevée d'une servitude?</strong> Une servitude peut permettre à un voisin, à une entreprise de services publics ou à une autre partie de passer sur une partie du terrain ou de l'utiliser.</li>
 <li><strong>La propriété est-elle située en zone inondable ou en zone de glissement de terrain?</strong> Ces propriétés peuvent être plus difficiles à assurer, et l'assurance est généralement une condition du financement hypothécaire.</li>
 </ul>
-<p>L'arpenteur-géomètre doit signaler les anomalies, y compris les bâtiments non conformes à la réglementation municipale. L'OAGQ souligne toutefois deux limites : l'arpenteur-géomètre n'est pas tenu de vérifier si les permis de construction ont été délivrés, ni de se prononcer sur les droits acquis.</p>
+<p>L'arpenteur-géomètre doit signaler les anomalies, y compris les bâtiments non conformes à la réglementation municipale. L'OAGQ souligne toutefois deux limites. L'arpenteur-géomètre n'est pas tenu de vérifier si les permis de construction ont été délivrés, ni de se prononcer sur les droits acquis.</p>
 
 <h2>Combien de temps un certificat est-il valide?</h2>
 <p>Selon l'OAGQ, <strong>aucune loi ni aucun règlement ne fixe de date d'expiration pour un certificat de localisation</strong>. Toutefois, le certificat décrit la propriété à une date précise et cesse de refléter la réalité lorsque :</p>
@@ -418,7 +418,7 @@ body='''
 <p>En résumé, un certificat demeure utile tant qu'il décrit fidèlement la propriété dans son état actuel et qu'il a moins de 10 ans.</p>
 
 <h2>Coût, délais et responsabilité</h2>
-<p><strong>Qui paie :</strong> le vendeur. Lors d'une vente avec courtier, le vendeur doit remettre au courtier un certificat qui décrit l'état actuel de la propriété, et l'OACIQ indique que le vendeur en assume le coût. Une exception s'applique : si l'acheteur exige un nouveau certificat en vertu de la promesse d'achat et que celui-ci ne montre aucun changement par rapport au certificat existant, c'est l'acheteur qui paie.</p>
+<p><strong>Qui paie :</strong> le vendeur. Lors d'une vente avec courtier, le vendeur doit remettre au courtier un certificat qui décrit l'état actuel de la propriété, et l'OACIQ indique que le vendeur en assume le coût. Une exception s'applique. Si l'acheteur exige un nouveau certificat en vertu de la promesse d'achat et que celui-ci ne montre aucun changement par rapport au certificat existant, c'est l'acheteur qui paie.</p>
 <p><strong>Délais :</strong> l'OACIQ fait état d'un délai moyen de <strong>quatre à six semaines</strong>, parfois plus dans un marché actif. Le notaire a aussi besoin de temps pour l'examiner avant la signature de l'acte de vente. C'est pourquoi les courtiers recommandent de le commander au moment de l'inscription de la propriété plutôt qu'après l'acceptation d'une offre.</p>
 <p><strong>Coût :</strong> les honoraires varient selon l'arpenteur-géomètre, la région et le type de propriété. À titre de référence, le guide des tarifs suggérés 2026 de l'OAGQ indique <strong>1 630 $</strong> pour un certificat de localisation visant une maison unifamiliale en milieu urbain, <strong>plus les taxes et les frais</strong>. Le guide ne donne un montant que pour ce cas; il convient donc d'obtenir une soumission pour les autres types de propriétés, comme une copropriété ou un terrain en milieu rural.</p>
 
@@ -434,21 +434,21 @@ body='''
 <div class="tablewrap"><table class="txt"><thead><tr><th>Avantages</th><th>Limites</th></tr></thead><tbody>
 <tr><td>Révèle les problèmes de limites, les empiétements et les servitudes avant l'achat</td><td>Coûte plus de 1 600 $ pour une maison unifamiliale typique, plus les taxes</td></tr>
 <tr><td>Repère les constructions non conformes et les zones à risque</td><td>Sa préparation prend de quatre à six semaines, ce qui peut retarder une vente</td></tr>
-<tr><td>Protège le vendeur contre les litiges après la vente</td><td>Il s'agit d'un portrait : toute modification de la propriété le rend désuet</td></tr>
+<tr><td>Protège le vendeur contre les litiges après la vente</td><td>Il s'agit d'un portrait, et toute modification de la propriété le rend désuet</td></tr>
 <tr><td>Exigé en pratique par les notaires, ce qui favorise une transaction solide</td><td>Ne vérifie pas les permis et ne se prononce pas sur les droits acquis</td></tr>
 </tbody></table></div>
 
 <h2>Exemple illustratif</h2>
 <p><em>L'exemple suivant est hypothétique.</em></p>
 <p>Un propriétaire met en vente un bungalow à Laval. Le certificat de localisation existant date de 2017, soit avant l'ajout d'une piscine hors terre et d'un cabanon. Le courtier recommande d'en obtenir un nouveau.</p>
-<p>L'arpenteur-géomètre constate que le cabanon est plus près de la limite de propriété que ne le permet le règlement. Le propriétaire dispose maintenant du temps nécessaire pour régler la situation avant que les acheteurs en prennent connaissance : déplacer le cabanon, consulter la municipalité sur les options possibles, ou déclarer clairement le problème et ajuster le prix.</p>
+<p>L'arpenteur-géomètre constate que le cabanon est plus près de la limite de propriété que ne le permet le règlement. Le propriétaire dispose maintenant du temps nécessaire pour régler la situation avant que les acheteurs en prennent connaissance, en déplaçant le cabanon, en consultant la municipalité sur les options possibles, ou en déclarant clairement le problème et en ajustant le prix.</p>
 <p>S'il avait attendu l'acceptation d'une offre, le problème n'aurait vraisemblablement été découvert que quelques semaines avant la signature chez le notaire, ce qui aurait laissé beaucoup moins de temps pour le régler.</p>
 
 <h2>Recommandations pour les acheteurs et les vendeurs</h2>
 <p><strong>Pour les vendeurs :</strong></p>
 <ol>
 <li>Retrouver le certificat existant et en vérifier la date.</li>
-<li>Dresser la liste de toutes les modifications apportées depuis : piscine, cabanon, clôture, terrasse, agrandissement ou aménagements paysagers.</li>
+<li>Dresser la liste de toutes les modifications apportées depuis, comme une piscine, un cabanon, clôture, terrasse, agrandissement ou aménagements paysagers.</li>
 <li>Si le certificat a plus de 10 ans ou ne correspond plus à la propriété, en commander un nouveau dès que la décision de vendre est prise.</li>
 </ol>
 <p><strong>Pour les acheteurs :</strong></p>
@@ -479,24 +479,24 @@ faq=[
 A['brrrr'] = dict(
 slug='strategie-brrrr-quebec',
 eyebrow='Investissement',
-title='Acheter, rénover, refinancer, répéter : le fonctionnement réel de la stratégie BRRRR au Québec',
-seo='La stratégie BRRRR au Québec : règles, risques et exemple | Thierry Knafo',
-desc="Le fonctionnement de la stratégie BRRRR (acheter, rénover, louer, refinancer, répéter) au Québec : plafond de refinancement de 80 %, simulation de crise, droits de mutation, loyers encadrés et exemple chiffré.",
+title='Le fonctionnement réel de la stratégie BRRRR (acheter, rénover, refinancer, répéter) au Québec',
+seo='La stratégie BRRRR au Québec, ses règles, ses risques et un exemple | Thierry Knafo',
+desc="Le fonctionnement de la stratégie BRRRR (acheter, rénover, louer, refinancer, répéter) au Québec, notamment le plafond de refinancement de 80 %, simulation de crise, droits de mutation, loyers encadrés et exemple chiffré.",
 summary="Acheter, améliorer, louer, puis refinancer pour récupérer du capital en vue du prochain achat. Son fonctionnement au Québec, les règles applicables et les éléments à considérer avant de l'utiliser.",
 tags=['BRRRR', 'refinancement', 'refinance', 'investissement', 'plex', 'immeuble locatif', 'TAL', 'droits de mutation'],
 related=['ds', 'assessment', 'warranty'],
 body='''
-<p class="lead">La stratégie BRRRR (de l'anglais <em>Buy, Rehab, Rent, Refinance, Repeat</em> : acheter, rénover, louer, refinancer, répéter) est une approche bien connue pour bâtir un portefeuille locatif : acquérir une propriété, l'améliorer, la louer, puis la refinancer pour récupérer du capital en vue de la prochaine acquisition. La stratégie peut fonctionner, mais elle comporte des risques importants. Cet article explique son fonctionnement au Québec, les règles qui s'appliquent et les éléments que les investisseurs devraient évaluer avant de l'utiliser.</p>
+<p class="lead">La stratégie BRRRR (de l'anglais <em>Buy, Rehab, Rent, Refinance, Repeat</em>, soit acheter, rénover, louer, refinancer, répéter) est une approche bien connue pour bâtir un portefeuille locatif. L'investisseur acquiert une propriété, l'améliore, la loue, puis la refinance pour récupérer du capital en vue de la prochaine acquisition. La stratégie peut fonctionner, mais elle comporte des risques importants. Cet article explique son fonctionnement au Québec, les règles qui s'appliquent et les éléments que les investisseurs devraient évaluer avant de l'utiliser.</p>
 <div class="keys"><h2>Points clés</h2><ul>
-<li>Le principe : acquérir une propriété sous son potentiel, l'améliorer, la louer, puis emprunter sur sa valeur accrue pour récupérer du capital en vue du prochain achat.</li>
+<li>Le principe consiste à acquérir une propriété sous son potentiel, l'améliorer, la louer, puis emprunter sur sa valeur accrue pour récupérer du capital en vue du prochain achat.</li>
 <li>Au Canada, un refinancement est généralement plafonné à <strong>80 % de la valeur établie par l'évaluation</strong>. Les investisseurs récupèrent rarement la totalité du capital investi.</li>
-<li>Le Québec ajoute ses propres facteurs : les droits de mutation immobilière (la « taxe de bienvenue ») à chaque achat, des hausses de loyer encadrées et de solides protections pour les locataires en place.</li>
+<li>Le Québec ajoute ses propres facteurs, soit les droits de mutation immobilière (la « taxe de bienvenue ») à chaque achat, des hausses de loyer encadrées et de solides protections pour les locataires en place.</li>
 <li>Un prêt hypothécaire plus élevé signifie des versements plus élevés. Si les revenus de location ne les couvrent pas, l'écart doit être payé de sa poche chaque mois.</li>
 <li>La stratégie convient surtout aux investisseurs qui disposent de réserves de liquidités, d'une expertise en rénovation et d'un horizon à long terme. Ce n'est ni une voie rapide ni une voie peu risquée vers l'enrichissement.</li>
 </ul></div>
 
 <h2>Le fonctionnement de la stratégie</h2>
-<p><strong>1. Acheter.</strong> L'investisseur cible une propriété dont la valeur peut être accrue : un plex désuet, une maison qui nécessite des mises à niveau ou des logements loués sous le prix du marché. Une grande partie du rendement final dépend du fait de ne pas payer trop cher à l'achat.</p>
+<p><strong>1. Acheter.</strong> L'investisseur cible une propriété dont la valeur peut être accrue, comme un plex désuet, une maison qui nécessite des mises à niveau ou des logements loués sous le prix du marché. Une grande partie du rendement final dépend du fait de ne pas payer trop cher à l'achat.</p>
 <p><strong>2. Rénover.</strong> Les améliorations augmentent la valeur de la propriété et son attrait pour les locataires. Elles sont généralement financées à même l'épargne, une marge de crédit ou un prêt à la rénovation.</p>
 <p><strong>3. Louer.</strong> Les revenus de location doivent couvrir le prêt hypothécaire, les taxes foncières, l'assurance, l'entretien et les périodes d'inoccupation. Les prêteurs veulent généralement constater ces revenus avant de prêter davantage.</p>
 <p><strong>4. Refinancer.</strong> L'investisseur demande un nouveau prêt hypothécaire plus élevé, fondé sur la <strong>nouvelle valeur établie par l'évaluation</strong>. Le nouveau prêt rembourse le prêt existant, et la différence est versée en liquidités.</p>
@@ -506,7 +506,7 @@ body='''
 <h2>Le cadre réglementaire canadien</h2>
 <p><strong>Le plafond de 80 %.</strong> Le BSIF, l'organisme fédéral de réglementation des banques, fixe à <strong>80 %</strong> le ratio prêt-valeur maximal d'un prêt hypothécaire non assuré. Comme un refinancement auprès d'un prêteur sous réglementation fédérale n'est pas assuré, l'emprunt est limité à 80 % de la valeur établie par l'évaluation. Desjardins et les autres caisses sont encadrés au Québec par l'Autorité des marchés financiers (AMF) plutôt que par le BSIF. Selon Wowa, un site canadien de comparaison hypothécaire, la plupart des prêteurs plafonnent les refinancements à 75 % à 80 % de la valeur. Lorsqu'une partie du financement prend la forme d'une marge de crédit hypothécaire, le BSIF s'attend à ce que cette portion demeure égale ou inférieure à <strong>65 %</strong> de la valeur de la propriété.</p>
 <p><strong>Aucun refinancement assuré avec retrait de capitaux propres.</strong> Le produit de refinancement de la SCHL destiné aux propriétaires-occupants se limite à l'ajout d'un logement accessoire, et la SCHL précise que le retrait de capitaux propres n'est pas permis. L'assurance prêt hypothécaire ne peut donc pas servir à emprunter au-delà de 80 %.</p>
-<p><strong>La simulation de crise.</strong> Pour être admissible à un prêt hypothécaire non assuré, l'emprunteur doit démontrer sa capacité d'effectuer les versements au <strong>plus élevé des taux suivants : 5,25 % ou le taux contractuel majoré de 2 %</strong>. Un prêt refinancé plus élevé exige d'être admissible à un versement plus élevé.</p>
+<p><strong>La simulation de crise.</strong> Pour être admissible à un prêt hypothécaire non assuré, l'emprunteur doit démontrer sa capacité d'effectuer les versements au <strong>plus élevé des taux suivants, soit 5,25 % ou le taux contractuel majoré de 2 %</strong>. Un prêt refinancé plus élevé exige d'être admissible à un versement plus élevé.</p>
 <p><strong>Revenus de location pris en compte partiellement.</strong> Les prêteurs ne comptent souvent qu'une partie des revenus de location pour évaluer la capacité d'emprunt. Wowa indique que les banques en retiennent couramment environ 50 %.</p>
 <p><strong>La mise de fonds du premier achat.</strong> Pour un immeuble locatif de deux à quatre logements non occupé par le propriétaire, le programme Immeubles locatifs de la SCHL permet un financement allant jusqu'à 80 %, ce qui suppose une mise de fonds d'au moins <strong>20 %</strong>. Les propriétés occupées par le propriétaire peuvent donner droit à une mise de fonds moins élevée. Par exemple, les règles fédérales exigent 5 % sur la première tranche de 500 000 $ du prix d'achat pour un prêt hypothécaire assuré. Un courtier hypothécaire peut confirmer la façon dont ces règles s'appliquent à une propriété donnée.</p>
 <p><strong>Les pénalités de remboursement anticipé.</strong> Refinancer avant la fin du terme signifie habituellement rompre le prêt hypothécaire existant. Selon l'AMF, la pénalité sur un prêt à taux variable correspond habituellement à trois mois d'intérêts, tandis que la pénalité sur un prêt à taux fixe correspond habituellement au plus élevé des montants suivants : trois mois d'intérêts ou le différentiel de taux d'intérêt, qui peut être nettement plus élevé.</p>
@@ -533,13 +533,13 @@ body='''
 <p>Après les rénovations, les logements sont loués. Un an plus tard, un évaluateur établit la valeur de la propriété à <strong>620 000 $</strong>.</p>
 <div class="tablewrap"><table class="txt num"><thead><tr><th>Élément</th><th>Montant</th></tr></thead><tbody>
 <tr><td>80 % de 620 000 $</td><td>496 000 $</td></tr>
-<tr><td>Moins le prêt hypothécaire existant</td><td>– 400 000 $</td></tr>
+<tr><td>Moins le prêt hypothécaire existant</td><td>−400 000 $</td></tr>
 <tr><td><strong>Liquidités dégagées, avant les frais</strong></td><td><strong>environ 96 000 $</strong></td></tr>
 </tbody></table></div>
 <p>Sur ce montant, l'investisseur doit encore payer la pénalité de remboursement anticipé du prêt initial, les frais de notaire et l'évaluation. Environ <strong>58 %</strong> des liquidités investies ont été récupérées, et quelque 70 000 $, plus les frais, demeurent dans la propriété. La dette totale est passée de 400 000 $ à 496 000 $, une hausse de <strong>24 %</strong>.</p>
 <p><strong>Scénario d'évaluation plus basse</strong></p>
 <p>Si l'évaluation s'établit à <strong>560 000 $</strong>, 80 % de la valeur représente 448 000 $. Les liquidités dégagées seraient d'environ <strong>48 000 $</strong> avant les frais, et près de 118 000 $ demeureraient dans la propriété.</p>
-<p>Le point essentiel : au Canada, la stratégie BRRRR permet rarement de récupérer la totalité du capital investi. C'est l'évaluation, et non l'investisseur, qui détermine le montant pouvant être récupéré.</p>
+<p>Le point essentiel est qu'au Canada, la stratégie BRRRR permet rarement de récupérer la totalité du capital investi. C'est l'évaluation, et non l'investisseur, qui détermine le montant pouvant être récupéré.</p>
 
 <h2>Avantages et inconvénients</h2>
 <div class="tablewrap"><table class="txt"><thead><tr><th>Avantages</th><th>Inconvénients</th></tr></thead><tbody>
@@ -554,7 +554,7 @@ body='''
 
 <h2>Principaux risques</h2>
 <ul>
-<li><strong>Le surendettement.</strong> Wowa le place au premier rang des risques : une baisse des prix des propriétés pourrait faire en sorte que le solde du prêt hypothécaire dépasse la valeur de la propriété. Lorsque chaque propriété est financée au maximum, un seul ralentissement peut toucher l'ensemble du portefeuille.</li>
+<li><strong>Le surendettement.</strong> Wowa le place au premier rang des risques, car une baisse des prix des propriétés pourrait faire en sorte que le solde du prêt hypothécaire dépasse la valeur de la propriété. Lorsque chaque propriété est financée au maximum, un seul ralentissement peut toucher l'ensemble du portefeuille.</li>
 <li><strong>Des flux de trésorerie réduits.</strong> Un prêt hypothécaire plus élevé peut transformer une propriété autonome en une propriété qui exige des apports mensuels, particulièrement lorsque les hausses de loyer sont encadrées.</li>
 <li><strong>Les dépassements de coûts de rénovation.</strong> Les plex québécois plus anciens peuvent cacher du câblage à boutons et tubes, des problèmes de fondation ou des dégâts d'eau. Il est essentiel d'examiner les <a href="{link:ds}"><em>Déclarations du vendeur</em></a> et de faire faire une inspection préachat rigoureuse.</li>
 <li><strong>Le risque de taux d'intérêt.</strong> L'admissibilité est établie au taux de la simulation de crise, mais les versements réels sont rajustés à chaque renouvellement.</li>
@@ -618,7 +618,7 @@ body='''
 <div class="tablewrap"><table><thead><tr><th>Région</th><th>2015</th><th>2024</th><th>Variation</th></tr></thead><tbody><tr><td>Laurentides</td><td>260 243 $</td><td>512 737 $</td><td>+97,0 %</td></tr><tr><td>Lanaudière</td><td>230 407 $</td><td>453 658 $</td><td>+96,9 %</td></tr><tr><td>Montérégie</td><td>286 256 $</td><td>563 238 $</td><td>+96,8 %</td></tr><tr><td>Laval</td><td>327 766 $</td><td>627 295 $</td><td>+91,4 %</td></tr><tr><td>Estrie</td><td>221 656 $</td><td>423 828 $</td><td>+91,2 %</td></tr><tr><td>Outaouais</td><td>244 578 $</td><td>458 558 $</td><td>+87,5 %</td></tr><tr><td>Montréal</td><td>495 165 $</td><td>925 599 $</td><td>+86,9 %</td></tr><tr><td>Centre-du-Québec</td><td>162 339 $</td><td>290 957 $</td><td>+79,2 %</td></tr><tr><td>Mauricie</td><td>154 473 $</td><td>267 995 $</td><td>+73,5 %</td></tr><tr><td>Gaspésie–Îles-de-la-Madeleine</td><td>122 059 $</td><td>208 901 $</td><td>+71,1 %</td></tr><tr><td>Abitibi-Témiscamingue</td><td>180 347 $</td><td>279 488 $</td><td>+55,0 %</td></tr><tr><td>Bas-Saint-Laurent</td><td>146 462 $</td><td>222 198 $</td><td>+51,7 %</td></tr><tr><td>Chaudière-Appalaches</td><td>190 834 $</td><td>270 717 $</td><td>+41,9 %</td></tr><tr><td>Capitale-Nationale</td><td>278 053 $</td><td>373 132 $</td><td>+34,2 %</td></tr><tr><td>Saguenay–Lac-Saint-Jean</td><td>183 437 $</td><td>243 665 $</td><td>+32,8 %</td></tr><tr><td>Nord-du-Québec</td><td>139 609 $</td><td>184 579 $</td><td>+32,2 %</td></tr><tr><td>Côte-Nord</td><td>170 635 $</td><td>192 583 $</td><td>+12,9 %</td></tr></tbody></table></div>
 
 <h2>Ce que ces chiffres représentent, et ce qu'ils ne représentent pas</h2>
-<p>Il s'agit de valeurs uniformisées : la valeur inscrite au rôle d'évaluation de chaque municipalité, ajustée par la province afin que toutes les municipalités puissent être comparées pour une même année. Ce ne sont pas des prix de vente, et elles peuvent accuser un retard sur un marché qui évolue rapidement. Elles demeurent néanmoins la seule source qui couvre chaque municipalité du Québec de la même façon, ce qui en fait un bon outil pour comparer les milieux dans le temps.</p>
+<p>Il s'agit de valeurs uniformisées, c'est-à-dire la valeur inscrite au rôle d'évaluation de chaque municipalité, ajustée par la province afin que toutes les municipalités puissent être comparées pour une même année. Ce ne sont pas des prix de vente, et elles peuvent accuser un retard sur un marché qui évolue rapidement. Elles demeurent néanmoins la seule source qui couvre chaque municipalité du Québec de la même façon, ce qui en fait un bon outil pour comparer les milieux dans le temps.</p>
 
 <p><a class="gbtn solid" href="{page:quebec-home-values}">Consulter les données de votre municipalité</a></p>
 <p class="note">Source : ministère des Affaires municipales et de l'Habitation, données uniformisées des rôles d'évaluation, 2015 à 2024. Les moyennes portent sur les maisons unifamiliales.</p>

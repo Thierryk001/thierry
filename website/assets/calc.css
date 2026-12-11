@@ -87,3 +87,6 @@
 /* cream pages: no green light in the background */
 body.cream .ambient i:nth-child(1),body.cream .ambient i:nth-child(3){display:none}
 [hidden]{display:none!important}
+/* Calculate button at the end of the form */
+.calc-go{width:100%;margin-top:22px;min-height:52px;font-size:16px}
+.results{scroll-margin-top:calc(env(safe-area-inset-top,0px) + 96px)}

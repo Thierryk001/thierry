@@ -108,3 +108,18 @@ body.has-fl{position:relative}
 body.has-fl .page,body.has-fl .foot{position:relative;z-index:1}
 body.lgc .lgp{background:transparent;-webkit-backdrop-filter:none;backdrop-filter:none}
 .flglass .gglass{position:absolute;inset:0;width:100%;height:100%}
+/* phones and tablets: liquid glass drawn once as an image behind the element (see glassSkin in glass.js) */
+.gsk{isolation:isolate}
+.gsk::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;border-radius:inherit;box-sizing:border-box;
+  border:var(--gs-b,0px) solid transparent;border-image:var(--gs-img,none);background:var(--gs-bg,none)}
+.nav .langsw.gsk,.nav .menu.gsk{position:relative}
+.gsk.lgp,.nav.gsk,.nav.gsk .links.gsk{background:transparent;-webkit-backdrop-filter:none;backdrop-filter:none}
+/* touch screens: nothing in the page background moves or blurs while you scroll */
+@media (pointer:coarse){.ambient i{animation:none}}
+/* EN | FR switch and menu button: clear glass pills on the bar (light edges, no dark ring) */
+.nav .langsw,.nav .langsw.gsk,.nav.lgnav .langsw,.nav .menu{border:0;color:#111;
+  background:linear-gradient(180deg,rgba(255,255,255,.42),rgba(255,255,255,.10) 55%,rgba(255,255,255,.24));
+  box-shadow:inset 1.5px 1.5px 1px -0.5px rgba(255,255,255,.9),inset -1px -1px 1px -0.5px rgba(255,255,255,.5),inset 0 -6px 10px -8px rgba(255,255,255,.35),0 6px 14px -8px rgba(0,0,0,.25)}
+.nav .langsw:hover,.nav .menu:hover{background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,.16) 55%,rgba(255,255,255,.32))}
+/* phone menu: clear glass with a light blur so the links stay easy to read over the page */
+@media (max-width:1000px){.nav.open .links,.nav.lgnav.open .links,.nav.gsk.open .links.gsk{background:rgba(255,255,255,.16);-webkit-backdrop-filter:blur(14px) saturate(160%);backdrop-filter:blur(14px) saturate(160%)}}

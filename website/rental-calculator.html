@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <!--seo-->
-<title>Quebec Rental Property Calculator: Monthly Cash Flow | Thierry Knafo</title>
+<title>Quebec Rental Property Calculator for Monthly Cash Flow | Thierry Knafo</title>
 <meta name="description" content="Estimate the monthly cash flow of a rental property in Quebec after vacancies, expenses and the mortgage, the funds required to purchase it, and the key ratios.">
 <link rel="canonical" href="https://www.example.com/rental-calculator.html">
 <link rel="alternate" hreflang="en-CA" href="https://www.example.com/rental-calculator.html">
@@ -12,7 +12,7 @@
 <link rel="alternate" hreflang="x-default" href="https://www.example.com/rental-calculator.html">
 <meta name="alt-lang" content="fr/rental-calculator.html">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Quebec Rental Property Calculator: Monthly Cash Flow | Thierry Knafo">
+<meta property="og:title" content="Quebec Rental Property Calculator for Monthly Cash Flow | Thierry Knafo">
 <meta property="og:description" content="Estimate the monthly cash flow of a rental property in Quebec after vacancies, expenses and the mortgage, the funds required to purchase it, and the key ratios.">
 <meta property="og:url" content="https://www.example.com/rental-calculator.html">
 <meta property="og:locale" content="en_CA">
@@ -36,40 +36,40 @@
   <form class="inputs frost" id="form" novalidate>
     <h3>The property and the loan</h3>
     <div class="two">
-      <label class="f">Purchase price<span class="box pre" data-pre="$"><input id="price" type="number" inputmode="decimal" min="0" step="1000" value="750000"></span></label>
+      <label class="f">Purchase price<span class="box pre" data-pre="$"><input id="price" type="number" inputmode="decimal" enterkeyhint="go" min="0" step="1000" placeholder="0"></span></label>
       <label class="f">Number of units<span class="box"><select id="units"><option>1</option><option>2</option><option selected>3</option><option>4</option></select></span></label>
     </div>
     <label class="chk"><input id="own" type="checkbox"> I will live in one of the units</label>
     <label class="chk"><input id="ftb" type="checkbox"> I'm a first-time buyer</label>
     <div class="two">
-      <label class="f">Down payment<span class="box pre" data-pre="$"><input id="down" type="number" inputmode="decimal" min="0" step="1000" value="150000"></span></label>
-      <label class="f">Interest rate<span class="box suf" data-suf="% / yr"><input id="rate" type="number" inputmode="decimal" min="0" max="30" step="0.05" value="4.75"></span><small>Example. Use your lender's rate.</small></label>
+      <label class="f">Down payment<span class="box pre" data-pre="$"><input id="down" type="number" inputmode="decimal" enterkeyhint="go" min="0" step="1000" placeholder="0"></span></label>
+      <label class="f">Interest rate<span class="box suf" data-suf="% / yr"><input id="rate" type="number" inputmode="decimal" enterkeyhint="go" min="0" max="30" step="0.05" placeholder="0"></span><small>Example. Use your lender's rate.</small></label>
     </div>
     <label class="f">Amortization<span class="box"><select id="am"></select></span></label>
 
     <div class="grp">Income</div>
-    <label class="f">Total monthly rent<span class="box pre" data-pre="$"><input id="rent" type="number" inputmode="decimal" min="0" step="25" value="4200"></span><small>All rented units together, from the current leases. If you live in one unit, leave yours out.</small></label>
+    <label class="f">Total monthly rent<span class="box pre" data-pre="$"><input id="rent" type="number" inputmode="decimal" enterkeyhint="go" min="0" step="25" placeholder="0"></span><small>All rented units together, from the current leases. If you live in one unit, leave yours out.</small></label>
     <div class="two">
-      <label class="f">Other monthly income<span class="box pre" data-pre="$"><input id="other" type="number" inputmode="decimal" min="0" step="10" value="0"></span><small>Parking, storage, laundry.</small></label>
-      <label class="f">Vacancy and unpaid rent<span class="box suf" data-suf="%"><input id="vac" type="number" inputmode="decimal" min="0" max="100" step="0.5" value="3"></span><small>Share of the year a unit sits empty.</small></label>
+      <label class="f">Other monthly income<span class="box pre" data-pre="$"><input id="other" type="number" inputmode="decimal" enterkeyhint="go" min="0" step="10" placeholder="0"></span><small>Parking, storage, laundry.</small></label>
+      <label class="f">Vacancy and unpaid rent<span class="box suf" data-suf="%"><input id="vac" type="number" inputmode="decimal" enterkeyhint="go" min="0" max="100" step="0.5" placeholder="0"></span><small>Share of the year a unit sits empty.</small></label>
     </div>
 
     <div class="grp">Operating expenses</div>
     <div class="two">
-      <label class="f">Municipal taxes<span class="box pre suf" data-pre="$" data-suf="/ yr"><input id="mtax" type="number" inputmode="decimal" min="0" step="50" value="5400"></span></label>
-      <label class="f">School taxes<span class="box pre suf" data-pre="$" data-suf="/ yr"><input id="stax" type="number" inputmode="decimal" min="0" step="10" value="700"></span></label>
+      <label class="f">Municipal taxes<span class="box pre suf" data-pre="$" data-suf="/ yr"><input id="mtax" type="number" inputmode="decimal" enterkeyhint="go" min="0" step="50" placeholder="0"></span></label>
+      <label class="f">School taxes<span class="box pre suf" data-pre="$" data-suf="/ yr"><input id="stax" type="number" inputmode="decimal" enterkeyhint="go" min="0" step="10" placeholder="0"></span></label>
     </div>
     <div class="two">
-      <label class="f">Building insurance<span class="box pre suf" data-pre="$" data-suf="/ yr"><input id="ins" type="number" inputmode="decimal" min="0" step="50" value="2400"></span></label>
-      <label class="f">Utilities you pay<span class="box pre suf" data-pre="$" data-suf="/ mo"><input id="util" type="number" inputmode="decimal" min="0" step="10" value="150"></span><small>Heating, electricity, water if the owner pays.</small></label>
+      <label class="f">Building insurance<span class="box pre suf" data-pre="$" data-suf="/ yr"><input id="ins" type="number" inputmode="decimal" enterkeyhint="go" min="0" step="50" placeholder="0"></span></label>
+      <label class="f">Utilities you pay<span class="box pre suf" data-pre="$" data-suf="/ mo"><input id="util" type="number" inputmode="decimal" enterkeyhint="go" min="0" step="10" placeholder="0"></span><small>Heating, electricity, water if the owner pays.</small></label>
     </div>
     <div class="two">
-      <label class="f">Maintenance and repairs<span class="box suf" data-suf="% of rent"><input id="maint" type="number" inputmode="decimal" min="0" max="100" step="0.5" value="5"></span></label>
-      <label class="f">Property management<span class="box suf" data-suf="% of rent"><input id="mgmt" type="number" inputmode="decimal" min="0" max="100" step="0.5" value="0"></span><small>0 if you manage it yourself.</small></label>
+      <label class="f">Maintenance and repairs<span class="box suf" data-suf="% of rent"><input id="maint" type="number" inputmode="decimal" enterkeyhint="go" min="0" max="100" step="0.5" placeholder="0"></span></label>
+      <label class="f">Property management<span class="box suf" data-suf="% of rent"><input id="mgmt" type="number" inputmode="decimal" enterkeyhint="go" min="0" max="100" step="0.5" placeholder="0"></span><small>0 if you manage it yourself.</small></label>
     </div>
     <div class="two">
-      <label class="f">Condo fees<span class="box pre suf" data-pre="$" data-suf="/ mo"><input id="condo" type="number" inputmode="decimal" min="0" step="10" value="0"></span></label>
-      <label class="f">Other costs<span class="box pre suf" data-pre="$" data-suf="/ mo"><input id="oth" type="number" inputmode="decimal" min="0" step="10" value="50"></span><small>Snow removal, lawn, permits.</small></label>
+      <label class="f">Condo fees<span class="box pre suf" data-pre="$" data-suf="/ mo"><input id="condo" type="number" inputmode="decimal" enterkeyhint="go" min="0" step="10" placeholder="0"></span></label>
+      <label class="f">Other costs<span class="box pre suf" data-pre="$" data-suf="/ mo"><input id="oth" type="number" inputmode="decimal" enterkeyhint="go" min="0" step="10" placeholder="0"></span><small>Snow removal, lawn, permits.</small></label>
     </div>
 
     <div class="grp">Buying costs</div>
@@ -78,15 +78,16 @@
       <label class="f">Year you take ownership<span class="box"><select id="year"><option>2026</option><option selected>2027</option></select></span></label>
     </div>
     <div class="two">
-      <label class="f">Notary<span class="box pre" data-pre="$"><input id="notary" type="number" inputmode="decimal" min="0" step="50" value="2000"></span><small>Example. Get a quote.</small></label>
-      <label class="f">Inspection<span class="box pre" data-pre="$"><input id="insp" type="number" inputmode="decimal" min="0" step="50" value="900"></span><small>Example. Get a quote.</small></label>
+      <label class="f">Notary<span class="box pre" data-pre="$"><input id="notary" type="number" inputmode="decimal" enterkeyhint="go" min="0" step="50" placeholder="0"></span><small>Example. Get a quote.</small></label>
+      <label class="f">Inspection<span class="box pre" data-pre="$"><input id="insp" type="number" inputmode="decimal" enterkeyhint="go" min="0" step="50" placeholder="0"></span><small>Example. Get a quote.</small></label>
     </div>
 
     <div class="grp">For the years ahead (optional)</div>
     <div class="two">
-      <label class="f">Rent increase per year<span class="box suf" data-suf="%"><input id="rg" type="number" inputmode="decimal" min="0" max="20" step="0.1" value="0"></span><small>0 keeps today's rents. See the rules on rent increases below.</small></label>
-      <label class="f">Expense increase per year<span class="box suf" data-suf="%"><input id="eg" type="number" inputmode="decimal" min="0" max="20" step="0.1" value="0"></span><small>Taxes, insurance and utilities.</small></label>
+      <label class="f">Rent increase per year<span class="box suf" data-suf="%"><input id="rg" type="number" inputmode="decimal" enterkeyhint="go" min="0" max="20" step="0.1" placeholder="0"></span><small>0 keeps today's rents. See the rules on rent increases below.</small></label>
+      <label class="f">Expense increase per year<span class="box suf" data-suf="%"><input id="eg" type="number" inputmode="decimal" enterkeyhint="go" min="0" max="20" step="0.1" placeholder="0"></span><small>Taxes, insurance and utilities.</small></label>
     </div>
+    <button class="gbtn solid calc-go" type="submit">Calculate</button>
   </form>
 
   <div class="results frost" aria-live="polite">
@@ -163,6 +164,8 @@
 <script>
 (function(){
   const $ = id => document.getElementById(id), {m, m2, pct, row, esc} = QC;
+  /* the Calculate button (and Enter on a keyboard): recalculate, close the phone keyboard and bring the results into view */
+  document.getElementById('form').addEventListener('submit', e => { e.preventDefault(); calc(); if (document.activeElement) document.activeElement.blur(); const r = document.querySelector('.results'); if (r) r.scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start'}) });
   const num = id => { const v = parseFloat($(id).value); return isFinite(v) && v >= 0 ? v : 0 };
   for (let y = 5; y <= 30; y += 5) { const o = document.createElement('option'); o.value = y; o.textContent = y + ' years'; if (y === 25) o.selected = true; $('am').appendChild(o) }
   document.querySelectorAll('#form input,#form select').forEach(el => { el.addEventListener('input', calc); el.addEventListener('change', calc) });

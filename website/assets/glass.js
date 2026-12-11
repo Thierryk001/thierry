@@ -97,8 +97,100 @@ void main(){
     gl.uniform4fv(U.uS, S); gl.uniform3fv(U.uP, P); gl.uniform4fv(U.uT, T); gl.uniform1i(U.uN, n); gl.uniform1fv(U.uC, Cl); gl.uniform2f(U.uL, lt[0]*.9, lt[1]*.9);
     { const sb = opt.sourceBox ? opt.sourceBox() : hb; gl.uniform4f(U.uO, hb.left - sb.left, hb.top - sb.top, sb.width || 1, sb.height || 1) }
     gl.clearColor(0,0,0,0); gl.clear(gl.COLOR_BUFFER_BIT); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
-    requestAnimationFrame(frame);
+    if (!opt.manual) requestAnimationFrame(frame);
   }
-  requestAnimationFrame(frame);
-  return {canvas: cv, markDirty() { dirty = true }, stop() { alive = false; cv.remove() }};
+  if (!opt.manual) requestAnimationFrame(frame);
+  return {canvas: cv, render() { dirty = true; frame(performance.now()) }, markDirty() { dirty = true }, stop() { alive = false; cv.remove() }};
 };
+
+/* Phones and tablets: the same glass, drawn once per shape into an image that is attached to the element
+   (CSS custom properties read by .gsk::before). The browser then scrolls it like any other picture:
+   no WebGL work, no script and no blur while scrolling, so scrolling stays native on iOS Safari.
+   Big panels use a 9-slice image (corners and edges drawn once, the even middle stretched). */
+window.glassSkin = (function () {
+  let R = null, host, shape, src, item, failed = false;
+  const cache = new Map(), DPR = Math.min(3, Math.max(1, devicePixelRatio || 1));
+  function init() {
+    if (R || failed) return R;
+    host = document.createElement('div'); host.setAttribute('aria-hidden', 'true');
+    host.style.cssText = 'position:fixed;left:-30000px;top:0;width:10px;height:10px;pointer-events:none;visibility:hidden';
+    shape = document.createElement('div'); shape.style.cssText = 'position:absolute;left:0;top:0;width:100%;height:100%';
+    host.appendChild(shape); document.body.appendChild(host);
+    src = document.createElement('canvas'); src.width = 8; src.height = 64;
+    item = {el: shape, tint: [1,1,1,0], bezel: 22};
+    try { R = createGlass({host, items: [item], source: () => src, manual: true, maxDpr: DPR}) } catch (e) { R = null }
+    if (!R) { failed = true; host.remove() }
+    return R;
+  }
+  function backdrop(kind) {
+    const g = src.getContext('2d');
+    if (kind === 'green') { const l = g.createLinearGradient(0, 0, 0, 64); l.addColorStop(0, '#1f5136'); l.addColorStop(1, '#2a6244'); g.fillStyle = l }
+    else g.fillStyle = '#f2ece1';
+    g.fillRect(0, 0, 8, 64);
+  }
+  function image(w, h, rad, o) {
+    const key = [w, h, rad, o.tint.join(), o.bezel, o.kind].join('|');
+    if (cache.has(key)) return cache.get(key);
+    if (!init()) return null;
+    host.style.width = w + 'px'; host.style.height = h + 'px'; shape.style.borderRadius = rad + 'px';
+    item.tint = o.tint; item.bezel = o.bezel; backdrop(o.kind);
+    R.render();
+    let url = null; try { url = seeThrough(R.canvas, o.kind, o.tint[3] < .2 ? {rad, B: Math.max(8, Math.min(o.bezel, rad, h * .45))} : null) } catch (e) {}
+    cache.set(key, url); return url;
+  }
+  /* The glass was drawn over a plain backdrop. Keep only what the glass adds to it (bright edges, shading, tint)
+     so the middle stays see-through, like the live glass: each pixel becomes the least-opaque colour that,
+     laid over that backdrop, gives the same result. */
+  function seeThrough(cv, kind, clear) {   /* clear: null, or {rad, B} in CSS pixels */
+    const w = cv.width, h = cv.height, c2 = document.createElement('canvas'); c2.width = w; c2.height = h;
+    const g = c2.getContext('2d'); g.drawImage(cv, 0, 0);
+    const im = g.getImageData(0, 0, w, h), d = im.data;
+    const top = kind === 'green' ? [31, 81, 54] : [242, 236, 225], bot = kind === 'green' ? [42, 98, 68] : top;
+    /* clear glass (search bar, tiles, cards, phone menu): full strength at the rim, fading to a light veil in the
+       middle, so the page shows through and only the bright edges and light catches stand out */
+    const sc = w / Math.max(1, parseFloat(host.style.width) || w), cr = clear ? clear.rad * sc : 0, fall = clear ? Math.max(6, clear.B * sc * .7) : 1;
+    const inside = (x, y) => { const qx = Math.abs(x + .5 - w / 2) - (w / 2 - cr), qy = Math.abs(y + .5 - h / 2) - (h / 2 - cr);
+      return -(Math.hypot(Math.max(qx, 0), Math.max(qy, 0)) + Math.min(Math.max(qx, qy), 0) - cr) };
+    for (let y = 0; y < h; y++) {
+      const f = h > 1 ? y / (h - 1) : 0, bg = [0, 1, 2].map(i => (top[i] + (bot[i] - top[i]) * f) / 255);
+      for (let x = 0; x < w; x++) {
+        const k = (y * w + x) * 4, A = d[k + 3] / 255; if (!A) continue;
+        let a = 0; const dc = [0, 0, 0];
+        for (let i = 0; i < 3; i++) { dc[i] = d[k + i] / 255 - bg[i]; a = Math.max(a, dc[i] > 0 ? dc[i] / Math.max(1e-3, 1 - bg[i]) : -dc[i] / Math.max(1e-3, bg[i])) }
+        if (a < .004) { d[k + 3] = 0; continue }
+        a = Math.min(1, a);
+        if (clear) a *= .12 + .88 * Math.exp(-Math.max(0, inside(x, y)) / fall);
+        for (let i = 0; i < 3; i++) d[k + i] = Math.round(Math.min(1, Math.max(0, bg[i] + dc[i] / a)) * 255);
+        d[k + 3] = Math.round(A * a * 255);
+      }
+    }
+    g.putImageData(im, 0, 0);
+    return c2.toDataURL('image/png');
+  }
+  /* el gets the glass; o = {tint, bezel, kind: 'cream'|'green'} */
+  function apply(el, o) {
+    if (!el || el.__gsk) return !!(el && el.__gsk);
+    if (!init()) return false;
+    el.__gsk = true; el.classList.add('gsk');
+    let last = '';
+    const draw = () => {
+      const w = Math.round(el.offsetWidth), h = Math.round(el.offsetHeight); if (!w || !h) return;
+      const rad = Math.min(parseFloat(getComputedStyle(el).borderTopLeftRadius) || 0, w / 2, h / 2);
+      const small = h <= 160 && w <= 640, sig = small ? w + 'x' + h + 'r' + rad : 'big' + rad;
+      if (sig === last) return; last = sig;
+      if (small) {
+        const url = image(w, h, rad, o); if (!url) return;
+        el.style.setProperty('--gs-b', '0px'); el.style.setProperty('--gs-img', 'none'); el.style.setProperty('--gs-bg', `url(${url}) 0 0/100% 100% no-repeat`);
+      } else {
+        const B = Math.max(8, Math.min(o.bezel, rad)), S = Math.ceil(Math.max(rad, B)) + 8, T = 2 * S + 24;
+        const url = image(T, T, Math.min(rad, T / 2), o); if (!url) return;
+        el.style.setProperty('--gs-b', S + 'px'); el.style.setProperty('--gs-bg', 'none');
+        el.style.setProperty('--gs-img', `url(${url}) ${Math.round(S * DPR)} fill / ${S}px stretch`);
+      }
+    };
+    draw();
+    if (window.ResizeObserver) new ResizeObserver(draw).observe(el);
+    return true;
+  }
+  return {apply, get ok() { return !!init() }};
+})();

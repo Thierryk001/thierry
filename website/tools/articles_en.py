@@ -8,7 +8,7 @@ A['warranty'] = dict(
 slug='sale-without-legal-warranty',
 eyebrow='Buying and selling',
 title='Why Are So Many Quebec Homes Sold Without Legal Warranty?',
-seo='Sale Without Legal Warranty in Quebec: What It Means | Thierry Knafo',
+seo='What a Sale Without Legal Warranty Means in Quebec | Thierry Knafo',
 desc='What "sale without legal warranty, at the buyer\'s own risk" means under the Civil Code of Québec, why it has become more common, and what protection the buyer keeps.',
 summary='What "sale without legal warranty" and "at the buyer\'s own risk" mean under the Civil Code of Québec, why the clause is increasingly common, and how it affects buyers and sellers.',
 tags=['legal warranty', 'garantie légale', 'hidden defects', 'vices cachés', 'buying', 'selling', 'inspection', 'Civil Code'],
@@ -24,7 +24,7 @@ body='''
 </ul></div>
 
 <h2>What is the legal warranty?</h2>
-<p>Under the Civil Code of Québec, a seller has two principal obligations: to deliver the property and to warrant it. This guarantee is known as the <strong>legal warranty</strong>, and it has two components.</p>
+<p>Under the Civil Code of Québec, a seller has two principal obligations, which are to deliver the property and to warrant it. This guarantee is known as the <strong>legal warranty</strong>, and it has two components.</p>
 <ul>
 <li><strong>Warranty of ownership (title):</strong> the seller owns the property, and it is not subject to undisclosed rights, encroachments, unpaid hypothecs or public law restrictions, other than those declared.</li>
 <li><strong>Warranty of quality:</strong> the property is free of <strong>hidden defects</strong>. A hidden defect is a serious problem that existed before the sale, that the buyer did not know about, and that a prudent and diligent buyer would not have detected during an ordinary inspection.</li>
@@ -33,13 +33,13 @@ body='''
 <p>This protection applies automatically. It does not need to be written into the contract to exist.</p>
 
 <h2>What does "sale without legal warranty" mean?</h2>
-<p>The Civil Code allows the parties to <strong>add to, reduce or exclude</strong> the legal warranty by agreement. When a seller excludes it, a clause is included in the promise to purchase and then in the deed of sale. The most common wording is: "This sale is made without legal warranty of quality, at the buyer's own risk."</p>
+<p>The Civil Code allows the parties to <strong>add to, reduce or exclude</strong> the legal warranty by agreement. When a seller excludes it, a clause is included in the promise to purchase and then in the deed of sale. The most common wording is "This sale is made without legal warranty of quality, at the buyer's own risk."</p>
 <p>There are two main forms:</p>
 <ul>
 <li><strong>Partial exclusion.</strong> The seller excludes the warranty only for specific items, such as a pool, a fireplace, the heating system or the appliances. Alternatively, the buyer waives the warranty only against the immediate seller while keeping recourse against previous owners.</li>
 <li><strong>Full exclusion "at the buyer's own risk."</strong> The buyer accepts the property as it is and waives the warranty of quality against the seller.</li>
 </ul>
-<p>One important limit applies: <strong>professional sellers</strong>, such as builders and developers, cannot exclude or limit the legal warranty. Real estate brokers are not considered professional sellers.</p>
+<p>One important limit applies. <strong>Professional sellers</strong>, such as builders and developers, cannot exclude or limit the legal warranty. Real estate brokers are not considered professional sellers.</p>
 
 <h2>Why has this type of sale become more common?</h2>
 <p>The trend is documented. A report by JLR Land Title Solutions, cited by Centris, found that sales without legal warranty rose from 17% of transactions in 2014 to 26% in 2020, and to 32% in the first five months of 2021. These figures reflect that period.</p>
@@ -89,7 +89,7 @@ body='''
 <ol>
 <li>Obtain a pre-purchase inspection, keeping in mind that it is a <strong>visual</strong> inspection and cannot see behind walls.</li>
 <li>Treat every warning sign in the inspection report seriously.</li>
-<li>Engage specialists where warranted: a structural engineer, a camera inspection of the sewer line, or testing for mould or pyrite.</li>
+<li>Where warranted, engage a structural engineer, order a camera inspection of the sewer line, or test for mould or pyrite.</li>
 <li>Review the <em>Declarations by the seller</em> and submit written questions about anything unclear.</li>
 <li>Set aside a budget for unexpected repairs.</li>
 <li>Ask whether a partial exclusion is possible instead of a full one.</li>
@@ -129,7 +129,7 @@ eyebrow='Buying and selling',
 title='What Is the DS (Declarations by the Seller) and Why Does It Matter So Much?',
 seo='Declarations by the Seller (DS) in Quebec, Explained | Thierry Knafo',
 desc='What the Declarations by the seller form (DS, or DV in French) contains, when the OACIQ makes it mandatory, why it matters to buyers and sellers, and what its limits are.',
-summary='One of the most important documents a buyer receives in a brokered Quebec sale: what the DS contains, when it is mandatory, why it matters and what its limits are.',
+summary='One of the most important documents a buyer receives in a brokered Quebec sale. This article covers what the DS contains, when it is mandatory, why it matters and what its limits are.',
 tags=['DS', 'DV', 'Declarations by the seller', 'Déclarations du vendeur', 'OACIQ', 'buying', 'selling', 'inspection'],
 related=['warranty', 'certificate', 'brrrr'],
 body='''
@@ -153,7 +153,7 @@ body='''
 <li>a residential property with <strong>fewer than five dwellings</strong>, such as a single-family home, duplex, triplex or fourplex;</li>
 <li>a share of a mainly residential property held in <strong>undivided co-ownership</strong>.</li>
 </ul>
-<p>For a property in <strong>divided co-ownership</strong> (commonly called a condominium), the broker must use a different form: the DSD, <em>Declarations by the seller of the immovable – Divided co-ownership</em>.</p>
+<p>For a property in <strong>divided co-ownership</strong> (commonly called a condominium), the broker must use a different form, the DSD (<em>Declarations by the seller of the immovable – Divided co-ownership</em>).</p>
 <p>Special cases:</p>
 <ul>
 <li><strong>Successions:</strong> a liquidator selling a deceased person's property must still complete the form "to the best of his knowledge." Questions that cannot be answered are left blank and explained in section D15.</li>
@@ -217,14 +217,14 @@ body='''
 <h2>Illustrative example</h2>
 <p><em>The following example is hypothetical.</em></p>
 <p>A buyer is purchasing a duplex in Rosemont. In section D4, the seller checked "yes" for water infiltration and wrote in D15: "Basement leak in spring 2020, corner by the back door. Repaired by a contractor, invoice attached."</p>
-<p>With this information, the buyer takes three steps: requests the invoice, asks the inspector to check that corner with a moisture meter, and asks whether the French drain was part of the repair. The inspector finds the area dry. The buyer proceeds with confidence and, if a new leak appears in the same corner, has a written record of what the seller declared.</p>
+<p>With this information, the buyer takes three steps. The buyer requests the invoice, asks the inspector to check that corner with a moisture meter, and asks whether the French drain was part of the repair. The inspector finds the area dry. The buyer proceeds with confidence and, if a new leak appears in the same corner, has a written record of what the seller declared.</p>
 <p>Had the seller checked "no" despite knowing about the leak, that written answer could become significant evidence.</p>
 
 <h2>How to review a DS</h2>
 <ol>
 <li><strong>Read every page.</strong> Allow sufficient time for a complete review.</li>
-<li><strong>Flag every "yes."</strong> Each one warrants follow-up: when it occurred, how serious it was, who repaired it and whether an invoice exists.</li>
-<li><strong>Examine blanks and "I don't know" answers.</strong> Ask why: a succession, a recent purchase or another reason.</li>
+<li><strong>Flag every "yes."</strong> Each one warrants follow-up on when it occurred, how serious it was, who repaired it and whether an invoice exists.</li>
+<li><strong>Examine blanks and "I don't know" answers.</strong> Ask why, since the reason may be a succession, a recent purchase or something else.</li>
 <li><strong>Read section D15 closely.</strong> It contains the details behind the answers.</li>
 <li><strong>Request documents:</strong> invoices, warranties, permits and past inspection reports.</li>
 <li><strong>Provide the DS to the building inspector before the inspection,</strong> not after.</li>
@@ -254,7 +254,7 @@ slug='asking-price-vs-municipal-assessment',
 eyebrow='Prices and assessments',
 title='Why Is the Asking Price Different From the Municipal Assessment?',
 seo='Asking Price vs. Municipal Assessment in Quebec | Thierry Knafo',
-desc='Why a Quebec home\'s asking price can differ from its municipal assessment: the reference date, mass appraisal, pricing strategy, and where the assessment still matters.',
+desc='Why a Quebec home\'s asking price can differ from its municipal assessment, including the reference date, mass appraisal, pricing strategy, and where the assessment still matters.',
 summary='A home may be listed at $599,000 while its assessment shows $480,000. The two figures measure different things, at different times, for different purposes.',
 tags=['assessment', 'évaluation foncière', 'asking price', 'welcome tax', 'droits de mutation', 'Montréal', 'property taxes'],
 related=['values', 'brrrr', 'certificate'],
@@ -265,7 +265,7 @@ body='''
 <li>In Quebec, it reflects market conditions about <strong>18 months before</strong> the assessment roll takes effect, and the roll then generally remains in force for <strong>three years</strong>.</li>
 <li>By the end of a roll's term, the assessment can therefore rest on market data that is three to four years old.</li>
 <li>The asking price is set by the seller, usually on a broker's advice, based on current market conditions and the seller's strategy.</li>
-<li>The figure that ultimately matters is the <strong>selling price</strong>: the amount a buyer actually agrees to pay.</li>
+<li>The figure that ultimately matters is the <strong>selling price</strong>, which is the amount a buyer actually agrees to pay.</li>
 </ul></div>
 
 <h2>What is the municipal assessment?</h2>
@@ -273,7 +273,7 @@ body='''
 <p>The law requires the roll to show each property's <strong>real value</strong>. The Government of Quebec defines it as the property's "exchange value on a free and open market," meaning the most probable price in a normal sale between reasonably informed parties.</p>
 <p>This resembles market value. The difference lies in <strong>when</strong> and <strong>how</strong> the value is measured.</p>
 
-<h2>Reason 1: the assessment is based on an earlier reference date</h2>
+<h2>1. The assessment is based on an earlier reference date</h2>
 <p>This is the most significant factor. The assessor considers market conditions and the property's condition as of <strong>July 1 of the second year before the roll comes into force</strong>, roughly 18 months earlier.</p>
 <p>Montreal's current roll illustrates this:</p>
 <ul>
@@ -285,7 +285,7 @@ body='''
 <p>For context, the City of Montreal reported that the new roll increased average values by <strong>12.2%</strong> for all properties and by <strong>9.6%</strong> for residential buildings with five dwellings or fewer, compared with the previous roll.</p>
 <p>In municipalities with a population of 5,000 or more, the roll is renewed every three years. Smaller municipalities may go up to six years between full updates.</p>
 
-<h2>Reason 2: the assessment is a mass appraisal</h2>
+<h2>2. The assessment is a mass appraisal</h2>
 <p>A municipality must value thousands of properties at once. The City of Montreal explains that its assessors use three methods:</p>
 <ul>
 <li><strong>Comparison:</strong> analysis of the sale prices of similar properties.</li>
@@ -294,11 +294,11 @@ body='''
 </ul>
 <p>Assessors have the right to inspect properties, but they cannot examine every renovation, finish and deficiency in every home. Two houses on the same street, one with a new kitchen and one with a kitchen from 1985, may receive similar assessments. A buyer, by contrast, sees those differences and pays for them.</p>
 
-<h2>Reason 3: the asking price reflects a strategy</h2>
+<h2>3. The asking price reflects a strategy</h2>
 <p>The asking price is chosen by the seller, usually on the advice of a broker. It is based on recent comparable sales, current demand, the property's condition and the seller's objectives. Some sellers price slightly high to leave room for negotiation; others price slightly low to attract more visits and, potentially, multiple offers.</p>
 <p>The asking price is a starting point. The selling price is what the market confirms.</p>
 
-<h2>Reason 4: market conditions vary</h2>
+<h2>4. Market conditions vary</h2>
 <p>Averages conceal significant differences. Some neighbourhoods and property types appreciate faster than average, while others lag. A sought-after plex near a metro station can perform very differently from a condominium in a building with many units for sale.</p>
 
 <h2>Where the assessment still matters</h2>
@@ -334,7 +334,7 @@ body='''
 
 <h2>Illustrative example</h2>
 <p><em>The following example is hypothetical.</em></p>
-<p>In spring 2027, a buyer is considering a semi-detached house in Verdun listed at $649,000. The 2026–2028 assessment shows $560,000.</p>
+<p>In spring 2027, a buyer is considering a semi-detached house in Verdun listed at $649,000. The 2026 to 2028 assessment shows $560,000.</p>
 <p>The buyer notes that the assessment reflects the market as of July 1, 2024. The buyer's broker provides recent sales of comparable semi-detached houses nearby, which sold between $620,000 and $660,000 over the previous six months. The house also has a new roof, which the assessment may not fully reflect.</p>
 <p>The $89,000 difference is not, in itself, a warning sign. It is largely explained by timing and by property-specific details. The buyer bases the offer on recent comparable sales rather than on the assessment.</p>
 <p>Conversely, a property listed <strong>below</strong> its assessment is not automatically a bargain. The market may have softened, or the property may have problems that the roll does not capture.</p>
@@ -369,7 +369,7 @@ A['certificate'] = dict(
 slug='certificate-of-location',
 eyebrow='Buying and selling',
 title='What Is a Certificate of Location in Quebec, and Why Should You Care?',
-seo='Certificate of Location in Quebec: What It Shows | Thierry Knafo',
+seo='What a Certificate of Location Shows in Quebec | Thierry Knafo',
 desc='What a Quebec certificate of location is, what it can reveal, how long it stays useful, who pays for it, how long it takes, and why title insurance is not a substitute.',
 summary='It can reveal that a shed encroaches on a neighbouring lot, that a property lies in a flood zone, or that a deck does not comply with municipal by-laws.',
 tags=['certificate of location', 'certificat de localisation', 'land surveyor', 'arpenteur-géomètre', 'notary', 'buying', 'selling'],
@@ -378,7 +378,7 @@ body='''
 <p class="lead">The certificate of location is one of the most technical documents in a Quebec real estate transaction, and one of the most important. It can reveal that a shed encroaches on a neighbouring lot, that a property lies in a flood zone, or that a deck does not comply with municipal by-laws. This article explains what the certificate is, what it covers and why it matters to both buyers and sellers.</p>
 <div class="keys"><h2>Key points</h2><ul>
 <li>A certificate of location is a report and a plan prepared by a <strong>land surveyor</strong> (arpenteur-géomètre).</li>
-<li>It sets out the surveyor's opinion on the property's <strong>current situation</strong>: its boundaries, buildings, servitudes and compliance with applicable rules.</li>
+<li>It sets out the surveyor's opinion on the property's <strong>current situation</strong>, including its boundaries, buildings, servitudes and compliance with applicable rules.</li>
 <li>No law sets an expiry date, but notaries and brokers require a certificate that is <strong>less than 10 years old</strong> and reflects the property <strong>as it currently stands</strong>.</li>
 <li>The seller normally provides and pays for it.</li>
 <li>Preparation takes <strong>four to six weeks</strong> on average, so it should be ordered early.</li>
@@ -406,7 +406,7 @@ body='''
 <li><strong>Is the property subject to a servitude?</strong> A servitude may allow a neighbour, a utility or another party to cross or use part of the land.</li>
 <li><strong>Is the property in a flood zone or a landslide zone?</strong> Such properties can be more difficult to insure, and insurance is generally a condition of mortgage financing.</li>
 </ul>
-<p>The surveyor must report anomalies, including buildings that do not comply with municipal regulations. The OAGQ notes two limits, however: the surveyor is not required to verify whether building permits were issued, nor to rule on acquired rights (droits acquis).</p>
+<p>The surveyor must report anomalies, including buildings that do not comply with municipal regulations. The OAGQ notes two limits, however. The surveyor is not required to verify whether building permits were issued, nor to rule on acquired rights (droits acquis).</p>
 
 <h2>How long is a certificate valid?</h2>
 <p>According to the OAGQ, <strong>no law or regulation sets an expiry date for a certificate of location</strong>. However, the certificate describes the property as of a specific date and ceases to reflect reality when:</p>
@@ -419,7 +419,7 @@ body='''
 <p>In short, a certificate remains useful as long as it accurately describes the property as it currently stands and is less than 10 years old.</p>
 
 <h2>Cost, timing and responsibility</h2>
-<p><strong>Who pays:</strong> the seller. In a brokered sale, the seller must provide the broker with a certificate describing the current state of the property, and the OACIQ indicates that the seller bears the cost. One exception applies: if the buyer requires a new certificate under the promise to purchase and it shows no changes from the existing one, the buyer pays.</p>
+<p><strong>Who pays:</strong> the seller. In a brokered sale, the seller must provide the broker with a certificate describing the current state of the property, and the OACIQ indicates that the seller bears the cost. One exception applies. If the buyer requires a new certificate under the promise to purchase and it shows no changes from the existing one, the buyer pays.</p>
 <p><strong>Timing:</strong> the OACIQ reports an average of <strong>four to six weeks</strong>, sometimes longer in a busy market. The notary also needs time to review it before the deed of sale. For this reason, brokers recommend ordering it when the property is listed rather than after an offer is accepted.</p>
 <p><strong>Cost:</strong> fees vary by surveyor, region and property type. As a reference, the OAGQ's 2026 suggested fee guide lists <strong>$1,630</strong> for a certificate of location for an urban single-family home, <strong>plus taxes and expenses</strong>. The guide provides a figure only for that case, so a quote should be obtained for other property types, such as a condominium or a rural lot.</p>
 
@@ -442,14 +442,14 @@ body='''
 <h2>Illustrative example</h2>
 <p><em>The following example is hypothetical.</em></p>
 <p>An owner is listing a bungalow in Laval. The existing certificate of location dates from 2017, before an above-ground pool and a shed were added. The broker advises obtaining a new one.</p>
-<p>The surveyor finds that the shed is closer to the property line than the by-law permits. The owner now has time to address the issue before buyers become aware of it: by moving the shed, consulting the municipality about the available options, or disclosing the issue clearly and adjusting the price.</p>
+<p>The surveyor finds that the shed is closer to the property line than the by-law permits. The owner now has time to address the issue before buyers become aware of it, by moving the shed, consulting the municipality about the available options, or disclosing the issue clearly and adjusting the price.</p>
 <p>Had the owner waited until an offer was accepted, the issue would likely have surfaced only weeks before the notarial signing, leaving far less time to resolve it.</p>
 
 <h2>Recommendations for buyers and sellers</h2>
 <p><strong>For sellers:</strong></p>
 <ol>
 <li>Locate the existing certificate and check its date.</li>
-<li>List every change made since then: pool, shed, fence, deck, extension or landscaping.</li>
+<li>List every change made since then, such as a pool, shed, fence, deck, extension or landscaping.</li>
 <li>If the certificate is more than 10 years old or no longer matches the property, order a new one as soon as the decision to sell is made.</li>
 </ol>
 <p><strong>For buyers:</strong></p>
@@ -480,24 +480,24 @@ faq=[
 A['brrrr'] = dict(
 slug='brrrr-strategy-quebec',
 eyebrow='Investing',
-title='Buy, Renovate, Refinance, Repeat: How the BRRRR Strategy Really Works in Quebec',
-seo='The BRRRR Strategy in Quebec: Rules, Risks and an Example | Thierry Knafo',
-desc='How the BRRRR strategy (Buy, Rehab, Rent, Refinance, Repeat) works in Quebec: the 80% refinance ceiling, the stress test, welcome tax, regulated rents and a worked example.',
+title='How the BRRRR Strategy (Buy, Renovate, Refinance, Repeat) Really Works in Quebec',
+seo='The BRRRR Strategy in Quebec, With Rules, Risks and an Example | Thierry Knafo',
+desc='How the BRRRR strategy (Buy, Rehab, Rent, Refinance, Repeat) works in Quebec, covering the 80% refinance ceiling, the stress test, welcome tax, regulated rents and a worked example.',
 summary='Acquire, improve, rent, then refinance to recover capital for the next purchase. How it operates in Quebec, which rules apply, and what investors should weigh first.',
 tags=['BRRRR', 'refinance', 'refinancement', 'investing', 'plex', 'rental', 'TAL', 'welcome tax'],
 related=['ds', 'assessment', 'warranty'],
 body='''
-<p class="lead">The BRRRR strategy (Buy, Rehab, Rent, Refinance, Repeat) is a well-known approach to building a rental portfolio: acquire a property, improve it, rent it out, then refinance it to recover capital for the next acquisition. The strategy can work, but it carries significant risks. This article explains how it operates in Quebec, which rules apply, and what investors should weigh before using it.</p>
+<p class="lead">The BRRRR strategy (Buy, Rehab, Rent, Refinance, Repeat) is a well-known approach to building a rental portfolio. The investor acquires a property, improves it, rents it out, then refinances it to recover capital for the next acquisition. The strategy can work, but it carries significant risks. This article explains how it operates in Quebec, which rules apply, and what investors should weigh before using it.</p>
 <div class="keys"><h2>Key points</h2><ul>
-<li>The principle: acquire a property below its potential, improve it, rent it, then borrow against its higher value to recover capital for the next purchase.</li>
+<li>The principle is to acquire a property below its potential, improve it, rent it, then borrow against its higher value to recover capital for the next purchase.</li>
 <li>In Canada, a refinance is generally capped at <strong>80% of the property's appraised value</strong>. Investors rarely recover 100% of the capital they put in.</li>
-<li>Quebec adds its own factors: property transfer duties (the welcome tax) on every purchase, regulated rent increases, and strong protections for sitting tenants.</li>
+<li>Quebec adds its own factors, namely property transfer duties (the welcome tax) on every purchase, regulated rent increases, and strong protections for sitting tenants.</li>
 <li>A larger mortgage means larger payments. If rental income does not cover them, the shortfall must be paid out of pocket every month.</li>
 <li>The strategy is best suited to investors with cash reserves, renovation expertise and a long-term horizon. It is neither a fast nor a low-risk path to wealth.</li>
 </ul></div>
 
 <h2>How the strategy works</h2>
-<p><strong>1. Buy.</strong> The investor targets a property whose value can be increased: a dated plex, a home in need of updates, or units rented below market. Much of the eventual return depends on not overpaying at purchase.</p>
+<p><strong>1. Buy.</strong> The investor targets a property whose value can be increased, such as a dated plex, a home in need of updates, or units rented below market. Much of the eventual return depends on not overpaying at purchase.</p>
 <p><strong>2. Renovate.</strong> Improvements raise the property's value and its appeal to tenants. They are typically funded with savings, a line of credit or a renovation loan.</p>
 <p><strong>3. Rent.</strong> Rental income must cover the mortgage, property taxes, insurance, maintenance and vacancies. Lenders generally want to see this income before they lend more.</p>
 <p><strong>4. Refinance.</strong> The investor applies for a new, larger mortgage based on the property's <strong>new appraised value</strong>. The new loan repays the existing one, and the difference is released as cash.</p>
@@ -534,13 +534,13 @@ body='''
 <p>After the renovations, the units are rented. One year later, an appraiser values the property at <strong>$620,000</strong>.</p>
 <div class="tablewrap"><table class="txt num"><thead><tr><th>Item</th><th>Amount</th></tr></thead><tbody>
 <tr><td>80% of $620,000</td><td>$496,000</td></tr>
-<tr><td>Less the existing mortgage</td><td>– $400,000</td></tr>
+<tr><td>Less the existing mortgage</td><td>−$400,000</td></tr>
 <tr><td><strong>Cash released, before costs</strong></td><td><strong>approx. $96,000</strong></td></tr>
 </tbody></table></div>
 <p>From that amount, the investor must still pay the prepayment penalty on the original mortgage, notary fees and the appraisal. Roughly <strong>58%</strong> of the cash invested has been recovered, and about $70,000, plus fees, remains in the property. Total debt has risen from $400,000 to $496,000, an increase of <strong>24%</strong>.</p>
 <p><strong>Lower appraisal scenario</strong></p>
 <p>If the appraisal comes in at <strong>$560,000</strong>, 80% of the value is $448,000. The cash released would be about <strong>$48,000</strong> before costs, and close to $118,000 would remain in the property.</p>
-<p>The key point: in Canada, the BRRRR strategy rarely returns all of the capital invested. The appraisal, not the investor, determines how much can be recovered.</p>
+<p>The key point is that in Canada, the BRRRR strategy rarely returns all of the capital invested. The appraisal, not the investor, determines how much can be recovered.</p>
 
 <h2>Advantages and disadvantages</h2>
 <div class="tablewrap"><table class="txt"><thead><tr><th>Advantages</th><th>Disadvantages</th></tr></thead><tbody>
@@ -619,7 +619,7 @@ body='''
 <div class="tablewrap"><table><thead><tr><th>Region</th><th>2015</th><th>2024</th><th>Change</th></tr></thead><tbody><tr><td>Laurentides</td><td>$260,243</td><td>$512,737</td><td>+97.0%</td></tr><tr><td>Lanaudière</td><td>$230,407</td><td>$453,658</td><td>+96.9%</td></tr><tr><td>Montérégie</td><td>$286,256</td><td>$563,238</td><td>+96.8%</td></tr><tr><td>Laval</td><td>$327,766</td><td>$627,295</td><td>+91.4%</td></tr><tr><td>Estrie</td><td>$221,656</td><td>$423,828</td><td>+91.2%</td></tr><tr><td>Outaouais</td><td>$244,578</td><td>$458,558</td><td>+87.5%</td></tr><tr><td>Montréal</td><td>$495,165</td><td>$925,599</td><td>+86.9%</td></tr><tr><td>Centre-du-Québec</td><td>$162,339</td><td>$290,957</td><td>+79.2%</td></tr><tr><td>Mauricie</td><td>$154,473</td><td>$267,995</td><td>+73.5%</td></tr><tr><td>Gaspésie–Îles-de-la-Madeleine</td><td>$122,059</td><td>$208,901</td><td>+71.1%</td></tr><tr><td>Abitibi-Témiscamingue</td><td>$180,347</td><td>$279,488</td><td>+55.0%</td></tr><tr><td>Bas-Saint-Laurent</td><td>$146,462</td><td>$222,198</td><td>+51.7%</td></tr><tr><td>Chaudière-Appalaches</td><td>$190,834</td><td>$270,717</td><td>+41.9%</td></tr><tr><td>Capitale-Nationale</td><td>$278,053</td><td>$373,132</td><td>+34.2%</td></tr><tr><td>Saguenay–Lac-Saint-Jean</td><td>$183,437</td><td>$243,665</td><td>+32.8%</td></tr><tr><td>Nord-du-Québec</td><td>$139,609</td><td>$184,579</td><td>+32.2%</td></tr><tr><td>Côte-Nord</td><td>$170,635</td><td>$192,583</td><td>+12.9%</td></tr></tbody></table></div>
 
 <h2>What these numbers are, and what they are not</h2>
-<p>These are uniformized assessment values: the value on each municipality's assessment roll, adjusted by the province so that every town can be compared for the same year. They are not sale prices, and they can trail a fast-moving market. They are still the only source that covers every single municipality in Quebec the same way, which makes them good for comparing places over time.</p>
+<p>These are uniformized assessment values, meaning the value on each municipality's assessment roll, adjusted by the province so that every town can be compared for the same year. They are not sale prices, and they can trail a fast-moving market. They are still the only source that covers every single municipality in Quebec the same way, which makes them good for comparing places over time.</p>
 
 <p><a class="gbtn solid" href="{page:quebec-home-values}">See your own town</a></p>
 <p class="note">Source: Ministère des Affaires municipales et de l'Habitation, uniformized assessment-roll data, 2015 to 2024. Averages cover single-family houses.</p>

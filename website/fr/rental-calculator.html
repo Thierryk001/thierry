@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <!--seo-->
-<title>Calculateur pour immeuble locatif au Québec : flux de trésorerie mensuel | Thierry Knafo</title>
+<title>Calculateur de flux de trésorerie mensuel pour immeuble locatif au Québec | Thierry Knafo</title>
 <meta name="description" content="Estimez le flux de trésorerie mensuel d&#x27;un immeuble locatif au Québec après l&#x27;inoccupation, les dépenses et l&#x27;hypothèque, les fonds requis pour l&#x27;acquérir et les principaux ratios.">
 <link rel="canonical" href="https://www.example.com/fr/rental-calculator.html">
 <link rel="alternate" hreflang="en-CA" href="https://www.example.com/rental-calculator.html">
@@ -12,7 +12,7 @@
 <link rel="alternate" hreflang="x-default" href="https://www.example.com/rental-calculator.html">
 <meta name="alt-lang" content="../rental-calculator.html">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Calculateur pour immeuble locatif au Québec : flux de trésorerie mensuel | Thierry Knafo">
+<meta property="og:title" content="Calculateur de flux de trésorerie mensuel pour immeuble locatif au Québec | Thierry Knafo">
 <meta property="og:description" content="Estimez le flux de trésorerie mensuel d&#x27;un immeuble locatif au Québec après l&#x27;inoccupation, les dépenses et l&#x27;hypothèque, les fonds requis pour l&#x27;acquérir et les principaux ratios.">
 <meta property="og:url" content="https://www.example.com/fr/rental-calculator.html">
 <meta property="og:locale" content="fr_CA">
@@ -36,40 +36,40 @@
   <form class="inputs frost" id="form" novalidate>
     <h3>L'immeuble et le prêt</h3>
     <div class="two">
-      <label class="f">Prix d'achat<span class="box pre" data-pre="$"><input id="price" type="number" inputmode="decimal" min="0" step="1000" value="750000"></span></label>
+      <label class="f">Prix d'achat<span class="box pre" data-pre="$"><input id="price" type="number" inputmode="decimal" enterkeyhint="go" min="0" step="1000" placeholder="0"></span></label>
       <label class="f">Nombre de logements<span class="box"><select id="units"><option>1</option><option>2</option><option selected>3</option><option>4</option></select></span></label>
     </div>
     <label class="chk"><input id="own" type="checkbox"> J'habiterai l'un des logements</label>
     <label class="chk"><input id="ftb" type="checkbox"> Je suis un premier acheteur</label>
     <div class="two">
-      <label class="f">Mise de fonds<span class="box pre" data-pre="$"><input id="down" type="number" inputmode="decimal" min="0" step="1000" value="150000"></span></label>
-      <label class="f">Taux d'intérêt<span class="box suf" data-suf="% / an"><input id="rate" type="number" inputmode="decimal" min="0" max="30" step="0.05" value="4.75"></span><small>Exemple. Utilisez le taux de votre prêteur.</small></label>
+      <label class="f">Mise de fonds<span class="box pre" data-pre="$"><input id="down" type="number" inputmode="decimal" enterkeyhint="go" min="0" step="1000" placeholder="0"></span></label>
+      <label class="f">Taux d'intérêt<span class="box suf" data-suf="% / an"><input id="rate" type="number" inputmode="decimal" enterkeyhint="go" min="0" max="30" step="0.05" placeholder="0"></span><small>Exemple. Utilisez le taux de votre prêteur.</small></label>
     </div>
     <label class="f">Amortissement<span class="box"><select id="am"></select></span></label>
 
     <div class="grp">Revenus</div>
-    <label class="f">Loyers mensuels totaux<span class="box pre" data-pre="$"><input id="rent" type="number" inputmode="decimal" min="0" step="25" value="4200"></span><small>L'ensemble des logements loués, selon les baux en vigueur. Si vous habitez un logement, excluez le vôtre.</small></label>
+    <label class="f">Loyers mensuels totaux<span class="box pre" data-pre="$"><input id="rent" type="number" inputmode="decimal" enterkeyhint="go" min="0" step="25" placeholder="0"></span><small>L'ensemble des logements loués, selon les baux en vigueur. Si vous habitez un logement, excluez le vôtre.</small></label>
     <div class="two">
-      <label class="f">Autres revenus mensuels<span class="box pre" data-pre="$"><input id="other" type="number" inputmode="decimal" min="0" step="10" value="0"></span><small>Stationnement, rangement, buanderie.</small></label>
-      <label class="f">Inoccupation et loyers impayés<span class="box suf" data-suf="%"><input id="vac" type="number" inputmode="decimal" min="0" max="100" step="0.5" value="3"></span><small>Part de l'année pendant laquelle un logement est inoccupé.</small></label>
+      <label class="f">Autres revenus mensuels<span class="box pre" data-pre="$"><input id="other" type="number" inputmode="decimal" enterkeyhint="go" min="0" step="10" placeholder="0"></span><small>Stationnement, rangement, buanderie.</small></label>
+      <label class="f">Inoccupation et loyers impayés<span class="box suf" data-suf="%"><input id="vac" type="number" inputmode="decimal" enterkeyhint="go" min="0" max="100" step="0.5" placeholder="0"></span><small>Part de l'année pendant laquelle un logement est inoccupé.</small></label>
     </div>
 
     <div class="grp">Dépenses d'exploitation</div>
     <div class="two">
-      <label class="f">Taxes municipales<span class="box pre suf" data-pre="$" data-suf="/ an"><input id="mtax" type="number" inputmode="decimal" min="0" step="50" value="5400"></span></label>
-      <label class="f">Taxes scolaires<span class="box pre suf" data-pre="$" data-suf="/ an"><input id="stax" type="number" inputmode="decimal" min="0" step="10" value="700"></span></label>
+      <label class="f">Taxes municipales<span class="box pre suf" data-pre="$" data-suf="/ an"><input id="mtax" type="number" inputmode="decimal" enterkeyhint="go" min="0" step="50" placeholder="0"></span></label>
+      <label class="f">Taxes scolaires<span class="box pre suf" data-pre="$" data-suf="/ an"><input id="stax" type="number" inputmode="decimal" enterkeyhint="go" min="0" step="10" placeholder="0"></span></label>
     </div>
     <div class="two">
-      <label class="f">Assurance de l'immeuble<span class="box pre suf" data-pre="$" data-suf="/ an"><input id="ins" type="number" inputmode="decimal" min="0" step="50" value="2400"></span></label>
-      <label class="f">Services payés par le propriétaire<span class="box pre suf" data-pre="$" data-suf="/ mois"><input id="util" type="number" inputmode="decimal" min="0" step="10" value="150"></span><small>Chauffage, électricité, eau, si le propriétaire les paie.</small></label>
+      <label class="f">Assurance de l'immeuble<span class="box pre suf" data-pre="$" data-suf="/ an"><input id="ins" type="number" inputmode="decimal" enterkeyhint="go" min="0" step="50" placeholder="0"></span></label>
+      <label class="f">Services payés par le propriétaire<span class="box pre suf" data-pre="$" data-suf="/ mois"><input id="util" type="number" inputmode="decimal" enterkeyhint="go" min="0" step="10" placeholder="0"></span><small>Chauffage, électricité, eau, si le propriétaire les paie.</small></label>
     </div>
     <div class="two">
-      <label class="f">Entretien et réparations<span class="box suf" data-suf="% des loyers"><input id="maint" type="number" inputmode="decimal" min="0" max="100" step="0.5" value="5"></span></label>
-      <label class="f">Gestion immobilière<span class="box suf" data-suf="% des loyers"><input id="mgmt" type="number" inputmode="decimal" min="0" max="100" step="0.5" value="0"></span><small>0 si vous gérez l'immeuble vous-même.</small></label>
+      <label class="f">Entretien et réparations<span class="box suf" data-suf="% des loyers"><input id="maint" type="number" inputmode="decimal" enterkeyhint="go" min="0" max="100" step="0.5" placeholder="0"></span></label>
+      <label class="f">Gestion immobilière<span class="box suf" data-suf="% des loyers"><input id="mgmt" type="number" inputmode="decimal" enterkeyhint="go" min="0" max="100" step="0.5" placeholder="0"></span><small>0 si vous gérez l'immeuble vous-même.</small></label>
     </div>
     <div class="two">
-      <label class="f">Frais de copropriété<span class="box pre suf" data-pre="$" data-suf="/ mois"><input id="condo" type="number" inputmode="decimal" min="0" step="10" value="0"></span></label>
-      <label class="f">Autres frais<span class="box pre suf" data-pre="$" data-suf="/ mois"><input id="oth" type="number" inputmode="decimal" min="0" step="10" value="50"></span><small>Déneigement, entretien du terrain, permis.</small></label>
+      <label class="f">Frais de copropriété<span class="box pre suf" data-pre="$" data-suf="/ mois"><input id="condo" type="number" inputmode="decimal" enterkeyhint="go" min="0" step="10" placeholder="0"></span></label>
+      <label class="f">Autres frais<span class="box pre suf" data-pre="$" data-suf="/ mois"><input id="oth" type="number" inputmode="decimal" enterkeyhint="go" min="0" step="10" placeholder="0"></span><small>Déneigement, entretien du terrain, permis.</small></label>
     </div>
 
     <div class="grp">Frais d'acquisition</div>
@@ -78,15 +78,16 @@
       <label class="f">Année de prise de possession<span class="box"><select id="year"><option>2026</option><option selected>2027</option></select></span></label>
     </div>
     <div class="two">
-      <label class="f">Notaire<span class="box pre" data-pre="$"><input id="notary" type="number" inputmode="decimal" min="0" step="50" value="2000"></span><small>Exemple. Obtenez une soumission.</small></label>
-      <label class="f">Inspection<span class="box pre" data-pre="$"><input id="insp" type="number" inputmode="decimal" min="0" step="50" value="900"></span><small>Exemple. Obtenez une soumission.</small></label>
+      <label class="f">Notaire<span class="box pre" data-pre="$"><input id="notary" type="number" inputmode="decimal" enterkeyhint="go" min="0" step="50" placeholder="0"></span><small>Exemple. Obtenez une soumission.</small></label>
+      <label class="f">Inspection<span class="box pre" data-pre="$"><input id="insp" type="number" inputmode="decimal" enterkeyhint="go" min="0" step="50" placeholder="0"></span><small>Exemple. Obtenez une soumission.</small></label>
     </div>
 
     <div class="grp">Pour les années à venir (facultatif)</div>
     <div class="two">
-      <label class="f">Hausse annuelle des loyers<span class="box suf" data-suf="%"><input id="rg" type="number" inputmode="decimal" min="0" max="20" step="0.1" value="0"></span><small>0 conserve les loyers actuels. Consultez les règles sur les hausses de loyer ci-dessous.</small></label>
-      <label class="f">Hausse annuelle des dépenses<span class="box suf" data-suf="%"><input id="eg" type="number" inputmode="decimal" min="0" max="20" step="0.1" value="0"></span><small>Taxes, assurance et services.</small></label>
+      <label class="f">Hausse annuelle des loyers<span class="box suf" data-suf="%"><input id="rg" type="number" inputmode="decimal" enterkeyhint="go" min="0" max="20" step="0.1" placeholder="0"></span><small>0 conserve les loyers actuels. Consultez les règles sur les hausses de loyer ci-dessous.</small></label>
+      <label class="f">Hausse annuelle des dépenses<span class="box suf" data-suf="%"><input id="eg" type="number" inputmode="decimal" enterkeyhint="go" min="0" max="20" step="0.1" placeholder="0"></span><small>Taxes, assurance et services.</small></label>
     </div>
+    <button class="gbtn solid calc-go" type="submit">Calculer</button>
   </form>
 
   <div class="results frost" aria-live="polite">
@@ -163,6 +164,8 @@
 <script>
 (function(){
   const $ = id => document.getElementById(id), {m, m2, pct, row, esc} = QC;
+  /* the Calculate button (and Enter on a keyboard): recalculate, close the phone keyboard and bring the results into view */
+  document.getElementById('form').addEventListener('submit', e => { e.preventDefault(); calc(); if (document.activeElement) document.activeElement.blur(); const r = document.querySelector('.results'); if (r) r.scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start'}) });
   const num = id => { const v = parseFloat($(id).value); return isFinite(v) && v >= 0 ? v : 0 };
   for (let y = 5; y <= 30; y += 5) { const o = document.createElement('option'); o.value = y; o.textContent = y + ' ans'; if (y === 25) o.selected = true; $('am').appendChild(o) }
   document.querySelectorAll('#form input,#form select').forEach(el => { el.addEventListener('input', calc); el.addEventListener('change', calc) });
