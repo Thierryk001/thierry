@@ -274,31 +274,9 @@ dialog#prof{background:linear-gradient(165deg,rgba(26,52,38,.7),rgba(10,26,18,.7
 @media(prefers-reduced-transparency:reduce){.glass,dialog.gate,dialog#prof{-webkit-backdrop-filter:none;backdrop-filter:none;background:#143224}}
 </style>
 <link rel="stylesheet" href="assets/chrome.css">
-<style>:root{--bg:#f6f2e8}.htop{padding-top:calc(env(safe-area-inset-top,0px) + 96px)!important}.hero.away .sbox{top:calc(env(safe-area-inset-top,0px) + 206px)!important}@media(max-width:640px){.hero.away .sbox{top:calc(env(safe-area-inset-top,0px) + 196px)!important}}</style>
+<style>:root{--bg:#ffffff}.htop{padding-top:calc(env(safe-area-inset-top,0px) + 96px)!important}.hero.away .sbox{top:calc(env(safe-area-inset-top,0px) + 206px)!important}@media(max-width:640px){.hero.away .sbox{top:calc(env(safe-area-inset-top,0px) + 196px)!important}}</style>
 </head>
 <body>
-<script>
-/* the menu bar's glass bends a soft, slightly blurred copy of what is behind it: the map at the top, the cream page below */
-(function(){
- const cv=document.createElement('canvas'), g=cv.getContext('2d'), S=3;
- let blur=true; try{g.filter='blur(3px)';blur=g.filter==='blur(3px)';g.filter='none'}catch(e){blur=false}
- (function paint(){
-  const w=Math.max(2,Math.round(innerWidth/S)), h=Math.max(2,Math.round(innerHeight/S));
-  if(cv.width!==w||cv.height!==h){cv.width=w;cv.height=h}
-  g.filter='none'; g.fillStyle='#f6f2e8'; g.fillRect(0,0,w,h);
-  const hero=document.getElementById('hero'), m=window.__qmap;
-  if(hero){const b=hero.getBoundingClientRect();
-   if(b.bottom>0){g.fillStyle='#1a2722';g.fillRect(b.left/S,b.top/S,b.width/S,b.height/S);
-    if(blur)g.filter='blur(3px)';
-    try{if(m)g.drawImage(m.getCanvas(),b.left/S,b.top/S,b.width/S,b.height/S)}catch(e){}
-    const cl=document.getElementById('clouds');try{if(cl&&cl.width){const r=cl.getBoundingClientRect();g.globalAlpha=+getComputedStyle(cl.parentNode).opacity||0;g.drawImage(cl,r.left/S,r.top/S,r.width/S,r.height/S);g.globalAlpha=1}}catch(e){}
-    g.filter='none'}}
-  if(window.paintBand)paintBand(g,w,S);
-  requestAnimationFrame(paint);
- })();
- window.NAV_GLASS_SOURCE={canvas:cv,box:()=>({left:0,top:0,width:innerWidth,height:innerHeight})};
-})();
-</script>
 <script src="assets/site.js"></script>
 
 

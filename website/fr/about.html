@@ -26,25 +26,23 @@
 <body>
 <main class="page" id="main">
 <section class="frost about">
-  <div class="photo"><img src="../assets/me.jpg" alt="Thierry Knafo" width="200" height="250" onerror="this.remove()"><span class="mono" aria-hidden="true"></span></div>
+  <div class="photo"><img src="../assets/me.jpg" alt="" width="200" height="250" onerror="this.remove()"><span class="mono" aria-hidden="true"></span></div>
   <div>
-    <div class="eyebrow">À propos</div>
-    <h1 class="nm">Thierry Knafo</h1>
-    <span class="badge frost" style="margin:10px 0 6px">Étudiant en courtage immobilier résidentiel</span>
+    <h1>À propos</h1>
     <p>J'étudie le courtage immobilier résidentiel au Québec. Chaque semaine, j'apprends comment les propriétés sont évaluées, ce qui influence les prix et ce qu'il faut savoir avant d'acheter ou de vendre.</p>
     <p>J'ai créé ce site pour partager ces connaissances gratuitement. Il présente les données officielles de la province sous une forme accessible à tous, en présentant la valeur des propriétés dans votre municipalité, leur évolution et ce qu'elle signifie.</p>
     <p>Si vous le souhaitez, je peux vous aviser lorsqu'un changement survient dans votre quartier. Vous recevrez une brève mise à jour seulement lorsqu'il y a une information utile à communiquer.</p>
     <p>Vous avez une question sur l'achat, la vente ou la valeur de votre propriété? <a href="ask.html">Écrivez-moi</a>. Je réponds personnellement à chaque question.</p>
   </div>
 </section>
-<div class="frost" style="margin-top:24px" data-signup="about"></div>
+<div class="frost" style="margin-top:64px;padding-top:40px;border-top:1px solid var(--line)" data-signup="about"></div>
 </main>
 <script src="../assets/site.js"></script>
-<style>.about{display:grid;grid-template-columns:200px 1fr;gap:clamp(20px,4vw,44px);padding:clamp(24px,4vw,48px);align-items:start}
+<style>.about{display:grid;grid-template-columns:1fr;gap:32px;align-items:start}
 .about h1{font-size:clamp(32px,4vw,44px);color:var(--forest)}.about p{font-size:18px;line-height:1.7;margin:12px 0 0;max-width:62ch}
-.photo{position:relative;width:200px;height:250px;border-radius:36px;overflow:hidden;background:linear-gradient(160deg,#2d6a4b,#1d4a34);display:grid;place-items:center;box-shadow:inset 0 1px 0 rgba(255,255,255,.4),var(--shadow)}
+.photo{position:relative;width:200px;height:250px;border-radius:4px;overflow:hidden;background:linear-gradient(160deg,#2d6a4b,#1d4a34);display:grid;place-items:center;box-shadow:inset 0 1px 0 rgba(255,255,255,.4),var(--shadow)}
 .photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;z-index:1}.mono{font:600 64px var(--serif);color:#f4efe4}
 @media(max-width:640px){.about{grid-template-columns:1fr}.photo{width:160px;height:200px;border-radius:28px}.mono{font-size:44px}}</style>
-<script>(function(){const n=SITE.name;document.querySelector('.nm').textContent=n;document.querySelector('.mono').textContent=n.split(/\s+/).filter(Boolean).map(w=>w[0]).slice(0,2).join('').toUpperCase()})()</script>
+<script>(function(){const n=SITE.name;document.querySelector('.mono').textContent=n.split(/\s+/).filter(Boolean).map(w=>w[0]).slice(0,2).join('').toUpperCase()})()</script>
 </body>
 </html>

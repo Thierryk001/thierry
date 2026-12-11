@@ -9,24 +9,15 @@ P = {}
 
 P['index.html'] = [
     ('<a class="skip" href="#hq">Skip to search</a>', '<a class="skip" href="#hq">Passer à la recherche</a>'),
-    ('<p class="who-role">Residential Real Estate Student</p>', '<p class="who-role">Étudiant en courtage immobilier résidentiel</p>'),
     ('<h1>Free home values for every Quebec neighbourhood</h1>', '<h1>La valeur des propriétés de chaque quartier du Québec, gratuitement</h1>'),
     ('I study real estate every day and share what I learn about where you live, free of charge.', "J'étudie l'immobilier chaque jour et je partage gratuitement ce que j'apprends sur votre milieu de vie."),
     ('placeholder="Search your town or a topic" aria-label="Search your city, neighbourhood or a topic"', 'placeholder="Rechercher une municipalité ou un sujet" aria-label="Rechercher une ville, un quartier ou un sujet"'),
     ('<button class="sgo" id="sgo" type="submit">Search</button>', '<button class="sgo" id="sgo" type="submit">Rechercher</button>'),
     ('aria-label="Sections"', 'aria-label="Sections du site"'),
     ("<b>Your neighbourhood's insights</b><span>See how home values changed where you live.</span>", "<b>Valeurs par quartier</b><span>Voyez l'évolution de la valeur des propriétés dans votre secteur.</span>"),
+    ('<b>Calculators</b><span>Mortgage payment and rental cash flow.</span>', '<b>Calculateurs</b><span>Versement hypothécaire et flux de trésorerie locatif.</span>'),
+    ('<b>Ask me</b><span>I answer every question personally, in plain language.</span>', '<b>Questions</b><span>Je réponds personnellement à chaque question, en termes clairs.</span>'),
     ('<b>Articles</b><span>Clear articles on the Quebec real estate market.</span>', '<b>Articles</b><span>Des articles clairs sur le marché immobilier québécois.</span>'),
-    ('<b>Videos</b><span>Short videos, one neighbourhood at a time.</span>', '<b>Vidéos</b><span>De courtes vidéos, un quartier à la fois.</span>'),
-    ('<b>About me</b><span>Who I am and why this site is free.</span>', '<b>À propos</b><span>Qui je suis et pourquoi ce site est gratuit.</span>'),
-    ('<div class="eyebrow">Why this exists</div>', '<div class="eyebrow">La raison d\'être du site</div>'),
-    ('<h2>Real numbers, explained simply</h2>', '<h2>Des données officielles, expliquées simplement</h2>'),
-    ("<p>Every figure here comes from Quebec's official municipal assessment rolls. I present them in a useful form, showing how values moved in your town, how it compares with your region, and what changed this year.</p>",
-     "<p>Chaque chiffre présenté ici provient des rôles d'évaluation foncière municipaux officiels du Québec. Je les présente sous une forme utile, en montrant l'évolution des valeurs dans votre municipalité, la comparaison avec votre région et les changements de l'année.</p>"),
-    ('>Look up your neighbourhood</a>', '>Consulter votre quartier</a>'),
-    ('<div class="eyebrow">Ask me</div><h2>Have a question?</h2><p style="margin-top:8px">I answer every question personally, in plain language.</p>',
-     '<div class="eyebrow">Questions</div><h2>Vous avez une question?</h2><p style="margin-top:8px">Je réponds personnellement à chaque question, en termes clairs.</p>'),
-    ('>Ask a question</a>', '>Poser une question</a>'),
     ("const pages = [['Neighbourhood insights','quebec-home-values.html','home values map prices'],['Mortgage calculator','mortgage-calculator.html','mortgage payment calculator welcome tax closing costs gst qst new home first-time buyer'],['Rental calculator','rental-calculator.html','rental income cash flow calculator duplex triplex plex investment'],['Articles','articles.html','blog read news market'],['Videos','videos.html','instagram reels'],['About me','about.html','who student contact']];",
      "const pages = [['Valeurs par quartier','quebec-home-values.html','valeur maisons carte prix evaluation'],['Calculateur hypothécaire','mortgage-calculator.html','hypotheque versement calculateur taxe de bienvenue droits de mutation frais tps tvq maison neuve premier acheteur'],['Calculateur pour immeuble locatif','rental-calculator.html','revenus locatifs flux de tresorerie calculateur duplex triplex plex investissement'],['Articles','articles.html','blogue lecture nouvelles marche'],['Vidéos','videos.html','instagram reels'],['À propos','about.html','qui etudiant contact']];"),
     ("input.placeholder = 'Town or topic';", "input.placeholder = 'Ville ou sujet';"),
@@ -46,8 +37,7 @@ P['articles.html'] = [
 ]
 
 P['about.html'] = [
-    ('<div class="eyebrow">About me</div>', '<div class="eyebrow">À propos</div>'),
-    ('<span class="badge frost" style="margin:10px 0 6px">Residential Real Estate Student</span>', '<span class="badge frost" style="margin:10px 0 6px">Étudiant en courtage immobilier résidentiel</span>'),
+    ('<h1>About me</h1>', '<h1>À propos</h1>'),
     ('<p>I am studying residential real estate brokerage in Quebec. Every week I learn how homes are valued, what influences prices and what people should know before they buy or sell.</p>',
      "<p>J'étudie le courtage immobilier résidentiel au Québec. Chaque semaine, j'apprends comment les propriétés sont évaluées, ce qui influence les prix et ce qu'il faut savoir avant d'acheter ou de vendre.</p>"),
     ("<p>I built this site to share that knowledge free of charge. It presents the province's official figures in a form anyone can understand, covering what homes are worth in your town, how values have changed, and what it means.</p>",

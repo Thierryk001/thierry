@@ -1,150 +1,66 @@
-/* Shared pieces used on every page, including the insights page: frosted glass, glass buttons, nav, sign-up, footer */
-:where(.frost,.gbtn,.badge,.nav,.foot,.nudge,.signup){--forest:#1F5A3D;--forest-2:#2d6a4b;--forest-3:#4f8a69;--ink:#132018;--mute:#3b4a41;--gold:#2a2a2a;
-  --frost:rgba(255,255,255,.72);--frost-strong:rgba(255,255,255,.9);--shadow:0 24px 60px -24px rgba(29,52,40,.35),0 6px 16px -8px rgba(29,52,40,.18);
-  --r-lg:30px;--r-pill:999px;--serif:"Cormorant Garamond","Source Serif 4",Georgia,serif;--sans:Inter,system-ui,sans-serif;font-family:var(--sans);color:var(--ink)}
-/* frosted (matte) glass: where people read */
-.frost{position:relative;background:var(--frost);-webkit-backdrop-filter:blur(24px) saturate(150%);backdrop-filter:blur(24px) saturate(150%);border-radius:var(--r-lg);
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.75),inset 1px 0 0 rgba(255,255,255,.35),inset 0 -1px 0 rgba(255,255,255,.18),var(--shadow)}
-@media (prefers-reduced-transparency:reduce){.frost{background:var(--frost-strong);-webkit-backdrop-filter:none;backdrop-filter:none}}
+/* Shared pieces on every page (including the insights map): top bar, buttons, sign-up, footer. Minimal and flat. */
+:where(.gbtn,.badge,.nav,.foot,.nudge,.signup){--ink:#132018;--forest:#132018;--accent:#1F5A3D;--mute:#56635b;--line:#e3e8e5;
+  --serif:"Cormorant Garamond",Georgia,serif;--sans:Inter,system-ui,sans-serif;font-family:var(--sans);color:var(--ink)}
 
-/* clear glass buttons */
-.gbtn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 22px;border:0;border-radius:var(--r-pill);cursor:pointer;
-  font:600 15px var(--sans);color:var(--forest);text-decoration:none;
-  background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,.14) 55%,rgba(255,255,255,.3));
-  -webkit-backdrop-filter:blur(4px) saturate(170%);backdrop-filter:blur(4px) saturate(170%);
-  box-shadow:inset 1.5px 1.5px 1px -0.5px rgba(255,255,255,.95),inset -1px -1px 1px -0.5px rgba(255,255,255,.6),inset 0 -8px 14px -10px rgba(29,74,52,.25),0 10px 24px -10px rgba(29,52,40,.4);
-  transition:transform .15s ease,box-shadow .15s ease}
-.gbtn:hover{transform:translateY(-1px)}
-.gbtn:active{transform:translateY(0) scale(.98)}
-.gbtn:focus-visible{outline:3px solid var(--forest-3);outline-offset:3px}
-.gbtn.solid{color:#111;background:linear-gradient(180deg,rgba(255,255,255,.82),rgba(255,255,255,.42) 55%,rgba(255,255,255,.62));
-  box-shadow:inset 1.5px 1.5px 1px -0.5px #fff,inset -1px -1px 1px -0.5px rgba(255,255,255,.8),inset 0 -10px 16px -12px rgba(0,0,0,.22),0 12px 26px -12px rgba(0,0,0,.35)}
+/* buttons: one solid green style for the main action, an outlined one for the rest */
+.gbtn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 22px;border:1px solid var(--accent);border-radius:6px;cursor:pointer;
+  font:600 15px var(--sans);color:var(--accent);background:#fff;text-decoration:none;transition:background .15s ease,color .15s ease}
+.gbtn:hover{background:#f1f5f3}
+.gbtn.solid{background:var(--accent);color:#fff}
+.gbtn.solid:hover{background:#174a32}
+.gbtn:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.gbtn:disabled{opacity:.6;cursor:default}
 
-/* student badge */
-.badge{display:inline-flex;align-items:center;gap:8px;padding:7px 14px 7px 10px;border-radius:var(--r-pill);font:600 13px var(--sans);letter-spacing:.01em;color:var(--forest)}
-.badge svg{width:18px;height:18px}
+.badge{display:inline-block;font:600 12px var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.badge svg{display:none}
 
-/* top navigation */
-.nav{position:fixed;z-index:50;top:calc(env(safe-area-inset-top,0px) + 12px);left:50%;transform:translateX(-50%);width:min(1100px,calc(100% - 24px));
-  display:flex;align-items:center;gap:6px;padding:8px 8px 8px 18px;border-radius:var(--r-pill)}
-.nav .brand{display:flex;flex-direction:column;line-height:1.1;color:var(--forest);text-decoration:none;margin-right:auto;white-space:nowrap}
-.nav .brand b{font:600 22px var(--serif);letter-spacing:0}
-.nav .brand small{font:500 9.5px var(--sans);letter-spacing:.18em;text-transform:uppercase;color:#333;margin-top:2px}
-@media (max-width:1180px) and (min-width:1001px){.nav .links a{padding:9px 10px;font-size:13.5px}}
-.nav .links{display:flex;gap:2px}
-.nav .links a{padding:9px 14px;border-radius:var(--r-pill);color:var(--ink);text-decoration:none;font:500 14px var(--sans);white-space:nowrap}
-.nav .links a:hover{background:rgba(255,255,255,.45)}
-.nav .links a[aria-current=page]{background:rgba(255,255,255,.7);color:var(--forest);box-shadow:inset 0 1px 0 rgba(255,255,255,.9)}
-.nav .menu{display:none;width:44px;height:44px;border:0;border-radius:50%;background:transparent;color:var(--forest);cursor:pointer}
+/* top bar: the name once, at the top left; links on the right; a menu on phones */
+.nav{position:fixed;z-index:50;top:0;left:0;right:0;display:flex;align-items:center;gap:8px;
+  padding:calc(env(safe-area-inset-top,0px) + 14px) max(20px,calc((100% - 1100px) / 2)) 14px;background:#fff;border-bottom:1px solid var(--line)}
+.nav .brand{display:flex;flex-direction:column;line-height:1.1;color:var(--ink);text-decoration:none;margin-right:auto;white-space:nowrap}
+.nav .brand b{font:600 22px var(--serif)}
+.nav .brand small{font:500 10px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin-top:3px}
+.nav .links{display:flex;align-items:center;gap:2px}
+.nav .links a{padding:8px 11px;color:var(--mute);text-decoration:none;font:500 14px var(--sans);white-space:nowrap}
+.nav .links a:hover{color:var(--ink)}
+.nav .links a[aria-current=page]{color:var(--ink);text-decoration:underline;text-decoration-color:var(--accent);text-decoration-thickness:2px;text-underline-offset:8px}
+.nav .links a.lsin{margin-left:10px;padding-left:16px;border-left:1px solid var(--line);color:var(--ink);font-weight:600;letter-spacing:.06em;font-size:13px}
+.nav .tools{display:none;align-items:center;gap:4px}
+.nav .langsw{color:var(--ink);text-decoration:none;font:600 13px var(--sans);letter-spacing:.06em;padding:10px 8px}
+.nav .menu{display:grid;place-items:center;width:44px;height:44px;border:0;background:none;color:var(--ink);cursor:pointer;padding:0}
+.nav .langsw:focus-visible,.nav .menu:focus-visible,.nav .links a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.npill,.topband,.navglass,.flglass{display:none!important}
 @media (max-width:1000px){
-  .nav{padding:6px 6px 6px 16px}
-  .nav .menu{display:grid;place-items:center}
-  .nav .links{display:none;position:absolute;top:calc(100% + 8px);left:0;right:0;flex-direction:column;padding:8px;border-radius:24px;background:var(--frost-strong);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);box-shadow:var(--shadow)}
+  .nav{padding:calc(env(safe-area-inset-top,0px) + 8px) 12px 8px 20px}
+  .nav .tools{display:flex}
+  .nav .links{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;padding:6px 20px 14px;background:#fff;border-bottom:1px solid var(--line)}
   .nav.open .links{display:flex}
-  .nav .links a{padding:12px 16px;font-size:16px}
+  .nav .links a{padding:14px 0;font-size:17px;color:var(--ink);border-bottom:1px solid var(--line)}
+  .nav .links a:nth-last-of-type(2){border-bottom:0}
+  .nav .links a[aria-current=page]{text-decoration:none;color:var(--accent);font-weight:600}
+  .nav .links a.lsin{display:none}
 }
+@media (max-width:360px){.nav .brand b{font-size:20px}.nav .brand small{font-size:8.5px;letter-spacing:.08em}}
+@media (max-width:420px){html[lang^="fr"] .nav .brand small{font-size:8.5px;letter-spacing:.04em}}
 
-/* sign-up: inline block and the slide-up card */
-.signup{padding:26px}
-.signup h3{font:600 26px/1.15 var(--serif);letter-spacing:-.01em;color:var(--forest);margin:0}
-@media (max-width:640px){.nudge .signup{padding:20px}.nudge .signup h3{font-size:19px}.nudge .signup p{font-size:14px;margin-bottom:10px}}
-.signup p{margin:6px 0 14px;color:var(--mute)}
-.signup form{display:grid;gap:10px}
+/* sign-up */
+.signup{padding:0}
+.signup h3{font:600 28px/1.15 var(--serif);color:var(--ink);margin:0}
+.signup p{margin:8px 0 18px;color:var(--mute)}
+.signup form{display:grid;gap:12px}
 .signup .su-row{display:flex;gap:10px;flex-wrap:wrap}
-.signup input[type=email],.signup input[type=text]{flex:1 1 200px;min-height:48px;padding:0 18px;border-radius:var(--r-pill);border:0;font:16px var(--sans);color:var(--ink);
-  background:rgba(255,255,255,.7);box-shadow:inset 0 1px 3px rgba(29,52,40,.14),inset 0 -1px 0 rgba(255,255,255,.8)}
-.signup input:focus{outline:3px solid rgba(45,106,75,.35)}
-.signup label.c{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:var(--mute);line-height:1.45}
-.signup label.c input{margin-top:2px;width:18px;height:18px;accent-color:var(--forest);flex:none}
-.signup .su-fine{font-size:12px;color:var(--mute);margin:0}
-.signup .su-msg{font-size:14px;color:#111;margin:0;min-height:1em}
-.nudge{position:fixed;z-index:60;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(env(safe-area-inset-bottom,0px) + 16px);width:min(400px,calc(100% - 32px));
-  transform:translateY(calc(100% + 40px));opacity:0;transition:transform .7s cubic-bezier(.2,.8,.2,1),opacity .5s ease}
-.nudge.show{transform:none;opacity:1}
-.nudge .x{position:absolute;top:12px;right:12px;width:36px;height:36px;border-radius:50%;border:0;cursor:pointer;color:var(--forest);font:20px/1 var(--sans);
-  background:rgba(255,255,255,.5);box-shadow:inset 1px 1px 0 rgba(255,255,255,.9)}
-.nudge h3{padding-right:40px}
-@media (prefers-reduced-motion:reduce){.nudge{transition:opacity .3s}}
+.signup input[type=email],.signup input[type=text]{flex:1 1 220px;min-height:48px;padding:0 14px;border:1px solid #cdd5d0;border-radius:6px;font:16px var(--sans);color:var(--ink);background:#fff}
+.signup input:focus{outline:2px solid var(--accent);outline-offset:-1px;border-color:var(--accent)}
+.signup label.c{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;color:var(--mute);line-height:1.5}
+.signup label.c input{margin-top:2px;width:18px;height:18px;accent-color:var(--accent);flex:none}
+.signup .gbtn{justify-self:start}
+.signup .su-fine{font-size:12.5px;color:var(--mute);margin:0}
+.signup .su-msg{font-size:14px;color:var(--ink);margin:0;min-height:1em}
+.nudge{display:none}
 
 /* footer */
-.foot{margin:40px auto 24px;max-width:1100px;width:calc(100% - 32px);padding:28px;display:grid;gap:14px;font-size:14px;color:var(--mute)}
-.foot .links{display:flex;gap:18px;flex-wrap:wrap}
-.foot a{color:var(--forest);text-decoration:none;font-weight:500}
-.foot .disc{margin:0;max-width:90ch;font-size:13px}
-
-/* the glass pill that slides along the menu */
-@media (min-width:1001px){.nav.has-pill .links{position:relative;touch-action:pan-y;user-select:none;-webkit-user-select:none}}
-.nav.has-pill .links a{position:relative;z-index:1;-webkit-user-drag:none}
-.npill{position:absolute;display:none;z-index:0;border-radius:999px;pointer-events:none;
-  background:linear-gradient(180deg,rgba(255,255,255,.62),rgba(255,255,255,.2) 55%,rgba(255,255,255,.38));
-  -webkit-backdrop-filter:blur(3px) saturate(170%);backdrop-filter:blur(3px) saturate(170%);
-  box-shadow:inset 1.5px 1.5px 1px -0.5px rgba(255,255,255,.95),inset -1px -1px 1px -0.5px rgba(255,255,255,.6),inset 0 -6px 10px -8px rgba(0,0,0,.25),0 6px 14px -8px rgba(0,0,0,.35)}
-@media (min-width:1001px){.nav.has-pill .links a[aria-current=page],.nav.has-pill .links a:hover{background:transparent;box-shadow:none}}
-
-/* liquid glass menu: the glass is drawn on a layer just under the menu, so the menu's own CSS glass steps aside */
-.navglass{position:fixed;inset:0;z-index:49;pointer-events:none}
-.navglass .gglass{position:absolute;inset:0;width:100%;height:100%}
-.nav.lgnav,.nav.lgnav .npill,.nav.lgnav .links{background:transparent;-webkit-backdrop-filter:none;backdrop-filter:none}
-.nav.lgnav .npill{box-shadow:none}
-.nav.lgnav{box-shadow:0 20px 50px -24px rgba(0,0,0,.3)}
-@media (max-width:1000px){.nav.lgnav .links{box-shadow:0 24px 50px -20px rgba(0,0,0,.35);border-radius:24px}}
-.ambient.has-cv i{display:none}
-.ambient-cv{position:absolute;inset:0;width:100%;height:100%}
-/* green band at the top of every page, sharp bottom edge */
-.topband{position:fixed;left:0;right:0;top:0;height:var(--band,80px);z-index:48;pointer-events:none;background:linear-gradient(180deg,#1f5136,#2a6244)}
-/* EN | FR language switch in the menu bar */
-.nav .langsw{flex:none;display:grid;place-items:center;min-width:44px;height:40px;padding:0 12px;border-radius:var(--r-pill);font:600 13px var(--sans);letter-spacing:.08em;color:var(--ink);text-decoration:none;border:1px solid rgba(0,0,0,.14);margin-left:4px}
-.nav .langsw:hover{background:rgba(255,255,255,.5)}
-.nav .langsw:focus-visible{outline:3px solid rgba(0,0,0,.5);outline-offset:2px}
-@media (max-width:1180px) and (min-width:1001px){.nav .langsw{min-width:40px;padding:0 9px}}
-/* the French subtitle is longer: tighten it so it never runs under the language switch on phones */
-@media (max-width:520px){html[lang^="fr"] .nav .brand small{letter-spacing:.06em;font-size:8.5px}}
-@media (max-width:360px){html[lang^="fr"] .nav .brand small{letter-spacing:.02em;font-size:8px}}
-/* liquid glass on the bar: the EN | FR switch and the menu button become glass buttons */
-.nav.lgnav .langsw{border-color:transparent}
-/* pages on cream: the reading panels are drawn as liquid glass by a canvas that scrolls with the page */
-body.has-fl{position:relative}
-body.has-fl .page,body.has-fl .foot{position:relative;z-index:1}
-body.lgc .lgp{background:transparent;-webkit-backdrop-filter:none;backdrop-filter:none}
-.flglass .gglass{position:absolute;inset:0;width:100%;height:100%}
-/* phones and tablets: liquid glass drawn once as an image behind the element (see glassSkin in glass.js) */
-.gsk{isolation:isolate}
-.gsk::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;border-radius:inherit;box-sizing:border-box;
-  border:var(--gs-b,0px) solid transparent;border-image:var(--gs-img,none);background:var(--gs-bg,none)}
-.nav .langsw.gsk,.nav .menu.gsk{position:relative}
-.gsk.lgp,.nav.gsk,.nav.gsk .links.gsk{background:transparent;-webkit-backdrop-filter:none;backdrop-filter:none}
-/* touch screens: nothing in the page background moves or blurs while you scroll */
-@media (pointer:coarse){.ambient i{animation:none}}
-/* EN | FR switch and menu button: clear glass pills on the bar (light edges, no dark ring) */
-.nav .langsw,.nav .langsw.gsk,.nav.lgnav .langsw,.nav .menu{border:0;color:#111;
-  background:linear-gradient(180deg,rgba(255,255,255,.42),rgba(255,255,255,.10) 55%,rgba(255,255,255,.24));
-  box-shadow:inset 1.5px 1.5px 1px -0.5px rgba(255,255,255,.9),inset -1px -1px 1px -0.5px rgba(255,255,255,.5),inset 0 -6px 10px -8px rgba(255,255,255,.35),0 6px 14px -8px rgba(0,0,0,.25)}
-.nav .langsw:hover,.nav .menu:hover{background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,.16) 55%,rgba(255,255,255,.32))}
-/* phone menu: clear glass with a light blur so the links stay easy to read over the page */
-@media (max-width:1000px){.nav.open .links,.nav.lgnav.open .links,.nav.gsk.open .links.gsk{background:rgba(255,255,255,.74);-webkit-backdrop-filter:blur(14px) saturate(160%);backdrop-filter:blur(14px) saturate(160%)}}
-
-/* EN | FR and the menu button as one glass control: on wide screens the language link sits at the end of the menu
-   and the sliding pill moves onto it like any other link; on phones it shares one capsule with the menu button */
-.nav .tools{display:flex;align-items:center;flex:none}
-.nav .links a.lsin,.nav .links a.lsin:hover,.nav.lgnav .links a.lsin{display:block;height:auto;min-width:0;margin-left:0;padding:9px 14px;border:0;border-radius:var(--r-pill);
-  background:transparent;box-shadow:none;font:600 13px/18px var(--sans);letter-spacing:.08em}
-@media (min-width:1001px){.nav .tools{display:none}}
-@media (max-width:1000px){
-  .nav .links a.lsin,.nav.lgnav .links a.lsin{display:none}
-  .nav .tools{height:44px;border-radius:var(--r-pill);padding:0 2px;
-    background:linear-gradient(180deg,rgba(255,255,255,.4),rgba(255,255,255,.10) 55%,rgba(255,255,255,.22));
-    box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 6px 14px -8px rgba(0,0,0,.25)}
-  .nav .tools .langsw,.nav .tools .langsw.gsk,.nav.lgnav .tools .langsw,.nav .tools .menu{height:44px;margin:0;border:0;background:transparent;box-shadow:none;border-radius:var(--r-pill)}
-  .nav .tools .langsw{min-width:0;padding:0 8px 0 14px}
-  .nav .tools .menu{width:42px}
-  .nav .tools .langsw:active,.nav .tools .menu:active,.nav.open .tools .menu{background:rgba(255,255,255,.38)}
-}
-@media (max-width:1000px){.nav .links a[aria-current=page]{background:rgba(0,0,0,.06);box-shadow:none}}
-
-/* Forest and mist: white text on the green top bar (about 5.4:1 against the band) */
-.nav .brand,.nav .brand b{color:#fff}
-.nav .brand small{color:rgba(255,255,255,.92)}
-.nav .tools,.nav .tools .langsw,.nav .tools .menu{color:#fff}
-@media (min-width:1001px){.nav .links a,.nav .links a[aria-current=page],.nav .links a.lsin{color:#fff}}
-@media (max-width:1000px){.nav .links a{color:#132018}}
-.foot a{color:#1F5A3D}
+.foot{margin:0 auto;max-width:1100px;width:100%;padding:36px 20px calc(env(safe-area-inset-bottom,0px) + 36px);display:grid;gap:14px;font-size:14px;color:var(--mute);border-top:1px solid var(--line)}
+.foot .links{display:flex;gap:6px 20px;flex-wrap:wrap}
+.foot a{color:var(--ink);text-decoration:none;font-weight:500}
+.foot a:hover{color:var(--accent)}
+.foot .disc{margin:0;max-width:90ch;font-size:13px;line-height:1.6}

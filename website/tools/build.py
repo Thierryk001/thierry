@@ -178,9 +178,9 @@ def render_article(L, k):
     rel = ''.join(f'<li><a href="{DATA[L][r]["slug"]}.html">{html.escape(DATA[L][r]["title"])}<small>{html.escape(DATA[L][r]["summary"])}</small></a></li>' for r in a['related'])
     byline = ''
     if a.get('byline'):
-        byline = ('<p class="byline">Par <span class="who"></span>, étudiant en courtage immobilier résidentiel</p>' if L == 'fr'
-                  else '<p class="byline">By <span class="who"></span>, residential real estate student</p>')
-    who_js = '\n<script>document.querySelectorAll(\'.who\').forEach(e=>e.textContent=SITE.name)</script>' if a.get('byline') else ''
+        byline = ('<p class="byline">Rédigé par un étudiant en courtage immobilier résidentiel</p>' if L == 'fr'
+                  else '<p class="byline">Written by a residential real estate student</p>')
+    who_js = ''
     path = ('fr/' if L == 'fr' else '') + 'articles/' + a['slug'] + '.html'
     en_path = 'articles/' + DATA['en'][k]['slug'] + '.html'
     fr_path = 'articles/' + DATA['fr'][k]['slug'] + '.html'
@@ -224,7 +224,7 @@ def render_article(L, k):
 <h2 id="rel-h">{ui['related']}</h2>
 <ul>{rel}</ul>
 </aside>
-<div class="frost" style="margin-top:24px" data-signup="article"></div>
+<div class="frost" style="margin-top:64px;padding-top:40px;border-top:1px solid var(--line)" data-signup="article"></div>
 </main>
 <script src="{up}assets/site.js"></script>{who_js}
 </body>

@@ -90,21 +90,34 @@
 .calc-go{width:100%;margin-top:22px;min-height:52px;font-size:16px}
 .results{scroll-margin-top:calc(env(safe-area-inset-top,0px) + 96px)}
 
-/* the two calculators: plain white panels with square corners (no glass) */
-body.flat .frost:not(.nav):not(.nudge):not(.npill){background:#fff;-webkit-backdrop-filter:none;backdrop-filter:none;border-radius:0;
-  box-shadow:0 0 0 1px rgba(0,0,0,.1),0 10px 30px -18px rgba(0,0,0,.25)}
-body.flat .box input,body.flat .box select{border-radius:0;background:#fff;border:1px solid #bdbdbd;box-shadow:none}
-body.flat .box input:focus,body.flat .box select:focus{outline:2px solid #111;outline-offset:-1px;border-color:#111}
-body.flat .page .gbtn,body.flat .calc-go{border-radius:0;background:#fff;color:#111;border:1px solid #111;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
-body.flat .page .gbtn:hover,body.flat .calc-go:hover{background:#f3f3f3;transform:none}
-body.flat .tag,body.flat .warn,body.flat .split,body.flat .row .bar,body.flat .row .bar i,body.flat .tablewrap,body.flat .callout,body.flat .legend span::before{border-radius:0}
-body.flat .totals div{border-radius:0;background:#fff;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)}
-body.flat .callout{background:#fff;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)}
-body.flat .tablewrap thead th{background:#fff;border-bottom:1px solid #111}
-body.flat .foot.frost{border-radius:0}
 /* results appear only after Calculate is pressed */
 .wait{display:none}
 body.flat:not(.done) .wait{display:block;margin:0;color:var(--mute);font-size:16px;line-height:1.5}
 body.flat:not(.done) .results>:not(.wait),body.flat:not(.done) .life{display:none}
 body.flat .calc-go{background:#1F5A3D;border-color:#1F5A3D;color:#fff}
 body.flat .calc-go:hover{background:#174a32}
+
+/* minimal layout: one column, sections separated by space and a thin rule, nothing boxed */
+.calc{grid-template-columns:1fr;gap:0;margin-top:0}
+.calc + .calc{margin-top:0}
+.sec-head,.inputs,.results,.life,.learn{padding:0}
+.inputs{padding-bottom:8px}
+.results{margin-top:48px;padding-top:40px;border-top:1px solid var(--line)}
+body.flat:not(.done) .results{margin-top:28px;padding-top:0;border-top:0}
+.life,.learn{margin-top:56px;padding-top:40px;border-top:1px solid var(--line)}
+.box input,.box select{border-radius:6px;background:#fff;border:1px solid #cdd5d0;box-shadow:none}
+.box input:focus,.box select:focus{outline:2px solid var(--accent);outline-offset:-1px;border-color:var(--accent)}
+.tag{border-radius:4px;background:#f1f5f3;color:var(--mute)}
+.warn,.split,.row .bar,.row .bar i,.callout,.totals div,.tablewrap{border-radius:4px}
+.totals div{background:#fff;box-shadow:inset 0 0 0 1px var(--line)}
+.callout{background:#f5f7f6;box-shadow:none}
+.tablewrap{box-shadow:inset 0 0 0 1px var(--line)}
+.tablewrap thead th{background:#fff;border-bottom:1px solid var(--ink)}
+.big.pos{color:var(--accent)}
+.row .bar i,.split .p{background:var(--accent)}
+.open-btn{min-height:50px}
+/* calculators hub: two rows, not two boxes */
+.hub{grid-template-columns:1fr;gap:0;border-top:1px solid var(--line)}
+.hub a{padding:32px 0;border-bottom:1px solid var(--line)}
+.hub a:hover h2{color:var(--accent)}
+.hub ul{color:var(--mute)}

@@ -1,52 +1,48 @@
-/* Shared look: forest green + cream, frosted glass for reading, clear glass for buttons */
+/* Minimal design: white page, dark green text, one accent green, thin rules, lots of space.
+   One column on every page so you scroll down for more instead of seeing everything at once. */
 :root{
   color-scheme:light;
-  --cream:#F3F6F4;--cream-2:#E4EEE8;--sand:#CFE5D8;--mint:#CFE5D8;--sage:#A9CBB7;--accent:#1F5A3D;--goldacc:#C9A227;
-  --forest:#132018;--green:#1d4a34;--forest-2:#2d6a4b;--forest-3:#4f8a69;
-  --ink:#132018;--mute:#3b3b3b;--line:rgba(29,74,52,.14);
-  --gold:#2a2a2a;
-  --frost:rgba(255,255,255,.72);--frost-strong:rgba(255,255,255,.9);
-  --shadow:0 24px 60px -24px rgba(29,52,40,.35),0 6px 16px -8px rgba(29,52,40,.18);
-  --r-lg:30px;--r-md:22px;--r-pill:999px;
-  --serif:"Cormorant Garamond","Source Serif 4",Georgia,serif;--sans:Inter,system-ui,sans-serif;
+  --bg:#ffffff;--cream:#ffffff;--soft:#f5f7f6;
+  --ink:#132018;--forest:#132018;--accent:#1F5A3D;--accent-2:#174a32;
+  --mute:#56635b;--line:#e3e8e5;--line-2:#cdd5d0;
+  --gold:#56635b;--frost:transparent;--frost-strong:#fff;--shadow:none;
+  --r-lg:0px;--r-md:6px;--r-pill:6px;
+  --serif:"Cormorant Garamond",Georgia,serif;--sans:Inter,system-ui,sans-serif;
 }
 *{box-sizing:border-box;min-width:0}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.6 var(--sans);overflow-x:clip}
-a{color:var(--accent)}
-h1,h2,h3{font-family:var(--serif);font-weight:600;letter-spacing:-.01em;line-height:1.12;margin:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 var(--sans);overflow-x:clip}
+a{color:var(--accent);text-underline-offset:3px}
+h1,h2,h3{font-family:var(--serif);font-weight:600;letter-spacing:-.005em;line-height:1.15;margin:0;color:var(--ink)}
 img{max-width:100%}
-.skip{position:absolute;left:-999px}.skip:focus{left:16px;top:16px;z-index:100;background:var(--cream);padding:8px 14px;border-radius:12px}
+.skip{position:absolute;left:-999px}.skip:focus{left:16px;top:16px;z-index:100;background:#fff;padding:8px 14px;border:1px solid var(--line-2)}
+.ambient{display:none}
 
-/* soft moving colour behind frosted panels, so the glass has something to blur */
-.ambient{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden;background:var(--cream)}
-.ambient i{position:absolute;border-radius:50%;filter:blur(90px);opacity:.6}
-.ambient i:nth-child(1){width:52vmax;height:52vmax;left:-14vmax;top:-18vmax;background:radial-gradient(circle,#CFE5D8 0,rgba(207,229,216,0) 70%)}
-.ambient i:nth-child(2){width:46vmax;height:46vmax;right:-16vmax;top:18vh;background:radial-gradient(circle,#A9CBB7 0,rgba(169,203,183,0) 70%)}
-.ambient i:nth-child(3){width:40vmax;height:40vmax;left:20vw;bottom:-22vmax;background:radial-gradient(circle,#1F5A3D 0,rgba(31,90,61,0) 70%);opacity:.12}
-@keyframes float{to{transform:translate(6vmax,4vmax) scale(1.08)}}
-@media (prefers-reduced-motion:reduce){.ambient i{animation:none}}
+/* page layout: one readable column */
+.page{padding:calc(env(safe-area-inset-top,0px) + 128px) 20px 72px;max-width:760px;margin:0 auto}
+.page-head{margin:0 0 48px}
+.page-head h1{font-size:clamp(34px,5vw,48px)}
+.page-head p{margin:14px 0 0;font-size:18px;color:var(--mute);max-width:60ch}
+.eyebrow{font:600 12px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin-bottom:12px}
 
-/* page layout */
-.page{padding:calc(env(safe-area-inset-top,0px) + 104px) max(4vw,16px) 64px;max-width:1100px;margin:0 auto}
-.page-head{padding:clamp(28px,4vw,48px);margin-bottom:24px}
-.page-head h1{font-size:clamp(32px,4.4vw,48px);color:var(--forest)}
-.page-head p{margin:12px 0 0;font-size:18px;color:var(--mute);max-width:60ch}
-.eyebrow{font:600 12px var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:10px}
-.grid{display:grid;gap:20px;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr))}
-.card{padding:26px;display:flex;flex-direction:column;gap:10px;text-decoration:none;color:inherit;transition:transform .2s ease}
-a.card:hover{transform:translateY(-3px)}
-.card h2,.card h3{color:var(--forest);font-size:22px}
+/* panels are plain: no boxes, just space */
+.frost{background:none;border:0;border-radius:0;box-shadow:none}
+
+/* lists of things (articles, videos): one per row, separated by a thin rule */
+.grid{display:block;border-top:1px solid var(--line)}
+.card{display:block;padding:26px 0;border-bottom:1px solid var(--line);text-decoration:none;color:inherit}
+.card h2,.card h3{font-size:24px;color:var(--ink);margin:4px 0 6px}
+a.card:hover h2,a.card:hover h3{color:var(--accent)}
 .card p{margin:0;color:var(--mute)}
 .card .meta{font-size:13px;color:var(--mute)}
-.empty{padding:32px;text-align:center}
-.empty p{color:var(--mute);margin:8px auto 18px;max-width:46ch}
+.empty{padding:32px 0}
+.empty p{color:var(--mute);margin:8px 0 18px;max-width:46ch}
 
 /* reading */
-.prose{padding:clamp(24px,5vw,56px);font-size:18px;line-height:1.72}
-.prose h1{font-size:clamp(30px,4vw,44px);color:var(--forest);margin-bottom:12px}
-.prose h2{font-size:26px;color:var(--forest);margin:36px 0 10px}
-.prose p{margin:0 0 18px;max-width:68ch}
+.prose{font-size:18px;line-height:1.75}
+.prose h1{font-size:clamp(32px,5vw,46px);margin-bottom:14px}
+.prose h2{font-size:28px;margin:44px 0 12px}
+.prose p{margin:0 0 18px}
 .prose .byline{color:var(--mute);font-size:15px;margin-bottom:28px}
 .prose table{border-collapse:collapse;width:100%;font-size:15px;margin:8px 0 24px}
 .prose th,.prose td{text-align:right;padding:9px 10px;border-bottom:1px solid var(--line)}
@@ -55,33 +51,25 @@ a.card:hover{transform:translateY(-3px)}
 .prose th{font-weight:600;color:var(--mute);font-size:13px}
 .tablewrap{overflow-x:auto}
 .note{font-size:14px;color:var(--mute)}
-
-
-/* long articles */
-.prose .lead{font-style:italic;color:#222}
-.prose ul,.prose ol{margin:0 0 20px;padding-left:1.3em;max-width:66ch}
+.prose .lead{font-size:20px;color:var(--ink)}
+.prose ul,.prose ol{margin:0 0 20px;padding-left:1.3em}
 .prose li{margin:0 0 8px}
-.prose h3{font-size:21px;color:var(--forest);margin:26px 0 6px}
-.prose .keys{background:rgba(255,255,255,.45);border:1px solid var(--line);border-radius:var(--r-md);padding:20px 24px 8px;margin:8px 0 28px;max-width:70ch}
+.prose h3{font-size:22px;margin:28px 0 8px}
+.prose .keys{border-left:2px solid var(--accent);padding:4px 0 4px 22px;margin:8px 0 32px}
 .prose .keys h2{font-size:22px;margin:0 0 10px}
-.prose .keys ul{margin-bottom:12px}
+.prose .keys ul{margin-bottom:6px}
 .prose table.txt th,.prose table.txt td{text-align:left;vertical-align:top}
 .prose table.txt td{font-variant-numeric:normal}
 .prose table.num td:last-child,.prose table.num th:last-child{text-align:right;font-variant-numeric:tabular-nums}
 .prose .faq h3{font-family:var(--sans);font-size:17px;font-weight:600;line-height:1.4;margin:22px 0 4px;letter-spacing:0}
 .prose .faq p{margin-bottom:10px}
-.prose hr{border:0;border-top:1px solid var(--line);margin:32px 0 20px}
-.prose .disc{font-size:15px;font-style:italic;color:var(--mute)}
+.prose hr{border:0;border-top:1px solid var(--line);margin:36px 0 22px}
+.prose .disc{font-size:15px;color:var(--mute)}
 .prose .sources{font-size:15px}
 .prose .sources li{margin-bottom:6px}
-.related{margin-top:24px;padding:clamp(22px,4vw,36px)}
-.related h2{font-size:26px;color:var(--forest);margin:0 0 14px}
-.related ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
-.related a{display:block;padding:14px 18px;border-radius:18px;background:rgba(255,255,255,.45);border:1px solid var(--line);text-decoration:none;color:var(--ink);font-weight:500}
-.related a:hover{background:rgba(255,255,255,.7)}
+.related{margin-top:56px;padding-top:28px;border-top:1px solid var(--line)}
+.related h2{font-size:24px;margin:0 0 10px}
+.related ul{list-style:none;margin:0;padding:0}
+.related a{display:block;padding:14px 0;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink);font-weight:500}
+.related a:hover{color:var(--accent)}
 .related small{display:block;color:var(--mute);font-weight:400;font-size:14px;margin-top:2px}
-
-/* Forest and mist: a small gold rule before section labels, the only use of gold */
-.eyebrow::before{content:"";display:inline-block;width:18px;height:2px;margin-right:8px;vertical-align:middle;background:var(--goldacc)}
-/* long reading: frosted glass with a stronger blur and tint so the text stays crisp */
-.prose,.related{background:rgba(255,255,255,.8);-webkit-backdrop-filter:blur(36px) saturate(140%);backdrop-filter:blur(36px) saturate(140%)}
