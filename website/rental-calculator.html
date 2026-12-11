@@ -24,7 +24,7 @@
 <link rel="stylesheet" href="assets/chrome.css">
 <link rel="stylesheet" href="assets/calc.css">
 </head>
-<body class="cream">
+<body class="cream flat">
 <main class="page" id="main">
 <header class="page-head frost">
   <div class="eyebrow">Calculator 2 of 2</div>
@@ -91,6 +91,7 @@
   </form>
 
   <div class="results frost" aria-live="polite">
+    <p class="wait">Enter your numbers, then press Calculate to see your results.</p>
     <span class="tag">Estimate</span>
     <div class="big" id="cf">$0</div>
     <p class="sub" id="cfsub">per month</p>
@@ -165,7 +166,7 @@
 (function(){
   const $ = id => document.getElementById(id), {m, m2, pct, row, esc} = QC;
   /* the Calculate button (and Enter on a keyboard): recalculate, close the phone keyboard and bring the results into view */
-  document.getElementById('form').addEventListener('submit', e => { e.preventDefault(); calc(); if (document.activeElement) document.activeElement.blur(); const r = document.querySelector('.results'); if (r) r.scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start'}) });
+  document.getElementById('form').addEventListener('submit', e => { e.preventDefault(); document.body.classList.add('done'); calc(); if (document.activeElement) document.activeElement.blur(); const r = document.querySelector('.results'); if (r) r.scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start'}) });
   const num = id => { const v = parseFloat($(id).value); return isFinite(v) && v >= 0 ? v : 0 };
   for (let y = 5; y <= 30; y += 5) { const o = document.createElement('option'); o.value = y; o.textContent = y + ' years'; if (y === 25) o.selected = true; $('am').appendChild(o) }
   document.querySelectorAll('#form input,#form select').forEach(el => { el.addEventListener('input', calc); el.addEventListener('change', calc) });

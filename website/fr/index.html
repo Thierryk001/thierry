@@ -76,7 +76,7 @@ body.lg .nav.frost{background:transparent;-webkit-backdrop-filter:none;backdrop-
 body.lgs .panel,body.lgs .foot.frost,body.lgs .panel .gbtn{background:transparent;-webkit-backdrop-filter:none;backdrop-filter:none}
 body.lg .nav.frost,body.lgs .foot.frost{box-shadow:0 20px 50px -24px rgba(0,0,0,.3)}
 body.lgs .panel .gbtn{box-shadow:0 10px 24px -12px rgba(0,0,0,.35)}
-body:not(.lg) .sbar,body:not(.lg) .sgo,body:not(.lg) .tile,body:not(.lgs) .panel{background:rgba(255,252,245,.62);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px)}
+body:not(.lg) .sbar,body:not(.lg) .sgo,body:not(.lg) .tile,body:not(.lgs) .panel{background:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px)}
 </style>
 </head>
 <body class="home no-ambient">
@@ -170,7 +170,7 @@ body:not(.lg) .sbar,body:not(.lg) .sgo,body:not(.lg) .tile,body:not(.lgs) .panel
     }
     if (window.paintBand) paintBand(g, w, S);
   }
-  const T_GLASS = [1,1,1,.05], T_TILE = [1,1,1,.06], T_SGO = [1,1,1,.10], T_PANEL = [.93,.91,.87,.55], T_BTN = [.95,.935,.9,.5];
+  const T_GLASS = [1,1,1,.62], T_TILE = [1,1,1,.62], T_SGO = [1,1,1,.8], T_PANEL = [1,1,1,.7], T_BTN = [1,1,1,.66];
   /* the hero glass stays on the fixed layer (the hero does not move); the sheet covers it as it slides up */
   const items = [
     {el: $('sbar'), tint: T_GLASS, bezel: 12},

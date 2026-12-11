@@ -122,6 +122,7 @@ P['calculators.html'] = [
 MORT_RENT_COMMON = [
     ('<button class="gbtn solid calc-go" type="submit">Calculate</button>', '<button class="gbtn solid calc-go" type="submit">Calculer</button>'),
     ('<span class="tag">Estimate</span>', '<span class="tag">Estimation</span>'),
+    ('<p class="wait">Enter your numbers, then press Calculate to see your results.</p>', '<p class="wait">Entrez vos chiffres, puis appuyez sur Calculer pour voir vos résultats.</p>'),
     ('<label class="f">Purchase price<span', '<label class="f">Prix d\'achat<span'),
     ('<label class="f">Down payment<span', '<label class="f">Mise de fonds<span'),
     ('<label class="f">Interest rate<span', '<label class="f">Taux d\'intérêt<span'),

@@ -1,6 +1,6 @@
 /* Shared pieces used on every page, including the insights page: frosted glass, glass buttons, nav, sign-up, footer */
 :where(.frost,.gbtn,.badge,.nav,.foot,.nudge,.signup){--forest:#111;--forest-2:#2d6a4b;--forest-3:#4f8a69;--ink:#111;--mute:#3b3b3b;--gold:#2a2a2a;
-  --frost:rgba(255,252,245,.58);--frost-strong:rgba(255,252,245,.8);--shadow:0 24px 60px -24px rgba(29,52,40,.35),0 6px 16px -8px rgba(29,52,40,.18);
+  --frost:rgba(255,255,255,.72);--frost-strong:rgba(255,255,255,.9);--shadow:0 24px 60px -24px rgba(29,52,40,.35),0 6px 16px -8px rgba(29,52,40,.18);
   --r-lg:30px;--r-pill:999px;--serif:"Cormorant Garamond","Source Serif 4",Georgia,serif;--sans:Inter,system-ui,sans-serif;font-family:var(--sans);color:var(--ink)}
 /* frosted (matte) glass: where people read */
 .frost{position:relative;background:var(--frost);-webkit-backdrop-filter:blur(24px) saturate(150%);backdrop-filter:blur(24px) saturate(150%);border-radius:var(--r-lg);
@@ -122,4 +122,22 @@ body.lgc .lgp{background:transparent;-webkit-backdrop-filter:none;backdrop-filte
   box-shadow:inset 1.5px 1.5px 1px -0.5px rgba(255,255,255,.9),inset -1px -1px 1px -0.5px rgba(255,255,255,.5),inset 0 -6px 10px -8px rgba(255,255,255,.35),0 6px 14px -8px rgba(0,0,0,.25)}
 .nav .langsw:hover,.nav .menu:hover{background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,.16) 55%,rgba(255,255,255,.32))}
 /* phone menu: clear glass with a light blur so the links stay easy to read over the page */
-@media (max-width:1000px){.nav.open .links,.nav.lgnav.open .links,.nav.gsk.open .links.gsk{background:rgba(255,255,255,.16);-webkit-backdrop-filter:blur(14px) saturate(160%);backdrop-filter:blur(14px) saturate(160%)}}
+@media (max-width:1000px){.nav.open .links,.nav.lgnav.open .links,.nav.gsk.open .links.gsk{background:rgba(255,255,255,.74);-webkit-backdrop-filter:blur(14px) saturate(160%);backdrop-filter:blur(14px) saturate(160%)}}
+
+/* EN | FR and the menu button as one glass control: on wide screens the language link sits at the end of the menu
+   and the sliding pill moves onto it like any other link; on phones it shares one capsule with the menu button */
+.nav .tools{display:flex;align-items:center;flex:none}
+.nav .links a.lsin,.nav .links a.lsin:hover,.nav.lgnav .links a.lsin{display:block;height:auto;min-width:0;margin-left:0;padding:9px 14px;border:0;border-radius:var(--r-pill);
+  background:transparent;box-shadow:none;font:600 13px/18px var(--sans);letter-spacing:.08em}
+@media (min-width:1001px){.nav .tools{display:none}}
+@media (max-width:1000px){
+  .nav .links a.lsin,.nav.lgnav .links a.lsin{display:none}
+  .nav .tools{height:44px;border-radius:var(--r-pill);padding:0 2px;
+    background:linear-gradient(180deg,rgba(255,255,255,.4),rgba(255,255,255,.10) 55%,rgba(255,255,255,.22));
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 6px 14px -8px rgba(0,0,0,.25)}
+  .nav .tools .langsw,.nav .tools .langsw.gsk,.nav.lgnav .tools .langsw,.nav .tools .menu{height:44px;margin:0;border:0;background:transparent;box-shadow:none;border-radius:var(--r-pill)}
+  .nav .tools .langsw{min-width:0;padding:0 8px 0 14px}
+  .nav .tools .menu{width:42px}
+  .nav .tools .langsw:active,.nav .tools .menu:active,.nav.open .tools .menu{background:rgba(255,255,255,.38)}
+}
+@media (max-width:1000px){.nav .links a[aria-current=page]{background:rgba(0,0,0,.06);box-shadow:none}}

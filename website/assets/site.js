@@ -37,8 +37,8 @@ function siteInit(){
   const nav = document.createElement('nav'); nav.className = 'nav frost'; nav.setAttribute('aria-label', T('Main', 'Menu principal'));
   const cur = inArticles ? 'articles' : /-calculator$/.test(here) ? 'calculators' : here;
   nav.innerHTML = `<a class="brand" href="${root}index.html"><b>${esc(S.name)}</b><small>${T('Residential Real Estate Student', 'Étudiant en courtage immobilier résidentiel')}</small></a>
-    <div class="links" id="navlinks">${links.map(([h,t]) => `<a href="${root}${h}.html"${h===cur?' aria-current="page"':''}>${t}</a>`).join('')}</div>
-    ${langSwitch()}<button class="menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="navlinks"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>`;
+    <div class="links" id="navlinks">${links.map(([h,t]) => `<a href="${root}${h}.html"${h===cur?' aria-current="page"':''}>${t}</a>`).join('')}${langSwitch('lsin')}</div>
+    <div class="tools">${langSwitch()}<button class="menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="navlinks"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div>`;
   document.body.prepend(nav);
   const mb = $('.menu', nav); mb.addEventListener('click', () => { const o = nav.classList.toggle('open'); mb.setAttribute('aria-expanded', o) });
   topBand(nav); menuPill(nav);
@@ -108,10 +108,10 @@ function siteInit(){
   }
 }
 /* EN | FR switch: goes to the same page in the other language (the build script writes its address in <meta name="alt-lang">) */
-function langSwitch() {
+function langSwitch(cls) {
   const m = document.querySelector('meta[name="alt-lang"]'); if (!m) return '';
   const fr = /^fr/i.test(document.documentElement.lang || '');
-  return `<a class="langsw" href="${m.content}" hreflang="${fr ? 'en-CA' : 'fr-CA'}" lang="${fr ? 'en' : 'fr'}" aria-label="${fr ? 'Read this page in English' : 'Lire cette page en français'}">${fr ? 'EN' : 'FR'}</a>`;
+  return `<a class="langsw${cls ? ' ' + cls : ''}" href="${m.content}" hreflang="${fr ? 'en-CA' : 'fr-CA'}" lang="${fr ? 'en' : 'fr'}" aria-label="${fr ? 'Read this page in English' : 'Lire cette page en français'}">${fr ? 'EN' : 'FR'}</a>`;
 }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', siteInit); else siteInit();
 
@@ -132,9 +132,9 @@ function menuPill(nav) {
   const aim = i => { const b = box(anchors[i]); P.x.t = b.x; P.w.t = b.w; P.oy.t = 0; P.st.t = 0 };
   const pop = i => { aim(i); P.st.s += 90 };
   const nearest = cx => { let best = 0, bd = 1e9; anchors.forEach((a, i) => { const b = box(a), d = Math.abs(b.x + b.w / 2 - cx); if (d < bd) { bd = d; best = i } }); return best };
-  const go = i => { const b = box(anchors[i]);
-    try { sessionStorage.setItem('nav-pill', JSON.stringify({x: P.x.v, w: P.w.v})) } catch (e) {}
-    curIdx = i; aim(i); P.st.s += 90; setTimeout(() => location.href = anchors[i].href, 380) };
+  /* the pill slides to the link, then the next page opens with the pill exactly where it stopped (no second slide) */
+  const go = i => { curIdx = i; aim(i); P.st.s += 90;
+    setTimeout(() => { try { sessionStorage.setItem('nav-pill', JSON.stringify({x: P.x.t, w: P.w.t, href: anchors[i].href})) } catch (e) {} location.href = anchors[i].href }, 300) };
   links.addEventListener('pointerdown', e => {
     if (!row()) return; const a = e.target.closest('a'); if (!a) return;
     const lb = links.getBoundingClientRect(), i = anchors.indexOf(a);
@@ -173,7 +173,7 @@ function menuPill(nav) {
       if (!ready) {
         aim(curIdx); for (const k in P) P[k].v = P[k].t;
         /* arriving from another page: start where the pill was there, then slide to this page */
-        try { const prev = JSON.parse(sessionStorage.getItem('nav-pill') || 'null'); sessionStorage.removeItem('nav-pill'); if (prev && !reduce) { P.x.v = prev.x; P.w.v = prev.w; P.st.s = 60 } } catch (e) {}
+        try { const prev = JSON.parse(sessionStorage.getItem('nav-pill') || 'null'); sessionStorage.removeItem('nav-pill'); if (prev && !reduce && prev.href !== location.href) { P.x.v = prev.x; P.w.v = prev.w } } catch (e) {}
         ready = true;
       }
       const b = box(anchors[0]), st = P.st.v;
@@ -201,7 +201,7 @@ function navGlass(nav, root) {
     const host = document.createElement('div'); host.className = 'navglass'; host.setAttribute('aria-hidden', 'true'); document.body.appendChild(host);
     const items = [
       {el: nav, tint: [1,1,1,.2], bezel: 20},
-      {get el() { return links && nav.classList.contains('open') && !row() ? links : null }, tint: [1,1,1,.12], bezel: 14},
+      {get el() { return links && nav.classList.contains('open') && !row() ? links : null }, tint: [1,1,1,.72], bezel: 14},
       {el: pill, tint: [1,1,1,.16], bezel: 14}];
     let g = null; try { g = createGlass({host, items, source: () => src.canvas, sourceBox: src.box, alwaysUpload: true, maxDpr: 1.5}) } catch (e) {}
     if (g) nav.classList.add('lgnav'); else host.remove();
@@ -230,11 +230,11 @@ window.followGlassHost = function (container, cls) {
   return {host, place};
 };
 
-/* clickable cards (calculator and article cards) are clear glass like the home page tiles; reading panels are cream-tinted glass */
+/* cards and reading panels are white glass over the cream background */
 function glassLook(el) {
-  if (el.matches('.badge')) return {el, tint: [1,1,1,.3], bezel: 10};
-  if (el.matches('a.frost,.card')) return {el, tint: [1,1,1,.07], bezel: 22};
-  return {el, tint: [.95,.93,.89,.5], bezel: 24};
+  if (el.matches('.badge')) return {el, tint: [1,1,1,.5], bezel: 10};
+  if (el.matches('a.frost,.card')) return {el, tint: [1,1,1,.62], bezel: 22};
+  return {el, tint: [1,1,1,.7], bezel: 24};
 }
 /* touch screens: the menu bar, its buttons and the reading panels get glass images that scroll natively */
 function staticGlass(nav) {
@@ -242,8 +242,8 @@ function staticGlass(nav) {
   const green = (el, tint, bezel) => G.apply(el, {tint, bezel, kind: 'green'});
   if (green(nav, [1,1,1,.2], 20)) nav.classList.add('lgnav');
   const links = nav.querySelector('.links');
-  if (links) G.apply(links, {tint: [1,1,1,.12], bezel: 14, kind: 'cream'});
-  if (!document.querySelector('.ambient')) return;   /* the home page and the map page handle their own panels */
+  if (links) G.apply(links, {tint: [1,1,1,.72], bezel: 14, kind: 'cream'});
+  if (!document.querySelector('.ambient') || document.body.classList.contains('flat')) return;   /* calculators are plain white; the home page and the map page handle their own panels */
   const skin = () => [...document.querySelectorAll('.frost')].filter(el => !el.closest('.nav,.nudge,.sugg,dialog') && el.offsetParent !== null)
     .forEach(el => { if (G.apply(el, {...glassLook(el), kind: 'cream'})) el.classList.add('lgp') });
   skin(); document.body.classList.add('lgc');
@@ -252,7 +252,7 @@ function staticGlass(nav) {
 
 /* liquid glass behind the reading panels of a page on the cream background */
 function contentGlass(src) {
-  if (!window.createGlass || !document.querySelector('.ambient')) return;
+  if (!window.createGlass || !document.querySelector('.ambient') || document.body.classList.contains('flat')) return;
   const pick = () => [...document.querySelectorAll('.frost')].filter(el => !el.closest('.nav,.nudge,.sugg,dialog') && el.offsetParent !== null);
   const items = [];
   const refresh = () => {
