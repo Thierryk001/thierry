@@ -32,7 +32,7 @@ function siteInit(){
   /* navigation */
   const links = [['index','Home'],['quebec-home-values','Neighbourhood insights'],['calculators','Calculators'],['articles','Articles'],['videos','Videos'],['about','About me'],['ask','Ask me']];
   const nav = document.createElement('nav'); nav.className = 'nav frost'; nav.setAttribute('aria-label','Main');
-  const cur = inArticles ? 'articles' : here;
+  const cur = inArticles ? 'articles' : /-calculator$/.test(here) ? 'calculators' : here;
   nav.innerHTML = `<a class="brand" href="${root}index.html"><b>${esc(S.name)}</b><small>Residential Real Estate Student</small></a>
     <div class="links" id="navlinks">${links.map(([h,t]) => `<a href="${root}${h}.html"${h===cur?' aria-current="page"':''}>${t}</a>`).join('')}</div>
     <button class="menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="navlinks"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>`;
@@ -200,7 +200,10 @@ function ambientCanvas() {
   const amb = document.querySelector('.ambient'); if (!amb) return null;
   const cv = document.createElement('canvas'); cv.className = 'ambient-cv'; amb.appendChild(cv); amb.classList.add('has-cv');
   const g = cv.getContext('2d'), reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const blobs = [
+  const blobs = document.body.classList.contains('cream') ? [
+    {x:.08,y:.05,r:.55,c:[226,212,186],a:.7,s:.00006},
+    {x:.95,y:.35,r:.5,c:[217,199,163],a:.6,s:.00008},
+    {x:.45,y:1.0,r:.5,c:[236,226,208],a:.8,s:.00005}] : [
     {x:.05,y:.05,r:.55,c:[31,81,54],a:.55,s:.00006},
     {x:.95,y:.35,r:.5,c:[217,199,163],a:.6,s:.00008},
     {x:.45,y:1.0,r:.5,c:[58,108,78],a:.35,s:.00005}];

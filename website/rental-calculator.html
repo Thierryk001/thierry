@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Source+Serif+4:opsz,wght@8..60,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/chrome.css">
+<link rel="stylesheet" href="assets/calc.css">
+<title>Quebec Rental Property Calculator</title>
+<meta name="description" content="See how much a rental property in Quebec could bring in or cost you each month after vacancies, expenses and the mortgage, the cash needed to buy it, and the numbers year by year. Educational estimates by a residential real estate student.">
+</head>
+<body class="cream">
+<main class="page" id="main">
+<header class="page-head frost">
+  <div class="eyebrow">Calculator 2 of 2</div>
+  <h1>Rental property calculator for Quebec</h1>
+  <p>See whether a duplex, triplex or other rental could put money in your pocket or take money out of it each month, after vacancies, operating expenses and the mortgage. Every result is an estimate to help you learn. The starting values are only an example, so replace them with the real numbers of the property you're looking at.</p>
+</header>
+
+<section class="calc" aria-label="Rental calculator">
+  <form class="inputs frost" id="form" novalidate>
+    <h3>The property and the loan</h3>
+    <div class="two">
+      <label class="f">Purchase price<span class="box pre" data-pre="$"><input id="price" type="number" inputmode="decimal" min="0" step="1000" value="750000"></span></label>
+      <label class="f">Number of units<span class="box"><select id="units"><option>1</option><option>2</option><option selected>3</option><option>4</option></select></span></label>
+    </div>
+    <label class="chk"><input id="own" type="checkbox"> I will live in one of the units</label>
+    <label class="chk"><input id="ftb" type="checkbox"> I'm a first-time buyer</label>
+    <div class="two">
+      <label class="f">Down payment<span class="box pre" data-pre="$"><input id="down" type="number" inputmode="decimal" min="0" step="1000" value="150000"></span></label>
+      <label class="f">Interest rate<span class="box suf" data-suf="% / yr"><input id="rate" type="number" inputmode="decimal" min="0" max="30" step="0.05" value="4.75"></span><small>Example. Use your lender's rate.</small></label>
+    </div>
+    <label class="f">Amortization<span class="box"><select id="am"></select></span></label>
+
+    <div class="grp">Income</div>
+    <label class="f">Total monthly rent<span class="box pre" data-pre="$"><input id="rent" type="number" inputmode="decimal" min="0" step="25" value="4200"></span><small>All rented units together, from the current leases. If you live in one unit, leave yours out.</small></label>
+    <div class="two">
+      <label class="f">Other monthly income<span class="box pre" data-pre="$"><input id="other" type="number" inputmode="decimal" min="0" step="10" value="0"></span><small>Parking, storage, laundry.</small></label>
+      <label class="f">Vacancy and unpaid rent<span class="box suf" data-suf="%"><input id="vac" type="number" inputmode="decimal" min="0" max="100" step="0.5" value="3"></span><small>Share of the year a unit sits empty.</small></label>
+    </div>
+
+    <div class="grp">Operating expenses</div>
+    <div class="two">
+      <label class="f">Municipal taxes<span class="box pre suf" data-pre="$" data-suf="/ yr"><input id="mtax" type="number" inputmode="decimal" min="0" step="50" value="5400"></span></label>
+      <label class="f">School taxes<span class="box pre suf" data-pre="$" data-suf="/ yr"><input id="stax" type="number" inputmode="decimal" min="0" step="10" value="700"></span></label>
+    </div>
+    <div class="two">
+      <label class="f">Building insurance<span class="box pre suf" data-pre="$" data-suf="/ yr"><input id="ins" type="number" inputmode="decimal" min="0" step="50" value="2400"></span></label>
+      <label class="f">Utilities you pay<span class="box pre suf" data-pre="$" data-suf="/ mo"><input id="util" type="number" inputmode="decimal" min="0" step="10" value="150"></span><small>Heating, electricity, water if the owner pays.</small></label>
+    </div>
+    <div class="two">
+      <label class="f">Maintenance and repairs<span class="box suf" data-suf="% of rent"><input id="maint" type="number" inputmode="decimal" min="0" max="100" step="0.5" value="5"></span></label>
+      <label class="f">Property management<span class="box suf" data-suf="% of rent"><input id="mgmt" type="number" inputmode="decimal" min="0" max="100" step="0.5" value="0"></span><small>0 if you manage it yourself.</small></label>
+    </div>
+    <div class="two">
+      <label class="f">Condo fees<span class="box pre suf" data-pre="$" data-suf="/ mo"><input id="condo" type="number" inputmode="decimal" min="0" step="10" value="0"></span></label>
+      <label class="f">Other costs<span class="box pre suf" data-pre="$" data-suf="/ mo"><input id="oth" type="number" inputmode="decimal" min="0" step="10" value="50"></span><small>Snow removal, lawn, permits.</small></label>
+    </div>
+
+    <div class="grp">Buying costs</div>
+    <div class="two">
+      <label class="f">Municipality<span class="box"><select id="place"><option value="montreal">Montréal</option><option value="quebec">Elsewhere in Quebec</option></select></span></label>
+      <label class="f">Year you take ownership<span class="box"><select id="year"><option>2026</option><option selected>2027</option></select></span></label>
+    </div>
+    <div class="two">
+      <label class="f">Notary<span class="box pre" data-pre="$"><input id="notary" type="number" inputmode="decimal" min="0" step="50" value="2000"></span><small>Example. Get a quote.</small></label>
+      <label class="f">Inspection<span class="box pre" data-pre="$"><input id="insp" type="number" inputmode="decimal" min="0" step="50" value="900"></span><small>Example. Get a quote.</small></label>
+    </div>
+
+    <div class="grp">For the years ahead (optional)</div>
+    <div class="two">
+      <label class="f">Rent increase per year<span class="box suf" data-suf="%"><input id="rg" type="number" inputmode="decimal" min="0" max="20" step="0.1" value="0"></span><small>0 keeps today's rents. See the rules on rent increases below.</small></label>
+      <label class="f">Expense increase per year<span class="box suf" data-suf="%"><input id="eg" type="number" inputmode="decimal" min="0" max="20" step="0.1" value="0"></span><small>Taxes, insurance and utilities.</small></label>
+    </div>
+  </form>
+
+  <div class="results frost" aria-live="polite">
+    <span class="tag">Estimate</span>
+    <div class="big" id="cf">$0</div>
+    <p class="sub" id="cfsub">per month</p>
+    <div class="rows" id="rows"></div>
+    <div class="warn" id="warn"></div>
+    <h3 style="margin-top:24px">What the numbers mean</h3>
+    <div class="rows" id="ratios"></div>
+    <h3 style="margin-top:24px">Cash you need to buy it</h3>
+    <div class="rows" id="cash"></div>
+    <button class="gbtn open-btn" type="button" data-open="life" data-close="Hide the year-by-year numbers"><span class="lbl">See the numbers year by year</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+  </div>
+</section>
+
+<div class="more" id="life"><div>
+  <section class="life frost" aria-labelledby="life-title">
+    <span class="tag">Estimate</span>
+    <h2 id="life-title" style="margin-top:10px">The property over the whole loan</h2>
+    <p id="life-sub"></p>
+    <div class="totals" id="totals"></div>
+    <h3>Cash flow each year</h3>
+    <div class="legend" style="margin-top:8px"><span style="--c:#1d4a34">Money left over that year</span><span style="--c:#8a2c22">Money you had to add that year</span><span style="--c:#111">Total so far (right scale)</span></div>
+    <div class="chartbox" id="chart"></div>
+    <div class="tablewrap"><table id="table"></table></div>
+    <p class="fine">Not included: income tax on the profit, a change in the property's value, major renovations, and rate changes at renewal. Equity here only counts your down payment plus the loan you've repaid; if the property gains or loses value, your real equity changes by that amount.</p>
+  </section>
+</div></div>
+
+<section class="learn frost" aria-labelledby="learn-title">
+  <div class="eyebrow">Learn the rules</div>
+  <h2 id="learn-title">What every Quebec rental buyer should know</h2>
+
+  <h3>1. How cash flow is calculated</h3>
+  <p><b>Collected income</b> = rent + other income − vacancy. <b>Net operating income</b> = collected income − operating expenses. That's what the building earns before the mortgage. <b>Cash flow</b> = net operating income − the mortgage payment. Part of each payment repays the loan, so a small negative cash flow can still build equity, but it's money you have to add every month.</p>
+  <p><b>Cap rate</b> = yearly net operating income ÷ price. It compares buildings without looking at the financing. <b>Cash-on-cash return</b> = yearly cash flow ÷ the cash you put in.</p>
+
+  <h3>2. Down payment and financing</h3>
+  <ul>
+    <li><b>You live in it, 2 units:</b> same as a house: 5% of the first $500,000 and 10% of the rest, with default insurance.</li>
+    <li><b>You live in it, 3 or 4 units:</b> at least 10% down, with default insurance.</li>
+    <li><b>You don't live in it:</b> generally at least 20% down, no regular default insurance.</li>
+    <li>Lenders usually count only part of the rent toward your income, and they apply the stress test: the higher of 5.25% or your rate + 2 points.</li>
+  </ul>
+
+  <h3>3. Buying costs</h3>
+  <p>You pay the welcome tax on rental properties too. In Montréal the rates go up with the price (up to 4% above $3,113,000). The Quebec credit for first-time buyers (up to $5,875) only applies if the property becomes your main residence. It can be a house, condo, duplex or triplex. Add the notary, the inspection, and if the loan is insured, the Quebec tax on the premium (9%, 9.975% from 2027), paid in cash.</p>
+  <p>A <b>newly built</b> rental is subject to GST (5%) and QST (9.975%). Separate rebates exist for new rental housing. The rules differ from the ones for a home you live in, so ask an accountant.</p>
+
+  <h3>4. Rents and leases in Quebec</h3>
+  <ul>
+    <li>The tenant keeps the right to stay in the unit. When you buy, the existing leases continue with you as the new landlord.</li>
+    <li>To raise the rent, you send a notice at renewal. If the tenant refuses, the <b>Tribunal administratif du logement</b> (TAL) can set the increase. That's why you should plan with today's leases, not hoped-for rents.</li>
+    <li>For a building that has been lived in for 5 years or less, the lease can say the tenant can't ask the TAL to set the rent. Since 2024, the lease must then state the maximum rent for those 5 years.</li>
+    <li>Taking back a unit to live in it yourself, or evicting a tenant to subdivide or change the use, is tightly regulated and requires notice. Check the TAL's rules before you count on it.</li>
+  </ul>
+
+  <h3>5. Taxes on the profit</h3>
+  <ul>
+    <li>Net rental income is added to your income and taxed federally and in Quebec. Mortgage interest is deductible; the part of the payment that repays the loan is not.</li>
+    <li>You can claim depreciation on the building (capital cost allowance), but you may have to pay some of it back when you sell.</li>
+    <li>When you sell, half of the capital gain is taxable. The unit you live in can be covered by the principal residence exemption; the rented units are not.</li>
+  </ul>
+
+  <p class="fine">Sources: CMHC down payment and premium rules; OSFI guideline B-20; Act respecting duties on transfers of immovables and Ville de Montréal, "How property transfer duties are calculated" (updated November 24, 2026); Gouvernement du Québec, refundable tax credit for access to property; Civil Code of Québec, residential leases; Tribunal administratif du logement; Canada Revenue Agency, rental income guide. Rules change; check with a lender, notary or accountant before you decide. I'm a residential real estate student, not a mortgage broker or a licensed real estate broker.</p>
+</section>
+
+<p style="margin:20px 0 0"><a class="gbtn" href="mortgage-calculator.html">Back to the mortgage calculator</a></p>
+</main>
+
+<script src="assets/site.js"></script>
+<script src="assets/qc-calc.js"></script>
+<script>
+(function(){
+  const $ = id => document.getElementById(id), {m, m2, pct, row, esc} = QC;
+  const num = id => { const v = parseFloat($(id).value); return isFinite(v) && v >= 0 ? v : 0 };
+  for (let y = 5; y <= 30; y += 5) { const o = document.createElement('option'); o.value = y; o.textContent = y + ' years'; if (y === 25) o.selected = true; $('am').appendChild(o) }
+  document.querySelectorAll('#form input,#form select').forEach(el => { el.addEventListener('input', calc); el.addEventListener('change', calc) });
+  QC.openers();
+
+  function calc() {
+    const price = num('price'), down = num('down'), units = +$('units').value, owner = $('own').checked, ftb = $('ftb').checked;
+    const years = +$('am').value, ratePct = num('rate'), year = +$('year').value, place = $('place').value;
+    const r = QC.mortgage({price, down, ratePct, years, units, owner, ftb, year});
+    const rent = num('rent'), other = num('other'), vacP = Math.min(100, num('vac')) / 100, maintP = num('maint') / 100, mgmtP = num('mgmt') / 100;
+    const fixedM = num('mtax') / 12 + num('stax') / 12 + num('ins') / 12 + num('util') + num('condo') + num('oth');
+
+    /* one month, for a given rent level and expense level */
+    const month = (rentLvl, otherLvl, fixedLvl) => {
+      const gross = rentLvl + otherLvl, vac = gross * vacP, eff = gross - vac;
+      const maint = rentLvl * maintP, mgmt = eff * mgmtP, opex = fixedLvl + maint + mgmt;
+      return {gross, vac, eff, maint, mgmt, opex, noi: eff - opex};
+    };
+    const mo = month(rent, other, fixedM);
+    const cf = mo.noi - r.pay;
+
+    $('cf').textContent = (cf < 0 ? '−' : '+') + m2(Math.abs(cf));
+    $('cf').className = 'big ' + (cf < 0 ? 'neg' : 'pos');
+    $('cfsub').textContent = cf < 0 ? 'per month that you would have to add' : 'per month left over';
+    const scale = Math.max(mo.gross, 1);
+    let h = '';
+    h += row('Rent', m2(rent), {bar: rent / scale * 100});
+    if (other) h += row('Other income', '+ ' + m2(other), {bar: other / scale * 100});
+    if (mo.vac) h += row(`Vacancy (${num('vac')}%)`, '− ' + m2(mo.vac), {cls: 'minus', bar: mo.vac / scale * 100});
+    h += row('Collected income', m2(mo.eff), {cls: 'total'});
+    const exp = [
+      ['Municipal taxes', num('mtax') / 12, 'Yearly amount ÷ 12.'], ['School taxes', num('stax') / 12, 'Yearly amount ÷ 12.'],
+      ['Building insurance', num('ins') / 12, 'Yearly amount ÷ 12.'], ['Utilities', num('util'), ''],
+      ['Maintenance and repairs', mo.maint, `${num('maint')}% of rent.`], ['Property management', mo.mgmt, `${num('mgmt')}% of collected rent.`],
+      ['Condo fees', num('condo'), ''], ['Other costs', num('oth'), '']].filter(e => e[1] > 0);
+    for (const [l, v, w] of exp) h += row(l, '− ' + m2(v), {cls: 'minus', bar: v / scale * 100, why: w});
+    h += row('Net operating income', (mo.noi < 0 ? '− ' : '') + m2(Math.abs(mo.noi)), {cls: 'total', why: 'What the building earns before the mortgage.'});
+    h += row('Mortgage payment', '− ' + m2(r.pay), {cls: 'minus', bar: r.pay / scale * 100, why: `${m(r.loan)} over ${years} years at ${ratePct}%${r.prem ? `, including a ${m(r.prem)} insurance premium` : ''}.`});
+    h += row('Monthly cash flow', (cf < 0 ? '− ' : '+ ') + m2(Math.abs(cf)), {cls: 'total'});
+    $('rows').innerHTML = h;
+    const warn = r.warn.slice();
+    if (ftb && !owner) warn.push('The first-time buyer welcome tax credit only applies if you live in the property as your main residence.');
+    $('warn').innerHTML = warn.map(esc).join('<br><br>');
+
+    /* buying costs */
+    const wt = QC.welcomeTax(price, place, year);
+    const credit = ftb && owner && units <= 3 ? QC.welcomeCredit(wt.tax) : 0;
+    let c = '', cash = 0;
+    const add = (l, v, why) => { if (v > 0) { c += row(l, m(v), {why}); cash += v } };
+    add('Down payment', r.down);
+    add('Welcome tax', wt.tax, `${place === 'montreal' ? 'Montréal' : 'Provincial'} ${year} rates on the price. If the assessment × the comparative factor is higher, it's calculated on that instead.`);
+    add(`Quebec tax on the insurance premium (${pct(r.premTaxRate, 3)})`, r.premTax, 'Paid in cash at the notary.');
+    add('Notary', num('notary'), 'Your estimate.');
+    add('Inspection', num('insp'), 'Your estimate.');
+    c += row('Total cash needed', m(cash), {cls: 'total'});
+    if (credit) c += row('Quebec welcome tax credit (later)', '− ' + m(credit), {cls: 'plus', why: 'Refundable credit for first-time buyers who live in the property.'});
+    if (ftb && owner && units === 4) c += row('Welcome tax credit', 'Check eligibility', {why: 'The official description lists houses, condos, duplexes and triplexes.'});
+    $('cash').innerHTML = c;
+
+    const cashIn = cash - credit;
+    let k = '';
+    k += row('Part of the first payment that repays the loan', m2(Math.max(0, r.pay - r.loan * r.i)), {why: 'This builds your equity, so it isn\'t money lost.'});
+    k += row('Cap rate', price ? pct(mo.noi * 12 / price, 2) : '–', {why: 'Yearly net operating income ÷ price. Ignores the financing.'});
+    k += row('Cash-on-cash return', cashIn ? pct(cf * 12 / cashIn, 2) : '–', {why: 'Yearly cash flow ÷ all the cash you put in to buy.'});
+    k += row('Break-even rent', m2(Math.max(0, (r.pay + fixedM - other * (1 - vacP) * (1 - mgmtP)) / Math.max(.01, (1 - vacP) * (1 - mgmtP) - maintP))), {why: 'Total monthly rent at which the cash flow is exactly $0.'});
+    $('ratios').innerHTML = k;
+
+    /* year by year */
+    const rg = num('rg') / 100, eg = num('eg') / 100;
+    let cum = 0;
+    const yrs = r.sched.map(s => {
+      const g = Math.pow(1 + rg, s.year - 1), e = Math.pow(1 + eg, s.year - 1);
+      const mm = month(rent * g, other * g, fixedM * e);
+      const inc = mm.eff * 12, ex = mm.opex * 12, cfy = inc - ex - s.paid;
+      cum += cfy;
+      return {year: s.year, income: inc, expenses: ex, paid: s.paid, interest: s.interest, principal: s.principal, cf: cfy, cum, balance: s.balance, equity: r.down + (r.loan - s.balance)};
+    });
+    const sum = k => yrs.reduce((a, y) => a + y[k], 0);
+    $('life-sub').textContent = `${years} years with ${rg ? 'rents rising ' + pct(rg, 1) + ' a year' : 'today\'s rents'} and ${eg ? 'expenses rising ' + pct(eg, 1) + ' a year' : 'today\'s expenses'}, if the mortgage rate never changed.`;
+    const t = (label, v, note) => `<div><small>${label}</small><b>${v}</b>${note ? `<span>${note}</span>` : ''}</div>`;
+    let T = '';
+    T += t('Rent collected', m(sum('income')), 'after vacancy');
+    T += t('Operating expenses', m(sum('expenses')), 'taxes, insurance, repairs and the rest');
+    T += t('Mortgage payments', m(sum('paid')), `of which ${m(sum('interest'))} interest`);
+    T += t('Total cash flow', (cum < 0 ? '−' : '') + m(Math.abs(cum)), cum < 0 ? 'money you would have added over the years' : 'money left over over the years');
+    T += t('Cash you put in to buy', m(cashIn), 'down payment and buying costs');
+    T += t('Equity at the end', m(r.down + r.loan), 'down payment + loan fully repaid, before any change in value');
+    $('totals').innerHTML = T;
+    $('chart').innerHTML = QC.chart(yrs, {series: [{key: 'cf', color: v => v < 0 ? '#8a2c22' : '#1d4a34', label: 'Cash flow'}], signed: true, width: $('chart').clientWidth || 720, line: {key: 'cum', color: '#111', signed: true}});
+    const sg = v => (v < 0 ? '−' : '') + m(Math.abs(v));
+    $('table').innerHTML = `<thead><tr><th>Year</th><th>Rent collected</th><th>Expenses</th><th>Mortgage paid</th><th>Cash flow</th><th>Total so far</th><th>Loan balance</th><th>Equity</th></tr></thead><tbody>${yrs.map(y => `<tr><td>${y.year}</td><td>${m(y.income)}</td><td>${m(y.expenses)}</td><td>${m(y.paid)}</td><td>${sg(y.cf)}</td><td>${sg(y.cum)}</td><td>${m(y.balance)}</td><td>${m(y.equity)}</td></tr>`).join('')}</tbody><tfoot><tr><td>Total</td><td>${m(sum('income'))}</td><td>${m(sum('expenses'))}</td><td>${m(sum('paid'))}</td><td>${sg(cum)}</td><td></td><td></td><td></td></tr></tfoot>`;
+  }
+  calc();
+  let rw = innerWidth; addEventListener('resize', () => { if (Math.abs(innerWidth - rw) > 40) { rw = innerWidth; calc() } });
+})();
+</script>
+</body>
+</html>

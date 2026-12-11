@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Source+Serif+4:opsz,wght@8..60,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/chrome.css">
+<link rel="stylesheet" href="assets/calc.css">
+<title>Quebec Mortgage Calculator</title>
+<meta name="description" content="Estimate your monthly mortgage payment in Quebec, the cash you need on closing day, the welcome tax, GST and QST on a new home, and everything you would pay over the life of the loan. Educational estimates by a residential real estate student.">
+</head>
+<body class="cream">
+<main class="page" id="main">
+<header class="page-head frost">
+  <div class="eyebrow">Calculator 1 of 2</div>
+  <h1>Mortgage payment calculator for Quebec</h1>
+  <p>See your monthly payment, every dollar you need on closing day, and what the home costs you over the full life of the loan. Every result is an estimate to help you learn. Your lender, notary and accountant give you the real figures.</p>
+</header>
+
+<section class="calc" aria-label="Mortgage calculator">
+  <form class="inputs frost" id="form" novalidate>
+    <h3>The home and the loan</h3>
+    <label class="f">Purchase price<span class="box pre" data-pre="$"><input id="price" type="number" inputmode="decimal" min="0" step="1000" value="450000"></span><small>For a new home bought from a builder, enter the price before GST and QST.</small></label>
+    <div class="two">
+      <label class="f">Down payment<span class="box pre" data-pre="$"><input id="down" type="number" inputmode="decimal" min="0" step="1000" value="45000"></span></label>
+      <label class="f">or as a percentage<span class="box suf" data-suf="%"><input id="downp" type="number" inputmode="decimal" min="0" max="100" step="0.5" value="10"></span></label>
+    </div>
+    <div class="two">
+      <label class="f">Interest rate<span class="box suf" data-suf="% / yr"><input id="rate" type="number" inputmode="decimal" min="0" max="30" step="0.05" value="4.5"></span><small>Example only. Use the rate your lender offers you.</small></label>
+      <label class="f">Amortization<span class="box"><select id="am"></select></span><small>The total time to pay off the loan.</small></label>
+    </div>
+    <label class="chk"><input id="ftb" type="checkbox"> I'm a first-time buyer</label>
+    <label class="chk"><input id="nb" type="checkbox"> It's a newly built home bought from a builder</label>
+    <label class="chk" id="incl-wrap" hidden><input id="incl" type="checkbox"> The builder's price already includes GST and QST</label>
+
+    <div class="grp">Where and when</div>
+    <div class="two">
+      <label class="f">Municipality<span class="box"><select id="place"><option value="montreal">Montréal</option><option value="quebec">Elsewhere in Quebec</option></select></span><small>Sets the welcome tax rates.</small></label>
+      <label class="f">Year you take ownership<span class="box"><select id="year"><option>2026</option><option selected>2027</option></select></span><small>Welcome tax brackets change every January 1.</small></label>
+    </div>
+    <label class="f" id="assess-wrap">Municipal assessment (optional)<span class="box pre" data-pre="$"><input id="assess" type="number" inputmode="decimal" min="0" step="1000" placeholder="From the assessment roll"></span><small>The welcome tax uses the highest of the price and the assessment × the city's comparative factor.</small></label>
+
+    <div class="grp">Closing costs (get your own quotes)</div>
+    <div class="two">
+      <label class="f">Notary<span class="box pre" data-pre="$"><input id="notary" type="number" inputmode="decimal" min="0" step="50" value="2000"></span><small>Example. Fees vary by notary and file.</small></label>
+      <label class="f">Inspection<span class="box pre" data-pre="$"><input id="insp" type="number" inputmode="decimal" min="0" step="50" value="800"></span><small>Example. Ask inspectors for a quote.</small></label>
+    </div>
+
+    <div class="grp">Other monthly costs of owning (optional)</div>
+    <div class="two">
+      <label class="f">Municipal + school taxes<span class="box pre suf" data-pre="$" data-suf="/ yr"><input id="ptax" type="number" inputmode="decimal" min="0" step="50" value="0"></span></label>
+      <label class="f">Home insurance<span class="box pre suf" data-pre="$" data-suf="/ yr"><input id="hins" type="number" inputmode="decimal" min="0" step="50" value="0"></span></label>
+    </div>
+    <div class="two">
+      <label class="f">Condo fees<span class="box pre suf" data-pre="$" data-suf="/ mo"><input id="condo" type="number" inputmode="decimal" min="0" step="10" value="0"></span></label>
+      <label class="f">Heating and electricity<span class="box pre suf" data-pre="$" data-suf="/ mo"><input id="heat" type="number" inputmode="decimal" min="0" step="10" value="0"></span></label>
+    </div>
+  </form>
+
+  <div class="results frost" aria-live="polite">
+    <span class="tag">Estimate</span>
+    <div class="big" id="pay">$0</div>
+    <p class="sub" id="paysub">per month</p>
+    <div class="rows" id="rows"></div>
+    <div class="warn" id="warn"></div>
+    <h3 style="margin-top:24px">Cash you need on closing day</h3>
+    <div class="rows" id="cash"></div>
+    <div id="back-wrap"><h3 style="margin-top:24px">Money that can come back to you</h3><div class="rows" id="back"></div></div>
+    <h3 style="margin-top:24px">Your first year of payments</h3>
+    <div class="split" aria-hidden="true"><i class="p" id="sp"></i><i class="n" id="si"></i></div>
+    <div class="legend"><span style="--c:#1d4a34" id="lp">Principal</span><span style="--c:#a8746a" id="li">Interest</span></div>
+    <button class="gbtn open-btn" type="button" data-open="life" data-close="Hide the full cost"><span class="lbl">See the full cost over the life of the loan</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+  </div>
+</section>
+
+<div class="more" id="life"><div>
+  <section class="life frost" aria-labelledby="life-title">
+    <span class="tag">Estimate</span>
+    <h2 id="life-title" style="margin-top:10px">What you pay over the whole loan</h2>
+    <p id="life-sub"></p>
+    <div class="totals" id="totals"></div>
+    <h3>Each year: how much goes to interest and how much pays down the loan</h3>
+    <div class="legend" style="margin-top:8px"><span style="--c:#1d4a34">Principal (pays down the loan)</span><span style="--c:#a8746a">Interest (the cost of borrowing)</span><span style="--c:#111">Balance still owed (right scale)</span></div>
+    <div class="chartbox" id="chart"></div>
+    <div class="tablewrap"><table id="table"></table></div>
+    <p class="fine">This assumes the same rate for the whole amortization. In real life a term usually lasts 1 to 5 years and the rate is renegotiated at each renewal, so the true total can be higher or lower. Paying a bit more each month, or making lump-sum payments allowed by your contract, cuts the total interest.</p>
+  </section>
+</div></div>
+
+<section class="learn frost" aria-labelledby="learn-title">
+  <div class="eyebrow">Learn the rules</div>
+  <h2 id="learn-title">Everything you pay when you buy a home in Quebec</h2>
+
+  <h3>1. How the payment is calculated</h3>
+  <p>Canada's Interest Act has fixed-rate mortgages state their rate compounded twice a year (semi-annually), not monthly. A 4.50% rate becomes a monthly rate of about 0.3715%, so payments come out slightly lower than an American calculator would show. At the start most of each payment is interest; as the balance drops, more of it pays down the loan.</p>
+  <p><b>Term vs amortization.</b> The amortization is how long it takes to repay everything (often 25 years). The term is how long your rate and conditions are locked in (usually 1 to 5 years). At the end of each term you renew, possibly at a different rate.</p>
+
+  <h3>2. The minimum down payment</h3>
+  <table>
+    <tr><th>Price of the home</th><th>Minimum down payment</th></tr>
+    <tr><td>$500,000 or less</td><td>5% of the price</td></tr>
+    <tr><td>$500,000 to $1,499,999</td><td>5% of the first $500,000 + 10% of the rest</td></tr>
+    <tr><td>$1,500,000 or more</td><td>20% of the price</td></tr>
+  </table>
+  <p>This is for a home you will live in with 1 or 2 units. With 3 or 4 units and you living in one, the minimum is 10%. For a property you won't live in, plan on at least 20%.</p>
+
+  <h3>3. Mortgage default insurance, and the Quebec tax on it</h3>
+  <p>With less than 20% down, the mortgage must be insured (CMHC, Sagen or Canada Guaranty). The insurance protects the lender, not you. The premium is a percentage of the loan and is usually added to the mortgage:</p>
+  <table>
+    <tr><th>You borrow</th><th>Premium</th></tr>
+    <tr><td>80.01% to 85% of the price</td><td>2.80%</td></tr>
+    <tr><td>85.01% to 90%</td><td>3.10%</td></tr>
+    <tr><td>90.01% to 95%</td><td>4.00%</td></tr>
+    <tr><td>Amortization over 25 years</td><td>+ 0.20%</td></tr>
+  </table>
+  <p>In Quebec, a provincial tax applies to the premium: 9%, rising to 9.975% for premiums paid from January 1, 2027. It can't be added to the mortgage, so you pay it in cash at the notary's office. Insured mortgages are only possible for homes under $1,500,000. A 30-year amortization with less than 20% down is allowed only for first-time buyers and for newly built homes (since December 15, 2024).</p>
+
+  <h3>4. The stress test</h3>
+  <p>Even if your rate is lower, the lender checks that you could still afford the payment at the higher of <b>5.25%</b> or <b>your rate + 2 points</b>. The calculator shows that test payment. Lenders then compare it, plus property taxes, heating and your other debts, to your income.</p>
+
+  <h3>5. The welcome tax (property transfer duties)</h3>
+  <p>Almost every buyer pays it once, a few weeks after the sale. The municipality sends the invoice. In Montréal it is payable within 30 days of the invoice date. It is calculated on the highest of these amounts: the price paid, the price written in the deed of sale, or the municipal assessment multiplied by the city's comparative factor (Montréal: 1.00 in 2026, 1.04 in 2027). GST and QST are not included in the base.</p>
+  <div id="wt-table"></div>
+  <p>Outside Montréal, municipalities use the provincial brackets, and some add a higher rate above $500,000 (up to 3%). Québec City, for example, charges 2.5% from $500,000 to $750,000 and 3% above that. Some transfers can be exempt, for example between spouses or between parents and children. Check with your municipality.</p>
+
+  <h3>6. Help for first-time buyers</h3>
+  <ul>
+    <li><b>Quebec refundable tax credit for access to property</b> (homes bought from January 1, 2026): pays back 100% of the first $5,000 of welcome tax and 25% of the next $3,500, so up to <b>$5,875</b>. You must not have lived, in the year of purchase or the 4 years before, in a home you or your spouse owned. The home must be your main residence and can be a house, condo, duplex or triplex. When the credit is over $1,000, you can ask for it in advance (from October 2026) instead of waiting for your tax return.</li>
+    <li><b>Quebec first-home tax credit:</b> $10,000 × 14% = up to <b>$1,400</b> off your Quebec income tax.</li>
+    <li><b>Federal first-time home buyers' amount:</b> $10,000 at the lowest federal rate. For a Quebec resident, after the Quebec abatement, it's worth about <b>$1,169</b>.</li>
+    <li><b>FHSA (CELIAPP):</b> save up to $8,000 a year, $40,000 in total. Deposits are deductible and the withdrawal for your first home is tax-free.</li>
+    <li><b>Home Buyers' Plan (RAP):</b> borrow up to $60,000 from your RRSP and pay it back over 15 years, starting the second year after the withdrawal.</li>
+  </ul>
+
+  <h3>7. Buying a newly built home: GST and QST</h3>
+  <p>A used home has no sales tax. A <b>new</b> home from a builder, or one that has been substantially renovated, is taxed: <b>GST 5%</b> and <b>QST 9.975%</b>, so 14.975% on top of the price. On a $450,000 new condo that's $67,388 before rebates. There are rebates:</p>
+  <table>
+    <tr><th>Rebate</th><th>Amount</th><th>Who gets it</th></tr>
+    <tr><td>GST new housing rebate</td><td>36% of the GST, up to $6,300</td><td>Price up to $350,000, decreasing to nothing at $450,000</td></tr>
+    <tr><td>QST new housing rebate</td><td>50% of the QST, up to $9,975</td><td>Price up to $200,000, decreasing to nothing at $300,000</td></tr>
+    <tr><td>Federal First-Time Home Buyers' GST Rebate</td><td>100% of the GST, up to $50,000</td><td>First-time buyers, homes up to $1,000,000, decreasing to nothing at $1,500,000. Purchase agreements signed from March 20, 2025 and before 2031. Law passed March 12, 2026.</td></tr>
+  </table>
+  <div class="callout"><b>No Quebec first-time buyer QST rebate yet.</b> In its opening speech of November 26, 2026, the Quebec government announced a QST rebate of up to $45,000 on new homes. The details aren't published and it is not law yet, so this calculator doesn't include it. I'll update this page when Revenu Québec publishes the rules.</div>
+  <p>Many builders quote a price "taxes included" and have you sign the rebates over to them, so read the contract carefully. In Quebec, most new houses and condos are also covered by the mandatory new residential construction guarantee (GCR), which protects your deposit and covers certain defects.</p>
+
+  <h3>8. Other costs people forget</h3>
+  <ul>
+    <li><b>Notary:</b> the deed of sale, the mortgage deed and the publication fees at the land registry.</li>
+    <li><b>Adjustments:</b> if the seller already paid the year's municipal or school taxes, you reimburse your share at the notary.</li>
+    <li><b>Home insurance:</b> the lender requires it from the closing date.</li>
+    <li><b>Condo:</b> monthly fees, the contingency fund, and possible special assessments.</li>
+    <li><b>Moving and setup:</b> movers, appliances, connections.</li>
+  </ul>
+
+  <p class="fine">Sources: Interest Act (R.S.C. 1985, c. I-15); CMHC mortgage loan insurance premiums and down payment rules; Department of Finance Canada (30-year amortization, December 15, 2024; First-Time Home Buyers' GST Rebate); OSFI guideline B-20 (qualifying rate); Act respecting duties on transfers of immovables and Ville de Montréal, "How property transfer duties are calculated" (updated November 24, 2026); Gouvernement du Québec, refundable tax credit for access to property, technical explanation; Revenu Québec, QST new housing rebate (FP-2190.AC, IN-205); Canada Revenue Agency, GST new housing rebate, FHSA and Home Buyers' Plan. Rules change; check with a lender, notary or accountant before you decide. I'm a residential real estate student, not a mortgage broker or a licensed real estate broker.</p>
+</section>
+
+<p style="margin:20px 0 0"><a class="gbtn" href="rental-calculator.html">Next: is a rental property worth it?</a></p>
+</main>
+
+<script src="assets/site.js"></script>
+<script src="assets/qc-calc.js"></script>
+<script>
+(function(){
+  const $ = id => document.getElementById(id), {m, m2, pct, row, esc} = QC;
+  const num = id => { const v = parseFloat($(id).value); return isFinite(v) && v >= 0 ? v : 0 };
+  for (let y = 5; y <= 30; y += 5) { const o = document.createElement('option'); o.value = y; o.textContent = y + ' years'; if (y === 25) o.selected = true; $('am').appendChild(o) }
+
+  let lastEdit = 'down';
+  $('down').addEventListener('input', () => { lastEdit = 'down'; calc() });
+  $('downp').addEventListener('input', () => { lastEdit = 'pct'; calc() });
+  document.querySelectorAll('#form input,#form select').forEach(el => { if (el.id !== 'down' && el.id !== 'downp') { el.addEventListener('input', calc); el.addEventListener('change', calc) } });
+  QC.openers();
+
+  function calc() {
+    const price = num('price'), year = +$('year').value, place = $('place').value, years = +$('am').value, ratePct = num('rate');
+    const ftb = $('ftb').checked, nb = $('nb').checked, incl = nb && $('incl').checked;
+    $('incl-wrap').hidden = !nb;
+    let down;
+    if (lastEdit === 'pct') { down = price * Math.min(100, num('downp')) / 100; $('down').value = Math.round(down) }
+    else { down = num('down'); $('downp').value = price > 0 ? Math.round(down / price * 1000) / 10 : 0 }
+    const r = QC.mortgage({price, down, ratePct, years, ftb, newBuild: nb, year});
+
+    /* monthly */
+    const extra = num('ptax') / 12 + num('hins') / 12 + num('condo') + num('heat');
+    $('pay').textContent = m2(r.pay);
+    $('paysub').textContent = `mortgage payment per month, over ${years} years at ${ratePct}%`;
+    let h = '';
+    h += row('Purchase price', m(price));
+    h += row('Down payment', `${m(r.down)} (${price ? pct(r.down / price, 1) : '0%'})`, {why: `Minimum for this price: ${m(Math.ceil(r.min))}.`});
+    h += row('Mortgage before insurance', m(r.base), {why: `You borrow ${pct(r.ltv, 2)} of the price.`});
+    if (r.insured && r.premRate) h += row(`Default insurance premium (${pct(r.premRate, 2)})`, '+ ' + m(r.prem), {why: 'Required with less than 20% down. Added to the mortgage, so you pay interest on it too.'});
+    else if (price > 0 && r.ltv <= .80) h += row('Default insurance premium', m(0), {why: 'Not required with 20% or more down.'});
+    h += row('Total mortgage', m(r.loan), {cls: 'total'});
+    h += row('Monthly mortgage payment', m2(r.pay), {why: `Monthly rate of ${(r.i * 100).toFixed(4)}% (your ${ratePct}% compounded twice a year).`});
+    h += row(`Stress test payment at ${r.qualRate.toFixed(2)}%`, m2(r.qualPay), {why: 'Lenders check that you could afford this higher payment before approving you.'});
+    if (extra > 0) {
+      if (num('ptax')) h += row('Municipal and school taxes', '+ ' + m2(num('ptax') / 12));
+      if (num('hins')) h += row('Home insurance', '+ ' + m2(num('hins') / 12));
+      if (num('condo')) h += row('Condo fees', '+ ' + m2(num('condo')));
+      if (num('heat')) h += row('Heating and electricity', '+ ' + m2(num('heat')));
+      h += row('Total monthly cost of owning', m2(r.pay + extra), {cls: 'total'});
+    }
+    $('rows').innerHTML = h;
+    $('warn').innerHTML = r.warn.map(esc).join('<br><br>');
+
+    /* welcome tax */
+    const assess = num('assess'), factor = place === 'montreal' ? QC.mtlFactor[year] : 1;
+    const wtBase = Math.max(price, assess * factor);
+    const wt = QC.welcomeTax(wtBase, place, year);
+    const credit = ftb ? QC.welcomeCredit(wt.tax) : 0;
+    const nt = nb ? QC.newHomeTax(price, ftb) : null;
+
+    /* closing day */
+    let c = '', cash = 0;
+    const add = (l, v, why) => { if (v > 0) { c += row(l, m(v), {why}); cash += v } };
+    add('Down payment', r.down, 'Comes from your savings, FHSA or RRSP.');
+    if (nt && !incl) {
+      add('GST (5%)', nt.gst, 'Sales tax on a newly built home.');
+      add('QST (9.975%)', nt.qst, 'Quebec sales tax on a newly built home.');
+      const reb = nt.gstReb + nt.qstReb + nt.fthb;
+      if (reb > 0) { c += row('Rebates (usually credited by the builder)', '− ' + m(reb), {cls: 'plus', why: [nt.gstReb && `GST new housing rebate ${m(nt.gstReb)}`, nt.qstReb && `QST new housing rebate ${m(nt.qstReb)}`, nt.fthb && `First-Time Home Buyers' GST Rebate ${m(nt.fthb)}`].filter(Boolean).join(' · ') + '.'}); cash -= reb }
+    }
+    add(`Quebec tax on the insurance premium (${pct(r.premTaxRate, 3)})`, r.premTax, 'Paid in cash at the notary. It can\'t be added to the mortgage.');
+    add('Notary', num('notary'), 'Your estimate.');
+    add('Inspection', num('insp'), 'Your estimate.');
+    add('Welcome tax', wt.tax, `${place === 'montreal' ? 'Montréal' : 'Provincial'} ${year} rates on ${m(wtBase)}${wtBase > price ? ' (the assessment × ' + factor.toFixed(2) + ' is higher than the price)' : ''}. Invoiced a few weeks after you buy.`);
+    c += row('Total cash needed', m(cash), {cls: 'total'});
+    if (nt && incl) c += row('GST and QST', 'In the price', {why: 'The builder included the taxes. Check whether you signed the rebates over to the builder.'});
+    $('cash').innerHTML = c;
+
+    let b = '';
+    if (ftb) {
+      b += row('Quebec credit for access to property', m(credit), {cls: 'plus', why: 'Refundable: 100% of the first $5,000 of welcome tax + 25% of the next $3,500. Main residence only.'});
+      b += row('Quebec first-home tax credit', 'up to ' + m(1400), {cls: 'plus', why: 'Lowers the Quebec income tax you owe.'});
+      b += row('Federal first-time home buyers\' amount', 'about ' + m(1169), {cls: 'plus', why: 'Lowers your federal income tax (Quebec resident).'});
+    }
+    $('back').innerHTML = b; $('back-wrap').hidden = !b;
+
+    /* first year */
+    const y1 = r.sched[0] || {interest: 0, principal: 0}, tot = y1.interest + y1.principal || 1;
+    $('sp').style.width = (y1.principal / tot * 100) + '%'; $('si').style.width = (y1.interest / tot * 100) + '%';
+    $('lp').textContent = `Principal ${m(y1.principal)}`; $('li').textContent = `Interest ${m(y1.interest)}`;
+
+    /* lifetime */
+    const closingExtra = cash - r.down;
+    const everything = r.down + r.totalPaid + closingExtra - credit;
+    $('life-sub').textContent = `A ${m(r.loan)} mortgage at ${ratePct}% over ${years} years, if the rate never changed.`;
+    const t = (label, v, note) => `<div><small>${label}</small><b>${v}</b>${note ? `<span>${note}</span>` : ''}</div>`;
+    let T = '';
+    T += t('All mortgage payments', m(r.totalPaid), `${years * 12} payments of ${m2(r.pay)}`);
+    T += t('Of which interest', m(r.totalInt), `${r.loan ? pct(r.totalInt / r.loan, 0) : '0%'} of what you borrowed`);
+    T += t('Of which loan repaid', m(r.loan), r.prem ? `includes the ${m(r.prem)} insurance premium` : 'what you borrowed');
+    T += t('Everything you pay for the home', m(everything), `down payment + all payments + closing costs${credit ? ' − the welcome tax credit' : ''}${extra ? '. Not counting the monthly costs of owning' : ''}`);
+    if (extra) T += t(`Costs of owning over ${years} years`, m(extra * 12 * years), 'taxes, insurance, fees and heating at today\'s amounts');
+    $('totals').innerHTML = T;
+    $('chart').innerHTML = QC.chart(r.sched, {series: [{key: 'principal', color: '#1d4a34', label: 'Principal'}, {key: 'interest', color: '#a8746a', label: 'Interest'}], width: $('chart').clientWidth || 720, line: {key: 'balance', color: '#111'}});
+    let ci = 0, rowsT = r.sched.map(y => { ci += y.interest; return `<tr><td>${y.year}</td><td>${m(y.paid)}</td><td>${m(y.interest)}</td><td>${m(y.principal)}</td><td>${m(y.balance)}</td><td>${m(ci)}</td></tr>` }).join('');
+    $('table').innerHTML = `<thead><tr><th>Year</th><th>Payments</th><th>Interest</th><th>Principal</th><th>Balance owed</th><th>Interest so far</th></tr></thead><tbody>${rowsT}</tbody><tfoot><tr><td>Total</td><td>${m(r.totalPaid)}</td><td>${m(r.totalInt)}</td><td>${m(r.loan)}</td><td>${m(0)}</td><td></td></tr></tfoot>`;
+
+    /* welcome-tax bracket table for the chosen place and year */
+    const rowsW = wt.steps.map(s => `<tr><td>${s.lo ? m(s.lo) : '$0'} to ${s.hi === Infinity ? 'and up' : m(s.hi)}</td><td>${pct(s.rate, 1)}</td><td>${m(s.part)}</td><td>${m2(s.tax)}</td></tr>`).join('');
+    $('wt-table').innerHTML = `<p style="margin-bottom:0"><b>Your welcome tax, bracket by bracket</b> (${place === 'montreal' ? 'Montréal' : 'provincial'} rates, ${year}):</p><div class="tablewrap" style="max-width:640px"><table style="min-width:460px;margin:0"><thead><tr><th>Bracket</th><th>Rate</th><th>Your amount in it</th><th>Tax</th></tr></thead><tbody>${rowsW}</tbody><tfoot><tr><td>Total</td><td></td><td>${m(wtBase)}</td><td>${m2(wt.tax)}</td></tr></tfoot></table></div>`;
+  }
+  calc();
+  let rw = innerWidth; addEventListener('resize', () => { if (Math.abs(innerWidth - rw) > 40) { rw = innerWidth; calc() } });
+})();
+</script>
+</body>
+</html>
