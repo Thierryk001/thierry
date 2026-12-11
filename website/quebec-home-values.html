@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -260,8 +260,11 @@ dialog#prof{background:linear-gradient(165deg,rgba(26,52,38,.7),rgba(10,26,18,.7
 }
 @media(prefers-reduced-transparency:reduce){.glass,dialog.gate,dialog#prof{-webkit-backdrop-filter:none;backdrop-filter:none;background:#143224}}
 </style>
+<link rel="stylesheet" href="assets/chrome.css">
+<style>:root{--bg:#f6f2e8}.htop{padding-top:calc(env(safe-area-inset-top,0px) + 96px)!important}.hero.away .sbox{top:calc(env(safe-area-inset-top,0px) + 206px)!important}@media(max-width:640px){.hero.away .sbox{top:calc(env(safe-area-inset-top,0px) + 196px)!important}}</style>
 </head>
 <body>
+<script src="assets/site.js"></script>
 
 
 <header class="hero" id="hero">
@@ -329,9 +332,9 @@ dialog#prof{background:linear-gradient(165deg,rgba(26,52,38,.7),rgba(10,26,18,.7
    SIGNUP_ENDPOINT: the web address of your form or email service (e.g. a Formspree or Mailchimp form URL).
      Sign-ups are sent there as JSON. Leave it empty and the email step is switched off on your site.
    PRIVACY_URL: the address of your privacy policy page (required by Quebec's Law 25 before collecting emails). */
-const SENDER='T.K.';
-const SIGNUP_ENDPOINT='';
-const PRIVACY_URL='';
+const SENDER=(window.SITE&&SITE.name)||'T.K.';
+const SIGNUP_ENDPOINT=(window.SITE&&SITE.signupEndpoint)||'';
+const PRIVACY_URL=(window.SITE&&SITE.privacyUrl)||'';
 const DATA_URL='quebec-home-values-data.json';
 const MAP_URL='quebec-map.json';
 /* MAPTILER_KEY: your key from cloud.maptiler.com (Account > API keys). With it the map shows real satellite
@@ -476,8 +479,8 @@ function start(DATA){
   if(store.get('qhv-signed')||!(await canCollect())){openProfile(code);return}
   pending=code; const r=byCode[code];
   $('gtitle').textContent=`Get the full profile of ${r.name}`;
-  $('gtext').textContent=`Yearly home values since 2015, condos and plexes, and how ${r.name} compares with its region. Enter your email to open it, and get a short update on ${r.name} once a month.`;
-  $('gconsent').textContent=`I agree that ${SENDER} may email me a monthly update about ${r.name}. I can unsubscribe at any time.`;
+  $('gtext').textContent=`Yearly home values since 2015, condos and plexes, and how ${r.name} compares with its region. Enter your email to open it, and I'll send you a short note whenever something changes in ${r.name}.`;
+  $('gconsent').textContent=`I agree that ${SENDER} may email me updates about ${r.name}. I can unsubscribe at any time.`;
   $('gfine').innerHTML=`Used only for these updates. Never sold or shared.${PRIV?` <a href="${esc(PRIV)}" target="_blank" rel="noopener">Privacy policy</a>.`:''}`;
   $('gerr').textContent=''; $('gok').checked=false;
   gate.showModal(); lens(gate,28); setTimeout(()=>$('gemail').focus(),50);
@@ -491,7 +494,7 @@ function start(DATA){
   const r=byCode[pending]; const btn=$('gsend'); btn.disabled=true; btn.textContent='Saving…';
   try{
    await saveSignup({email,firstName:name,municipality:r.name,municipalityCode:r.code,region:r.region,consent:true,consentText:$('gconsent').textContent,signedUpAt:new Date().toISOString(),page:location.href.split('#')[0]});
-   store.set('qhv-signed','1'); gate.close(); openProfile(pending);
+   store.set('qhv-signed','1'); try{localStorage.setItem('qhv-subscribed',JSON.stringify({at:Date.now(),town:r.name}))}catch(e){} gate.close(); openProfile(pending);
   }catch(err){$('gerr').textContent='Something went wrong. Please try again in a moment.'}
   finally{btn.disabled=false;btn.textContent='See the full profile'}
  });
@@ -609,6 +612,7 @@ function start(DATA){
  }
  function homeCam(){const w=hero.clientWidth;return {center:w<640?[-72.3,47.0]:[-71.6,47.9],zoom:w<640?4.7:w<1000?5.0:5.5,pitch:28,bearing:0}}
  function fly(code){
+  try{localStorage.setItem('qhv-town',JSON.stringify({c:code,n:byCode[code].name}))}catch(e){}
   const g=GEO[code]; if(!map||!g)return;
   if(spot){spot.getElement().querySelector('span').textContent=byCode[code].name;spot.setLngLat([g[0],g[1]]).addTo(map)}
   if(!reduce){hero.classList.add('through');setTimeout(()=>hero.classList.remove('through'),1800)}
@@ -803,7 +807,7 @@ void main(){
   vec4 T=uT[i]; col=mix(col,T.rgb,T.a);
   /* no drawn lines: the curve itself catches the light */
   col*=mix(vec3(1.),vec3(.78,.84,.81),st*.7);
-  float band=exp(-u*4.5)*ins, wide=exp(-u*1.8)*ins;
+  float fade=1.-smoothstep(.55,1.,u), band=exp(-u*4.5)*ins*fade, wide=exp(-u*1.8)*ins*fade;
   float hot=band*(pow(max(fc,0.),5.)*1.0+pow(max(-fc,0.),7.)*.55);
   float sheen=wide*(pow(max(fc,0.),2.)*.16+pow(max(-fc,0.),3.)*.08);
   col+=(hot+sheen)*vec3(1.,.985,.95);
@@ -857,7 +861,7 @@ void main(){
  })();
  lens($('sbar'),24); new MutationObserver(()=>{if(!sugg.hidden)lens(sugg,20);if(!hcard.hidden)lens(hcard,26)}).observe(hero,{attributes:true,subtree:true,attributeFilter:['hidden']});
  /* deep link: #m-<code> */
- const fromHash=()=>{const m=location.hash.match(/^#m-(\d{5})$/); if(m&&byCode[m[1]])request(m[1])};
+ const fromHash=()=>{const m=location.hash.match(/^#m-(\d{5})$/); if(m&&byCode[m[1]])pick(m[1])};
  window.addEventListener('hashchange',fromHash); fromHash();
 }
 }

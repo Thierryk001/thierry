@@ -1,0 +1,69 @@
+/* Shared pieces used on every page, including the insights page: frosted glass, glass buttons, nav, sign-up, footer */
+:where(.frost,.gbtn,.badge,.nav,.foot,.nudge,.signup){--forest:#1d4a34;--forest-2:#2d6a4b;--forest-3:#4f8a69;--ink:#1a2820;--mute:#59675e;--gold:#b48d4f;
+  --frost:rgba(255,252,245,.58);--frost-strong:rgba(255,252,245,.8);--shadow:0 24px 60px -24px rgba(29,52,40,.35),0 6px 16px -8px rgba(29,52,40,.18);
+  --r-lg:30px;--r-pill:999px;--serif:"Source Serif 4",Georgia,serif;--sans:Inter,system-ui,sans-serif;font-family:var(--sans);color:var(--ink)}
+/* frosted (matte) glass: where people read */
+.frost{position:relative;background:var(--frost);-webkit-backdrop-filter:blur(24px) saturate(150%);backdrop-filter:blur(24px) saturate(150%);border-radius:var(--r-lg);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.75),inset 1px 0 0 rgba(255,255,255,.35),inset 0 -1px 0 rgba(255,255,255,.18),var(--shadow)}
+@media (prefers-reduced-transparency:reduce){.frost{background:var(--frost-strong);-webkit-backdrop-filter:none;backdrop-filter:none}}
+
+/* clear glass buttons */
+.gbtn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 22px;border:0;border-radius:var(--r-pill);cursor:pointer;
+  font:600 15px var(--sans);color:var(--forest);text-decoration:none;
+  background:linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,.14) 55%,rgba(255,255,255,.3));
+  -webkit-backdrop-filter:blur(4px) saturate(170%);backdrop-filter:blur(4px) saturate(170%);
+  box-shadow:inset 1.5px 1.5px 1px -0.5px rgba(255,255,255,.95),inset -1px -1px 1px -0.5px rgba(255,255,255,.6),inset 0 -8px 14px -10px rgba(29,74,52,.25),0 10px 24px -10px rgba(29,52,40,.4);
+  transition:transform .15s ease,box-shadow .15s ease}
+.gbtn:hover{transform:translateY(-1px)}
+.gbtn:active{transform:translateY(0) scale(.98)}
+.gbtn:focus-visible{outline:3px solid var(--forest-3);outline-offset:3px}
+.gbtn.solid{color:#fff;background:linear-gradient(180deg,#3a7c59,#1d4a34);box-shadow:inset 1.5px 1.5px 1px -0.5px rgba(255,255,255,.55),inset -1px -1px 1px -.5px rgba(255,255,255,.25),0 10px 24px -10px rgba(29,52,40,.55)}
+
+/* student badge */
+.badge{display:inline-flex;align-items:center;gap:8px;padding:7px 14px 7px 10px;border-radius:var(--r-pill);font:600 13px var(--sans);letter-spacing:.01em;color:var(--forest)}
+.badge svg{width:18px;height:18px}
+
+/* top navigation */
+.nav{position:fixed;z-index:50;top:calc(env(safe-area-inset-top,0px) + 12px);left:50%;transform:translateX(-50%);width:min(1100px,calc(100% - 24px));
+  display:flex;align-items:center;gap:6px;padding:8px 8px 8px 18px;border-radius:var(--r-pill)}
+.nav .brand{font:600 17px var(--serif);color:var(--forest);text-decoration:none;margin-right:auto;white-space:nowrap}
+.nav .links{display:flex;gap:2px}
+.nav .links a{padding:9px 14px;border-radius:var(--r-pill);color:var(--ink);text-decoration:none;font:500 14px var(--sans);white-space:nowrap}
+.nav .links a:hover{background:rgba(255,255,255,.45)}
+.nav .links a[aria-current=page]{background:rgba(255,255,255,.7);color:var(--forest);box-shadow:inset 0 1px 0 rgba(255,255,255,.9)}
+.nav .menu{display:none;width:44px;height:44px;border:0;border-radius:50%;background:transparent;color:var(--forest);cursor:pointer}
+@media (max-width:760px){
+  .nav{padding:6px 6px 6px 16px}
+  .nav .menu{display:grid;place-items:center}
+  .nav .links{display:none;position:absolute;top:calc(100% + 8px);left:0;right:0;flex-direction:column;padding:8px;border-radius:24px;background:var(--frost-strong);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);box-shadow:var(--shadow)}
+  .nav.open .links{display:flex}
+  .nav .links a{padding:12px 16px;font-size:16px}
+}
+
+/* sign-up: inline block and the slide-up card */
+.signup{padding:26px}
+.signup h3{font:600 22px/1.2 var(--serif);letter-spacing:-.01em;color:var(--forest);margin:0}
+@media (max-width:640px){.nudge .signup{padding:20px}.nudge .signup h3{font-size:19px}.nudge .signup p{font-size:14px;margin-bottom:10px}}
+.signup p{margin:6px 0 14px;color:var(--mute)}
+.signup form{display:grid;gap:10px}
+.signup .su-row{display:flex;gap:10px;flex-wrap:wrap}
+.signup input[type=email],.signup input[type=text]{flex:1 1 200px;min-height:48px;padding:0 18px;border-radius:var(--r-pill);border:0;font:16px var(--sans);color:var(--ink);
+  background:rgba(255,255,255,.7);box-shadow:inset 0 1px 3px rgba(29,52,40,.14),inset 0 -1px 0 rgba(255,255,255,.8)}
+.signup input:focus{outline:3px solid rgba(45,106,75,.35)}
+.signup label.c{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:var(--mute);line-height:1.45}
+.signup label.c input{margin-top:2px;width:18px;height:18px;accent-color:var(--forest);flex:none}
+.signup .su-fine{font-size:12px;color:var(--mute);margin:0}
+.signup .su-msg{font-size:14px;color:var(--forest);margin:0;min-height:1em}
+.nudge{position:fixed;z-index:60;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(env(safe-area-inset-bottom,0px) + 16px);width:min(400px,calc(100% - 32px));
+  transform:translateY(calc(100% + 40px));opacity:0;transition:transform .7s cubic-bezier(.2,.8,.2,1),opacity .5s ease}
+.nudge.show{transform:none;opacity:1}
+.nudge .x{position:absolute;top:12px;right:12px;width:36px;height:36px;border-radius:50%;border:0;cursor:pointer;color:var(--forest);font:20px/1 var(--sans);
+  background:rgba(255,255,255,.5);box-shadow:inset 1px 1px 0 rgba(255,255,255,.9)}
+.nudge h3{padding-right:40px}
+@media (prefers-reduced-motion:reduce){.nudge{transition:opacity .3s}}
+
+/* footer */
+.foot{margin:40px auto 24px;max-width:1100px;width:calc(100% - 32px);padding:28px;display:grid;gap:14px;font-size:14px;color:var(--mute)}
+.foot .links{display:flex;gap:18px;flex-wrap:wrap}
+.foot a{color:var(--forest);text-decoration:none;font-weight:500}
+.foot .disc{margin:0;max-width:90ch;font-size:13px}

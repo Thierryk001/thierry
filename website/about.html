@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/chrome.css">
+<title>About Me</title>
+<meta name="description" content="A residential real estate student in Quebec sharing free, clear information about home values in every neighbourhood.">
+</head>
+<body>
+<main class="page" id="main">
+<section class="frost about">
+  <div class="photo"><img src="assets/me.jpg" alt="" width="200" height="200" onerror="this.remove()"><span class="mono" aria-hidden="true"></span></div>
+  <div>
+    <div class="eyebrow">About me</div>
+    <h1 class="nm"></h1>
+    <span class="badge frost" style="margin:10px 0 6px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c2 2 10 2 12 0v-5"/><path d="M22 9v6"/></svg>Residential Real Estate Student</span>
+    <p>I'm studying residential real estate in Quebec, and I'm proud of it. Every week I learn how homes are valued, what moves prices and what people should know before they buy or sell.</p>
+    <p>I built this site to share that for free. I could be studying right now. Instead, I'm turning the province's own numbers into something anyone can understand: what homes are worth in your town, how that has changed, and what it means.</p>
+    <p>If you want, I'll keep you posted when something changes in your neighbourhood. No spam, just a short note when there is something worth knowing.</p>
+  </div>
+</section>
+<div class="frost" style="margin-top:24px" data-signup="about"></div>
+</main>
+<script src="assets/site.js"></script>
+<style>.about{display:grid;grid-template-columns:200px 1fr;gap:clamp(20px,4vw,44px);padding:clamp(24px,4vw,48px);align-items:start}
+.about h1{font-size:clamp(32px,4vw,44px);color:var(--forest)}.about p{font-size:18px;line-height:1.7;margin:12px 0 0;max-width:62ch}
+.photo{position:relative;width:200px;height:200px;border-radius:36px;overflow:hidden;background:linear-gradient(160deg,#2d6a4b,#1d4a34);display:grid;place-items:center;box-shadow:inset 0 1px 0 rgba(255,255,255,.4),var(--shadow)}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1}.mono{font:600 64px var(--serif);color:#f4efe4}
+@media(max-width:640px){.about{grid-template-columns:1fr}.photo{width:140px;height:140px;border-radius:28px}.mono{font-size:44px}}</style>
+<script>(function(){const n=SITE.name;document.querySelector('.nm').textContent='Hi, I\'m '+n;document.querySelector('.mono').textContent=n.replace(/[^A-Za-zÀ-ÿ]/g,'').slice(0,2).toUpperCase()})()</script>
+</body>
+</html>

@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Free Quebec Home Values by Neighbourhood</title>
+<meta name="description" content="Free home values for every Quebec city and neighbourhood, from 2015 to 2024, shared by a residential real estate student. Search your town, read articles and watch short videos.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/chrome.css">
+<style>
+.home-hero{position:relative;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:calc(env(safe-area-inset-top,0px) + 110px) max(4vw,16px) 56px;overflow:hidden;isolation:isolate;
+  background:linear-gradient(180deg,#e9e2d1,#cfdccf)}
+#bg{position:absolute;inset:0;width:100%;height:100%;z-index:0}
+.veil{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(244,239,228,.72) 0%,rgba(244,239,228,.2) 30%,rgba(244,239,228,0) 55%,rgba(244,239,228,.55) 100%)}
+.gglass{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none}
+.hero-in{position:relative;z-index:4;width:min(760px,100%);text-align:center;display:flex;flex-direction:column;align-items:center}
+.hero-in h1{font-size:clamp(32px,4.8vw,54px);color:var(--forest);margin:18px 0 0;max-width:20ch;text-shadow:0 1px 24px rgba(244,239,228,.9)}
+.hero-in .sub{font-size:clamp(16px,1.6vw,19px);color:#24352b;margin:14px 0 0;max-width:46ch;text-shadow:0 1px 14px rgba(244,239,228,.95)}
+.badge.frost{box-shadow:inset 0 1px 0 rgba(255,255,255,.8),0 8px 20px -10px rgba(29,52,40,.4)}
+.sbox{position:relative;width:100%;margin-top:30px}
+.sbar{display:flex;align-items:center;gap:10px;height:66px;padding:0 9px 0 22px;border-radius:999px;background:transparent;box-shadow:0 26px 60px -14px rgba(29,52,40,.45),0 8px 18px -6px rgba(29,52,40,.2)}
+.sbar svg{flex:none;color:var(--forest)}
+.sbar input{flex:1;height:100%;border:0;background:transparent;font:500 18px var(--sans);color:var(--ink);outline:none}
+.sbar input::placeholder{color:#3f5146}
+.sbox:focus-within .sbar{box-shadow:0 26px 60px -14px rgba(29,52,40,.45),0 0 0 3px rgba(45,106,75,.3)}
+.sugg.frost{background:rgba(250,247,240,.94)}
+.sugg{position:absolute;z-index:6;left:0;right:0;top:calc(100% + 10px);list-style:none;margin:0;padding:8px;text-align:left;max-height:min(360px,46svh);overflow:auto;border-radius:26px}
+.sugg li{display:flex;justify-content:space-between;gap:12px;padding:11px 16px;border-radius:18px;cursor:pointer}
+.sugg li small{color:var(--mute);white-space:nowrap}
+.sugg li[aria-selected=true],.sugg li:hover{background:rgba(255,255,255,.6)}
+.sugg .k{font:600 11px var(--sans);letter-spacing:.1em;text-transform:uppercase;color:var(--gold);padding:8px 16px 2px;cursor:default}
+.sugg .k:hover{background:none}
+.tiles{position:relative;z-index:3;margin-top:28px;width:min(980px,100%);display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.tile{display:flex;flex-direction:column;gap:6px;padding:20px 20px 18px;min-height:132px;border-radius:26px;text-decoration:none;color:var(--ink);text-align:left;
+  box-shadow:0 22px 50px -18px rgba(29,52,40,.45),0 6px 14px -8px rgba(29,52,40,.2);transition:transform .2s ease}
+.tile:hover{transform:translateY(-3px)}
+.tile:focus-visible{outline:3px solid var(--forest-2);outline-offset:3px}
+.tile svg{width:26px;height:26px;color:var(--forest)}
+.tile b{font:600 18px var(--serif);color:var(--forest);margin-top:4px}
+.tile span{font-size:14px;color:#33443a;line-height:1.4}
+@media (max-width:900px){.tiles{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:420px){.tile{min-height:118px;padding:16px}.tile b{font-size:16px}.tile span{font-size:13px}.sbar{height:60px}}
+.attr{position:absolute;z-index:3;right:12px;bottom:8px;font-size:11px;color:#4d5c52}
+.attr a{color:inherit}
+.below{padding:56px max(4vw,16px) 0;max-width:1100px;margin:0 auto;display:grid;gap:20px;grid-template-columns:1.1fr .9fr}
+.below .why{padding:clamp(24px,4vw,40px)}
+.below .why h2{font-size:clamp(26px,3vw,34px);color:var(--forest)}
+.below .why p{color:var(--mute);margin:12px 0 0;font-size:17px}
+@media (max-width:860px){.below{grid-template-columns:1fr}}
+</style>
+</head>
+<body class="no-ambient">
+<a class="skip" href="#hq">Skip to search</a>
+<div class="ambient" aria-hidden="true"><i></i><i></i><i></i></div>
+<header class="home-hero" id="hero">
+  <canvas id="bg" aria-hidden="true"></canvas>
+  <div class="hero-in">
+    <span class="badge frost"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c2 2 10 2 12 0v-5"/><path d="M22 9v6"/></svg>Residential Real Estate Student</span>
+    <h1>Free home values for every Quebec neighbourhood</h1>
+    <p class="sub">I study real estate every day and share what I learn about where you live. No cost, no catch.</p>
+    <div class="sbox" id="sbox">
+      <form class="sbar" id="sbar" role="search" autocomplete="off">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
+        <input id="hq" type="search" placeholder="Search your town or a topic" aria-label="Search your city, neighbourhood or a topic" role="combobox" aria-expanded="false" aria-controls="sugg" aria-autocomplete="list">
+        <button class="gbtn solid" type="submit">Search</button>
+      </form>
+      <ul class="sugg frost" id="sugg" role="listbox" hidden></ul>
+    </div>
+  </div>
+  <nav class="tiles" aria-label="Sections">
+    <a class="tile" href="quebec-home-values.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><b>Your neighbourhood's insights</b><span>See how home values changed where you live.</span></a>
+    <a class="tile" href="articles.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M5 4h11l3 3v13H5z"/><path d="M8 10h8M8 14h8M8 18h5"/></svg><b>Articles</b><span>Plain-language reads on the Quebec market.</span></a>
+    <a class="tile" href="videos.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="4"/><path d="M10 9.5v5l4.5-2.5z"/></svg><b>Videos</b><span>Short reels, one neighbourhood at a time.</span></a>
+    <a class="tile" href="about.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><b>About me</b><span>Who I am and why I do this for free.</span></a>
+  </nav>
+</header>
+
+<section class="below">
+  <div class="why frost">
+    <div class="eyebrow">Why this exists</div>
+    <h2>Real numbers, explained simply</h2>
+    <p>Every figure here comes from Quebec's official municipal assessment rolls. I turn them into something you can actually use: how values moved in your town, how it compares with your region, and what changed this year.</p>
+    <p><a class="gbtn" href="quebec-home-values.html">Look up your neighbourhood</a></p>
+  </div>
+  <div class="frost" data-signup="home"></div>
+</section>
+
+<script src="assets/site.js"></script>
+<script src="assets/articles.js"></script>
+<script src="assets/glass.js"></script>
+<script>
+(function(){
+  const $ = id => document.getElementById(id), hero = $('hero'), S = window.SITE;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /* soft moving forest-and-cream light behind the glass */
+  const bg = $('bg'), g = bg.getContext('2d');
+  const blobs = [
+    {x:.18,y:.22,r:.55,c:[45,106,75],a:.75,sx:.00009,sy:.00007},
+    {x:.85,y:.30,r:.50,c:[217,199,163],a:.85,sx:.00006,sy:.00010},
+    {x:.55,y:.95,r:.60,c:[79,138,105],a:.55,sx:.00008,sy:.00005},
+    {x:.70,y:.60,r:.35,c:[29,74,52],a:.45,sx:.00011,sy:.00008},
+    {x:.10,y:.85,r:.40,c:[233,220,196],a:.8,sx:.00007,sy:.00012}];
+  function paint(t) {
+    const w = bg.width = Math.max(2, Math.round(hero.clientWidth / 3)), h = bg.height = Math.max(2, Math.round(hero.clientHeight / 3));
+    g.fillStyle = '#efe7d6'; g.fillRect(0, 0, w, h);
+    const m = Math.max(w, h);
+    for (const b of blobs) {
+      const x = (b.x + .08 * Math.sin(t * b.sx * 6.28)) * w, y = (b.y + .06 * Math.cos(t * b.sy * 6.28)) * h, r = b.r * m;
+      const gr = g.createRadialGradient(x, y, 0, x, y, r);
+      gr.addColorStop(0, `rgba(${b.c},${b.a})`); gr.addColorStop(1, `rgba(${b.c},0)`);
+      g.fillStyle = gr; g.fillRect(0, 0, w, h);
+    }
+  }
+  let glass = null;
+  const items = [{el: $('sbar'), tint: [.99,.97,.92,.30], bezel: 24}, ...[...document.querySelectorAll('.tile')].map(el => ({el, tint: [.99,.97,.92,.42], bezel: 22}))];
+  try { glass = createGlass({host: hero, before: document.querySelector('.hero-in'), items, source: () => bg, alwaysUpload: true}) } catch (e) {}
+  if (!glass) items.forEach(i => i.el.classList.add('frost'));
+  (function loop(t) { paint(reduce ? 0 : t); if (!reduce) requestAnimationFrame(loop) })(0);
+
+  /* search: towns, articles and pages */
+  const norm = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[-'’]/g, ' ').replace(/\s+/g, ' ').trim();
+  const pages = [['Neighbourhood insights','quebec-home-values.html','home values map prices'],['Articles','articles.html','blog read news market'],['Videos','videos.html','instagram reels'],['About me','about.html','who student contact']];
+  let towns = null, loading = null;
+  const load = () => loading || (loading = fetch('quebec-home-values-data.json').then(r => r.json()).then(D => { towns = D.d.map(r => ({c: r[0], n: r[1], r: r[3], k: norm(r[1]), p: +r[5] || 0})).sort((a, b) => b.p - a.p) }).catch(() => { towns = [] }));
+  const input = $('hq'), list = $('sugg');
+  if (innerWidth < 520) input.placeholder = 'Your town or a topic'; let hits = [], act = -1;
+  input.addEventListener('focus', load, {once: true});
+  function find(q) {
+    const k = norm(q); if (!k) return [];
+    const out = [];
+    if (towns) { const a = towns.filter(t => t.k.startsWith(k)), b = towns.filter(t => !t.k.startsWith(k) && t.k.includes(k)); [...a, ...b].slice(0, 6).forEach(t => out.push({type: 'Towns', label: t.n, sub: t.r, go: () => { try { localStorage.setItem('qhv-town', JSON.stringify({c: t.c, n: t.n})) } catch (e) {} location.href = 'quebec-home-values.html#m-' + t.c }})) }
+    (window.ARTICLES || []).filter(a => norm(a.title + ' ' + a.summary + ' ' + a.tags.join(' ')).includes(k)).slice(0, 3).forEach(a => out.push({type: 'Articles', label: a.title, sub: '', go: () => location.href = 'articles/' + a.slug + '.html'}));
+    pages.filter(([t,,w]) => norm(t + ' ' + w).includes(k)).forEach(([t, h]) => out.push({type: 'Pages', label: t, sub: '', go: () => location.href = h}));
+    return out;
+  }
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  function render() {
+    if (!input.value.trim()) { list.hidden = true; input.setAttribute('aria-expanded', 'false'); return }
+    let html = '', last = '';
+    hits.forEach((h, i) => { if (h.type !== last) { html += `<li class="k" role="presentation">${h.type}</li>`; last = h.type } html += `<li role="option" id="o${i}" data-i="${i}" aria-selected="${i === act}">${esc(h.label)}<small>${esc(h.sub)}</small></li>` });
+    if (!hits.length) html = `<li class="k" role="presentation">${towns ? 'No match yet. Try a town name.' : 'Loading towns…'}</li>`;
+    list.innerHTML = html; list.hidden = false; input.setAttribute('aria-expanded', 'true');
+    input.setAttribute('aria-activedescendant', act >= 0 ? 'o' + act : '');
+  }
+  const update = () => { hits = find(input.value); act = hits.length ? 0 : -1; render() };
+  input.addEventListener('input', () => { if (!towns) load().then(update); update() });
+  input.addEventListener('keydown', e => {
+    if (e.key === 'ArrowDown' && hits.length) { e.preventDefault(); act = (act + 1) % hits.length; render() }
+    else if (e.key === 'ArrowUp' && hits.length) { e.preventDefault(); act = (act - 1 + hits.length) % hits.length; render() }
+    else if (e.key === 'Escape') { list.hidden = true; input.setAttribute('aria-expanded', 'false') }
+  });
+  list.addEventListener('mousedown', e => { const li = e.target.closest('li[data-i]'); if (li) { e.preventDefault(); hits[+li.dataset.i].go() } });
+  $('sbar').addEventListener('submit', async e => { e.preventDefault(); if (!towns) { await load(); update() } if (hits[act]) hits[act].go(); else if (input.value.trim()) location.href = 'articles.html?q=' + encodeURIComponent(input.value.trim()) });
+  document.addEventListener('click', e => { if (!$('sbox').contains(e.target)) list.hidden = true });
+})();
+</script>
+</body>
+</html>
