@@ -391,9 +391,8 @@ P['rental-calculator.html'] = MORT_RENT_COMMON + [
 ]
 
 P['quebec-home-values.html'] = [
-    ('<div id="map" aria-label="Map of Quebec"></div>', '<div id="map" aria-label="Carte du Québec"></div>'),
-    ('<h1 id="title">What is a house worth where you live?</h1><p>Search any Quebec city or town to fly there and see how its home values changed from 2015 to 2024.</p>',
-     "<h1 id=\"title\">Quelle est la valeur des maisons dans votre municipalité?</h1><p>Recherchez une ville ou une municipalité du Québec pour vous y rendre sur la carte et voir l'évolution de la valeur des maisons de 2015 à 2024.</p>"),
+    ('<h1 id="title">What is a house worth where you live?</h1><p>Search any Quebec city or town to see how its home values changed from 2015 to 2024.</p>',
+     "<h1 id=\"title\">Quelle est la valeur des maisons dans votre municipalité?</h1><p>Recherchez une ville ou une municipalité du Québec pour voir l'évolution de la valeur des maisons de 2015 à 2024.</p>"),
     ('placeholder="Your city or town"', 'placeholder="Ville ou municipalité"'),
     ('aria-label="Search a Quebec municipality"><button type="submit">Search</button>', 'aria-label="Rechercher une municipalité du Québec"><button type="submit">Rechercher</button>'),
     ('<p class="band loading" id="loading">Loading data…</p>', '<p class="band loading" id="loading">Chargement des données…</p>'),
@@ -423,7 +422,6 @@ P['quebec-home-values.html'] = [
     ('<label class="f" for="gemail">Email</label>', '<label class="f" for="gemail">Courriel</label>'),
     ('<button class="btn pri" id="gsend" type="submit">See the full profile</button>', '<button class="btn pri" id="gsend" type="submit">Voir le profil complet</button>'),
     ("const DATA_URL='quebec-home-values-data.json';", "const DATA_URL='../quebec-home-values-data.json';"),
-    ("const MAP_URL='quebec-map.json';", "const MAP_URL='../quebec-map.json';"),
     ("const fmt=n=>'$'+Math.round(n).toLocaleString('en-CA');", "const fmt=n=>Math.round(n).toLocaleString('fr-CA')+'\\u00a0$';"),
     ("const k=n=>n>=1e6?'$'+(n/1e6).toFixed(2)+'M':'$'+Math.round(n/1e3)+'K';", "const k=n=>n>=1e6?(n/1e6).toFixed(2).replace('.',',')+'\\u00a0M$':Math.round(n/1e3)+'\\u00a0k$';"),
     ("const num=n=>Math.round(n).toLocaleString('en-CA');", "const num=n=>Math.round(n).toLocaleString('fr-CA');"),
@@ -462,6 +460,7 @@ P['quebec-home-values.html'] = [
      "<p class=\"sub\">La province présente Montréal comme une seule ville. Pour les 19 arrondissements et les 14 autres villes de l'île, ce tableau utilise les rapports d'évaluation de la Ville de Montréal. Il mesure la variation pour les mêmes maisons entre les rôles ayant pour dates de marché le 1<sup>er</sup> juillet 2015 et le 1<sup>er</sup> juillet 2024; ses chiffres diffèrent donc légèrement de ceux du tableau provincial ci-dessus.</p>"),
     ('<th>Rank</th><th class="l">Borough or city</th><th>2015</th><th>2024</th><th>Change (same houses)</th>', '<th>Rang</th><th class="l">Arrondissement ou ville</th><th>2015</th><th>2024</th><th>Variation (mêmes maisons)</th>'),
     ("{name:'All of Quebec',a15:A15", "{name:'Ensemble du Québec',a15:A15"),
+    ('· ${num(r.n24)} houses</small>', '· ${num(r.n24)} maisons</small>'),
     ('<span class="pct">+${r.pct.toFixed(0)}%</span>', '<span class="pct">+${r.pct.toFixed(0)}\\u00a0%</span>'),
     ("${g===0?'$0':g===1e6?'$1M':'$'+g/1000+'K'}", "${g===0?'0\\u00a0$':g===1e6?'1\\u00a0M$':g/1000+'\\u00a0k$'}"),
     ("`${num(list.length)} municipalit${list.length===1?'y':'ies'}${term?' match':''}${!inc?' (small or heavily adjusted ones hidden)':''}`",
@@ -512,8 +511,6 @@ P['quebec-home-values.html'] = [
     ('<span>2024 average</span>', '<span>Moyenne 2024</span>'),
     ('<span>Since 2015</span>', '<span>Depuis 2015</span>'),
     ("${r.rank?'of '+num(ranked.length)+' in Quebec':'Not ranked'}", "${r.rank?'sur '+num(ranked.length)+' au Québec':'Non classée'}"),
-    ('<button class="btn pri" type="button" data-code="${esc(r.code)}">See the full profile</button><button class="btn" type="button" id="hback">All of Quebec</button>', '<button class="btn pri" type="button" data-code="${esc(r.code)}">Voir le profil complet</button><button class="btn" type="button" id="hback">Tout le Québec</button>'),
-    ("Now part of ${esc(SUCC[code][1])}. The map shows today's boundaries.", "Fait maintenant partie de ${esc(SUCC[code][1])}. La carte présente les limites actuelles."),
-    ("'Data © Gouvernement du Québec · <a href=\"https://www.maptiler.com/copyright/\" target=\"_blank\" rel=\"noopener\">© MapTiler</a> · <a href=\"https://www.openstreetmap.org/copyright\" target=\"_blank\" rel=\"noopener\">© OpenStreetMap contributors</a>'",
-     "'Données © Gouvernement du Québec · <a href=\"https://www.maptiler.com/copyright/\" target=\"_blank\" rel=\"noopener\">© MapTiler</a> · <a href=\"https://www.openstreetmap.org/copyright\" target=\"_blank\" rel=\"noopener\">© contributeurs d\\'OpenStreetMap</a>'"),
+    ('<button class="btn pri" type="button" data-code="${esc(r.code)}">See the full profile</button><button class="btn" type="button" id="hback">New search</button>', '<button class="btn pri" type="button" data-code="${esc(r.code)}">Voir le profil complet</button><button class="btn" type="button" id="hback">Nouvelle recherche</button>'),
+    ("Now part of ${esc(SUCC[code][1])}.", "Fait maintenant partie de ${esc(SUCC[code][1])}."),
 ]
