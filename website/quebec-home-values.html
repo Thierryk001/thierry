@@ -610,7 +610,13 @@ function start(DATA){
   if(spot)spot.remove();
   if(map)map.flyTo({...homeCam(),duration:reduce?0:3200,essential:true});
  }
- function homeCam(){const w=hero.clientWidth;return {center:w<640?[-72.3,47.0]:[-71.6,47.9],zoom:w<640?4.7:w<1000?5.0:5.5,pitch:28,bearing:0}}
+ /* the opening view: all of Quebec seen from straight above, with a bit of Ontario, the Maritimes and the northern US around it */
+ const QC_BOUNDS=[[-79.8,44.95],[-56.9,62.6]];
+ function homePad(){const w=hero.clientWidth,h=hero.clientHeight;return {top:Math.round(h*.1),bottom:Math.round(h*.06),left:Math.round(w*.05),right:Math.round(w*.05)}}
+ function homeCam(){
+  if(map){const c=map.cameraForBounds(QC_BOUNDS,{padding:homePad()});if(c)return {center:c.center,zoom:c.zoom,pitch:0,bearing:0}}
+  return {bounds:QC_BOUNDS,fitBoundsOptions:{padding:homePad()},pitch:0,bearing:0};
+ }
  function fly(code){
   try{localStorage.setItem('qhv-town',JSON.stringify({c:code,n:byCode[code].name}))}catch(e){}
   const g=GEO[code]; if(!map||!g)return;
@@ -621,7 +627,7 @@ function start(DATA){
   if(pad.top+pad.bottom>hb.height-80){pad.top=hb.height*.3;pad.bottom=hb.height*.35}
   const cam=map.cameraForBounds([[g[2],g[3]],[g[4],g[5]]],{padding:pad,maxZoom:11.5});
   if(!cam)return;
-  map.flyTo({center:cam.center,zoom:Math.min(cam.zoom,11.5),pitch:50,bearing:-12,duration:reduce?0:4200,curve:1.5,essential:true});
+  map.flyTo({center:cam.center,zoom:Math.min(cam.zoom,11.5),pitch:0,bearing:0,duration:reduce?0:4200,curve:1.5,essential:true});
  }
  fetch(MAP_URL).then(r=>r.json()).then(G=>{
   if(!window.maplibregl)return;
@@ -639,15 +645,17 @@ function start(DATA){
   try{map=new maplibregl.Map({container:'map',style,...homeCam(),attributionControl:false,scrollZoom:false,dragRotate:false,pitchWithRotate:false,maxPitch:60,fadeDuration:0,preserveDrawingBuffer:true})}catch(e){map=null;return}
   if(matchMedia('(pointer:coarse)').matches)map.dragPan.disable();
   map.touchZoomRotate.disableRotation();
+  {let t;addEventListener('resize',()=>{clearTimeout(t);t=setTimeout(()=>{if(!hero.classList.contains('away'))map.jumpTo(homeCam())},250)})}
   map.on('error',()=>{});
   map.once('load',()=>{
    /* invisible town shapes: clicking anywhere on a town picks it, nothing is drawn */
+   map.addSource('qc',{type:'geojson',data:G.land});
+   map.addLayer({id:'qc-line',type:'line',source:'qc',paint:{'line-color':'#ffffff','line-opacity':.85,'line-width':['interpolate',['linear'],['zoom'],4,1.4,9,2.2]}});
    map.addSource('mun',{type:'geojson',data:G.munic});
    map.addLayer({id:'mun-hit',type:'fill',source:'mun',paint:{'fill-color':'#000','fill-opacity':0}});
    map.on('click','mun-hit',e=>{const f=e.features&&e.features[0]; const c=f&&fromGeo[f.properties.c]; if(c)pick(c)});
    map.on('mouseenter','mun-hit',()=>{map.getCanvas().style.cursor='pointer'});
    map.on('mouseleave','mun-hit',()=>{map.getCanvas().style.cursor=''});
-   if(MT&&!map.getTerrain()){try{if(!map.getSource('dem'))map.addSource('dem',{type:'raster-dem',url:'https://api.maptiler.com/tiles/terrain-rgb-v2/tiles.json?key='+MT,tileSize:256});map.setTerrain({source:'dem',exaggeration:1.4})}catch(e){}}
    const m=location.hash.match(/^#m-(\d{5})$/); if(m&&byCode[m[1]])fly(m[1]);
   });
   if(!custom)[['Montréal','66023'],['Québec','23027'],['Gatineau','81017'],['Sherbrooke','43027'],['Saguenay','94068'],['Trois-Rivières','37067'],['Rimouski','10043']].forEach(([n,c])=>{
