@@ -15,7 +15,9 @@ body.home{background:#f3eee3}
 .layer{position:fixed;inset:0;z-index:0;pointer-events:none}
 #bg{position:absolute;inset:0;width:100%;height:100%}
 .gglass{position:absolute;inset:0;width:100%;height:100%}
-.home-hero,.below,body.home .foot{position:relative;z-index:2}
+.home-hero{position:sticky;top:0;z-index:2}
+.sheet{position:relative;z-index:3;min-height:100svh;padding:8px 0 1px}
+.below,body.home .foot{position:relative}
 .home-hero{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:calc(env(safe-area-inset-top,0px) + 110px) max(4vw,16px) 64px}
 .hero-in{width:min(760px,100%);text-align:center;display:flex;flex-direction:column;align-items:center;color:#111}
 .who-name{margin:0;font:600 clamp(54px,9vw,104px)/.95 var(--serif);letter-spacing:-.01em;color:#111}
@@ -64,7 +66,6 @@ body.lg .nav .links a[aria-current=page]{background:transparent;box-shadow:none}
 .npill{position:absolute;display:none;border-radius:999px;pointer-events:none;z-index:-1}
 body.lg .nav .links{position:relative;touch-action:pan-y;user-select:none;-webkit-user-select:none}
 body.lg .nav .links a{-webkit-user-drag:none}
-.gcur{position:fixed;display:none;border-radius:50%;pointer-events:none;z-index:-1}
 </style>
 </head>
 <body class="home no-ambient">
@@ -92,6 +93,7 @@ body.lg .nav .links a{-webkit-user-drag:none}
   </nav>
 </header>
 
+<div class="sheet" id="sheet">
 <section class="below">
   <div class="why panel" id="why">
     <div class="eyebrow">Why this exists</div>
@@ -105,6 +107,7 @@ body.lg .nav .links a{-webkit-user-drag:none}
     <a class="gbtn" id="askbtn" href="ask.html">Ask a question</a>
   </div>
 </section>
+</div>
 
 <script src="assets/site.js"></script>
 <script src="assets/articles.js"></script>
@@ -123,33 +126,45 @@ body.lg .nav .links a{-webkit-user-drag:none}
   const creamBlobs = [
     {x:.2,y:.3,r:.5,c:[230,218,194],a:.6,s:.00007},
     {x:.8,y:.7,r:.45,c:[250,246,236],a:.8,s:.00009}];
+  /* The green page stays put; the cream page is a sheet that slides up over it as you scroll, so the two colours never blend. */
+  const sheet = $('sheet');
+  let sheetTop = 1e5;
   function paint(t) {
     const S = 3, w = Math.max(2, Math.round(innerWidth / S)), h = Math.max(2, Math.round(innerHeight / S));
     if (bg.width !== w || bg.height !== h) { bg.width = w; bg.height = h }
-    const y0 = scrollY, heroH = hero.offsetHeight, gEnd = heroH - 8, cStart = heroH + 22;   /* page y where green ends and cream begins */
-    const toC = y => (y - y0) / S;
-    const lin = g.createLinearGradient(0, toC(0), 0, toC(cStart));
-    lin.addColorStop(0, '#2f5a41'); lin.addColorStop(gEnd / cStart, '#3e6d51'); lin.addColorStop(1, '#f3eee3');
+    sheetTop = sheet.getBoundingClientRect().top;
+    const lin = g.createLinearGradient(0, 0, 0, h);
+    lin.addColorStop(0, '#2b5440'); lin.addColorStop(1, '#3a6a4f');
     g.fillStyle = lin; g.fillRect(0, 0, w, h);
-    const band = (blobs, top, bot) => {
-      const a = Math.max(0, toC(top)), b = Math.min(h, toC(bot)); if (b <= a) return;
-      g.save(); g.beginPath(); g.rect(0, a, w, b - a); g.clip();
-      const span = (bot - top) / S, m = Math.max(w, span);
-      for (const o of blobs) {
-        const x = (o.x + .07 * Math.sin(t * o.s * 6.28)) * w, y = toC(top) + (o.y + .05 * Math.cos(t * o.s * 5)) * span, r = o.r * m;
+    const blobs = (list, top, bot) => {
+      const span = bot - top, m = Math.max(w, span);
+      for (const o of list) {
+        const x = (o.x + .07 * Math.sin(t * o.s * 6.28)) * w, y = top + (o.y + .05 * Math.cos(t * o.s * 5)) * span, r = o.r * m;
         const gr = g.createRadialGradient(x, y, 0, x, y, r); gr.addColorStop(0, `rgba(${o.c},${o.a})`); gr.addColorStop(1, `rgba(${o.c},0)`);
-        g.fillStyle = gr; g.fillRect(0, a, w, b - a);
+        g.fillStyle = gr; g.fillRect(0, Math.max(0, top), w, Math.min(h, bot) - Math.max(0, top));
       }
-      g.restore();
     };
-    band(greenBlobs, 0, gEnd);
-    band(creamBlobs, cStart, document.documentElement.scrollHeight);
+    blobs(greenBlobs, 0, h);
+    const st = sheetTop / S;
+    if (st < h) {
+      const R = 34 / S;
+      g.save(); g.shadowColor = 'rgba(0,0,0,.35)'; g.shadowBlur = 40 / S; g.shadowOffsetY = -6 / S;
+      g.fillStyle = '#f3eee3'; g.beginPath();
+      if (g.roundRect) g.roundRect(0, st, w, h - st + R + 2, [R, R, 0, 0]); else g.rect(0, st, w, h - st + 2);
+      g.fill(); g.restore();
+      g.save(); g.beginPath(); if (g.roundRect) g.roundRect(0, st, w, h - st + R + 2, [R, R, 0, 0]); else g.rect(0, st, w, h - st + 2); g.clip();
+      blobs(creamBlobs, st, st + Math.max(h, sheet.offsetHeight / S)); g.restore();
+    }
+    /* hide the part of the green page that the sheet covers */
+    const hb = hero.getBoundingClientRect(), cut = Math.max(0, hb.bottom - sheetTop);
+    hero.style.clipPath = cut > 0 ? `inset(0 0 ${cut}px 0)` : '';
   }
+  const underSheet = () => sheetTop;
   const T_GLASS = [1,1,1,.05], T_TILE = [1,1,1,.06], T_SGO = [1,1,1,.10], T_PANEL = [.97,.97,.96,.38], T_BTN = [1,1,1,.38];
   const items = [
-    {el: $('sbar'), tint: T_GLASS, bezel: 12},
-    {el: $('sgo'), tint: T_SGO, bezel: 16},
-    ...[...document.querySelectorAll('.tile')].map(el => ({el, tint: T_TILE, bezel: 22})),
+    {el: $('sbar'), tint: T_GLASS, bezel: 12, clip: underSheet},
+    {el: $('sgo'), tint: T_SGO, bezel: 16, clip: underSheet},
+    ...[...document.querySelectorAll('.tile')].map(el => ({el, tint: T_TILE, bezel: 22, clip: underSheet})),
     {el: $('why'), tint: T_PANEL, bezel: 24},
     {el: $('lookbtn'), tint: T_BTN, bezel: 18},
     {el: $('supanel'), tint: T_PANEL, bezel: 24},
@@ -162,6 +177,7 @@ body.lg .nav .links a{-webkit-user-drag:none}
   document.addEventListener('DOMContentLoaded', () => {
     const nav = document.querySelector('.nav'), foot = document.querySelector('.foot'), sub = document.querySelector('#supanel button[type=submit]');
     if (sub) items.push({el: sub, tint: T_BTN, bezel: 18});
+    if (foot) sheet.appendChild(foot);
     if (foot) items.splice(items.findIndex(i => i.el === $('why')), 0, {el: foot, tint: T_PANEL, bezel: 24});
     /* the menu bar floats above the page, so it gets its own glass on top of the content */
     if (nav && glass) { nav.classList.add('lgnav'); navItems.push({el: nav, tint: [1,1,1,.08], bezel: 20}); try { createGlass({host: nav, before: nav.firstChild, items: navItems, source: () => bg, sourceBox: () => layer.getBoundingClientRect(), alwaysUpload: true, maxDpr: 1.5}) } catch (e) {} }
@@ -172,31 +188,16 @@ body.lg .nav .links a{-webkit-user-drag:none}
   /* ---------- glass that moves: a glass bubble under the mouse, a soft bounce on tap, and a pill you can drag along the menu ---------- */
   function setupMotion(nav) {
     const fine = matchMedia('(pointer:fine)').matches;
-    const clickables = () => [...document.querySelectorAll('.tile,#sgo,#sbar,.panel .gbtn,.nav .links a')];
 
     /* soft "jelly" bounce when something is pressed */
     const squish = el => { if (reduce || !el.animate) return; el.animate([{transform: 'scale(1)'}, {transform: 'scale(.94,.92)', offset: .25}, {transform: 'scale(1.03,1.04)', offset: .55}, {transform: 'scale(.99)', offset: .8}, {transform: 'scale(1)'}], {duration: 520, easing: 'ease-out'}) };
     document.addEventListener('pointerdown', e => { const el = e.target.closest('.tile,#sgo,.panel .gbtn'); if (el) squish(el) });
-
-    /* the glass bubble that follows the mouse over anything you can click */
-    const cur = document.createElement('div'); cur.className = 'gcur'; document.body.appendChild(cur);
-    const C = {x: 0, y: 0, r: 0, tx: 0, ty: 0, tr: 0, press: 1};
-    items.push({el: cur, tint: [1,1,1,.06], bezel: 30});
-    if (fine) {
-      addEventListener('pointermove', e => { if (e.pointerType !== 'mouse') return; C.tx = e.clientX; C.ty = e.clientY;
-        const over = e.target.closest && e.target.closest('.tile,#sgo,#sbar,.panel .gbtn,.nav .links a'); C.tr = over ? (over.closest('.nav') || over.id === 'sgo' || over.classList.contains('gbtn') ? 17 : 26) : 0;
-        if (!C.r) { C.x = C.tx; C.y = C.ty } }, {passive: true});
-      addEventListener('pointerdown', e => { if (e.pointerType === 'mouse' && C.tr) C.press = .72 });
-      addEventListener('pointerup', () => { C.press = 1.12; setTimeout(() => C.press = 1, 160) });
-      document.addEventListener('mouseleave', () => C.tr = 0);
-    }
 
     /* the menu pill: sits under the current page, slides when you drag it along the bar, stretches and bounces back if you pull it away */
     const links = nav && nav.querySelector('.links');
     const pill = document.createElement('div'); pill.className = 'npill';
     if (links) links.prepend(pill);
     navItems.push({el: pill, tint: [1,1,1,.16], bezel: 14});
-    navItems.push({el: cur, tint: [1,1,1,.06], bezel: 30});
     const anchors = links ? [...links.querySelectorAll('a')] : [];
     let curIdx = Math.max(0, anchors.findIndex(a => a.getAttribute('aria-current') === 'page'));
     const box = a => ({x: a.offsetLeft, w: a.offsetWidth, y: a.offsetTop, h: a.offsetHeight});
@@ -231,6 +232,10 @@ body.lg .nav .links a{-webkit-user-drag:none}
         const d = drag; drag = null; aim(d.i);
         if (d.i !== curIdx) { curIdx = d.i; const href = anchors[d.i].href; setTimeout(() => location.href = href, 380) }
       };
+      const pop = i => { aim(i); P.st.s += 90 };   /* slide over and swell a little, then settle */
+      let hoverIdx = -1;
+      links.addEventListener('pointerover', e => { if (e.pointerType !== 'mouse' || drag) return; const a = e.target.closest('a'); if (!a) return; const i = anchors.indexOf(a); if (i !== hoverIdx) { hoverIdx = i; pop(i) } });
+      links.addEventListener('pointerleave', e => { if (e.pointerType !== 'mouse' || drag) return; hoverIdx = -1; pop(curIdx) });
       links.addEventListener('pointerup', end);
       links.addEventListener('pointercancel', () => { if (drag) { drag = null; aim(curIdx) } });
       /* a mouse or finger is handled above; the keyboard (Enter) still follows the link as normal */
@@ -251,12 +256,10 @@ body.lg .nav .links a{-webkit-user-drag:none}
           pill.style.top = (b.y - st * .25 + P.oy.v) + 'px'; pill.style.height = (b.h + st * .5 - Math.abs(P.oy.v) * .25) + 'px';
         } else pill.style.display = 'none';
       }
-      /* bubble */
-      C.x += (C.tx - C.x) * .25; C.y += (C.ty - C.y) * .25; C.r += (C.tr * C.press - C.r) * .2;
-      if (C.r < 1) cur.style.display = 'none'; else { cur.style.display = 'block'; cur.style.left = (C.x - C.r) + 'px'; cur.style.top = (C.y - C.r) + 'px'; cur.style.width = cur.style.height = 2 * C.r + 'px' }
       requestAnimationFrame(tick);
     })(last);
   }
+  const pin = () => { hero.style.top = Math.min(0, innerHeight - hero.offsetHeight) + 'px' }; pin(); addEventListener('resize', pin);
   (function loop(t) { paint(reduce ? 0 : t); requestAnimationFrame(loop) })(0);
 
   /* search: towns, articles and pages */
