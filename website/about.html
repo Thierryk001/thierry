@@ -13,7 +13,7 @@
 <body>
 <main class="page" id="main">
 <section class="frost about">
-  <div class="photo"><img src="assets/me.jpg" alt="" width="200" height="200" onerror="this.remove()"><span class="mono" aria-hidden="true"></span></div>
+  <div class="photo"><img src="assets/me.jpg" alt="Thierry Knafo" width="200" height="250" onerror="this.remove()"><span class="mono" aria-hidden="true"></span></div>
   <div>
     <div class="eyebrow">About me</div>
     <h1 class="nm"></h1>
@@ -29,9 +29,9 @@
 <script src="assets/site.js"></script>
 <style>.about{display:grid;grid-template-columns:200px 1fr;gap:clamp(20px,4vw,44px);padding:clamp(24px,4vw,48px);align-items:start}
 .about h1{font-size:clamp(32px,4vw,44px);color:var(--forest)}.about p{font-size:18px;line-height:1.7;margin:12px 0 0;max-width:62ch}
-.photo{position:relative;width:200px;height:200px;border-radius:36px;overflow:hidden;background:linear-gradient(160deg,#2d6a4b,#1d4a34);display:grid;place-items:center;box-shadow:inset 0 1px 0 rgba(255,255,255,.4),var(--shadow)}
-.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1}.mono{font:600 64px var(--serif);color:#f4efe4}
-@media(max-width:640px){.about{grid-template-columns:1fr}.photo{width:140px;height:140px;border-radius:28px}.mono{font-size:44px}}</style>
+.photo{position:relative;width:200px;height:250px;border-radius:36px;overflow:hidden;background:linear-gradient(160deg,#2d6a4b,#1d4a34);display:grid;place-items:center;box-shadow:inset 0 1px 0 rgba(255,255,255,.4),var(--shadow)}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;z-index:1}.mono{font:600 64px var(--serif);color:#f4efe4}
+@media(max-width:640px){.about{grid-template-columns:1fr}.photo{width:160px;height:200px;border-radius:28px}.mono{font-size:44px}}</style>
 <script>(function(){const n=SITE.name;document.querySelector('.nm').textContent='Hi, I\'m '+n;document.querySelector('.mono').textContent=n.split(/\s+/).filter(Boolean).map(w=>w[0]).slice(0,2).join('').toUpperCase()})()</script>
 </body>
 </html>
