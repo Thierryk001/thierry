@@ -28,8 +28,8 @@ function siteInit(){
   /* background colour for frosted glass (not on pages that have their own hero) */
 
   /* navigation */
-  const links = FR ? [['quebec-home-values','Votre quartier'],['mortgage-calculator','Versement hypothécaire'],['rental-calculator','Immeuble locatif'],['articles','Blogue'],['videos','Vidéos'],['about','À propos'],['ask','Questions']]
-    : [['quebec-home-values','Your neighbourhood'],['mortgage-calculator','Mortgage payment'],['rental-calculator','Rental property'],['articles','Blog'],['videos','Videos'],['about','About me'],['ask','Ask me']];
+  const links = FR ? [['quebec-home-values','Votre quartier'],['mortgage-calculator','Calculateur hypothécaire'],['rental-calculator','Calculateur locatif'],['articles','Blogue'],['videos','Vidéos'],['about','À propos'],['ask','Questions']]
+    : [['quebec-home-values','Your neighbourhood'],['mortgage-calculator','Mortgage payment calculator'],['rental-calculator','Rental property calculator'],['articles','Blog'],['videos','Videos'],['about','About me'],['ask','Ask me']];
   const nav = document.createElement('nav'); nav.className = 'nav frost'; nav.setAttribute('aria-label', T('Main', 'Menu principal'));
   const cur = inPlaces ? 'quebec-home-values' : inArticles ? 'articles' : here;
   nav.innerHTML = `<a class="brand" href="${root}index.html"><b>${esc(S.name)}</b><small>${T('Residential Real Estate Student', 'Étudiant en courtage immobilier résidentiel')}</small></a>
@@ -55,13 +55,13 @@ function siteInit(){
   function signupForm(source){
     const t = townNow(), town = t && t.n ? t.n : '';
     const wrap = document.createElement('div'); wrap.className = 'signup';
-    const head = FR ? (town ? `Suivez l'évolution de ${esc(town)}` : `Suivez l'évolution de votre quartier`) : town ? `Stay informed about ${esc(town)}` : `Stay informed about your neighbourhood`;
+    const head = T('Stay informed about Quebec', "Suivez l'évolution de l'immobilier au Québec");
     wrap.innerHTML = `<h3>${head}</h3>
-      <p>${FR ? `Je suis les chiffres de près. Lorsqu'un changement survient ${town?'à '+esc(town):'dans votre secteur'}, je vous transmets une mise à jour brève et claire.` : `I follow the figures closely. When something changes ${town?'in '+esc(town):'where you live'}, I will send you a brief, clear update.`}</p>
+      <p>${FR ? `Je suis les chiffres de près. Lorsqu'un changement survient au Québec, je vous transmets une mise à jour brève et claire.` : `I follow the figures closely. When something changes in Quebec, I will send you a brief, clear update.`}</p>
       <form novalidate>
         <div class="su-row"><input type="email" name="email" placeholder="${T('Your email','Votre courriel')}" autocomplete="email" required aria-label="${T('Your email','Votre courriel')}">
         ${town?'':`<input type="text" name="town" placeholder="${T('Your city or neighbourhood','Votre ville ou quartier')}" autocomplete="address-level2" aria-label="${T('Your city or neighbourhood','Votre ville ou quartier')}">`}</div>
-        <label class="c"><input type="checkbox" name="ok" required><span>${FR ? `J'accepte que ${esc(S.name)} m'envoie par courriel des mises à jour sur ${town?esc(town):'mon quartier'}. Je peux me désabonner en tout temps.` : `I agree that ${esc(S.name)} may email me updates about ${town?esc(town):'my neighbourhood'}. I can unsubscribe at any time.`}${S.privacyUrl?` <a href="${esc(S.privacyUrl)}">${T('Privacy policy','Politique de confidentialité')}</a>.`:''}</span></label>
+        <label class="c"><input type="checkbox" name="ok" required><span>${FR ? `J'accepte que ${esc(S.name)} m'envoie par courriel des mises à jour sur l'immobilier au Québec. Je peux me désabonner en tout temps.` : `I agree that ${esc(S.name)} may email me updates about Quebec real estate. I can unsubscribe at any time.`}${S.privacyUrl?` <a href="${esc(S.privacyUrl)}">${T('Privacy policy','Politique de confidentialité')}</a>.`:''}</span></label>
         <button class="gbtn solid" type="submit">${T('Subscribe to updates','Recevoir les mises à jour')}</button>
         <p class="su-msg" role="status" aria-live="polite"></p>
         <p class="su-fine">${T('Only used for these updates. Never sold or shared.','Utilisé uniquement pour ces mises à jour. Jamais vendu ni communiqué à des tiers.')}</p>
@@ -75,7 +75,7 @@ function siteInit(){
       const tw = town || (f.town ? f.town.value.trim() : '');
       const rec = {email, town: tw, code: t && t.c || '', source, consent: $('label.c span', wrap).textContent, page: location.pathname, at: new Date().toISOString()};
       const b = $('button[type=submit]', f); b.disabled = true; msg.textContent = T('Sending…', 'Envoi…');
-      try { await send(rec); store.set('qhv-subscribed', {at: rec.at, town: tw}); msg.textContent = FR ? `Merci. Vous recevrez les mises à jour${tw?' sur '+tw:''}.` : `Thank you. You will receive updates${tw?' about '+tw:''}.`; f.querySelectorAll('input').forEach(i => i.disabled = true); b.textContent = T('Subscribed', 'Inscription confirmée');
+      try { await send(rec); store.set('qhv-subscribed', {at: rec.at, town: tw}); msg.textContent = FR ? `Merci. Vous recevrez les mises à jour sur l'immobilier au Québec.` : `Thank you. You will receive updates about Quebec real estate.`; f.querySelectorAll('input').forEach(i => i.disabled = true); b.textContent = T('Subscribed', 'Inscription confirmée');
         setTimeout(() => nudge && nudge.classList.remove('show'), 2600) }
       catch (err) { b.disabled = false; msg.textContent = err.message === 'not-connected' ? T('Sign-ups are not connected yet.', 'Les inscriptions ne sont pas encore branchées.') : T('That did not go through. Please try again.', 'L\'envoi n\'a pas fonctionné. Veuillez réessayer.') }
     });

@@ -269,7 +269,7 @@ def to_fr(name, s):
 
 LABEL = {  # breadcrumb label of each page
  'quebec-home-values.html': ('Your neighbourhood', 'Votre quartier'), 'calculators.html': ('Calculators', 'Calculateurs'),
- 'mortgage-calculator.html': ('Mortgage payment', 'Versement hypothécaire'), 'rental-calculator.html': ('Rental property', 'Immeuble locatif'),
+ 'mortgage-calculator.html': ('Mortgage payment calculator', 'Calculateur hypothécaire'), 'rental-calculator.html': ('Rental property calculator', 'Calculateur locatif'),
  'articles.html': ('Blog', 'Blogue'), 'videos.html': ('Videos', 'Vidéos'), 'about.html': ('About me', 'À propos'), 'ask.html': ('Ask me', 'Questions'),
 }
 PAGE_ARTICLES = {'quebec-home-values.html': ['assessment', 'values'], 'mortgage-calculator.html': ['assessment', 'certificate', 'warranty'],

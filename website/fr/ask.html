@@ -24,40 +24,41 @@
 <link rel="stylesheet" href="../assets/site.css">
 <link rel="stylesheet" href="../assets/chrome.css">
 <style>
-.ask{display:grid;grid-template-columns:.9fr 1.1fr;gap:20px;align-items:start}
-.ask .intro{padding:clamp(24px,4vw,44px)}
+.ask{display:grid;grid-template-columns:1fr;gap:8px;max-width:600px;margin:0 auto;text-align:center}
+.ask .intro{display:contents}
+.ask .intro>*{order:3}
+.ask .intro .eyebrow,.ask .intro h1{order:1}
+.ask .qform{order:2}
 .ask .intro h1{font-size:clamp(32px,4.2vw,46px);color:var(--forest)}
 .ask .intro p{font-size:17px;color:var(--mute);margin:14px 0 0}
 .ask .intro ul{margin:18px 0 0;padding:0;list-style:none;display:grid;gap:10px}
 .ask .intro li{padding:12px 16px;border-radius:18px;background:rgba(255,255,255,.45);box-shadow:inset 0 1px 0 rgba(255,255,255,.8);font-size:15px}
 .ask .intro .small{font-size:13px;margin-top:18px}
-.qform{padding:clamp(24px,4vw,40px);display:grid;gap:14px}
+.qform{padding:20px 0 4px;display:grid;gap:16px}
 .qform label{display:grid;gap:6px;font:600 14px var(--sans);color:var(--ink)}
-.qform input,.qform textarea{width:100%;border:0;border-radius:18px;padding:14px 18px;font:16px/1.5 var(--sans);color:var(--ink);background:rgba(255,255,255,.72);box-shadow:inset 0 1px 3px rgba(29,52,40,.14),inset 0 -1px 0 rgba(255,255,255,.8)}
-.qform input{border-radius:999px;min-height:50px}
-.qform textarea{min-height:170px;resize:vertical}
-.qform input:focus,.qform textarea:focus{outline:3px solid rgba(45,106,75,.35)}
-.qform .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.qform input,.qform textarea{width:100%;border:0;border-bottom:1px solid var(--line);border-radius:0;padding:10px 0;font:16px/1.5 var(--sans);color:var(--ink);background:transparent;box-shadow:none;-webkit-appearance:none;appearance:none}
+.qform input{min-height:44px}
+.qform textarea{min-height:120px;resize:vertical}
+.qform input:focus,.qform textarea:focus{outline:none;border-bottom-color:var(--ink)}
+.qform .two{display:grid;grid-template-columns:2fr 3fr;gap:14px}
 .qform .c{display:flex;gap:10px;align-items:flex-start;font:400 13px/1.45 var(--sans);color:var(--mute)}
-.qform .c input{width:18px;height:18px;min-height:0;margin-top:2px;flex:none;accent-color:var(--forest);box-shadow:none}
+.qform .c input{width:18px;height:18px;min-height:0;margin-top:2px;padding:0;flex:none;accent-color:var(--forest);box-shadow:none;border:0;-webkit-appearance:auto;appearance:auto}
 .qform .msg{margin:0;font-size:15px;color:var(--forest);min-height:1.2em}
 .qform .opt{font-weight:400;color:var(--mute)}
+.qform input,.qform textarea{text-align:center}
+.qform .c{justify-content:center;text-align:left}
+.qform .gbtn{justify-self:center}
 @media(max-width:820px){.ask{grid-template-columns:1fr}.qform .two{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 <main class="page" id="main">
-<!--crumbs--><nav class="crumbs" aria-label="Fil d’Ariane"><a href="index.html">Accueil</a><span aria-hidden="true"> / </span><span aria-current="page">Questions</span></nav><!--/crumbs-->
+<!--crumbs--><nav class="crumbs" aria-label="Fil d'Ariane"><a href="index.html">Accueil</a><span aria-hidden="true"> / </span><span aria-current="page">Questions</span></nav><!--/crumbs-->
 <div class="ask">
   <section class="intro frost">
     <div class="eyebrow">Questions</div>
     <h1>Posez une question sur l'immobilier</h1>
     <p>À titre d'étudiant en courtage immobilier résidentiel, j'aime expliquer le fonctionnement du processus immobilier. Transmettez-moi votre question et je vous répondrai personnellement, en termes clairs.</p>
-    <ul>
-      <li>Comment la valeur inscrite au rôle d'évaluation de ma propriété est-elle établie?</li>
-      <li>Quels frais dois-je prévoir pour l'achat de ma première propriété?</li>
-      <li>Comment les prix ont-ils évolué dans ma municipalité?</li>
-    </ul>
     <p class="small">À titre d'étudiant, je peux expliquer le fonctionnement des choses et vous diriger vers les bonnes ressources, mais je ne peux pas agir comme votre courtier ni donner de conseils sur un achat ou une vente en particulier.</p>
   </section>
   <form class="qform frost" id="qform" novalidate>
@@ -66,7 +67,7 @@
       <label>Votre courriel<input name="email" type="email" autocomplete="email" required></label>
     </div>
     <label>Votre ville ou quartier <span class="opt">(facultatif)</span><input name="town" autocomplete="address-level2"></label>
-    <label>Votre question<textarea name="q" required placeholder="Toute question sur l'achat, la vente ou la valeur des propriétés au Québec."></textarea></label>
+    <label>Votre question<textarea name="q" required></textarea></label>
     <label class="c"><input type="checkbox" name="updates"><span id="uptext"></span></label>
     <button class="gbtn solid" type="submit">Envoyer ma question</button>
     <p class="msg" role="status" aria-live="polite"></p>

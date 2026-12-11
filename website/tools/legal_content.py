@@ -43,7 +43,7 @@ PRIVACY = {
 '''),
  'fr': dict(
   title='Politique de confidentialité | Thierry Knafo',
-  desc='La façon dont ce site traite les renseignements personnels : ce qui est recueilli, pourquoi, qui le reçoit, la durée de conservation et l’exercice de vos droits selon la loi québécoise.',
+  desc='La façon dont ce site traite les renseignements personnels : ce qui est recueilli, pourquoi, qui le reçoit, la durée de conservation et l\'exercice de vos droits selon la loi québécoise.',
   h1='Politique de confidentialité',
   body='''
 <p class="note">En vigueur depuis le {date}.</p>

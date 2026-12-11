@@ -36,15 +36,20 @@ h2{font-size:clamp(26px,3vw,30px);margin-bottom:10px}
 h3{font:600 15px var(--sans);margin:0 0 8px}
 .page{padding:calc(env(safe-area-inset-top,0px) + 128px) 20px 72px;max-width:860px;margin:0 auto}
 .htop p{margin:14px 0 0;font-size:18px;color:var(--mute);max-width:60ch}
-.sbox{position:relative;margin-top:36px;max-width:620px}
-.sbar{display:flex;align-items:center;gap:10px;height:58px;padding:0 6px 0 16px;border:1px solid var(--line-2);border-radius:6px;background:#fff}
-.sbox:focus-within .sbar{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
-.sbar svg{flex:none;width:18px;height:18px;color:var(--mute)}
-.sbar input{flex:1;height:100%;border:0;background:transparent;font:500 17px var(--sans);color:var(--ink);outline:none;-webkit-appearance:none;appearance:none}
+.sbox{position:relative;width:100%;max-width:440px;margin:44px auto 0}
+.sbar{position:relative;display:flex;align-items:center;gap:16px;height:64px;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none}
+.sbox:focus-within .sbar{box-shadow:none}
+.sbar svg{display:none}
+.caret{position:absolute;left:1px;top:50%;width:2px;height:30px;margin-top:-15px;background:var(--ink);pointer-events:none;animation:blink 1.1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+#hq:focus~.caret,#hq:not(:placeholder-shown)~.caret{display:none}
+@media (prefers-reduced-motion:reduce){.caret{animation:none}}
+.sbar input{flex:1;height:100%;border:0;background:transparent;font:500 26px var(--serif);color:var(--ink);outline:none;-webkit-appearance:none;appearance:none}
 .sbar input::placeholder{color:#8a8a8a}
 .sbar input::-webkit-search-cancel-button{display:none}
-.sbar button{flex:none;height:44px;padding:0 20px;border:0;border-radius:4px;background:#111;color:#fff;font:600 15px var(--sans);cursor:pointer}
-.sbar button:hover{background:#333}
+.sbar button{flex:none;height:44px;padding:0 4px;border:0;border-radius:0;background:none;color:var(--ink);font:600 15px var(--sans);cursor:pointer}
+.sbar button::after{content:" \2192"}
+.sbar button:hover{color:var(--mute)}
 .sugg{position:absolute;z-index:6;left:0;right:0;top:calc(100% + 6px);list-style:none;margin:0;padding:6px 0;max-height:min(360px,46svh);overflow:auto;background:#fff;border:1px solid var(--line-2);border-radius:6px;box-shadow:0 12px 30px -16px rgba(0,0,0,.25)}
 .sugg li{display:flex;justify-content:space-between;gap:12px;padding:10px 16px;cursor:pointer}
 .sugg li small{color:var(--mute);white-space:nowrap}
@@ -83,7 +88,7 @@ h3{font:600 15px var(--sans);margin:0 0 8px}
 .tools{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1.2fr) minmax(0,1.2fr);gap:12px;margin-bottom:10px}
 label.f{display:block;font-size:13px;font-weight:600;color:var(--mute);margin-bottom:4px}
 input[type=search],input[type=email],input[type=text],select{width:100%;font:16px var(--sans);padding:10px 12px;min-height:44px;border:1px solid var(--field);border-radius:6px;background:#fff;color:var(--ink)}
-.sbar input[type=search],.sbar input[type=search]:focus{border:0;padding:0;min-height:0;border-radius:0;box-shadow:none}
+.sbar input[type=search],.sbar input[type=search]:focus{border:0;padding:0;min-height:0;border-radius:0;box-shadow:none;background:transparent;font:500 26px var(--serif)}
 input:focus,select:focus{outline:none;border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
 button:focus-visible,a:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 .check{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--mute);margin:4px 0 14px}
@@ -172,7 +177,7 @@ summary{cursor:pointer;font-weight:600;padding:6px 0}
 <!--crumbs--><nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true"> / </span><span aria-current="page">Your neighbourhood</span></nav><!--/crumbs-->
 <div class="htop"><h1 id="title">Quebec home values by city and town</h1><p>Search any Quebec city or town to see how its home values changed from 2015 to 2024.</p></div>
 <div class="sbox" id="sbox">
- <form class="sbar" id="sbar" role="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg><input id="hq" type="search" placeholder="Your city or town" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="sugg" aria-label="Search a Quebec municipality"><button type="submit">Search</button></form>
+ <form class="sbar" id="sbar" role="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg><input id="hq" type="search" placeholder=" " autocomplete="off" role="combobox" aria-expanded="false" aria-controls="sugg" aria-label="Search a Quebec municipality"><span class="caret" aria-hidden="true"></span><button type="submit">Search</button></form>
  <ul class="sugg" id="sugg" role="listbox" hidden></ul>
 </div>
 <div class="hcard" id="hcard" hidden aria-live="polite"></div>
