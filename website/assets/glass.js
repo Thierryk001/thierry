@@ -1,5 +1,5 @@
 /* Clear liquid glass drawn with WebGL. It refracts a live canvas through curved glass edges.
-   createGlass({host, before, source: () => canvas|null, sourceBox: () => rect of the source on screen (default: the host), items: [{el, tint:[r,g,b,a], bezel, group, clip: () => screen y below which this glass is hidden}], alwaysUpload, maxDpr})
+   createGlass({host, before, place, source: () => canvas|null, sourceBox: () => rect of the source on screen (default: the host), items: [{el, tint:[r,g,b,a], bezel, group, clip: () => screen y below which this glass is hidden}], alwaysUpload, maxDpr})
    Items that share a group melt into one piece of glass (a smooth union); items in different groups
    stack, later items on top. The items array can grow after creation. */
 window.createGlass = function (opt) {
@@ -80,6 +80,7 @@ void main(){
     const dx = e.clientX - (r.left + r.width/2), dy = (e.clientY - (r.top + r.height*.45)) * 2.2, l = Math.hypot(dx, dy); tgt = l < 30 ? [-.5,-.85] : [dx/l, dy/l] }, {passive: true});
   function frame(t) {
     if (!alive) return;
+    if (opt.place) opt.place();   /* a host that scrolls with the page is moved to the visible part first */
     const hb = host.getBoundingClientRect(), dpr = Math.min(opt.maxDpr || 2, devicePixelRatio || 1), W = Math.round(hb.width*dpr), H = Math.round(hb.height*dpr);
     if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H }
     const src = opt.source && opt.source();

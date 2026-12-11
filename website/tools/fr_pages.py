@@ -23,7 +23,7 @@ P['index.html'] = [
     ('<h2>Real numbers, explained simply</h2>', '<h2>Des données officielles, expliquées simplement</h2>'),
     ("<p>Every figure here comes from Quebec's official municipal assessment rolls. I turn them into something you can actually use: how values moved in your town, how it compares with your region, and what changed this year.</p>",
      "<p>Chaque chiffre présenté ici provient des rôles d'évaluation foncière municipaux officiels du Québec. Je les présente sous une forme utile : l'évolution des valeurs dans votre municipalité, la comparaison avec votre région et les changements de l'année.</p>"),
-    ('>Look up your neighbourhood</a>', '>Consulter les données de votre quartier</a>'),
+    ('>Look up your neighbourhood</a>', '>Consulter votre quartier</a>'),
     ('<div class="eyebrow">Ask me</div><h2>Have a question?</h2><p style="margin-top:8px">I answer every question personally, in plain language.</p>',
      '<div class="eyebrow">Questions</div><h2>Vous avez une question?</h2><p style="margin-top:8px">Je réponds personnellement à chaque question, en termes clairs.</p>'),
     ('>Ask a question</a>', '>Poser une question</a>'),

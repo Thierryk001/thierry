@@ -27,12 +27,11 @@
 body.home{background:#f2ece1}
 .layer{position:fixed;inset:0;z-index:0;pointer-events:none}
 #bg{position:absolute;inset:0;width:100%;height:100%}
-/* the cream sheet's visible surface, drawn by the browser so its rounded edge stays sharp */
-.face{position:absolute;left:0;right:0;top:0;height:calc(100% + 80px);border-radius:34px 34px 0 0;background:#f2ece1;will-change:transform;transform:translateY(100vh)}
 .gglass{position:absolute;inset:0;width:100%;height:100%}
 .home-hero{position:sticky;top:0;z-index:2}
-.sheet{position:relative;z-index:3;min-height:100svh;padding:8px 0 1px}
-.below,body.home .foot{position:relative}
+/* the cream sheet scrolls with the page itself (no script), so on a phone it never lags behind a fast swipe */
+.sheet{position:relative;z-index:3;min-height:100svh;padding:8px 0 1px;background:#f2ece1;border-radius:34px 34px 0 0}
+.below,body.home .foot{position:relative;z-index:1}
 .home-hero{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:calc(env(safe-area-inset-top,0px) + 110px) max(4vw,16px) 64px}
 .hero-in{width:min(760px,100%);text-align:center;display:flex;flex-direction:column;align-items:center;color:#111}
 .who-name{margin:0;font:600 clamp(54px,9vw,104px)/.95 var(--serif);letter-spacing:-.01em;color:#111}
@@ -72,15 +71,16 @@ body.home{background:#f2ece1}
 .ask-row{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:16px 28px;align-items:center;justify-content:space-between}
 @media (max-width:860px){.below{grid-template-columns:1fr}}
 /* while the WebGL glass is running, the CSS glass steps aside so the two do not stack */
-body.lg .panel,body.lg .nav.frost,body.lg .foot.frost,body.lg .panel .gbtn{background:transparent;-webkit-backdrop-filter:none;backdrop-filter:none}
-body.lg .nav.frost,body.lg .foot.frost{box-shadow:0 20px 50px -24px rgba(0,0,0,.3)}
-body.lg .panel .gbtn{box-shadow:0 10px 24px -12px rgba(0,0,0,.35)}
-body:not(.lg) .sbar,body:not(.lg) .sgo,body:not(.lg) .tile,body:not(.lg) .panel{background:rgba(255,252,245,.62);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px)}
+body.lg .nav.frost{background:transparent;-webkit-backdrop-filter:none;backdrop-filter:none}
+body.lgs .panel,body.lgs .foot.frost,body.lgs .panel .gbtn{background:transparent;-webkit-backdrop-filter:none;backdrop-filter:none}
+body.lg .nav.frost,body.lgs .foot.frost{box-shadow:0 20px 50px -24px rgba(0,0,0,.3)}
+body.lgs .panel .gbtn{box-shadow:0 10px 24px -12px rgba(0,0,0,.35)}
+body:not(.lg) .sbar,body:not(.lg) .sgo,body:not(.lg) .tile,body:not(.lgs) .panel{background:rgba(255,252,245,.62);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px)}
 </style>
 </head>
 <body class="home no-ambient">
 <a class="skip" href="#hq">Skip to search</a>
-<div class="layer" id="layer" aria-hidden="true"><canvas id="bg"></canvas><div class="face" id="face"></div></div>
+<div class="layer" id="layer" aria-hidden="true"><canvas id="bg"></canvas></div>
 <header class="home-hero" id="hero">
   <div class="hero-in">
     <p class="who-name">Thierry Knafo</p>
@@ -168,31 +168,34 @@ body:not(.lg) .sbar,body:not(.lg) .sgo,body:not(.lg) .tile,body:not(.lg) .panel{
       blobs(creamBlobs, st, st + Math.max(h, sheet.offsetHeight / S)); g.restore();
     }
     if (window.paintBand) paintBand(g, w, S);
-    $('face').style.transform = `translateY(${Math.min(innerHeight, sheetTop)}px)`;
-    /* hide the part of the green page that the sheet covers */
-    const hb = hero.getBoundingClientRect(), cut = Math.max(0, hb.bottom - sheetTop);
-    hero.style.clipPath = cut > 0 ? `inset(0 0 ${cut}px 0)` : '';
   }
-  const underSheet = () => sheetTop;
   const T_GLASS = [1,1,1,.05], T_TILE = [1,1,1,.06], T_SGO = [1,1,1,.10], T_PANEL = [.93,.91,.87,.55], T_BTN = [.95,.935,.9,.5];
+  /* the hero glass stays on the fixed layer (the hero does not move); the sheet covers it as it slides up */
   const items = [
-    {el: $('sbar'), tint: T_GLASS, bezel: 12, clip: underSheet},
-    {el: $('sgo'), tint: T_SGO, bezel: 16, clip: underSheet},
-    ...[...document.querySelectorAll('.tile')].map(el => ({el, tint: T_TILE, bezel: 22, clip: underSheet})),
+    {el: $('sbar'), tint: T_GLASS, bezel: 12},
+    {el: $('sgo'), tint: T_SGO, bezel: 16},
+    ...[...document.querySelectorAll('.tile')].map(el => ({el, tint: T_TILE, bezel: 22}))];
+  /* the panels on the sheet get their own glass layer that scrolls with them */
+  const sheetItems = [
     {el: $('why'), tint: T_PANEL, bezel: 24},
     {el: $('lookbtn'), tint: T_BTN, bezel: 18},
     {el: $('supanel'), tint: T_PANEL, bezel: 24},
     {el: $('askpanel'), tint: T_PANEL, bezel: 24},
     {el: $('askbtn'), tint: T_BTN, bezel: 18}];
-  let glass = null;
+  let glass = null, sglass = null;
   try { glass = createGlass({host: layer, items, source: () => bg, alwaysUpload: true, maxDpr: 1.5}) } catch (e) {}
   if (glass) { document.body.classList.add('lg'); window.NAV_GLASS_SOURCE = {canvas: bg, box: () => layer.getBoundingClientRect()} }
+  if (glass) {
+    const f = followGlassHost(sheet, 'flglass');
+    try { sglass = createGlass({host: f.host, place: f.place, items: sheetItems, source: () => bg, sourceBox: () => layer.getBoundingClientRect(), alwaysUpload: true, maxDpr: 1.5}) } catch (e) {}
+    if (sglass) document.body.classList.add('lgs'); else f.host.remove();
+  }
   /* the menu bar, footer and sign-up button are added by site.js once the page is ready */
   document.addEventListener('DOMContentLoaded', () => {
     const nav = document.querySelector('.nav'), foot = document.querySelector('.foot'), sub = document.querySelector('#supanel button[type=submit]');
-    if (sub) items.push({el: sub, tint: T_BTN, bezel: 18});
+    if (sub) sheetItems.push({el: sub, tint: T_BTN, bezel: 18});
     if (foot) sheet.appendChild(foot);
-    if (foot) items.splice(items.findIndex(i => i.el === $('why')), 0, {el: foot, tint: T_PANEL, bezel: 24});
+    if (foot) sheetItems.unshift({el: foot, tint: T_PANEL, bezel: 24});
     if (glass) setupMotion(nav);
   });
 

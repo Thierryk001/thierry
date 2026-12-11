@@ -196,12 +196,54 @@ function navGlass(nav, root) {
     const items = [
       {el: nav, tint: [1,1,1,.2], bezel: 20},
       {get el() { return links && nav.classList.contains('open') && !row() ? links : null }, tint: [.95,.95,.93,.5], bezel: 7},
-      {el: pill, tint: [1,1,1,.16], bezel: 14}];
+      {el: pill, tint: [1,1,1,.16], bezel: 14},
+      /* the EN | FR switch and the three-line menu button are small glass buttons sitting on the bar */
+      {el: nav.querySelector('.langsw'), tint: [1,1,1,.14], bezel: 12},
+      {el: nav.querySelector('.menu'), tint: [1,1,1,.14], bezel: 13}];
     let g = null; try { g = createGlass({host, items, source: () => src.canvas, sourceBox: src.box, alwaysUpload: true, maxDpr: 1.5}) } catch (e) {}
     if (g) nav.classList.add('lgnav'); else host.remove();
+    /* pages on the plain cream background: their panels get the same liquid glass as the home page */
+    if (!window.NAV_GLASS_SOURCE) contentGlass(src);
   };
   if (window.createGlass) start();
   else { const sc = document.createElement('script'); sc.src = root + 'assets/glass.js'; sc.onload = start; document.head.appendChild(sc) }
+}
+
+/* A glass layer that scrolls with the page. The canvas sits inside the scrolling content and only covers
+   the visible part (plus a margin), so when a phone scrolls fast the glass moves with the panels it belongs to
+   instead of catching up a frame later. container must be positioned (relative). */
+window.followGlassHost = function (container, cls) {
+  const host = document.createElement('div'); host.className = cls || 'flglass'; host.setAttribute('aria-hidden', 'true');
+  host.style.cssText = 'position:absolute;left:0;right:0;top:0;z-index:0;pointer-events:none';
+  container.prepend(host);
+  let lt = -1, lh = -1;
+  const place = () => {
+    const r = container.getBoundingClientRect(), H = Math.max(1, container === document.body ? r.height : container.offsetHeight);
+    const OV = Math.round(Math.min(420, innerHeight * .4)), h = Math.round(Math.min(innerHeight + 2 * OV, H)), top = Math.round(Math.max(0, Math.min(H - h, -r.top - OV)));
+    if (top !== lt) { host.style.top = top + 'px'; lt = top }
+    if (h !== lh) { host.style.height = h + 'px'; lh = h }
+  };
+  place();
+  return {host, place};
+};
+
+/* liquid glass behind the reading panels of a page on the cream background */
+function contentGlass(src) {
+  if (!window.createGlass || !document.querySelector('.ambient')) return;
+  const pick = () => [...document.querySelectorAll('.frost')].filter(el => !el.closest('.nav,.nudge,.sugg,dialog') && el.offsetParent !== null);
+  const items = [];
+  const refresh = () => {
+    const els = pick(); items.length = 0;
+    els.forEach(el => { el.classList.add('lgp'); items.push({el, tint: el.matches('.badge') ? [1,1,1,.3] : [.95,.93,.89,.5], bezel: el.matches('.badge') ? 10 : 24}) });
+  };
+  refresh();
+  if (!items.length) return;
+  document.body.classList.add('has-fl');
+  const f = followGlassHost(document.body);
+  let g = null; try { g = createGlass({host: f.host, place: f.place, items, source: () => src.canvas, sourceBox: src.box, alwaysUpload: true, maxDpr: 1.25}) } catch (e) {}
+  if (!g) { f.host.remove(); document.body.classList.remove('has-fl'); document.querySelectorAll('.lgp').forEach(el => el.classList.remove('lgp')); return }
+  document.body.classList.add('lgc');
+  let t = 0; new MutationObserver(() => { clearTimeout(t); t = setTimeout(refresh, 60) }).observe(document.body, {childList: true, subtree: true});
 }
 
 /* the page background as a slowly moving canvas: cream with soft forest-green and sand light */

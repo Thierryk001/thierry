@@ -101,3 +101,10 @@
 /* the French subtitle is longer: tighten it so it never runs under the language switch on phones */
 @media (max-width:520px){html[lang^="fr"] .nav .brand small{letter-spacing:.06em;font-size:8.5px}}
 @media (max-width:360px){html[lang^="fr"] .nav .brand small{letter-spacing:.02em;font-size:8px}}
+/* liquid glass on the bar: the EN | FR switch and the menu button become glass buttons */
+.nav.lgnav .langsw{border-color:transparent}
+/* pages on cream: the reading panels are drawn as liquid glass by a canvas that scrolls with the page */
+body.has-fl{position:relative}
+body.has-fl .page,body.has-fl .foot{position:relative;z-index:1}
+body.lgc .lgp{background:transparent;-webkit-backdrop-filter:none;backdrop-filter:none}
+.flglass .gglass{position:absolute;inset:0;width:100%;height:100%}
