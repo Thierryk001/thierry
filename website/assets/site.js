@@ -38,6 +38,8 @@ function siteInit(){
     <button class="menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="navlinks"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>`;
   document.body.prepend(nav);
   const mb = $('.menu', nav); mb.addEventListener('click', () => { const o = nav.classList.toggle('open'); mb.setAttribute('aria-expanded', o) });
+  menuPill(nav);
+  navGlass(nav, root);
 
   /* footer */
   const foot = document.createElement('footer'); foot.className = 'foot frost';
@@ -103,3 +105,116 @@ function siteInit(){
   }
 }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', siteInit); else siteInit();
+
+/* The glass pill in the menu. It sits under the current page, pops onto whatever the mouse is over,
+   can be dragged along the bar (it stretches and bounces back if pulled away), and when you go to
+   another page it slides over from where it was on the page before. */
+function menuPill(nav) {
+  const links = nav.querySelector('.links'); if (!links) return;
+  const anchors = [...links.querySelectorAll('a')]; if (!anchors.length) return;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const row = () => getComputedStyle(links).flexDirection === 'row';
+  const pill = document.createElement('div'); pill.className = 'npill'; links.prepend(pill);
+  nav.classList.add('has-pill');
+  let curIdx = Math.max(0, anchors.findIndex(a => a.getAttribute('aria-current') === 'page'));
+  const box = a => ({x: a.offsetLeft, w: a.offsetWidth, y: a.offsetTop, h: a.offsetHeight});
+  const P = {x: {v: 0, s: 0, t: 0}, w: {v: 0, s: 0, t: 0}, oy: {v: 0, s: 0, t: 0}, st: {v: 0, s: 0, t: 0}};
+  let ready = false, drag = null, hoverIdx = -1;
+  const aim = i => { const b = box(anchors[i]); P.x.t = b.x; P.w.t = b.w; P.oy.t = 0; P.st.t = 0 };
+  const pop = i => { aim(i); P.st.s += 90 };
+  const nearest = cx => { let best = 0, bd = 1e9; anchors.forEach((a, i) => { const b = box(a), d = Math.abs(b.x + b.w / 2 - cx); if (d < bd) { bd = d; best = i } }); return best };
+  const go = i => { const b = box(anchors[i]);
+    try { sessionStorage.setItem('nav-pill', JSON.stringify({x: P.x.v, w: P.w.v})) } catch (e) {}
+    curIdx = i; aim(i); P.st.s += 90; setTimeout(() => location.href = anchors[i].href, 380) };
+  links.addEventListener('pointerdown', e => {
+    if (!row()) return; const a = e.target.closest('a'); if (!a) return;
+    const lb = links.getBoundingClientRect(), i = anchors.indexOf(a);
+    drag = {id: e.pointerId, sx: e.clientX, sy: e.clientY, moved: false, grab: e.clientX - lb.left - P.x.v, lb, i};
+    aim(i); P.st.t = 6; links.setPointerCapture(e.pointerId);
+  });
+  links.addEventListener('pointermove', e => {
+    if (!drag || e.pointerId !== drag.id) return;
+    const dx = e.clientX - drag.sx, dy = e.clientY - drag.sy;
+    if (!drag.moved && Math.hypot(dx, dy) > 5) drag.moved = true;
+    if (!drag.moved) return;
+    const first = box(anchors[0]), last = box(anchors[anchors.length - 1]);
+    let x = e.clientX - drag.lb.left - drag.grab; const lo = first.x, hi = last.x + last.w - P.w.v;
+    if (x < lo) x = lo - (lo - x) * .18; if (x > hi) x = hi + (x - hi) * .18;
+    const i = nearest(x + P.w.v / 2); drag.i = i;
+    P.x.t = x; P.w.t = box(anchors[i]).w;
+    P.oy.t = 16 * Math.tanh(dy / 55);
+    P.st.t = 4 + Math.min(14, Math.abs(dy) * .25) + Math.min(10, Math.abs(P.x.s) * .02);
+  });
+  links.addEventListener('pointerup', e => { if (!drag || e.pointerId !== drag.id) return; const d = drag; drag = null; if (d.i !== curIdx) go(d.i); else aim(d.i) });
+  links.addEventListener('pointercancel', () => { if (drag) { drag = null; aim(curIdx) } });
+  links.addEventListener('pointerover', e => { if (e.pointerType !== 'mouse' || drag || !row()) return; const a = e.target.closest('a'); if (!a) return; const i = anchors.indexOf(a); if (i !== hoverIdx) { hoverIdx = i; pop(i) } });
+  links.addEventListener('pointerleave', e => { if (e.pointerType !== 'mouse' || drag || !row()) return; hoverIdx = -1; pop(curIdx) });
+  /* mouse and touch are handled above; the keyboard (Enter) still follows the link as normal */
+  links.addEventListener('click', e => { if (e.detail > 0 && row()) e.preventDefault() });
+  let last = performance.now();
+  (function tick(now) {
+    const dt = Math.min(1 / 30, (now - last) / 1000); last = now;
+    const K = drag ? 520 : 300, D = drag ? 30 : 17;
+    for (const k in P) { const p = P[k]; const a = K * (p.t - p.v) - D * p.s; p.s += a * dt; p.v += p.s * dt; if (reduce) { p.v = p.t; p.s = 0 } }
+    if (row()) {
+      if (!ready) {
+        aim(curIdx); for (const k in P) P[k].v = P[k].t;
+        /* arriving from another page: start where the pill was there, then slide to this page */
+        try { const prev = JSON.parse(sessionStorage.getItem('nav-pill') || 'null'); sessionStorage.removeItem('nav-pill'); if (prev && !reduce) { P.x.v = prev.x; P.w.v = prev.w; P.st.s = 60 } } catch (e) {}
+        ready = true;
+      }
+      const b = box(anchors[0]), st = P.st.v;
+      pill.style.display = 'block';
+      pill.style.left = (P.x.v - st * .35) + 'px'; pill.style.width = Math.max(20, P.w.v + st * .7) + 'px';
+      pill.style.top = (b.y - st * .25 + P.oy.v) + 'px'; pill.style.height = (b.h + st * .5 - Math.abs(P.oy.v) * .25) + 'px';
+    } else pill.style.display = 'none';
+    requestAnimationFrame(tick);
+  })(last);
+}
+
+/* The menu bar (and the phone menu when it is open) in the same clear liquid glass as the home page.
+   A page can hand over its own backdrop in window.NAV_GLASS_SOURCE = {canvas, box: () => rect};
+   otherwise the soft cream-and-green background is drawn on a canvas so the glass has something to bend. */
+function navGlass(nav, root) {
+  const start = () => {
+    if (!window.createGlass) return;
+    let src = window.NAV_GLASS_SOURCE;
+    if (!src) src = ambientCanvas();
+    if (!src) return;
+    const links = nav.querySelector('.links'), pill = nav.querySelector('.npill');
+    const row = () => links && getComputedStyle(links).flexDirection === 'row';
+    const host = document.createElement('div'); host.className = 'navglass'; host.setAttribute('aria-hidden', 'true'); document.body.appendChild(host);
+    const items = [
+      {el: nav, tint: [1,1,1,.08], bezel: 20},
+      {get el() { return links && nav.classList.contains('open') && !row() ? links : null }, tint: [1,1,1,.1], bezel: 20},
+      {el: pill, tint: [1,1,1,.16], bezel: 14}];
+    let g = null; try { g = createGlass({host, items, source: () => src.canvas, sourceBox: src.box, alwaysUpload: true, maxDpr: 1.5}) } catch (e) {}
+    if (g) nav.classList.add('lgnav'); else host.remove();
+  };
+  if (window.createGlass) start();
+  else { const sc = document.createElement('script'); sc.src = root + 'assets/glass.js'; sc.onload = start; document.head.appendChild(sc) }
+}
+
+/* the page background as a slowly moving canvas: cream with soft forest-green and sand light */
+function ambientCanvas() {
+  const amb = document.querySelector('.ambient'); if (!amb) return null;
+  const cv = document.createElement('canvas'); cv.className = 'ambient-cv'; amb.appendChild(cv); amb.classList.add('has-cv');
+  const g = cv.getContext('2d'), reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const blobs = [
+    {x:.05,y:.05,r:.55,c:[31,81,54],a:.55,s:.00006},
+    {x:.95,y:.35,r:.5,c:[217,199,163],a:.6,s:.00008},
+    {x:.45,y:1.0,r:.5,c:[58,108,78],a:.35,s:.00005}];
+  (function paint(t) {
+    const S = 3, w = Math.max(2, Math.round(innerWidth / S)), h = Math.max(2, Math.round(innerHeight / S));
+    if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h }
+    g.fillStyle = '#f2ece1'; g.fillRect(0, 0, w, h);
+    const m = Math.max(w, h);
+    for (const o of blobs) {
+      const x = (o.x + .06 * Math.sin(t * o.s * 6.28)) * w, y = (o.y + .05 * Math.cos(t * o.s * 5)) * h, r = o.r * m;
+      const gr = g.createRadialGradient(x, y, 0, x, y, r); gr.addColorStop(0, `rgba(${o.c},${o.a})`); gr.addColorStop(1, `rgba(${o.c},0)`);
+      g.fillStyle = gr; g.fillRect(0, 0, w, h);
+    }
+    if (!reduce) requestAnimationFrame(paint);
+  })(0);
+  return {canvas: cv, box: () => ({left: 0, top: 0, width: innerWidth, height: innerHeight})};
+}

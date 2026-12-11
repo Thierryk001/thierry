@@ -11,9 +11,11 @@
 <link rel="stylesheet" href="assets/chrome.css">
 <style>
 /* one fixed layer behind the whole page: green on top, cream below, and the liquid glass drawn over it */
-body.home{background:#f3eee3}
+body.home{background:#f2ece1}
 .layer{position:fixed;inset:0;z-index:0;pointer-events:none}
 #bg{position:absolute;inset:0;width:100%;height:100%}
+/* the cream sheet's visible surface, drawn by the browser so its rounded edge stays sharp */
+.face{position:absolute;left:0;right:0;top:0;height:calc(100% + 80px);border-radius:34px 34px 0 0;background:#f2ece1;box-shadow:0 -14px 40px -10px rgba(0,0,0,.4);will-change:transform;transform:translateY(100vh)}
 .gglass{position:absolute;inset:0;width:100%;height:100%}
 .home-hero{position:sticky;top:0;z-index:2}
 .sheet{position:relative;z-index:3;min-height:100svh;padding:8px 0 1px}
@@ -58,19 +60,14 @@ body.home{background:#f3eee3}
 @media (max-width:860px){.below{grid-template-columns:1fr}}
 /* while the WebGL glass is running, the CSS glass steps aside so the two do not stack */
 body.lg .panel,body.lg .nav.frost,body.lg .foot.frost,body.lg .panel .gbtn{background:transparent;-webkit-backdrop-filter:none;backdrop-filter:none}
-body.lg .nav.lgnav .gglass{position:absolute;inset:0;z-index:-1;border-radius:999px}
 body.lg .nav.frost,body.lg .foot.frost{box-shadow:0 20px 50px -24px rgba(0,0,0,.3)}
 body.lg .panel .gbtn{box-shadow:0 10px 24px -12px rgba(0,0,0,.35)}
 body:not(.lg) .sbar,body:not(.lg) .sgo,body:not(.lg) .tile,body:not(.lg) .panel{background:rgba(255,252,245,.62);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px)}
-body.lg .nav .links a[aria-current=page]{background:transparent;box-shadow:none}
-.npill{position:absolute;display:none;border-radius:999px;pointer-events:none;z-index:-1}
-body.lg .nav .links{position:relative;touch-action:pan-y;user-select:none;-webkit-user-select:none}
-body.lg .nav .links a{-webkit-user-drag:none}
 </style>
 </head>
 <body class="home no-ambient">
 <a class="skip" href="#hq">Skip to search</a>
-<div class="layer" id="layer" aria-hidden="true"><canvas id="bg"></canvas></div>
+<div class="layer" id="layer" aria-hidden="true"><canvas id="bg"></canvas><div class="face" id="face"></div></div>
 <header class="home-hero" id="hero">
   <div class="hero-in">
     <p class="who-name">Thierry Knafo</p>
@@ -119,13 +116,13 @@ body.lg .nav .links a{-webkit-user-drag:none}
   /* the backdrop: green on top of the page, a short blend, then cream. Soft slow light in each band gives the glass something to bend. */
   const layer = $('layer'), bg = $('bg'), g = bg.getContext('2d');
   const greenBlobs = [
-    {x:.15,y:.18,r:.45,c:[22,52,36],a:.55,s:.00009},
-    {x:.85,y:.30,r:.42,c:[84,124,99],a:.45,s:.00007},
-    {x:.55,y:.62,r:.50,c:[30,66,46],a:.5,s:.00006},
-    {x:.30,y:.80,r:.35,c:[76,114,90],a:.4,s:.00011}];
+    {x:.15,y:.18,r:.45,c:[14,44,28],a:.55,s:.00009},
+    {x:.85,y:.30,r:.42,c:[64,118,86],a:.42,s:.00007},
+    {x:.55,y:.62,r:.50,c:[20,66,42],a:.5,s:.00006},
+    {x:.30,y:.80,r:.35,c:[58,108,78],a:.38,s:.00011}];
   const creamBlobs = [
-    {x:.2,y:.3,r:.5,c:[230,218,194],a:.6,s:.00007},
-    {x:.8,y:.7,r:.45,c:[250,246,236],a:.8,s:.00009}];
+    {x:.2,y:.3,r:.5,c:[228,218,198],a:.3,s:.00007},
+    {x:.8,y:.7,r:.45,c:[250,247,240],a:.4,s:.00009}];
   /* The green page stays put; the cream page is a sheet that slides up over it as you scroll, so the two colours never blend. */
   const sheet = $('sheet');
   let sheetTop = 1e5;
@@ -134,7 +131,7 @@ body.lg .nav .links a{-webkit-user-drag:none}
     if (bg.width !== w || bg.height !== h) { bg.width = w; bg.height = h }
     sheetTop = sheet.getBoundingClientRect().top;
     const lin = g.createLinearGradient(0, 0, 0, h);
-    lin.addColorStop(0, '#2b5440'); lin.addColorStop(1, '#3a6a4f');
+    lin.addColorStop(0, '#1f5136'); lin.addColorStop(1, '#2a6244');
     g.fillStyle = lin; g.fillRect(0, 0, w, h);
     const blobs = (list, top, bot) => {
       const span = bot - top, m = Math.max(w, span);
@@ -149,18 +146,19 @@ body.lg .nav .links a{-webkit-user-drag:none}
     if (st < h) {
       const R = 34 / S;
       g.save(); g.shadowColor = 'rgba(0,0,0,.35)'; g.shadowBlur = 40 / S; g.shadowOffsetY = -6 / S;
-      g.fillStyle = '#f3eee3'; g.beginPath();
+      g.fillStyle = '#f2ece1'; g.beginPath();
       if (g.roundRect) g.roundRect(0, st, w, h - st + R + 2, [R, R, 0, 0]); else g.rect(0, st, w, h - st + 2);
       g.fill(); g.restore();
       g.save(); g.beginPath(); if (g.roundRect) g.roundRect(0, st, w, h - st + R + 2, [R, R, 0, 0]); else g.rect(0, st, w, h - st + 2); g.clip();
       blobs(creamBlobs, st, st + Math.max(h, sheet.offsetHeight / S)); g.restore();
     }
+    $('face').style.transform = `translateY(${Math.min(innerHeight, sheetTop)}px)`;
     /* hide the part of the green page that the sheet covers */
     const hb = hero.getBoundingClientRect(), cut = Math.max(0, hb.bottom - sheetTop);
     hero.style.clipPath = cut > 0 ? `inset(0 0 ${cut}px 0)` : '';
   }
   const underSheet = () => sheetTop;
-  const T_GLASS = [1,1,1,.05], T_TILE = [1,1,1,.06], T_SGO = [1,1,1,.10], T_PANEL = [.97,.97,.96,.38], T_BTN = [1,1,1,.38];
+  const T_GLASS = [1,1,1,.05], T_TILE = [1,1,1,.06], T_SGO = [1,1,1,.10], T_PANEL = [.93,.91,.87,.55], T_BTN = [.95,.935,.9,.5];
   const items = [
     {el: $('sbar'), tint: T_GLASS, bezel: 12, clip: underSheet},
     {el: $('sgo'), tint: T_SGO, bezel: 16, clip: underSheet},
@@ -172,18 +170,15 @@ body.lg .nav .links a{-webkit-user-drag:none}
     {el: $('askbtn'), tint: T_BTN, bezel: 18}];
   let glass = null;
   try { glass = createGlass({host: layer, items, source: () => bg, alwaysUpload: true, maxDpr: 1.5}) } catch (e) {}
-  if (glass) document.body.classList.add('lg');
+  if (glass) { document.body.classList.add('lg'); window.NAV_GLASS_SOURCE = {canvas: bg, box: () => layer.getBoundingClientRect()} }
   /* the menu bar, footer and sign-up button are added by site.js once the page is ready */
   document.addEventListener('DOMContentLoaded', () => {
     const nav = document.querySelector('.nav'), foot = document.querySelector('.foot'), sub = document.querySelector('#supanel button[type=submit]');
     if (sub) items.push({el: sub, tint: T_BTN, bezel: 18});
     if (foot) sheet.appendChild(foot);
     if (foot) items.splice(items.findIndex(i => i.el === $('why')), 0, {el: foot, tint: T_PANEL, bezel: 24});
-    /* the menu bar floats above the page, so it gets its own glass on top of the content */
-    if (nav && glass) { nav.classList.add('lgnav'); navItems.push({el: nav, tint: [1,1,1,.08], bezel: 20}); try { createGlass({host: nav, before: nav.firstChild, items: navItems, source: () => bg, sourceBox: () => layer.getBoundingClientRect(), alwaysUpload: true, maxDpr: 1.5}) } catch (e) {} }
     if (glass) setupMotion(nav);
   });
-  const navItems = [];
 
   /* ---------- glass that moves: a glass bubble under the mouse, a soft bounce on tap, and a pill you can drag along the menu ---------- */
   function setupMotion(nav) {
@@ -193,71 +188,6 @@ body.lg .nav .links a{-webkit-user-drag:none}
     const squish = el => { if (reduce || !el.animate) return; el.animate([{transform: 'scale(1)'}, {transform: 'scale(.94,.92)', offset: .25}, {transform: 'scale(1.03,1.04)', offset: .55}, {transform: 'scale(.99)', offset: .8}, {transform: 'scale(1)'}], {duration: 520, easing: 'ease-out'}) };
     document.addEventListener('pointerdown', e => { const el = e.target.closest('.tile,#sgo,.panel .gbtn'); if (el) squish(el) });
 
-    /* the menu pill: sits under the current page, slides when you drag it along the bar, stretches and bounces back if you pull it away */
-    const links = nav && nav.querySelector('.links');
-    const pill = document.createElement('div'); pill.className = 'npill';
-    if (links) links.prepend(pill);
-    navItems.push({el: pill, tint: [1,1,1,.16], bezel: 14});
-    const anchors = links ? [...links.querySelectorAll('a')] : [];
-    let curIdx = Math.max(0, anchors.findIndex(a => a.getAttribute('aria-current') === 'page'));
-    const box = a => ({x: a.offsetLeft, w: a.offsetWidth, y: a.offsetTop, h: a.offsetHeight});
-    const P = {x: {v: 0, s: 0, t: 0}, w: {v: 0, s: 0, t: 0}, oy: {v: 0, s: 0, t: 0}, st: {v: 0, s: 0, t: 0}};
-    let ready = false, drag = null;
-    function aim(i) { const b = box(anchors[i]); P.x.t = b.x; P.w.t = b.w; P.oy.t = 0; P.st.t = 0 }
-    function nearest(cx) { let best = 0, bd = 1e9; anchors.forEach((a, i) => { const b = box(a), d = Math.abs(b.x + b.w / 2 - cx); if (d < bd) { bd = d; best = i } }); return best }
-    if (links && anchors.length) {
-      links.addEventListener('pointerdown', e => {
-        if (getComputedStyle(links).flexDirection !== 'row') return;
-        const a = e.target.closest('a'); if (!a) return;
-        const lb = links.getBoundingClientRect(), i = anchors.indexOf(a);
-        drag = {id: e.pointerId, sx: e.clientX, sy: e.clientY, moved: false, grab: e.clientX - lb.left - P.x.v, lb, i};
-        aim(i); P.st.t = 6;   /* a little swell on press */
-        links.setPointerCapture(e.pointerId);
-      });
-      links.addEventListener('pointermove', e => {
-        if (!drag || e.pointerId !== drag.id) return;
-        const dx = e.clientX - drag.sx, dy = e.clientY - drag.sy;
-        if (!drag.moved && Math.hypot(dx, dy) > 5) drag.moved = true;
-        if (!drag.moved) return;
-        const first = box(anchors[0]), last = box(anchors[anchors.length - 1]);
-        let x = e.clientX - drag.lb.left - drag.grab; const lo = first.x, hi = last.x + last.w - P.w.v;
-        if (x < lo) x = lo - (lo - x) * .18; if (x > hi) x = hi + (x - hi) * .18;   /* rubber band at the ends */
-        const i = nearest(x + P.w.v / 2); drag.i = i;
-        P.x.t = x; P.w.t = box(anchors[i]).w;
-        P.oy.t = 16 * Math.tanh(dy / 55);                                           /* pulled down or up: gives a little, then resists */
-        P.st.t = 4 + Math.min(14, Math.abs(dy) * .25) + Math.min(10, Math.abs(P.x.s) * .02);
-      });
-      const end = e => {
-        if (!drag || e.pointerId !== drag.id) return;
-        const d = drag; drag = null; aim(d.i);
-        if (d.i !== curIdx) { curIdx = d.i; const href = anchors[d.i].href; setTimeout(() => location.href = href, 380) }
-      };
-      const pop = i => { aim(i); P.st.s += 90 };   /* slide over and swell a little, then settle */
-      let hoverIdx = -1;
-      links.addEventListener('pointerover', e => { if (e.pointerType !== 'mouse' || drag) return; const a = e.target.closest('a'); if (!a) return; const i = anchors.indexOf(a); if (i !== hoverIdx) { hoverIdx = i; pop(i) } });
-      links.addEventListener('pointerleave', e => { if (e.pointerType !== 'mouse' || drag) return; hoverIdx = -1; pop(curIdx) });
-      links.addEventListener('pointerup', end);
-      links.addEventListener('pointercancel', () => { if (drag) { drag = null; aim(curIdx) } });
-      /* a mouse or finger is handled above; the keyboard (Enter) still follows the link as normal */
-      links.addEventListener('click', e => { if (e.detail > 0 && getComputedStyle(links).flexDirection === 'row' && e.target.closest('a,.links')) e.preventDefault() });
-    }
-    let last = performance.now();
-    (function tick(now) {
-      const dt = Math.min(1 / 30, (now - last) / 1000); last = now;
-      /* springs: a little under-damped so things settle with a soft bounce */
-      const K = drag ? 520 : 300, D = drag ? 30 : 17;
-      for (const k in P) { const p = P[k]; const a = K * (p.t - p.v) - D * p.s; p.s += a * dt; p.v += p.s * dt; if (reduce) { p.v = p.t; p.s = 0 } }
-      if (links && anchors.length) {
-        if (!ready && getComputedStyle(links).flexDirection === 'row') { aim(curIdx); for (const k in P) P[k].v = P[k].t; ready = true }
-        if (getComputedStyle(links).flexDirection === 'row') {
-          const b = box(anchors[0]), st = P.st.v;
-          pill.style.display = 'block';
-          pill.style.left = (P.x.v - st * .35) + 'px'; pill.style.width = Math.max(20, P.w.v + st * .7) + 'px';
-          pill.style.top = (b.y - st * .25 + P.oy.v) + 'px'; pill.style.height = (b.h + st * .5 - Math.abs(P.oy.v) * .25) + 'px';
-        } else pill.style.display = 'none';
-      }
-      requestAnimationFrame(tick);
-    })(last);
   }
   const pin = () => { hero.style.top = Math.min(0, innerHeight - hero.offsetHeight) + 'px' }; pin(); addEventListener('resize', pin);
   (function loop(t) { paint(reduce ? 0 : t); requestAnimationFrame(loop) })(0);
