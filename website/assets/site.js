@@ -2,23 +2,23 @@
 window.SITE = {
   name: 'Thierry Knafo',                       // your name as it should appear on the site and in the sign-up consent
   title: 'Residential Real Estate Student',
-  signupEndpoint: '',
+  signupEndpoint: '',                 // where sign-ups are sent (your Mailchimp or CRM form address). Empty = sign-ups are not saved yet.
   questionEndpoint: '',               // where questions from the Ask me page are sent (same kind of form address). Empty = uses contactEmail instead.
-  contactEmail: '',                   // your email; if questionEndpoint is empty, the Ask me form opens the visitor's email app addressed to you                 // where sign-ups are sent (your Mailchimp or CRM form address). Empty = sign-ups are not saved yet.
-  privacyUrl: '',                     // your privacy policy page (Quebec Law 25 asks for one before collecting emails)
+  contactEmail: '',                   // your email; if questionEndpoint is empty, the Ask me form opens the visitor's email app addressed to you. Also shown in the privacy policy as the contact.
+  privacyUrl: 'privacy.html',         // the privacy policy page (Quebec Law 25). Keep it true: update tools/legal_content.py if what you collect changes.
+  dataProviders: '',                  // the services that store or send what visitors submit, e.g. 'Mailchimp (Intuit, United States)'. Shown in the privacy policy.
   instagramHandle: '',                // e.g. 'yourhandle' (without the @)
   instagramPosts: [],                 // links to reels to show on the Videos page, e.g. 'https://www.instagram.com/reel/XXXX/'
-  nudgeAfterSeconds: 0,               // 0 = no slide-up sign-up card (the sign-up forms on the pages stay)
-  mapKey: 'kRoJb7frLwlM9ABg28cl',     // MapTiler key (add your domain under Allowed HTTP origins before going live)
-  mapId: '01a261dd-7812-73b6-bb3f-cf0ab0e63c41'
+  nudgeAfterSeconds: 0                // 0 = no slide-up sign-up card (the sign-up forms on the pages stay)
 };
 /* ============================================================== */
 
 function siteInit(){
   const S = window.SITE, $ = (s, r=document) => r.querySelector(s);
+  if (S.privacyUrl && !/^(https?:)?\/\//.test(S.privacyUrl) && !S.privacyUrl.startsWith('/')) S.privacyUrl = (/\/(articles|home-values|valeur-maisons)\/[^/]+$/.test(location.pathname) ? '../' : '') + S.privacyUrl;
   const store = {get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}}, set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
   const here = (location.pathname.split('/').pop() || 'index.html').replace(/\.html$/,'') || 'index';
-  const inArticles = /\/articles\/[^/]+$/.test(location.pathname);
+  const inArticles = /\/(articles|home-values|valeur-maisons)\/[^/]+$/.test(location.pathname), inPlaces = /\/(home-values|valeur-maisons)\/[^/]+$/.test(location.pathname);
   const FR = /^fr/i.test(document.documentElement.lang || ''), T = (en, fr) => FR ? fr : en;
   /* pages link within their own language folder; shared files (assets) sit at the site root */
   const root = inArticles ? '../' : '', aroot = root + (FR ? '../' : '');
@@ -31,7 +31,7 @@ function siteInit(){
   const links = FR ? [['quebec-home-values','Votre quartier'],['mortgage-calculator','Versement hypothécaire'],['rental-calculator','Immeuble locatif'],['articles','Blogue'],['videos','Vidéos'],['about','À propos'],['ask','Questions']]
     : [['quebec-home-values','Your neighbourhood'],['mortgage-calculator','Mortgage payment'],['rental-calculator','Rental property'],['articles','Blog'],['videos','Videos'],['about','About me'],['ask','Ask me']];
   const nav = document.createElement('nav'); nav.className = 'nav frost'; nav.setAttribute('aria-label', T('Main', 'Menu principal'));
-  const cur = inArticles ? 'articles' : here;
+  const cur = inPlaces ? 'quebec-home-values' : inArticles ? 'articles' : here;
   nav.innerHTML = `<a class="brand" href="${root}index.html"><b>${esc(S.name)}</b><small>${T('Residential Real Estate Student', 'Étudiant en courtage immobilier résidentiel')}</small></a>
     <div class="links" id="navlinks">${links.map(([h,t]) => `<a href="${root}${h}.html"${h===cur?' aria-current="page"':''}>${t}</a>`).join('')}${langSwitch('lsin')}</div>
     <div class="tools">${langSwitch()}<button class="menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="navlinks"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div>`;

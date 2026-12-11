@@ -17,6 +17,8 @@
 <meta property="og:url" content="https://www.example.com/about.html">
 <meta property="og:locale" content="en_CA">
 <meta property="og:locale:alternate" content="fr_CA">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.example.com/"}, {"@type": "ListItem", "position": 2, "name": "About me", "item": "https://www.example.com/about.html"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ProfilePage", "url": "https://www.example.com/about.html", "mainEntity": {"@context": "https://schema.org", "@type": "Person", "@id": "https://www.example.com/about.html#person", "name": "Thierry Knafo", "url": "https://www.example.com/about.html", "jobTitle": "Residential real estate brokerage student", "description": "A residential real estate brokerage student in Quebec who shares official data on home values in a clear form. Not a licensed real estate broker.", "knowsAbout": ["Quebec real estate", "Municipal assessment", "Mortgage", "Rental property"], "address": {"@type": "PostalAddress", "addressRegion": "QC", "addressCountry": "CA"}}}</script>
 <!--/seo-->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Source+Serif+4:opsz,wght@8..60,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -25,8 +27,9 @@
 </head>
 <body>
 <main class="page" id="main">
+<!--crumbs--><nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true"> / </span><span aria-current="page">About me</span></nav><!--/crumbs-->
 <section class="frost about">
-  <div class="photo"><img src="assets/me.jpg" alt="" width="200" height="250" onerror="this.remove()"><span class="mono" aria-hidden="true"></span></div>
+  <div class="photo"><img src="assets/me.jpg" alt="Portrait of Thierry Knafo" width="200" height="250" onerror="this.remove()"><span class="mono" aria-hidden="true"></span></div>
   <div>
     <h1>About me</h1>
     <p>I am studying residential real estate brokerage in Quebec. Every week I learn how homes are valued, what influences prices and what people should know before they buy or sell.</p>
@@ -36,6 +39,7 @@
   </div>
 </section>
 <div class="frost" style="margin-top:64px;padding-top:40px;border-top:1px solid var(--line)" data-signup="about"></div>
+<!--more--><section class="cta" aria-label="Next steps"><h2>Keep going</h2><div class="cta-row"><a class="gbtn solid" href="quebec-home-values.html">Check your town</a><a class="gbtn" href="mortgage-calculator.html">Estimate a mortgage payment</a><a class="gbtn" href="ask.html">Ask a real estate question</a></div></section><!--/more-->
 </main>
 <script src="assets/site.js"></script>
 <style>.about{display:grid;grid-template-columns:1fr;gap:32px;align-items:start}

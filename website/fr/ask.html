@@ -17,6 +17,7 @@
 <meta property="og:url" content="https://www.example.com/fr/ask.html">
 <meta property="og:locale" content="fr_CA">
 <meta property="og:locale:alternate" content="en_CA">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://www.example.com/fr/"}, {"@type": "ListItem", "position": 2, "name": "Questions", "item": "https://www.example.com/fr/ask.html"}]}</script>
 <!--/seo-->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Source+Serif+4:opsz,wght@8..60,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -46,6 +47,7 @@
 </head>
 <body>
 <main class="page" id="main">
+<!--crumbs--><nav class="crumbs" aria-label="Fil d’Ariane"><a href="index.html">Accueil</a><span aria-hidden="true"> / </span><span aria-current="page">Questions</span></nav><!--/crumbs-->
 <div class="ask">
   <section class="intro frost">
     <div class="eyebrow">Questions</div>
@@ -70,6 +72,7 @@
     <p class="msg" role="status" aria-live="polite"></p>
   </form>
 </div>
+<!--more--><!--/more-->
 </main>
 <script src="../assets/site.js"></script>
 <script>

@@ -17,6 +17,8 @@
 <meta property="og:url" content="https://www.example.com/fr/about.html">
 <meta property="og:locale" content="fr_CA">
 <meta property="og:locale:alternate" content="en_CA">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://www.example.com/fr/"}, {"@type": "ListItem", "position": 2, "name": "À propos", "item": "https://www.example.com/fr/about.html"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "ProfilePage", "url": "https://www.example.com/fr/about.html", "mainEntity": {"@context": "https://schema.org", "@type": "Person", "@id": "https://www.example.com/about.html#person", "name": "Thierry Knafo", "url": "https://www.example.com/fr/about.html", "jobTitle": "Étudiant en courtage immobilier résidentiel", "description": "Étudiant en courtage immobilier résidentiel au Québec qui présente les données officielles sur la valeur des propriétés sous une forme claire. N'est pas courtier immobilier titulaire d'un permis.", "knowsAbout": ["Immobilier au Québec", "Évaluation municipale", "Prêt hypothécaire", "Immeuble locatif"], "address": {"@type": "PostalAddress", "addressRegion": "QC", "addressCountry": "CA"}}}</script>
 <!--/seo-->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Source+Serif+4:opsz,wght@8..60,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -25,8 +27,9 @@
 </head>
 <body>
 <main class="page" id="main">
+<!--crumbs--><nav class="crumbs" aria-label="Fil d’Ariane"><a href="index.html">Accueil</a><span aria-hidden="true"> / </span><span aria-current="page">À propos</span></nav><!--/crumbs-->
 <section class="frost about">
-  <div class="photo"><img src="../assets/me.jpg" alt="" width="200" height="250" onerror="this.remove()"><span class="mono" aria-hidden="true"></span></div>
+  <div class="photo"><img src="../assets/me.jpg" alt="Portrait de Thierry Knafo" width="200" height="250" onerror="this.remove()"><span class="mono" aria-hidden="true"></span></div>
   <div>
     <h1>À propos</h1>
     <p>J'étudie le courtage immobilier résidentiel au Québec. Chaque semaine, j'apprends comment les propriétés sont évaluées, ce qui influence les prix et ce qu'il faut savoir avant d'acheter ou de vendre.</p>
@@ -36,6 +39,7 @@
   </div>
 </section>
 <div class="frost" style="margin-top:64px;padding-top:40px;border-top:1px solid var(--line)" data-signup="about"></div>
+<!--more--><section class="cta" aria-label="Prochaines étapes"><h2>Pour aller plus loin</h2><div class="cta-row"><a class="gbtn solid" href="quebec-home-values.html">Votre municipalité</a><a class="gbtn" href="mortgage-calculator.html">Estimer un versement hypothécaire</a><a class="gbtn" href="ask.html">Poser une question sur l’immobilier</a></div></section><!--/more-->
 </main>
 <script src="../assets/site.js"></script>
 <style>.about{display:grid;grid-template-columns:1fr;gap:32px;align-items:start}

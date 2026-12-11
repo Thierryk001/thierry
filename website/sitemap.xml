@@ -210,4 +210,1782 @@
     <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/articles/valeur-des-maisons-au-quebec-2015-2024.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/articles/quebec-home-values-2015-2024.html"/>
   </url>
+  <url>
+    <loc>https://www.example.com/home-values/les-iles-de-la-madeleine.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/home-values/les-iles-de-la-madeleine.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/valeur-maisons/les-iles-de-la-madeleine.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/home-values/les-iles-de-la-madeleine.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/fr/valeur-maisons/les-iles-de-la-madeleine.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/home-values/les-iles-de-la-madeleine.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/valeur-maisons/les-iles-de-la-madeleine.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/home-values/les-iles-de-la-madeleine.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/home-values/gaspe.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/home-values/gaspe.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/valeur-maisons/gaspe.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/home-values/gaspe.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/fr/valeur-maisons/gaspe.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/home-values/gaspe.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/valeur-maisons/gaspe.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/home-values/gaspe.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/home-values/matane.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/home-values/matane.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/valeur-maisons/matane.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/home-values/matane.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/fr/valeur-maisons/matane.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/home-values/matane.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/valeur-maisons/matane.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/home-values/matane.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/home-values/rimouski.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/home-values/rimouski.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/valeur-maisons/rimouski.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/home-values/rimouski.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/fr/valeur-maisons/rimouski.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/home-values/rimouski.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/valeur-maisons/rimouski.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/home-values/rimouski.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/home-values/riviere-du-loup.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/home-values/riviere-du-loup.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/valeur-maisons/riviere-du-loup.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/home-values/riviere-du-loup.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/fr/valeur-maisons/riviere-du-loup.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/home-values/riviere-du-loup.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/valeur-maisons/riviere-du-loup.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/home-values/riviere-du-loup.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/home-values/stoneham-et-tewkesbury.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/home-values/stoneham-et-tewkesbury.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/valeur-maisons/stoneham-et-tewkesbury.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/home-values/stoneham-et-tewkesbury.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/fr/valeur-maisons/stoneham-et-tewkesbury.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/home-values/stoneham-et-tewkesbury.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/valeur-maisons/stoneham-et-tewkesbury.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/home-values/stoneham-et-tewkesbury.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/home-values/quebec.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/home-values/quebec.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/valeur-maisons/quebec.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/home-values/quebec.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/fr/valeur-maisons/quebec.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/home-values/quebec.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/valeur-maisons/quebec.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/home-values/quebec.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/home-values/l-ancienne-lorette.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/home-values/l-ancienne-lorette.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/valeur-maisons/l-ancienne-lorette.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/home-values/l-ancienne-lorette.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/fr/valeur-maisons/l-ancienne-lorette.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/home-values/l-ancienne-lorette.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/valeur-maisons/l-ancienne-lorette.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/home-values/l-ancienne-lorette.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/home-values/saint-augustin-de-desmaures.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/home-values/saint-augustin-de-desmaures.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/valeur-maisons/saint-augustin-de-desmaures.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/home-values/saint-augustin-de-desmaures.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/fr/valeur-maisons/saint-augustin-de-desmaures.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/home-values/saint-augustin-de-desmaures.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/valeur-maisons/saint-augustin-de-desmaures.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/home-values/saint-augustin-de-desmaures.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/home-values/levis.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/home-values/levis.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/valeur-maisons/levis.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/home-values/levis.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/fr/valeur-maisons/levis.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/home-values/levis.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/valeur-maisons/levis.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/home-values/levis.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/home-values/sainte-marie.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/home-values/sainte-marie.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/valeur-maisons/sainte-marie.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/home-values/sainte-marie.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/fr/valeur-maisons/sainte-marie.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/home-values/sainte-marie.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/valeur-maisons/sainte-marie.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/home-values/sainte-marie.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/home-values/saint-georges.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/home-values/saint-georges.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/valeur-maisons/saint-georges.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/home-values/saint-georges.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/fr/valeur-maisons/saint-georges.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/home-values/saint-georges.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/valeur-maisons/saint-georges.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/home-values/saint-georges.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/home-values/thetford-mines.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/home-values/thetford-mines.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/valeur-maisons/thetford-mines.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/home-values/thetford-mines.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/fr/valeur-maisons/thetford-mines.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/home-values/thetford-mines.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/valeur-maisons/thetford-mines.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/home-values/thetford-mines.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/home-values/pont-rouge.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/home-values/pont-rouge.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/valeur-maisons/pont-rouge.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/home-values/pont-rouge.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/fr/valeur-maisons/pont-rouge.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/home-values/pont-rouge.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/valeur-maisons/pont-rouge.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/home-values/pont-rouge.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/home-values/saint-raymond.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/home-values/saint-raymond.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/valeur-maisons/saint-raymond.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/home-values/saint-raymond.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/fr/valeur-maisons/saint-raymond.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/home-values/saint-raymond.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/valeur-maisons/saint-raymond.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/home-values/saint-raymond.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/home-values/shawinigan.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/home-values/shawinigan.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/valeur-maisons/shawinigan.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/home-values/shawinigan.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/fr/valeur-maisons/shawinigan.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/home-values/shawinigan.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/valeur-maisons/shawinigan.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/home-values/shawinigan.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/home-values/trois-rivieres.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/home-values/trois-rivieres.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/valeur-maisons/trois-rivieres.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/home-values/trois-rivieres.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/fr/valeur-maisons/trois-rivieres.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/home-values/trois-rivieres.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/valeur-maisons/trois-rivieres.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/home-values/trois-rivieres.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/home-values/becancour.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/home-values/becancour.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/valeur-maisons/becancour.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/home-values/becancour.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/fr/valeur-maisons/becancour.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/home-values/becancour.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/valeur-maisons/becancour.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/home-values/becancour.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/home-values/victoriaville.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/home-values/victoriaville.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/valeur-maisons/victoriaville.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/home-values/victoriaville.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/fr/valeur-maisons/victoriaville.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/home-values/victoriaville.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/valeur-maisons/victoriaville.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/home-values/victoriaville.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/home-values/sherbrooke.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/home-values/sherbrooke.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/valeur-maisons/sherbrooke.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/home-values/sherbrooke.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/fr/valeur-maisons/sherbrooke.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/home-values/sherbrooke.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/valeur-maisons/sherbrooke.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/home-values/sherbrooke.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/home-values/magog.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/home-values/magog.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/valeur-maisons/magog.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/home-values/magog.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/fr/valeur-maisons/magog.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/home-values/magog.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/valeur-maisons/magog.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/home-values/magog.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/home-values/bromont.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/home-values/bromont.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/valeur-maisons/bromont.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/home-values/bromont.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/fr/valeur-maisons/bromont.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/home-values/bromont.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/valeur-maisons/bromont.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/home-values/bromont.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/home-values/cowansville.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/home-values/cowansville.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/valeur-maisons/cowansville.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/home-values/cowansville.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/fr/valeur-maisons/cowansville.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/home-values/cowansville.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/valeur-maisons/cowansville.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/home-values/cowansville.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/home-values/granby.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/home-values/granby.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/valeur-maisons/granby.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/home-values/granby.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/fr/valeur-maisons/granby.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/home-values/granby.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/valeur-maisons/granby.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/home-values/granby.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/home-values/drummondville.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/home-values/drummondville.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/valeur-maisons/drummondville.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/home-values/drummondville.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/fr/valeur-maisons/drummondville.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/home-values/drummondville.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/valeur-maisons/drummondville.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/home-values/drummondville.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/home-values/lavaltrie.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/home-values/lavaltrie.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/valeur-maisons/lavaltrie.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/home-values/lavaltrie.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/fr/valeur-maisons/lavaltrie.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/home-values/lavaltrie.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/valeur-maisons/lavaltrie.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/home-values/lavaltrie.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/home-values/sorel-tracy.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/home-values/sorel-tracy.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/valeur-maisons/sorel-tracy.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/home-values/sorel-tracy.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/fr/valeur-maisons/sorel-tracy.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/home-values/sorel-tracy.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/valeur-maisons/sorel-tracy.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/home-values/sorel-tracy.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/home-values/saint-hyacinthe.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/home-values/saint-hyacinthe.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/valeur-maisons/saint-hyacinthe.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/home-values/saint-hyacinthe.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/fr/valeur-maisons/saint-hyacinthe.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/home-values/saint-hyacinthe.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/valeur-maisons/saint-hyacinthe.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/home-values/saint-hyacinthe.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/home-values/saint-jean-sur-richelieu.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/home-values/saint-jean-sur-richelieu.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/valeur-maisons/saint-jean-sur-richelieu.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/home-values/saint-jean-sur-richelieu.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/fr/valeur-maisons/saint-jean-sur-richelieu.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/home-values/saint-jean-sur-richelieu.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/valeur-maisons/saint-jean-sur-richelieu.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/home-values/saint-jean-sur-richelieu.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/home-values/chambly.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/home-values/chambly.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/valeur-maisons/chambly.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/home-values/chambly.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/fr/valeur-maisons/chambly.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/home-values/chambly.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/valeur-maisons/chambly.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/home-values/chambly.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/home-values/carignan.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/home-values/carignan.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/valeur-maisons/carignan.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/home-values/carignan.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/fr/valeur-maisons/carignan.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/home-values/carignan.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/valeur-maisons/carignan.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/home-values/carignan.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/home-values/saint-basile-le-grand.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/home-values/saint-basile-le-grand.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/valeur-maisons/saint-basile-le-grand.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/home-values/saint-basile-le-grand.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/fr/valeur-maisons/saint-basile-le-grand.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/home-values/saint-basile-le-grand.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/valeur-maisons/saint-basile-le-grand.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/home-values/saint-basile-le-grand.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/home-values/mont-saint-hilaire.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/home-values/mont-saint-hilaire.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/valeur-maisons/mont-saint-hilaire.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/home-values/mont-saint-hilaire.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/fr/valeur-maisons/mont-saint-hilaire.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/home-values/mont-saint-hilaire.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/valeur-maisons/mont-saint-hilaire.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/home-values/mont-saint-hilaire.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/home-values/beloeil.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/home-values/beloeil.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/valeur-maisons/beloeil.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/home-values/beloeil.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/fr/valeur-maisons/beloeil.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/home-values/beloeil.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/valeur-maisons/beloeil.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/home-values/beloeil.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/home-values/brossard.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/home-values/brossard.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/valeur-maisons/brossard.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/home-values/brossard.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/fr/valeur-maisons/brossard.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/home-values/brossard.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/valeur-maisons/brossard.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/home-values/brossard.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/home-values/saint-lambert.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/home-values/saint-lambert.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/valeur-maisons/saint-lambert.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/home-values/saint-lambert.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/fr/valeur-maisons/saint-lambert.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/home-values/saint-lambert.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/valeur-maisons/saint-lambert.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/home-values/saint-lambert.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/home-values/boucherville.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/home-values/boucherville.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/valeur-maisons/boucherville.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/home-values/boucherville.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/fr/valeur-maisons/boucherville.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/home-values/boucherville.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/valeur-maisons/boucherville.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/home-values/boucherville.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/home-values/saint-bruno-de-montarville.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/home-values/saint-bruno-de-montarville.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/valeur-maisons/saint-bruno-de-montarville.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/home-values/saint-bruno-de-montarville.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/fr/valeur-maisons/saint-bruno-de-montarville.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/home-values/saint-bruno-de-montarville.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/valeur-maisons/saint-bruno-de-montarville.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/home-values/saint-bruno-de-montarville.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/home-values/longueuil.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/home-values/longueuil.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/valeur-maisons/longueuil.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/home-values/longueuil.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/fr/valeur-maisons/longueuil.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/home-values/longueuil.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/valeur-maisons/longueuil.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/home-values/longueuil.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/home-values/sainte-julie.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/home-values/sainte-julie.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/valeur-maisons/sainte-julie.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/home-values/sainte-julie.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/fr/valeur-maisons/sainte-julie.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/home-values/sainte-julie.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/valeur-maisons/sainte-julie.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/home-values/sainte-julie.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/home-values/saint-amable.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/home-values/saint-amable.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/valeur-maisons/saint-amable.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/home-values/saint-amable.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/fr/valeur-maisons/saint-amable.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/home-values/saint-amable.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/valeur-maisons/saint-amable.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/home-values/saint-amable.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/home-values/varennes.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/home-values/varennes.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/valeur-maisons/varennes.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/home-values/varennes.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/fr/valeur-maisons/varennes.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/home-values/varennes.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/valeur-maisons/varennes.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/home-values/varennes.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/home-values/repentigny.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/home-values/repentigny.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/valeur-maisons/repentigny.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/home-values/repentigny.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/fr/valeur-maisons/repentigny.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/home-values/repentigny.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/valeur-maisons/repentigny.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/home-values/repentigny.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/home-values/l-assomption.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/home-values/l-assomption.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/valeur-maisons/l-assomption.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/home-values/l-assomption.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/fr/valeur-maisons/l-assomption.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/home-values/l-assomption.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/valeur-maisons/l-assomption.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/home-values/l-assomption.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/home-values/joliette.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/home-values/joliette.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/valeur-maisons/joliette.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/home-values/joliette.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/fr/valeur-maisons/joliette.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/home-values/joliette.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/valeur-maisons/joliette.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/home-values/joliette.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/home-values/saint-charles-borromee.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/home-values/saint-charles-borromee.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/valeur-maisons/saint-charles-borromee.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/home-values/saint-charles-borromee.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/fr/valeur-maisons/saint-charles-borromee.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/home-values/saint-charles-borromee.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/valeur-maisons/saint-charles-borromee.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/home-values/saint-charles-borromee.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/home-values/rawdon.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/home-values/rawdon.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/valeur-maisons/rawdon.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/home-values/rawdon.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/fr/valeur-maisons/rawdon.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/home-values/rawdon.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/valeur-maisons/rawdon.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/home-values/rawdon.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/home-values/chertsey.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/home-values/chertsey.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/valeur-maisons/chertsey.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/home-values/chertsey.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/fr/valeur-maisons/chertsey.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/home-values/chertsey.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/valeur-maisons/chertsey.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/home-values/chertsey.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/home-values/saint-donat.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/home-values/saint-donat.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/valeur-maisons/saint-donat.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/home-values/saint-donat.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/fr/valeur-maisons/saint-donat.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/home-values/saint-donat.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/valeur-maisons/saint-donat.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/home-values/saint-donat.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/home-values/saint-lin-laurentides.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/home-values/saint-lin-laurentides.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/valeur-maisons/saint-lin-laurentides.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/home-values/saint-lin-laurentides.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/fr/valeur-maisons/saint-lin-laurentides.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/home-values/saint-lin-laurentides.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/valeur-maisons/saint-lin-laurentides.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/home-values/saint-lin-laurentides.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/home-values/saint-calixte.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/home-values/saint-calixte.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/valeur-maisons/saint-calixte.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/home-values/saint-calixte.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/fr/valeur-maisons/saint-calixte.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/home-values/saint-calixte.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/valeur-maisons/saint-calixte.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/home-values/saint-calixte.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/home-values/sainte-julienne.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/home-values/sainte-julienne.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/valeur-maisons/sainte-julienne.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/home-values/sainte-julienne.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/fr/valeur-maisons/sainte-julienne.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/home-values/sainte-julienne.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/valeur-maisons/sainte-julienne.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/home-values/sainte-julienne.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/home-values/terrebonne.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/home-values/terrebonne.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/valeur-maisons/terrebonne.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/home-values/terrebonne.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/fr/valeur-maisons/terrebonne.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/home-values/terrebonne.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/valeur-maisons/terrebonne.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/home-values/terrebonne.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/home-values/mascouche.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/home-values/mascouche.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/valeur-maisons/mascouche.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/home-values/mascouche.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/fr/valeur-maisons/mascouche.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/home-values/mascouche.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/valeur-maisons/mascouche.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/home-values/mascouche.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/home-values/laval.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/home-values/laval.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/valeur-maisons/laval.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/home-values/laval.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/fr/valeur-maisons/laval.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/home-values/laval.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/valeur-maisons/laval.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/home-values/laval.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/home-values/montreal.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/home-values/montreal.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/valeur-maisons/montreal.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/home-values/montreal.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/fr/valeur-maisons/montreal.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/home-values/montreal.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/valeur-maisons/montreal.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/home-values/montreal.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/home-values/westmount.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/home-values/westmount.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/valeur-maisons/westmount.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/home-values/westmount.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/fr/valeur-maisons/westmount.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/home-values/westmount.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/valeur-maisons/westmount.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/home-values/westmount.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/home-values/cote-saint-luc.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/home-values/cote-saint-luc.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/valeur-maisons/cote-saint-luc.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/home-values/cote-saint-luc.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/fr/valeur-maisons/cote-saint-luc.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/home-values/cote-saint-luc.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/valeur-maisons/cote-saint-luc.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/home-values/cote-saint-luc.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/home-values/mont-royal.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/home-values/mont-royal.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/valeur-maisons/mont-royal.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/home-values/mont-royal.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/fr/valeur-maisons/mont-royal.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/home-values/mont-royal.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/valeur-maisons/mont-royal.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/home-values/mont-royal.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/home-values/dorval.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/home-values/dorval.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/valeur-maisons/dorval.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/home-values/dorval.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/fr/valeur-maisons/dorval.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/home-values/dorval.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/valeur-maisons/dorval.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/home-values/dorval.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/home-values/pointe-claire.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/home-values/pointe-claire.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/valeur-maisons/pointe-claire.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/home-values/pointe-claire.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/fr/valeur-maisons/pointe-claire.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/home-values/pointe-claire.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/valeur-maisons/pointe-claire.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/home-values/pointe-claire.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/home-values/kirkland.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/home-values/kirkland.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/valeur-maisons/kirkland.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/home-values/kirkland.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/fr/valeur-maisons/kirkland.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/home-values/kirkland.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/valeur-maisons/kirkland.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/home-values/kirkland.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/home-values/beaconsfield.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/home-values/beaconsfield.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/valeur-maisons/beaconsfield.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/home-values/beaconsfield.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/fr/valeur-maisons/beaconsfield.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/home-values/beaconsfield.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/valeur-maisons/beaconsfield.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/home-values/beaconsfield.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/home-values/dollard-des-ormeaux.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/home-values/dollard-des-ormeaux.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/valeur-maisons/dollard-des-ormeaux.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/home-values/dollard-des-ormeaux.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/fr/valeur-maisons/dollard-des-ormeaux.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/home-values/dollard-des-ormeaux.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/valeur-maisons/dollard-des-ormeaux.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/home-values/dollard-des-ormeaux.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/home-values/la-prairie.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/home-values/la-prairie.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/valeur-maisons/la-prairie.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/home-values/la-prairie.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/fr/valeur-maisons/la-prairie.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/home-values/la-prairie.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/valeur-maisons/la-prairie.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/home-values/la-prairie.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/home-values/candiac.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/home-values/candiac.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/valeur-maisons/candiac.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/home-values/candiac.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/fr/valeur-maisons/candiac.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/home-values/candiac.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/valeur-maisons/candiac.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/home-values/candiac.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/home-values/sainte-catherine.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/home-values/sainte-catherine.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/valeur-maisons/sainte-catherine.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/home-values/sainte-catherine.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/fr/valeur-maisons/sainte-catherine.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/home-values/sainte-catherine.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/valeur-maisons/sainte-catherine.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/home-values/sainte-catherine.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/home-values/saint-constant.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/home-values/saint-constant.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/valeur-maisons/saint-constant.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/home-values/saint-constant.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/fr/valeur-maisons/saint-constant.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/home-values/saint-constant.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/valeur-maisons/saint-constant.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/home-values/saint-constant.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/home-values/mercier.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/home-values/mercier.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/valeur-maisons/mercier.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/home-values/mercier.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/fr/valeur-maisons/mercier.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/home-values/mercier.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/valeur-maisons/mercier.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/home-values/mercier.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/home-values/chateauguay.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/home-values/chateauguay.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/valeur-maisons/chateauguay.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/home-values/chateauguay.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/fr/valeur-maisons/chateauguay.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/home-values/chateauguay.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/valeur-maisons/chateauguay.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/home-values/chateauguay.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/home-values/beauharnois.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/home-values/beauharnois.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/valeur-maisons/beauharnois.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/home-values/beauharnois.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/fr/valeur-maisons/beauharnois.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/home-values/beauharnois.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/valeur-maisons/beauharnois.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/home-values/beauharnois.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/home-values/salaberry-de-valleyfield.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/home-values/salaberry-de-valleyfield.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/valeur-maisons/salaberry-de-valleyfield.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/home-values/salaberry-de-valleyfield.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/fr/valeur-maisons/salaberry-de-valleyfield.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/home-values/salaberry-de-valleyfield.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/valeur-maisons/salaberry-de-valleyfield.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/home-values/salaberry-de-valleyfield.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/home-values/notre-dame-de-l-ile-perrot.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/home-values/notre-dame-de-l-ile-perrot.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/valeur-maisons/notre-dame-de-l-ile-perrot.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/home-values/notre-dame-de-l-ile-perrot.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/fr/valeur-maisons/notre-dame-de-l-ile-perrot.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/home-values/notre-dame-de-l-ile-perrot.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/valeur-maisons/notre-dame-de-l-ile-perrot.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/home-values/notre-dame-de-l-ile-perrot.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/home-values/pincourt.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/home-values/pincourt.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/valeur-maisons/pincourt.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/home-values/pincourt.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/fr/valeur-maisons/pincourt.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/home-values/pincourt.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/valeur-maisons/pincourt.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/home-values/pincourt.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/home-values/vaudreuil-dorion.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/home-values/vaudreuil-dorion.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/valeur-maisons/vaudreuil-dorion.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/home-values/vaudreuil-dorion.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/fr/valeur-maisons/vaudreuil-dorion.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/home-values/vaudreuil-dorion.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/valeur-maisons/vaudreuil-dorion.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/home-values/vaudreuil-dorion.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/home-values/saint-lazare.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/home-values/saint-lazare.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/valeur-maisons/saint-lazare.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/home-values/saint-lazare.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/fr/valeur-maisons/saint-lazare.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/home-values/saint-lazare.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/valeur-maisons/saint-lazare.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/home-values/saint-lazare.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/home-values/saint-eustache.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/home-values/saint-eustache.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/valeur-maisons/saint-eustache.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/home-values/saint-eustache.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/fr/valeur-maisons/saint-eustache.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/home-values/saint-eustache.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/valeur-maisons/saint-eustache.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/home-values/saint-eustache.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/home-values/deux-montagnes.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/home-values/deux-montagnes.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/valeur-maisons/deux-montagnes.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/home-values/deux-montagnes.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/fr/valeur-maisons/deux-montagnes.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/home-values/deux-montagnes.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/valeur-maisons/deux-montagnes.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/home-values/deux-montagnes.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/home-values/sainte-marthe-sur-le-lac.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/home-values/sainte-marthe-sur-le-lac.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/valeur-maisons/sainte-marthe-sur-le-lac.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/home-values/sainte-marthe-sur-le-lac.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/fr/valeur-maisons/sainte-marthe-sur-le-lac.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/home-values/sainte-marthe-sur-le-lac.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/valeur-maisons/sainte-marthe-sur-le-lac.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/home-values/sainte-marthe-sur-le-lac.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/home-values/boisbriand.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/home-values/boisbriand.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/valeur-maisons/boisbriand.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/home-values/boisbriand.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/fr/valeur-maisons/boisbriand.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/home-values/boisbriand.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/valeur-maisons/boisbriand.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/home-values/boisbriand.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/home-values/sainte-therese.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/home-values/sainte-therese.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/valeur-maisons/sainte-therese.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/home-values/sainte-therese.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/fr/valeur-maisons/sainte-therese.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/home-values/sainte-therese.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/valeur-maisons/sainte-therese.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/home-values/sainte-therese.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/home-values/blainville.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/home-values/blainville.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/valeur-maisons/blainville.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/home-values/blainville.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/fr/valeur-maisons/blainville.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/home-values/blainville.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/valeur-maisons/blainville.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/home-values/blainville.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/home-values/rosemere.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/home-values/rosemere.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/valeur-maisons/rosemere.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/home-values/rosemere.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/fr/valeur-maisons/rosemere.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/home-values/rosemere.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/valeur-maisons/rosemere.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/home-values/rosemere.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/home-values/lorraine.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/home-values/lorraine.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/valeur-maisons/lorraine.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/home-values/lorraine.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/fr/valeur-maisons/lorraine.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/home-values/lorraine.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/valeur-maisons/lorraine.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/home-values/lorraine.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/home-values/sainte-anne-des-plaines.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/home-values/sainte-anne-des-plaines.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/valeur-maisons/sainte-anne-des-plaines.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/home-values/sainte-anne-des-plaines.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/fr/valeur-maisons/sainte-anne-des-plaines.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/home-values/sainte-anne-des-plaines.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/valeur-maisons/sainte-anne-des-plaines.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/home-values/sainte-anne-des-plaines.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/home-values/mirabel.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/home-values/mirabel.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/valeur-maisons/mirabel.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/home-values/mirabel.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/fr/valeur-maisons/mirabel.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/home-values/mirabel.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/valeur-maisons/mirabel.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/home-values/mirabel.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/home-values/saint-colomban.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/home-values/saint-colomban.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/valeur-maisons/saint-colomban.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/home-values/saint-colomban.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/fr/valeur-maisons/saint-colomban.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/home-values/saint-colomban.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/valeur-maisons/saint-colomban.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/home-values/saint-colomban.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/home-values/saint-jerome.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/home-values/saint-jerome.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/valeur-maisons/saint-jerome.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/home-values/saint-jerome.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/fr/valeur-maisons/saint-jerome.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/home-values/saint-jerome.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/valeur-maisons/saint-jerome.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/home-values/saint-jerome.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/home-values/sainte-sophie.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/home-values/sainte-sophie.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/valeur-maisons/sainte-sophie.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/home-values/sainte-sophie.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/fr/valeur-maisons/sainte-sophie.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/home-values/sainte-sophie.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/valeur-maisons/sainte-sophie.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/home-values/sainte-sophie.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/home-values/prevost.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/home-values/prevost.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/valeur-maisons/prevost.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/home-values/prevost.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/fr/valeur-maisons/prevost.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/home-values/prevost.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/valeur-maisons/prevost.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/home-values/prevost.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/home-values/saint-hippolyte.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/home-values/saint-hippolyte.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/valeur-maisons/saint-hippolyte.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/home-values/saint-hippolyte.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/fr/valeur-maisons/saint-hippolyte.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/home-values/saint-hippolyte.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/valeur-maisons/saint-hippolyte.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/home-values/saint-hippolyte.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/home-values/lachute.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/home-values/lachute.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/valeur-maisons/lachute.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/home-values/lachute.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/fr/valeur-maisons/lachute.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/home-values/lachute.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/valeur-maisons/lachute.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/home-values/lachute.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/home-values/sainte-adele.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/home-values/sainte-adele.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/valeur-maisons/sainte-adele.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/home-values/sainte-adele.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/fr/valeur-maisons/sainte-adele.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/home-values/sainte-adele.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/valeur-maisons/sainte-adele.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/home-values/sainte-adele.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/home-values/saint-sauveur.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/home-values/saint-sauveur.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/valeur-maisons/saint-sauveur.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/home-values/saint-sauveur.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/fr/valeur-maisons/saint-sauveur.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/home-values/saint-sauveur.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/valeur-maisons/saint-sauveur.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/home-values/saint-sauveur.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/home-values/mont-laurier.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/home-values/mont-laurier.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/valeur-maisons/mont-laurier.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/home-values/mont-laurier.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/fr/valeur-maisons/mont-laurier.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/home-values/mont-laurier.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/valeur-maisons/mont-laurier.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/home-values/mont-laurier.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/home-values/gatineau.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/home-values/gatineau.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/valeur-maisons/gatineau.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/home-values/gatineau.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/fr/valeur-maisons/gatineau.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/home-values/gatineau.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/valeur-maisons/gatineau.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/home-values/gatineau.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/home-values/val-des-monts.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/home-values/val-des-monts.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/valeur-maisons/val-des-monts.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/home-values/val-des-monts.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/fr/valeur-maisons/val-des-monts.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/home-values/val-des-monts.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/valeur-maisons/val-des-monts.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/home-values/val-des-monts.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/home-values/cantley.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/home-values/cantley.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/valeur-maisons/cantley.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/home-values/cantley.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/fr/valeur-maisons/cantley.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/home-values/cantley.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/valeur-maisons/cantley.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/home-values/cantley.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/home-values/chelsea.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/home-values/chelsea.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/valeur-maisons/chelsea.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/home-values/chelsea.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/fr/valeur-maisons/chelsea.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/home-values/chelsea.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/valeur-maisons/chelsea.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/home-values/chelsea.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/home-values/la-peche.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/home-values/la-peche.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/valeur-maisons/la-peche.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/home-values/la-peche.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/fr/valeur-maisons/la-peche.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/home-values/la-peche.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/valeur-maisons/la-peche.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/home-values/la-peche.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/home-values/rouyn-noranda.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/home-values/rouyn-noranda.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/valeur-maisons/rouyn-noranda.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/home-values/rouyn-noranda.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/fr/valeur-maisons/rouyn-noranda.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/home-values/rouyn-noranda.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/valeur-maisons/rouyn-noranda.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/home-values/rouyn-noranda.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/home-values/amos.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/home-values/amos.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/valeur-maisons/amos.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/home-values/amos.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/fr/valeur-maisons/amos.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/home-values/amos.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/valeur-maisons/amos.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/home-values/amos.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/home-values/val-d-or.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/home-values/val-d-or.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/valeur-maisons/val-d-or.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/home-values/val-d-or.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/fr/valeur-maisons/val-d-or.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/home-values/val-d-or.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/valeur-maisons/val-d-or.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/home-values/val-d-or.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/home-values/la-tuque.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/home-values/la-tuque.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/valeur-maisons/la-tuque.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/home-values/la-tuque.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/fr/valeur-maisons/la-tuque.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/home-values/la-tuque.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/valeur-maisons/la-tuque.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/home-values/la-tuque.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/home-values/dolbeau-mistassini.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/home-values/dolbeau-mistassini.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/valeur-maisons/dolbeau-mistassini.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/home-values/dolbeau-mistassini.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/fr/valeur-maisons/dolbeau-mistassini.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/home-values/dolbeau-mistassini.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/valeur-maisons/dolbeau-mistassini.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/home-values/dolbeau-mistassini.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/home-values/alma.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/home-values/alma.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/valeur-maisons/alma.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/home-values/alma.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/fr/valeur-maisons/alma.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/home-values/alma.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/valeur-maisons/alma.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/home-values/alma.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/home-values/saguenay.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/home-values/saguenay.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/valeur-maisons/saguenay.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/home-values/saguenay.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/fr/valeur-maisons/saguenay.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/home-values/saguenay.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/valeur-maisons/saguenay.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/home-values/saguenay.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/home-values/baie-comeau.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/home-values/baie-comeau.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/valeur-maisons/baie-comeau.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/home-values/baie-comeau.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/fr/valeur-maisons/baie-comeau.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/home-values/baie-comeau.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/valeur-maisons/baie-comeau.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/home-values/baie-comeau.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/home-values/sept-iles.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/home-values/sept-iles.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/valeur-maisons/sept-iles.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/home-values/sept-iles.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/fr/valeur-maisons/sept-iles.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/home-values/sept-iles.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/valeur-maisons/sept-iles.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/home-values/sept-iles.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/home-values/region-gaspesie-iles-de-la-madeleine.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/home-values/region-gaspesie-iles-de-la-madeleine.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/valeur-maisons/region-gaspesie-iles-de-la-madeleine.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/home-values/region-gaspesie-iles-de-la-madeleine.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/fr/valeur-maisons/region-gaspesie-iles-de-la-madeleine.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/home-values/region-gaspesie-iles-de-la-madeleine.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/valeur-maisons/region-gaspesie-iles-de-la-madeleine.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/home-values/region-gaspesie-iles-de-la-madeleine.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/home-values/region-bas-saint-laurent.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/home-values/region-bas-saint-laurent.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/valeur-maisons/region-bas-saint-laurent.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/home-values/region-bas-saint-laurent.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/fr/valeur-maisons/region-bas-saint-laurent.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/home-values/region-bas-saint-laurent.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/valeur-maisons/region-bas-saint-laurent.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/home-values/region-bas-saint-laurent.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/home-values/region-capitale-nationale.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/home-values/region-capitale-nationale.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/valeur-maisons/region-capitale-nationale.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/home-values/region-capitale-nationale.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/fr/valeur-maisons/region-capitale-nationale.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/home-values/region-capitale-nationale.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/valeur-maisons/region-capitale-nationale.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/home-values/region-capitale-nationale.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/home-values/region-chaudiere-appalaches.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/home-values/region-chaudiere-appalaches.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/valeur-maisons/region-chaudiere-appalaches.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/home-values/region-chaudiere-appalaches.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/fr/valeur-maisons/region-chaudiere-appalaches.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/home-values/region-chaudiere-appalaches.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/valeur-maisons/region-chaudiere-appalaches.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/home-values/region-chaudiere-appalaches.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/home-values/region-estrie.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/home-values/region-estrie.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/valeur-maisons/region-estrie.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/home-values/region-estrie.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/fr/valeur-maisons/region-estrie.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/home-values/region-estrie.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/valeur-maisons/region-estrie.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/home-values/region-estrie.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/home-values/region-centre-du-quebec.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/home-values/region-centre-du-quebec.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/valeur-maisons/region-centre-du-quebec.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/home-values/region-centre-du-quebec.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/fr/valeur-maisons/region-centre-du-quebec.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/home-values/region-centre-du-quebec.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/valeur-maisons/region-centre-du-quebec.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/home-values/region-centre-du-quebec.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/home-values/region-mauricie.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/home-values/region-mauricie.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/valeur-maisons/region-mauricie.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/home-values/region-mauricie.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/fr/valeur-maisons/region-mauricie.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/home-values/region-mauricie.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/valeur-maisons/region-mauricie.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/home-values/region-mauricie.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/home-values/region-monteregie.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/home-values/region-monteregie.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/valeur-maisons/region-monteregie.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/home-values/region-monteregie.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/fr/valeur-maisons/region-monteregie.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/home-values/region-monteregie.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/valeur-maisons/region-monteregie.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/home-values/region-monteregie.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/home-values/region-lanaudiere.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/home-values/region-lanaudiere.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/valeur-maisons/region-lanaudiere.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/home-values/region-lanaudiere.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/fr/valeur-maisons/region-lanaudiere.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/home-values/region-lanaudiere.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/valeur-maisons/region-lanaudiere.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/home-values/region-lanaudiere.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/home-values/region-laval.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/home-values/region-laval.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/valeur-maisons/region-laval.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/home-values/region-laval.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/fr/valeur-maisons/region-laval.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/home-values/region-laval.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/valeur-maisons/region-laval.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/home-values/region-laval.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/home-values/region-montreal.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/home-values/region-montreal.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/valeur-maisons/region-montreal.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/home-values/region-montreal.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/fr/valeur-maisons/region-montreal.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/home-values/region-montreal.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/valeur-maisons/region-montreal.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/home-values/region-montreal.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/home-values/region-laurentides.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/home-values/region-laurentides.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/valeur-maisons/region-laurentides.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/home-values/region-laurentides.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/fr/valeur-maisons/region-laurentides.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/home-values/region-laurentides.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/valeur-maisons/region-laurentides.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/home-values/region-laurentides.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/home-values/region-outaouais.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/home-values/region-outaouais.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/valeur-maisons/region-outaouais.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/home-values/region-outaouais.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/fr/valeur-maisons/region-outaouais.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/home-values/region-outaouais.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/valeur-maisons/region-outaouais.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/home-values/region-outaouais.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/home-values/region-abitibi-temiscamingue.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/home-values/region-abitibi-temiscamingue.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/valeur-maisons/region-abitibi-temiscamingue.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/home-values/region-abitibi-temiscamingue.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/fr/valeur-maisons/region-abitibi-temiscamingue.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/home-values/region-abitibi-temiscamingue.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/valeur-maisons/region-abitibi-temiscamingue.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/home-values/region-abitibi-temiscamingue.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/home-values/region-saguenay-lac-saint-jean.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/home-values/region-saguenay-lac-saint-jean.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/valeur-maisons/region-saguenay-lac-saint-jean.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/home-values/region-saguenay-lac-saint-jean.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/fr/valeur-maisons/region-saguenay-lac-saint-jean.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/home-values/region-saguenay-lac-saint-jean.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/valeur-maisons/region-saguenay-lac-saint-jean.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/home-values/region-saguenay-lac-saint-jean.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/home-values/region-cote-nord.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/home-values/region-cote-nord.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/valeur-maisons/region-cote-nord.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/home-values/region-cote-nord.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/fr/valeur-maisons/region-cote-nord.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/home-values/region-cote-nord.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/valeur-maisons/region-cote-nord.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/home-values/region-cote-nord.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/home-values/region-nord-du-quebec.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/home-values/region-nord-du-quebec.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/valeur-maisons/region-nord-du-quebec.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/home-values/region-nord-du-quebec.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/fr/valeur-maisons/region-nord-du-quebec.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/home-values/region-nord-du-quebec.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/valeur-maisons/region-nord-du-quebec.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/home-values/region-nord-du-quebec.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/privacy.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/privacy.html"/>
+  </url>
+  <url>
+    <loc>https://www.example.com/fr/privacy.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.example.com/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.example.com/fr/privacy.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://www.example.com/privacy.html"/>
+  </url>
 </urlset>

@@ -9,7 +9,7 @@ import html, json, os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
-import articles_en, articles_fr, fr_pages
+import articles_en, articles_fr, fr_pages, seo_build, seo_content, legal_content
 
 # The live address of the site, without a trailing slash. Change this one line once the domain is known.
 BASE = 'https://www.example.com'
@@ -123,7 +123,7 @@ def head_block(lang, path_en, path_fr, title, desc, ld, here_path):
            f'<link rel="alternate" hreflang="fr-CA" href="{fr_u}">',
            f'<link rel="alternate" hreflang="x-default" href="{en_u}">',
            f'<meta name="alt-lang" content="{e(alt)}">',
-           f'<meta property="og:type" content="{"article" if ld else "website"}">',
+           f'<meta property="og:type" content="{"article" if any(b.get("@type") == "Article" for b in ld or []) else "website"}">',
            f'<meta property="og:title" content="{e(title)}">',
            f'<meta property="og:description" content="{e(desc)}">',
            f'<meta property="og:url" content="{me}">',
@@ -174,6 +174,7 @@ def render_article(L, k):
         assert not faq, (L, k, 'questions without FAQ token')
     body = re.sub(r'\{link:(\w+)\}', lambda m: DATA[L][m.group(1)]['slug'] + '.html', body)
     body = re.sub(r'\{page:([\w-]+)\}', lambda m: '../' + m.group(1) + '.html', body)
+    body = seo_build.add_heading_ids(body)
     assert '{' not in re.sub(r'<script.*?</script>', '', body, flags=re.S) or True
     rel = ''.join(f'<li><a href="{DATA[L][r]["slug"]}.html">{html.escape(DATA[L][r]["title"])}<small>{html.escape(DATA[L][r]["summary"])}</small></a></li>' for r in a['related'])
     byline = ''
@@ -189,7 +190,8 @@ def render_article(L, k):
         '@context': 'https://schema.org', '@type': 'Article',
         'headline': strip_tags(a['title'])[:110], 'description': a['desc'],
         'inLanguage': ui['lang'], 'datePublished': PUBLISHED, 'dateModified': PUBLISHED,
-        'author': {'@type': 'Person', 'name': AUTHOR, 'url': url(L, 'about.html')},
+        'author': {'@type': 'Person', 'name': AUTHOR, 'url': url(L, 'about.html'),
+                   'jobTitle': 'Étudiant en courtage immobilier résidentiel' if L == 'fr' else 'Residential real estate brokerage student'},
         'mainEntityOfPage': {'@type': 'WebPage', '@id': me},
         'keywords': ', '.join(a['tags']),
     }]
@@ -197,6 +199,10 @@ def render_article(L, k):
         ld.append({'@context': 'https://schema.org', '@type': 'FAQPage', 'inLanguage': ui['lang'],
                    'mainEntity': [{'@type': 'Question', 'name': strip_tags(q),
                                    'acceptedAnswer': {'@type': 'Answer', 'text': strip_tags(ans)}} for q, ans in faq]})
+    home_l, blog_l = ('Accueil', 'Blogue') if L == 'fr' else ('Home', 'Blog')
+    tt = strip_tags(a['title'])
+    ld.append(seo_build.crumbs_ld([(home_l, url(L, 'index.html')), (blog_l, url(L, 'articles.html')), (tt, me)]))
+    crumbs = seo_build.crumbs_html(L, [(home_l, '../index.html'), (blog_l, '../articles.html'), (tt, None)])
     title, desc = a['seo'], a['desc']
     if L == 'fr':
         body, rel, title, desc = fr_typo(body), fr_typo(rel), fr_typo(title), fr_typo(desc)
@@ -214,16 +220,19 @@ def render_article(L, k):
 </head>
 <body>
 <main class="page" id="main">
+{crumbs}
 <article class="prose frost">
 <div class="eyebrow">{html.escape(a['eyebrow'])}</div>
 <h1>{a['title']}</h1>
 {byline}
 {body.strip()}
 </article>
+{seo_build.author_box(L, '../')}
 <aside class="related frost" aria-labelledby="rel-h">
 <h2 id="rel-h">{ui['related']}</h2>
 <ul>{rel}</ul>
 </aside>
+{seo_build.cta_html(L, '../')}
 <div class="frost" style="margin-top:64px;padding-top:40px;border-top:1px solid var(--line)" data-signup="article"></div>
 </main>
 <script src="{up}assets/site.js"></script>{who_js}
@@ -256,6 +265,98 @@ def to_fr(name, s):
     return s
 
 
+# ---------- search-engine blocks for the site pages ----------
+
+LABEL = {  # breadcrumb label of each page
+ 'quebec-home-values.html': ('Your neighbourhood', 'Votre quartier'), 'calculators.html': ('Calculators', 'Calculateurs'),
+ 'mortgage-calculator.html': ('Mortgage payment', 'Versement hypothécaire'), 'rental-calculator.html': ('Rental property', 'Immeuble locatif'),
+ 'articles.html': ('Blog', 'Blogue'), 'videos.html': ('Videos', 'Vidéos'), 'about.html': ('About me', 'À propos'), 'ask.html': ('Ask me', 'Questions'),
+}
+PAGE_ARTICLES = {'quebec-home-values.html': ['assessment', 'values'], 'mortgage-calculator.html': ['assessment', 'certificate', 'warranty'],
+                 'rental-calculator.html': ['brrrr', 'values']}
+
+
+def art_links(L, root, keys):
+    t = fr_typo if L == 'fr' else (lambda x: x)
+    return [(t(strip_tags(DATA[L][k]['title'])), root + 'articles/' + DATA[L][k]['slug'] + '.html', t(DATA[L][k]['summary'])) for k in keys]
+
+
+def fill(s, name, content):
+    a, b = f'<!--{name}-->', f'<!--/{name}-->'
+    if a not in s:
+        return s
+    i, j = s.index(a) + len(a), s.index(b)
+    return s[:i] + content + s[j:]
+
+
+def page_extras(L, name, regs, reg_slug):
+    """Breadcrumbs, FAQ, links and structured data for one site page. Returns (crumbs html, more html, ld list)."""
+    fi = 1 if L == 'fr' else 0
+    typo = fr_typo if L == 'fr' else (lambda x: x)
+    home_l = ('Home', 'Accueil')[fi]
+    ld, crumbs, more = [], '', ''
+    if name == 'index.html':
+        ld.append({'@context': 'https://schema.org', '@type': 'WebSite', 'name': AUTHOR, 'url': url(L, 'index.html'),
+                   'inLanguage': UI[L]['lang'],
+                   'potentialAction': {'@type': 'SearchAction', 'target': url(L, 'articles.html') + '?q={search_term_string}',
+                                       'query-input': 'required name=search_term_string'}})
+        ld.append(seo_build.person_ld(L, url))
+        return crumbs, more, ld
+    lab = LABEL[name][fi]
+    crumbs = seo_build.crumbs_html(L, [(home_l, 'index.html'), (lab, None)])
+    ld.append(seo_build.crumbs_ld([(home_l, url(L, 'index.html')), (lab, url(L, name))]))
+    faq = [(typo(q), typo(a)) for q, a in (seo_content.PAGE_FAQ.get(name, {}).get(L) or [])]
+    if name == 'quebec-home-values.html':
+        more += seo_build.regions_block(L, regs, reg_slug)
+        ld.append({'@context': 'https://schema.org', '@type': 'Dataset',
+                   'name': ('Quebec single-family house values by municipality, 2015 to 2024', 'Valeur des maisons unifamiliales par municipalité au Québec, 2015 à 2024')[fi],
+                   'description': ('Average uniformized assessed value of single-family houses in every Quebec municipality from 2015 to 2024, with Montréal boroughs.',
+                                   'Valeur moyenne uniformisée des maisons unifamiliales dans chaque municipalité du Québec de 2015 à 2024, avec les arrondissements de Montréal.')[fi],
+                   'url': url(L, name), 'temporalCoverage': '2015/2024', 'spatialCoverage': {'@type': 'Place', 'name': 'Québec, Canada'},
+                   'isBasedOn': 'https://www.quebec.ca/habitation-territoire/information-fonciere/evaluation-fonciere/statistiques',
+                   'creator': {'@type': 'Person', 'name': AUTHOR}})
+    if name in ('mortgage-calculator.html', 'rental-calculator.html'):
+        ld.append({'@context': 'https://schema.org', '@type': 'WebApplication', 'name': lab + (' calculator' if L == 'en' else ''),
+                   'url': url(L, name), 'applicationCategory': 'FinanceApplication', 'operatingSystem': 'Any', 'inLanguage': UI[L]['lang'],
+                   'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'CAD'}})
+    if name == 'about.html':
+        ld.append({'@context': 'https://schema.org', '@type': 'ProfilePage', 'url': url(L, name), 'mainEntity': seo_build.person_ld(L, url)})
+    if faq:
+        more += seo_build.faq_html(L, faq, lambda x: x)
+        ld.append(seo_build.faq_ld(L, faq, lambda x: x))
+    if name in PAGE_ARTICLES:
+        more += seo_build.related_html(L, art_links(L, '', PAGE_ARTICLES[name]))
+    if name not in ('ask.html',):
+        more += seo_build.cta_html(L, '')
+    return crumbs, more, ld
+
+
+def page_shell(L, here, title, desc, ld, body, en_path, fr_path):
+    up = '../' * here.count('/')
+    page = f'''<!doctype html>
+<html lang="{'fr-CA' if L == 'fr' else 'en'}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{up}assets/site.css">
+<link rel="stylesheet" href="{up}assets/chrome.css">
+{seo_build.LOC_CSS}
+</head>
+<body>
+<main class="page" id="main">
+{body}
+</main>
+<script src="{up}assets/site.js"></script>
+</body>
+</html>
+'''
+    page = inject(page, head_block(L, en_path, fr_path, title, desc, ld, here))
+    assert h1_count(page) == 1, here
+    return page
+
+
 def main():
     built = []
     for L in 'en', 'fr':
@@ -276,20 +377,73 @@ def main():
           "window.ARTICLES = window.ARTICLES_BY_LANG[/^fr/i.test(document.documentElement.lang || '') ? 'fr' : 'en'];\n")
     write('assets/articles.js', js)
 
+    # location pages: every region and the larger municipalities
+    D = json.loads(read('quebec-home-values-data.json'))
+    MTL = json.loads(re.search(r'const MTL=(\[.*?\]);', read('quebec-home-values.html')).group(1))
+    loc_built, loc_pairs, regs, reg_slug, slugs, trows = seo_build.build_locations(D, MTL, dict(
+        url=url, write=write, head_block=head_block, fr_typo=fr_typo, page_shell=page_shell, art_links=art_links))
+    built += loc_built
+
+    # privacy policy (Quebec Law 25); the contact address and providers come from the settings in assets/site.js
+    fill_js = ('<script>addEventListener("DOMContentLoaded",()=>{const S=window.SITE||{},e=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",\'"\':"&quot;"}[c]));'
+               'if(S.contactEmail)document.querySelectorAll("[data-contact]").forEach(x=>x.innerHTML=`<a href="mailto:${e(S.contactEmail)}">${e(S.contactEmail)}</a>`);'
+               'if(S.dataProviders)document.querySelectorAll("[data-providers]").forEach(x=>x.textContent=S.dataProviders)})</script>')
+    for L in 'en', 'fr':
+        P = legal_content.PRIVACY[L]
+        date = '11 décembre 2026' if L == 'fr' else 'December 11, 2026'
+        assert PUBLISHED == '2026-12-11', 'update the date written in the privacy policy'
+        home_l, lab = ('Accueil', 'Confidentialité') if L == 'fr' else ('Home', 'Privacy')
+        here = ('fr/' if L == 'fr' else '') + 'privacy.html'
+        body = (seo_build.crumbs_html(L, [(home_l, 'index.html'), (lab, None)]) + f'\n<article class="prose"><h1>{P["h1"]}</h1>\n'
+                + P['body'].replace('{date}', date) + '</article>\n' + fill_js)
+        ld = [seo_build.crumbs_ld([(home_l, url(L, 'index.html')), (lab, url(L, 'privacy.html'))])]
+        write(here, page_shell(L, here, P['title'], P['desc'], ld, body, 'privacy.html', 'privacy.html'))
+        built.append(here)
+    loc_pairs.append(('privacy.html', 'privacy.html'))
+    page_html = {}
+
     for name in PAGES:
         src = strip_seo(read(name))
         (t_en, d_en), (t_fr, d_fr) = SEO[name]
-        en = inject(src, head_block('en', name, name, t_en, d_en, None, name))
-        fr = inject(to_fr(name, src), head_block('fr', name, name, t_fr, d_fr, None, 'fr/' + name))
+        fr_src = to_fr(name, src)
+        c_en, m_en, ld_en = page_extras('en', name, regs, reg_slug)
+        c_fr, m_fr, ld_fr = page_extras('fr', name, regs, reg_slug)
+        src, fr_src = fill(fill(src, 'crumbs', c_en), 'more', m_en), fill(fill(fr_src, 'crumbs', c_fr), 'more', m_fr)
+        en = inject(src, head_block('en', name, name, t_en, d_en, ld_en, name))
+        fr = inject(fr_src, head_block('fr', name, name, t_fr, d_fr, ld_fr, 'fr/' + name))
+        page_html[name] = {'en': en, 'fr': fr}
         for nm, pg in (('en', en), ('fr', fr)):
             assert h1_count(pg) == 1, (nm, name, h1_count(pg))
         write(name, en)
         write('fr/' + name, fr)
         built += [name, 'fr/' + name]
 
+    # site search index used by the home page search
+    idx = {}
+    for L in 'en', 'fr':
+        t = fr_typo if L == 'fr' else (lambda x: x)
+        pages = []
+        for name in PAGES:
+            if name == 'index.html':
+                continue
+            (te, de), (tf, df) = SEO[name]
+            h = page_html[name][L]
+            h = re.sub(r'<head>.*?</head>', '', h, flags=re.S)
+            # only the page's own content: not the breadcrumbs, related links, next steps or region list shared with other pages
+            h = re.sub(r'<nav class="crumbs".*?</nav>|<aside class="related".*?</aside>|<section class="cta".*?</section>|<section class="band"><h2>(?:Browse by region|Parcourir par région).*?</section>', '', h, flags=re.S)
+            pages.append((LABEL[name][1 if L == 'fr' else 0], name, ((tf + ' ' + df) if L == 'fr' else (te + ' ' + de)) + ' ' + seo_content.PAGE_KW.get(name, ''), h))
+        arts = []
+        for k in ORDER:
+            a = DATA[L][k]
+            body = seo_build.add_heading_ids(re.sub(r'\{FAQ\}', '<h2>FAQ</h2>' + ''.join(f'<h3>{q}</h3><p>{an}</p>' for q, an in (a.get('faq') or [])), a['body']))
+            arts.append((t(strip_tags(a['title'])), 'articles/' + a['slug'] + '.html', t(a['summary']), a['tags'], body))
+        idx[L] = seo_build.search_index(L, pages, arts, regs, reg_slug, slugs, trows, MTL, t)
+    write('assets/search-index.js', '/* Generated by tools/build.py: keywords of every page, article, region and borough, for the home page search. */\n'
+          'window.SEARCH_INDEX_BY_LANG = ' + json.dumps(idx, ensure_ascii=False, separators=(',', ':')) + ';\n')
+
     # sitemap with language alternates
     rows = []
-    pairs = [(n, n) for n in PAGES] + [('articles/' + DATA['en'][k]['slug'] + '.html', 'articles/' + DATA['fr'][k]['slug'] + '.html') for k in ORDER]
+    pairs = [(n, n) for n in PAGES] + [('articles/' + DATA['en'][k]['slug'] + '.html', 'articles/' + DATA['fr'][k]['slug'] + '.html') for k in ORDER] + loc_pairs
     for pe, pf in pairs:
         for L, p in (('en', pe), ('fr', pf)):
             rows.append(f'''  <url>

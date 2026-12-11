@@ -9,17 +9,10 @@ P = {}
 
 P['index.html'] = [
     ('<a class="skip" href="#hq">Skip to search</a>', '<a class="skip" href="#hq">Passer à la recherche</a>'),
+    ('<small>Residential Real Estate Student</small>', '<small>Étudiant en courtage immobilier résidentiel</small>'),
     ('<h1>Your starting point for real estate all over Québec</h1>', '<h1>Votre point de départ en immobilier partout au Québec</h1>'),
-    ('placeholder="Search your town or a topic" aria-label="Search your city, neighbourhood or a topic"', 'placeholder="Rechercher une municipalité ou un sujet" aria-label="Rechercher une ville, un quartier ou un sujet"'),
+    ('aria-label="Search a city, neighbourhood or real estate topic in Quebec"', 'aria-label="Rechercher une ville, un quartier ou un sujet immobilier au Québec"'),
     ('<button class="sgo" id="sgo" type="submit">Search</button>', '<button class="sgo" id="sgo" type="submit">Rechercher</button>'),
-    ("const pages = [['Your neighbourhood','quebec-home-values.html','neighbourhood insights home values map prices'],['Mortgage payment','mortgage-calculator.html','mortgage payment calculator welcome tax closing costs gst qst new home first-time buyer'],['Rental property','rental-calculator.html','rental property income cash flow calculator duplex triplex plex investment'],['Blog','articles.html','articles blog read news market'],['Videos','videos.html','instagram reels'],['About me','about.html','who student contact']];",
-     "const pages = [['Votre quartier','quebec-home-values.html','valeurs par quartier valeur maisons carte prix evaluation'],['Versement hypothécaire','mortgage-calculator.html','hypotheque versement calculateur taxe de bienvenue droits de mutation frais tps tvq maison neuve premier acheteur'],['Immeuble locatif','rental-calculator.html','immeuble locatif revenus locatifs flux de tresorerie calculateur duplex triplex plex investissement'],['Blogue','articles.html','articles blogue lecture nouvelles marche'],['Vidéos','videos.html','instagram reels'],['À propos','about.html','qui etudiant contact']];"),
-    ("input.placeholder = 'Town or topic';", "input.placeholder = 'Ville ou sujet';"),
-    ("out.push({type: 'Towns',", "out.push({type: 'Municipalités',"),
-    ("out.push({type: 'Pages',", "out.push({type: 'Pages du site',"),
-    ("out.push({type: 'Blog',", "out.push({type: 'Blogue',"),
-    ("${towns ? 'No match yet. Try a town name.' : 'Loading towns…'}", "${towns ? 'Aucun résultat. Essayez le nom d\\'une municipalité.' : 'Chargement des municipalités…'}"),
-    ("fetch('quebec-home-values-data.json')", "fetch('../quebec-home-values-data.json')"),
 ]
 
 P['articles.html'] = [
@@ -32,6 +25,7 @@ P['articles.html'] = [
 ]
 
 P['about.html'] = [
+    ('alt="Portrait of Thierry Knafo"', 'alt="Portrait de Thierry Knafo"'),
     ('<h1>About me</h1>', '<h1>À propos</h1>'),
     ('<p>I am studying residential real estate brokerage in Quebec. Every week I learn how homes are valued, what influences prices and what people should know before they buy or sell.</p>',
      "<p>J'étudie le courtage immobilier résidentiel au Québec. Chaque semaine, j'apprends comment les propriétés sont évaluées, ce qui influence les prix et ce qu'il faut savoir avant d'acheter ou de vendre.</p>"),
@@ -75,8 +69,8 @@ P['ask.html'] = [
 ]
 
 P['videos.html'] = [
-    ('<div class="eyebrow">Videos</div><h1>One neighbourhood at a time</h1><p>Short videos on home values across Quebec, and what drives them.</p>',
-     '<div class="eyebrow">Vidéos</div><h1>Un quartier à la fois</h1><p>De courtes vidéos sur la valeur des propriétés partout au Québec et sur les facteurs qui l\'influencent.</p>'),
+    ('<div class="eyebrow">Videos</div><h1>Quebec real estate videos, one neighbourhood at a time</h1><p>Short videos on home values across Quebec, and what drives them.</p>',
+     '<div class="eyebrow">Vidéos</div><h1>Vidéos sur l\'immobilier au Québec, un quartier à la fois</h1><p>De courtes vidéos sur la valeur des propriétés partout au Québec et sur les facteurs qui l\'influencent.</p>'),
     ('<h2>Videos coming soon</h2><p>New videos will appear here as soon as they are published.</p>', '<h2>Vidéos à venir</h2><p>Les nouvelles vidéos apparaîtront ici dès leur publication.</p>'),
     ('>Follow on Instagram</a>', '>Suivre sur Instagram</a>'),
     ('>Watch on Instagram</a>', '>Voir sur Instagram</a>'),
@@ -391,8 +385,8 @@ P['rental-calculator.html'] = MORT_RENT_COMMON + [
 ]
 
 P['quebec-home-values.html'] = [
-    ('<h1 id="title">What is a house worth where you live?</h1><p>Search any Quebec city or town to see how its home values changed from 2015 to 2024.</p>',
-     "<h1 id=\"title\">Quelle est la valeur des maisons dans votre municipalité?</h1><p>Recherchez une ville ou une municipalité du Québec pour voir l'évolution de la valeur des maisons de 2015 à 2024.</p>"),
+    ('<h1 id="title">Quebec home values by city and town</h1><p>Search any Quebec city or town to see how its home values changed from 2015 to 2024.</p>',
+     "<h1 id=\"title\">Valeur des maisons au Québec par ville et municipalité</h1><p>Recherchez une ville ou une municipalité du Québec pour voir l'évolution de la valeur des maisons de 2015 à 2024.</p>"),
     ('placeholder="Your city or town"', 'placeholder="Ville ou municipalité"'),
     ('aria-label="Search a Quebec municipality"><button type="submit">Search</button>', 'aria-label="Rechercher une municipalité du Québec"><button type="submit">Rechercher</button>'),
     ('<p class="band loading" id="loading">Loading data…</p>', '<p class="band loading" id="loading">Chargement des données…</p>'),

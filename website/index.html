@@ -17,6 +17,8 @@
 <meta property="og:url" content="https://www.example.com/">
 <meta property="og:locale" content="en_CA">
 <meta property="og:locale:alternate" content="fr_CA">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "Thierry Knafo", "url": "https://www.example.com/", "inLanguage": "en-CA", "potentialAction": {"@type": "SearchAction", "target": "https://www.example.com/articles.html?q={search_term_string}", "query-input": "required name=search_term_string"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "@id": "https://www.example.com/about.html#person", "name": "Thierry Knafo", "url": "https://www.example.com/about.html", "jobTitle": "Residential real estate brokerage student", "description": "A residential real estate brokerage student in Quebec who shares official data on home values in a clear form. Not a licensed real estate broker.", "knowsAbout": ["Quebec real estate", "Municipal assessment", "Mortgage", "Rental property"], "address": {"@type": "PostalAddress", "addressRegion": "QC", "addressCountry": "CA"}}</script>
 <!--/seo-->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Source+Serif+4:opsz,wght@8..60,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -24,18 +26,30 @@
 <link rel="stylesheet" href="assets/chrome.css">
 <style>
 /* home: a headline and the search. Nothing else. */
-.home-main{max-width:760px;min-height:calc(100svh - 160px);display:flex;flex-direction:column;justify-content:center;padding-top:calc(env(safe-area-inset-top,0px) + 96px)}
-.hero h1{font-size:clamp(38px,6.4vw,60px);line-height:1.06;max-width:18ch}
+.home-main{max-width:1100px;min-height:calc(100svh - 160px);display:flex;flex-direction:column;justify-content:flex-start;padding-top:calc(env(safe-area-inset-top,0px) + 96px)}
+.hero{width:100%}
+.hhead{min-height:calc(45svh - env(safe-area-inset-top,0px) - 140px);display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start}
+.hero h1{font-size:clamp(32px,5vw,48px);line-height:1.06;max-width:18ch}
+.hname{width:100%;max-width:18ch;margin:0 0 20px;padding-bottom:16px;border-bottom:1px solid var(--ink);font-size:clamp(28px,4.3vw,41px);line-height:1.06}
+.hname b{display:block;font:600 1em/1.06 var(--serif);color:var(--ink)}
+.hname small{display:block;margin-top:8px;font:500 11px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+body.home .nav .brand{display:none}body.home .nav .links{margin-left:0}body.home .nav .tools{margin-left:auto}
 .hero .sub{margin:18px 0 0;font-size:19px;color:var(--mute);max-width:46ch}
-.sbox{position:relative;margin-top:36px}
-.sbar{display:flex;align-items:center;gap:8px;height:58px;padding:0 6px 0 18px;border:1px solid #d4d4d4;border-radius:6px;background:#fff}
-.sbox:focus-within .sbar{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
-.sbar input{flex:1;height:100%;border:0;background:transparent;font:500 17px var(--sans);color:var(--ink);outline:none;-webkit-appearance:none;appearance:none}
+.sbox{position:relative;width:100%;max-width:440px;margin:44px auto 0}
+.sbar{display:flex;align-items:center;gap:16px;height:64px;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;transition:border-color .15s}
+.sbox:focus-within .sbar{border-bottom-color:var(--ink);box-shadow:none}
+.sic{display:none}
+.sbar{position:relative}
+.caret{position:absolute;left:1px;top:50%;width:2px;height:30px;margin-top:-15px;background:var(--ink);pointer-events:none;animation:blink 1.1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+#hq:focus~.caret,#hq:not(:placeholder-shown)~.caret{display:none}
+@media (prefers-reduced-motion:reduce){.caret{animation:none}}
+.sbar input{flex:1;height:100%;border:0;background:transparent;font:500 26px var(--serif);color:var(--ink);outline:none;-webkit-appearance:none;appearance:none}
 .sbar input::placeholder{color:#8a8a8a}
 .sbar input::-webkit-search-cancel-button{display:none}
-.sgo{flex:none;height:44px;padding:0 20px;border:0;border-radius:4px;background:var(--accent);color:#fff;font:600 15px var(--sans);cursor:pointer}
-.sgo:hover{background:#333}
-.sugg{position:absolute;z-index:6;left:0;right:0;top:calc(100% + 6px);list-style:none;margin:0;padding:6px 0;max-height:min(360px,46svh);overflow:auto;background:#fff;border:1px solid #d4d4d4;border-radius:6px;box-shadow:0 12px 30px -16px rgba(0,0,0,.25)}
+.sgo{flex:none;height:44px;padding:0 4px;border:0;border-radius:0;background:none;color:var(--ink);font:600 15px var(--sans);cursor:pointer}
+.sgo::after{content:" \2192"}.sgo:hover{color:var(--mute)}
+.sugg{position:absolute;z-index:6;left:0;right:0;top:calc(100% + 8px);list-style:none;margin:0;padding:8px 0;max-height:min(360px,46svh);overflow:auto;background:#fff;border:1px solid #e0e0e0;border-radius:6px;box-shadow:0 12px 30px -16px rgba(0,0,0,.25)}
 .sugg li{display:flex;justify-content:space-between;gap:12px;padding:10px 16px;cursor:pointer;color:var(--ink)}
 .sugg li small{color:var(--mute);white-space:nowrap}
 .sugg li[aria-selected=true],.sugg li:hover{background:#f4f4f4}
@@ -55,10 +69,12 @@
 <a class="skip" href="#hq">Skip to search</a>
 <main class="page home-main" id="main">
 <header class="hero" id="hero">
-  <h1>Your starting point for real estate all over Québec</h1>
+  <div class="hhead"><p class="hname"><b>Thierry Knafo</b><small>Residential Real Estate Student</small></p>
+  <h1>Your starting point for real estate all over Québec</h1></div>
   <div class="sbox" id="sbox">
     <form class="sbar" id="sbar" role="search" autocomplete="off">
-      <input id="hq" type="search" placeholder="Search your town or a topic" aria-label="Search your city, neighbourhood or a topic" role="combobox" aria-expanded="false" aria-controls="sugg" aria-autocomplete="list">
+      <svg class="sic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      <input id="hq" type="search" placeholder=" " aria-label="Search a city, neighbourhood or real estate topic in Quebec" role="combobox" aria-expanded="false" aria-controls="sugg" aria-autocomplete="list"><span class="caret" aria-hidden="true"></span>
       <button class="sgo" id="sgo" type="submit">Search</button>
     </form>
     <ul class="sugg" id="sugg" role="listbox" hidden></ul>
@@ -67,46 +83,7 @@
 </main>
 
 <script src="assets/site.js"></script>
-<script src="assets/articles.js"></script>
-<script>
-(function(){
-  const $ = id => document.getElementById(id);
-  /* search: towns, articles and pages */
-  const norm = s => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[-'’]/g, ' ').replace(/\s+/g, ' ').trim();
-  const pages = [['Your neighbourhood','quebec-home-values.html','neighbourhood insights home values map prices'],['Mortgage payment','mortgage-calculator.html','mortgage payment calculator welcome tax closing costs gst qst new home first-time buyer'],['Rental property','rental-calculator.html','rental property income cash flow calculator duplex triplex plex investment'],['Blog','articles.html','articles blog read news market'],['Videos','videos.html','instagram reels'],['About me','about.html','who student contact']];
-  let towns = null, loading = null;
-  const load = () => loading || (loading = fetch('quebec-home-values-data.json').then(r => r.json()).then(D => { towns = D.d.map(r => ({c: r[0], n: r[1], r: r[3], k: norm(r[1]), p: +r[5] || 0})).sort((a, b) => b.p - a.p) }).catch(() => { towns = [] }));
-  const input = $('hq'), list = $('sugg');
-  if (innerWidth < 520) input.placeholder = 'Town or topic'; let hits = [], act = -1;
-  input.addEventListener('focus', load, {once: true});
-  function find(q) {
-    const k = norm(q); if (!k) return [];
-    const out = [];
-    if (towns) { const a = towns.filter(t => t.k.startsWith(k)), b = towns.filter(t => !t.k.startsWith(k) && t.k.includes(k)); [...a, ...b].slice(0, 6).forEach(t => out.push({type: 'Towns', label: t.n, sub: t.r, go: () => { try { localStorage.setItem('qhv-town', JSON.stringify({c: t.c, n: t.n})) } catch (e) {} location.href = 'quebec-home-values.html#m-' + t.c }})) }
-    (window.ARTICLES || []).filter(a => norm(a.title + ' ' + a.summary + ' ' + a.tags.join(' ')).includes(k)).slice(0, 3).forEach(a => out.push({type: 'Blog', label: a.title, sub: '', go: () => location.href = 'articles/' + a.slug + '.html'}));
-    pages.filter(([t,,w]) => norm(t + ' ' + w).includes(k)).forEach(([t, h]) => out.push({type: 'Pages', label: t, sub: '', go: () => location.href = h}));
-    return out;
-  }
-  const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-  function render() {
-    if (!input.value.trim()) { list.hidden = true; input.setAttribute('aria-expanded', 'false'); return }
-    let html = '', last = '';
-    hits.forEach((h, i) => { if (h.type !== last) { html += `<li class="k" role="presentation">${h.type}</li>`; last = h.type } html += `<li role="option" id="o${i}" data-i="${i}" aria-selected="${i === act}">${esc(h.label)}<small>${esc(h.sub)}</small></li>` });
-    if (!hits.length) html = `<li class="k" role="presentation">${towns ? 'No match yet. Try a town name.' : 'Loading towns…'}</li>`;
-    list.innerHTML = html; list.hidden = false; input.setAttribute('aria-expanded', 'true');
-    input.setAttribute('aria-activedescendant', act >= 0 ? 'o' + act : '');
-  }
-  const update = () => { hits = find(input.value); act = hits.length ? 0 : -1; render() };
-  input.addEventListener('input', () => { if (!towns) load().then(update); update() });
-  input.addEventListener('keydown', e => {
-    if (e.key === 'ArrowDown' && hits.length) { e.preventDefault(); act = (act + 1) % hits.length; render() }
-    else if (e.key === 'ArrowUp' && hits.length) { e.preventDefault(); act = (act - 1 + hits.length) % hits.length; render() }
-    else if (e.key === 'Escape') { list.hidden = true; input.setAttribute('aria-expanded', 'false') }
-  });
-  list.addEventListener('mousedown', e => { const li = e.target.closest('li[data-i]'); if (li) { e.preventDefault(); hits[+li.dataset.i].go() } });
-  $('sbar').addEventListener('submit', async e => { e.preventDefault(); if (!towns) { await load(); update() } if (hits[act]) hits[act].go(); else if (input.value.trim()) location.href = 'articles.html?q=' + encodeURIComponent(input.value.trim()) });
-  document.addEventListener('click', e => { if (!$('sbox').contains(e.target)) list.hidden = true });
-})();
-</script>
+<script src="assets/search-index.js"></script>
+<script src="assets/home-search.js"></script>
 </body>
 </html>
