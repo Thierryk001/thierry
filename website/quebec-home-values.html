@@ -789,7 +789,7 @@ void main(){
   float th=B*1.6;
   vec3 I=vec3(0.,0.,-1.);
   vec3 rr=refract(I,N,1./1.47), rg=refract(I,N,1./1.50), rb=refract(I,N,1./1.54);
-  vec2 mag=(p-c)*-.025;
+  vec2 qn=(p-c)/h; vec2 mag=(p-c)*(-.03-.05*dot(qn,qn));
   vec3 col=vec3(scene(p+rr.xy/-rr.z*th+mag).r, scene(p+rg.xy/-rg.z*th+mag).g, scene(p+rb.xy/-rb.z*th+mag).b);
   float F=.04+.96*pow(1.-N.z,5.);
   vec3 env=mix(vec3(.80,.88,.86),vec3(1.),clamp(.5-N.y*.6,0.,1.));
@@ -801,14 +801,12 @@ void main(){
   col+=sp;
   vec2 ld=normalize(uL+1e-5); float fc=dot(n,ld), st=pow(1.-N.z,1.3), ins=smoothstep(0.,1.2,dist);
   vec4 T=uT[i]; col=mix(col,T.rgb,T.a);
-  /* polished slab edge, like a thick glass plate: a bright outer edge, the back edge seen through as a second line, refracted band between */
-  float E=min(7.5,B*.55), fA=abs(fc);
-  col*=mix(1.,.86,smoothstep(E+1.,0.,dist));
-  float outer=1.-smoothstep(.35,1.6,dist);
-  col=mix(col,vec3(1.,.97,.9),clamp(outer*(.5+.45*pow(max(fc,0.),2.)+.3*pow(max(-fc,0.),2.)),0.,1.));
-  float inner=exp(-pow((dist-E)/.75,2.));
-  col+=inner*(.2+.4*pow(fA,2.5))*vec3(1.,.98,.92);
-  col+=smoothstep(E,0.,dist)*(.18*pow(max(fc,0.),4.)+.1*pow(max(-fc,0.),4.));
+  /* no drawn lines: the curve itself catches the light */
+  col*=mix(vec3(1.),vec3(.78,.84,.81),st*.7);
+  float band=exp(-u*4.5)*ins, wide=exp(-u*1.8)*ins;
+  float hot=band*(pow(max(fc,0.),5.)*1.0+pow(max(-fc,0.),7.)*.55);
+  float sheen=wide*(pow(max(fc,0.),2.)*.16+pow(max(-fc,0.),3.)*.08);
+  col+=(hot+sheen)*vec3(1.,.985,.95);
   col*=1.+.05*smoothstep(0.,1.,u);
   float a=clamp(.5-d,0.,1.);
   gl_FragColor=vec4(col*a,a); return;
@@ -845,7 +843,7 @@ void main(){
    gl.uniform1f(U.uCO,op);gl.uniform1f(U.uSO,op*(+getComputedStyle(scv).opacity));
    const S=[],P=[],T=[];let n=0;const lightMap=hero.classList.contains('light');
    for(const el of els){if(!el||el.hidden||!el.offsetWidth)continue;const b=el.getBoundingClientRect();const rad=Math.min(parseFloat(getComputedStyle(el).borderTopLeftRadius)||0,b.width/2,b.height/2);
-    S.push(...rel(b));P.push(rad,Math.max(8,Math.min(14,rad,b.height*.45)),0);T.push(10/255,40/255,26/255,el===els[0]?(lightMap?.24:.12):.38);n++}
+    S.push(...rel(b));P.push(rad,Math.max(8,Math.min(el===els[0]?24:22,rad,b.height*.45)),0);T.push(10/255,40/255,26/255,el===els[0]?(lightMap?.24:.12):.38);n++}
    while(S.length<12){S.push(0,0,0,0);P.push(0,1,0);T.push(0,0,0,0)}
    if(!matchMedia('(pointer:fine)').matches){const a=t/5200;tgt=[-.5+.25*Math.sin(a),-.8+.15*Math.cos(a*1.3)]}
    lt[0]+=(tgt[0]-lt[0])*.08;lt[1]+=(tgt[1]-lt[1])*.08;{const l=Math.hypot(lt[0],lt[1])||1;lt[0]/=l;lt[1]/=l}
