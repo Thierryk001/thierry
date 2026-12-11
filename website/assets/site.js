@@ -4,9 +4,9 @@ window.SITE = {
   title: 'Residential Real Estate Student',
   signupEndpoint: '',                 // where sign-ups are sent (your Mailchimp or CRM form address). Empty = sign-ups are not saved yet.
   questionEndpoint: '',               // where questions from the Ask me page are sent (same kind of form address). Empty = uses contactEmail instead.
-  contactEmail: '',                   // your email; if questionEndpoint is empty, the Ask me form opens the visitor's email app addressed to you. Also shown in the privacy policy as the contact.
+  contactEmail: 'contact@thierryknafo.com',                 // your email; if questionEndpoint is empty, the Ask me form opens the visitor's email app addressed to you. Also shown in the privacy policy as the contact.
   privacyUrl: 'privacy.html',         // the privacy policy page (Quebec Law 25). Keep it true: update tools/legal_content.py if what you collect changes.
-  dataProviders: '',                  // the services that store or send what visitors submit, e.g. 'Mailchimp (Intuit, United States)'. Shown in the privacy policy.
+  dataProviders: 'Brevo (Sendinblue SAS, France; data stored in the European Union)',                // the services that store or send what visitors submit, e.g. 'Mailchimp (Intuit, United States)'. Shown in the privacy policy.
   instagramHandle: '',                // e.g. 'yourhandle' (without the @)
   instagramPosts: [],                 // links to reels to show on the Videos page, e.g. 'https://www.instagram.com/reel/XXXX/'
   nudgeAfterSeconds: 0                // 0 = no slide-up sign-up card (the sign-up forms on the pages stay)

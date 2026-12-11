@@ -22,14 +22,14 @@ PAGES = ['index.html', 'quebec-home-values.html', 'calculators.html', 'mortgage-
 SEO = {
  'index.html': (
   ('Quebec Home Values by Municipality and Neighbourhood | Thierry Knafo',
-   'Home values for every Quebec municipality from 2015 to 2024, with articles, calculators and videos, presented by Thierry Knafo, a residential real estate student.'),
+   'Home values for every Quebec municipality from 2017 to 2024, with articles, calculators and videos, presented by Thierry Knafo, a residential real estate student.'),
   ('Valeur des propriétés au Québec par municipalité et par quartier | Thierry Knafo',
-   "La valeur des propriétés de chaque municipalité du Québec de 2015 à 2024, avec des articles, des calculateurs et des vidéos, présentée par Thierry Knafo, étudiant en courtage immobilier résidentiel.")),
+   "La valeur des propriétés de chaque municipalité du Québec de 2017 à 2024, avec des articles, des calculateurs et des vidéos, présentée par Thierry Knafo, étudiant en courtage immobilier résidentiel.")),
  'quebec-home-values.html': (
-  ('Quebec Home Values by Municipality, 2015 to 2024 | Thierry Knafo',
-   "Average single-family house values in every Quebec municipality from 2015 to 2024, based on the province's uniformized assessment-roll data. Search a city or town."),
-  ('Valeur des maisons par municipalité au Québec, 2015 à 2024 | Thierry Knafo',
-   "Valeur moyenne des maisons unifamiliales dans chaque municipalité du Québec de 2015 à 2024, selon les données uniformisées des rôles d'évaluation de la province. Recherchez une ville ou une municipalité.")),
+  ('Quebec Home Values by Municipality, 2017 to 2024 | Thierry Knafo',
+   "Average single-family house values in every Quebec municipality from 2017 to 2024, based on the province's uniformized assessment-roll data. Search a city or town."),
+  ('Valeur des maisons par municipalité au Québec, 2017 à 2024 | Thierry Knafo',
+   "Valeur moyenne des maisons unifamiliales dans chaque municipalité du Québec de 2017 à 2024, selon les données uniformisées des rôles d'évaluation de la province. Recherchez une ville ou une municipalité.")),
  'calculators.html': (
   ('Quebec Mortgage and Rental Property Calculators | Thierry Knafo',
    'Two educational calculators for Quebec, a mortgage payment calculator with closing costs and the full cost of the loan, and a rental property cash-flow calculator.'),
@@ -309,11 +309,11 @@ def page_extras(L, name, regs, reg_slug):
     if name == 'quebec-home-values.html':
         more += seo_build.regions_block(L, regs, reg_slug)
         ld.append({'@context': 'https://schema.org', '@type': 'Dataset',
-                   'name': ('Quebec single-family house values by municipality, 2015 to 2024', 'Valeur des maisons unifamiliales par municipalité au Québec, 2015 à 2024')[fi],
-                   'description': ('Average uniformized assessed value of single-family houses in every Quebec municipality from 2015 to 2024, with Montréal boroughs.',
-                                   'Valeur moyenne uniformisée des maisons unifamiliales dans chaque municipalité du Québec de 2015 à 2024, avec les arrondissements de Montréal.')[fi],
-                   'url': url(L, name), 'temporalCoverage': '2015/2024', 'spatialCoverage': {'@type': 'Place', 'name': 'Québec, Canada'},
-                   'isBasedOn': 'https://www.quebec.ca/habitation-territoire/information-fonciere/evaluation-fonciere/statistiques',
+                   'name': ('Quebec single-family house values by municipality, 2017 to 2024', 'Valeur des maisons unifamiliales par municipalité au Québec, 2017 à 2024')[fi],
+                   'description': ('Average uniformized assessed value of single-family houses in every Quebec municipality from 2017 to 2024, with Montréal boroughs.',
+                                   'Valeur moyenne uniformisée des maisons unifamiliales dans chaque municipalité du Québec de 2017 à 2024, avec les arrondissements de Montréal.')[fi],
+                   'url': url(L, name), 'temporalCoverage': '2017/2024', 'spatialCoverage': {'@type': 'Place', 'name': 'Québec, Canada'},
+                   'isBasedOn': ['https://www.donneesquebec.ca/recherche/dataset/roles-d-evaluation-fonciere-du-quebec', 'https://www.donneesquebec.ca/recherche/dataset/richesse-fonciere-uniformisee'],
                    'creator': {'@type': 'Person', 'name': AUTHOR}})
     if name in ('mortgage-calculator.html', 'rental-calculator.html'):
         ld.append({'@context': 'https://schema.org', '@type': 'WebApplication', 'name': lab + (' calculator' if L == 'en' else ''),

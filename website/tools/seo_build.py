@@ -234,19 +234,19 @@ def build_locations(D, MTL, ctx):
             rel = slug + '.html'
             en_path, fr_path = 'home-values/' + rel, 'valeur-maisons/' + rel
             here = ('fr/' if L == 'fr' else '') + LOC_DIR[L] + '/' + rel
-            title = T(L, f'Home Values in {name}, Quebec, 2015 to 2024 | Thierry Knafo',
-                      f'Valeur des maisons à {name}, Québec, 2015 à 2024 | Thierry Knafo')
-            desc = ty(T(L, f'Average single-family house value in {name} ({r["region"]}): {fmt(L, r["a24"])} in 2024, {pc(L, r["pct"])} since 2015. How it compares with {RL} and the rest of Quebec.',
-                        f'Valeur moyenne des maisons unifamiliales à {name} ({r["region"]}) : {fmt(L, r["a24"])} en 2024, {pc(L, r["pct"])} depuis 2015. Comparaison avec la moyenne régionale et l\'ensemble du Québec.'))
-            rank_txt = (T(L, f'of {num(L, len(ranked))} in Quebec for growth since 2015', f'sur {num(L, len(ranked))} au Québec pour la croissance depuis 2015')
+            title = T(L, f'Home Values in {name}, Quebec, 2017 to 2024 | Thierry Knafo',
+                      f'Valeur des maisons à {name}, Québec, 2017 à 2024 | Thierry Knafo')
+            desc = ty(T(L, f'Average single-family house value in {name} ({r["region"]}): {fmt(L, r["a24"])} in 2024, {pc(L, r["pct"])} since 2017. How it compares with {RL} and the rest of Quebec.',
+                        f'Valeur moyenne des maisons unifamiliales à {name} ({r["region"]}) : {fmt(L, r["a24"])} en 2024, {pc(L, r["pct"])} depuis 2017. Comparaison avec la moyenne régionale et l\'ensemble du Québec.'))
+            rank_txt = (T(L, f'of {num(L, len(ranked))} in Quebec for growth since 2017', f'sur {num(L, len(ranked))} au Québec pour la croissance depuis 2017')
                         if r.get('rank') else T(L, 'Not ranked (limited or heavily adjusted data)', 'Non classée (données limitées ou fortement ajustées)'))
             say = T(L,
-                    f'In 2024 the average single-family house in {name} was assessed at {fmt(L, r["a24"])}, {abs(vs_reg):.0f}% {"above" if vs_reg >= 0 else "below"} the {RL} average ({fmt(L, reg["a24"])}) and {abs(vs_qc):.0f}% {"above" if vs_qc >= 0 else "below"} the Quebec average ({fmt(L, A24)}). Since 2015 it changed {pc(L, r["pct"])}, against {pc(L, reg["pct"])} for the region and {pc(L, qc_pct)} for Quebec.',
-                    f'En 2024, la maison unifamiliale moyenne à {name} était évaluée à {fmt(L, r["a24"])}, soit {abs(vs_reg):.0f} % {"au-dessus" if vs_reg >= 0 else "au-dessous"} de la moyenne régionale ({RL}, {fmt(L, reg["a24"])}) et {abs(vs_qc):.0f} % {"au-dessus" if vs_qc >= 0 else "au-dessous"} de la moyenne québécoise ({fmt(L, A24)}). Depuis 2015, elle a varié de {pc(L, r["pct"])}, contre {pc(L, reg["pct"])} pour la région et {pc(L, qc_pct)} pour le Québec.')
+                    f'In 2024 the average single-family house in {name} was assessed at {fmt(L, r["a24"])}, {abs(vs_reg):.0f}% {"above" if vs_reg >= 0 else "below"} the {RL} average ({fmt(L, reg["a24"])}) and {abs(vs_qc):.0f}% {"above" if vs_qc >= 0 else "below"} the Quebec average ({fmt(L, A24)}). Since 2017 it changed {pc(L, r["pct"])}, against {pc(L, reg["pct"])} for the region and {pc(L, qc_pct)} for Quebec.',
+                    f'En 2024, la maison unifamiliale moyenne à {name} était évaluée à {fmt(L, r["a24"])}, soit {abs(vs_reg):.0f} % {"au-dessus" if vs_reg >= 0 else "au-dessous"} de la moyenne régionale ({RL}, {fmt(L, reg["a24"])}) et {abs(vs_qc):.0f} % {"au-dessus" if vs_qc >= 0 else "au-dessous"} de la moyenne québécoise ({fmt(L, A24)}). Depuis 2017, elle a varié de {pc(L, r["pct"])}, contre {pc(L, reg["pct"])} pour la région et {pc(L, qc_pct)} pour le Québec.')
             notes = []
             if r['flag'] == 'small':
-                notes.append(T(L, 'Fewer than 100 houses in 2015 or 2024. With so few houses, a handful of sales or new homes can move the average a lot.',
-                               'Moins de 100 maisons en 2015 ou en 2024. Avec si peu de maisons, quelques ventes ou constructions neuves peuvent faire varier fortement la moyenne.'))
+                notes.append(T(L, 'Fewer than 100 houses in 2017 or 2024. With so few houses, a handful of sales or new homes can move the average a lot.',
+                               'Moins de 100 maisons en 2017 ou en 2024. Avec si peu de maisons, quelques ventes ou constructions neuves peuvent faire varier fortement la moyenne.'))
             if r['flag'] == 'adj':
                 notes.append(T(L, "Large adjustment. Most of the value comes from the province's adjustment rather than the roll itself, so treat the change with caution.",
                                "Ajustement important. La majeure partie de la valeur provient de l'ajustement de la province plutôt que du rôle lui-même; la variation doit donc être interprétée avec prudence."))
@@ -259,14 +259,14 @@ def build_locations(D, MTL, ctx):
             ytable = (f'<div class="scroll"><table><thead><tr><th class="l">{T(L, "Year", "Année")}</th><th>{E(name)}</th><th class="hide-s">{E(RL)}</th><th class="hide-s">{Q}</th></tr></thead><tbody>{yrows}</tbody></table></div>')
             faq = [
                 (T(L, f'What is the average house value in {name}?', f'Quelle est la valeur moyenne des maisons à {name}?'),
-                 T(L, f'In 2024 the average single-family house in {name} was assessed at {fmt(L, r["a24"])}, according to the uniformized assessment-roll data published by the Ministère des Affaires municipales et de l\'Habitation. This is an assessed value, not a sale price.',
-                   f'En 2024, la maison unifamiliale moyenne à {name} était évaluée à {fmt(L, r["a24"])}, selon les données uniformisées des rôles d\'évaluation publiées par le ministère des Affaires municipales et de l\'Habitation. Il s\'agit d\'une valeur d\'évaluation, et non d\'un prix de vente.')),
-                (T(L, f'How much have home values changed in {name} since 2015?', f'Comment la valeur des maisons a-t-elle évolué à {name} depuis 2015?'),
-                 T(L, f'The average assessed value went from {fmt(L, r["a15"])} in 2015 to {fmt(L, r["a24"])} in 2024, a change of {pc(L, r["pct"])}.',
-                   f'La valeur moyenne d\'évaluation est passée de {fmt(L, r["a15"])} en 2015 à {fmt(L, r["a24"])} en 2024, soit une variation de {pc(L, r["pct"])}.')),
+                 T(L, f'In 2024 the average single-family house in {name} was assessed at {fmt(L, r["a24"])}, according to the author\'s calculations from the open assessment-roll data of the Ministère des Affaires municipales et de l\'Habitation. This is an assessed value, not a sale price.',
+                   f'En 2024, la maison unifamiliale moyenne à {name} était évaluée à {fmt(L, r["a24"])}, selon les calculs de l\'auteur à partir des données ouvertes des rôles d\'évaluation du ministère des Affaires municipales et de l\'Habitation. Il s\'agit d\'une valeur d\'évaluation, et non d\'un prix de vente.')),
+                (T(L, f'How much have home values changed in {name} since 2017?', f'Comment la valeur des maisons a-t-elle évolué à {name} depuis 2017?'),
+                 T(L, f'The average assessed value went from {fmt(L, r["a15"])} in 2017 to {fmt(L, r["a24"])} in 2024, a change of {pc(L, r["pct"])}.',
+                   f'La valeur moyenne d\'évaluation est passée de {fmt(L, r["a15"])} en 2017 à {fmt(L, r["a24"])} en 2024, soit une variation de {pc(L, r["pct"])}.')),
                 (T(L, f'How does {name} compare with the rest of {RL}?', f'Comment {name} se compare-t-elle au reste de sa région ({RL})?'),
-                 T(L, f'The 2024 average in {name} is {abs(vs_reg):.0f}% {"above" if vs_reg >= 0 else "below"} the {RL} average of {fmt(L, reg["a24"])}.' + (f' Its growth since 2015 ranks {ordn(L, r["rrank"])} of {in_reg} ranked municipalities in the region.' if r.get('rrank') else ''),
-                   f'La moyenne 2024 à {name} est {abs(vs_reg):.0f} % {"au-dessus" if vs_reg >= 0 else "au-dessous"} de la moyenne régionale ({RL}), qui est de {fmt(L, reg["a24"])}.' + (f' Sa croissance depuis 2015 se classe au {ordn(L, r["rrank"])} rang sur {in_reg} municipalités classées dans la région.' if r.get('rrank') else ''))),
+                 T(L, f'The 2024 average in {name} is {abs(vs_reg):.0f}% {"above" if vs_reg >= 0 else "below"} the {RL} average of {fmt(L, reg["a24"])}.' + (f' Its growth since 2017 ranks {ordn(L, r["rrank"])} of {in_reg} ranked municipalities in the region.' if r.get('rrank') else ''),
+                   f'La moyenne 2024 à {name} est {abs(vs_reg):.0f} % {"au-dessus" if vs_reg >= 0 else "au-dessous"} de la moyenne régionale ({RL}), qui est de {fmt(L, reg["a24"])}.' + (f' Sa croissance depuis 2017 se classe au {ordn(L, r["rrank"])} rang sur {in_reg} municipalités classées dans la région.' if r.get('rrank') else ''))),
             ]
             faq = [(ty(a), ty(b)) for a, b in faq]
             # internal links: the region page, other towns of the same MRC with a page, articles and tools
@@ -286,7 +286,7 @@ def build_locations(D, MTL, ctx):
 <p class="note">{E(meta)}</p>
 <div class="kfig">
  <div><b>{fmt(L, r["a24"])}</b><span>{T(L, "Average house, 2024", "Maison moyenne, 2024")}</span></div>
- <div><b>{pc(L, r["pct"])}</b><span>{T(L, "Since 2015", "Depuis 2015")} ({fmt(L, r["a15"])} {T(L, "in 2015", "en 2015")})</span></div>
+ <div><b>{pc(L, r["pct"])}</b><span>{T(L, "Since 2017", "Depuis 2017")} ({fmt(L, r["a15"])} {T(L, "in 2017", "en 2017")})</span></div>
  <div><b>{fmt(L, reg["a24"])}</b><span>{T(L, f"{E(RL)} average, 2024", f"Moyenne régionale ({E(RL)}), 2024")}</span></div>
  <div><b>{ordn(L, r["rank"]) if r.get("rank") else "–"}</b><span>{E(rank_txt)}</span></div>
 </div>
@@ -295,7 +295,7 @@ def build_locations(D, MTL, ctx):
 <h2>{T(L, f"Average house value in {E(name)} by year", f"Valeur moyenne des maisons à {E(name)} par année")}</h2>
 {ytable}
 {"".join(f'<p class="note">{E(n)}</p>' for n in notes)}
-<p class="note">{T(L, "Assessed values of single-family houses (detached, semi-detached and row houses, excluding condos), uniformized by the province. Assessments trail the market and do not value any one home. Source: Ministère des Affaires municipales et de l'Habitation, uniformized assessment-roll data by municipality, 2015 to 2024.", "Valeurs d'évaluation des maisons unifamiliales (isolées, jumelées et en rangée, excluant les copropriétés), uniformisées par la province. Les évaluations accusent un retard sur le marché et n'établissent pas la valeur d'une maison en particulier. Source : ministère des Affaires municipales et de l'Habitation, données uniformisées des rôles d'évaluation par municipalité, 2015 à 2024.")}</p>
+<p class="note">{T(L, "Assessed values of single-family houses (detached, semi-detached and row houses, excluding condos), uniformized by the province. Assessments trail the market and do not value any one home. Source: author's calculations from the open assessment-roll data of the Ministère des Affaires municipales et de l'Habitation (CC BY 4.0), 2017 to 2024.", "Valeurs d'évaluation des maisons unifamiliales (isolées, jumelées et en rangée, excluant les copropriétés), uniformisées par la province. Les évaluations accusent un retard sur le marché et n'établissent pas la valeur d'une maison en particulier. Source : calculs de l'auteur à partir des données ouvertes des rôles d'évaluation du ministère des Affaires municipales et de l'Habitation (CC BY 4.0), 2017 à 2024.")}</p>
 {faq_html(L, faq, lambda x: x)}
 </article>
 {related_html(L, rel_items)}
@@ -319,8 +319,8 @@ def build_locations(D, MTL, ctx):
             in_reg = sum(1 for x in ranked if x['region'] == g)
             fastest = next((x for x in ranked if x['region'] == g and x['n24'] >= 1000 and x['n15'] >= 1000), None)
             title = T(L, f'Home Values in {g}, Quebec, by Municipality | Thierry Knafo', f'{g} : valeur des maisons par municipalité | Thierry Knafo')
-            desc = ty(T(L, f'Average single-family house value in {g}: {fmt(L, rg["a24"])} in 2024, {pc(L, rg["pct"])} since 2015. Figures for all {len(towns)} municipalities of the region.',
-                        f'{g} : valeur moyenne des maisons unifamiliales de {fmt(L, rg["a24"])} en 2024, {pc(L, rg["pct"])} depuis 2015. Données pour les {len(towns)} municipalités de la région.'))
+            desc = ty(T(L, f'Average single-family house value in {g}: {fmt(L, rg["a24"])} in 2024, {pc(L, rg["pct"])} since 2017. Figures for all {len(towns)} municipalities of the region.',
+                        f'{g} : valeur moyenne des maisons unifamiliales de {fmt(L, rg["a24"])} en 2024, {pc(L, rg["pct"])} depuis 2017. Données pour les {len(towns)} municipalités de la région.'))
             trs = ''.join(
                 f'<tr><td class="l"><a href="{(slugs[x["code"]] + ".html") if x["code"] in slugs else up + "quebec-home-values.html#m-" + x["code"]}">{E(x["name"])}</a><small>{E(DES[L].get(x["des"], x["des"]))}</small></td>'
                 f'<td class="hide-s">{num(L, x["n24"])}</td><td>{fmt(L, x["a15"])}</td><td>{fmt(L, x["a24"])}</td><td>{pc(L, x["pct"])}</td></tr>' for x in towns)
@@ -328,14 +328,14 @@ def build_locations(D, MTL, ctx):
                 (T(L, f'What is the average house value in {g}?', f'Quelle est la valeur moyenne des maisons dans la région administrative {g}?'),
                  T(L, f'In 2024 the average single-family house in {g} was assessed at {fmt(L, rg["a24"])}, counting all {num(L, rg["n24"])} houses of the region. This is an assessed value, not a sale price.',
                    f'En 2024, la maison unifamiliale moyenne dans la région administrative {g} était évaluée à {fmt(L, rg["a24"])}, en comptant les {num(L, rg["n24"])} maisons de la région. Il s\'agit d\'une valeur d\'évaluation, et non d\'un prix de vente.')),
-                (T(L, f'How much have home values changed in {g} since 2015?', f'Comment la valeur des maisons a-t-elle évolué dans la région administrative {g} depuis 2015?'),
-                 T(L, f'The regional average went from {fmt(L, rg["a15"])} in 2015 to {fmt(L, rg["a24"])} in 2024, a change of {pc(L, rg["pct"])}, against {pc(L, qc_pct)} for Quebec as a whole.',
-                   f'La moyenne régionale est passée de {fmt(L, rg["a15"])} en 2015 à {fmt(L, rg["a24"])} en 2024, soit une variation de {pc(L, rg["pct"])}, contre {pc(L, qc_pct)} pour l\'ensemble du Québec.')),
+                (T(L, f'How much have home values changed in {g} since 2017?', f'Comment la valeur des maisons a-t-elle évolué dans la région administrative {g} depuis 2017?'),
+                 T(L, f'The regional average went from {fmt(L, rg["a15"])} in 2017 to {fmt(L, rg["a24"])} in 2024, a change of {pc(L, rg["pct"])}, against {pc(L, qc_pct)} for Quebec as a whole.',
+                   f'La moyenne régionale est passée de {fmt(L, rg["a15"])} en 2017 à {fmt(L, rg["a24"])} en 2024, soit une variation de {pc(L, rg["pct"])}, contre {pc(L, qc_pct)} pour l\'ensemble du Québec.')),
             ]
             if fastest:
                 faq.append((T(L, f'Which municipality in {g} grew the fastest?', f'Quelle municipalité de la région administrative {g} a connu la croissance la plus rapide?'),
-                            T(L, f'Among municipalities with at least 1,000 single-family houses, {fastest["name"]} grew the most, {pc(L, fastest["pct"])} from 2015 to 2024.',
-                              f'Parmi les municipalités comptant au moins 1 000 maisons unifamiliales, {fastest["name"]} a connu la plus forte croissance, soit {pc(L, fastest["pct"])} de 2015 à 2024.')))
+                            T(L, f'Among municipalities with at least 1,000 single-family houses, {fastest["name"]} grew the most, {pc(L, fastest["pct"])} from 2017 to 2024.',
+                              f'Parmi les municipalités comptant au moins 1 000 maisons unifamiliales, {fastest["name"]} a connu la plus forte croissance, soit {pc(L, fastest["pct"])} de 2017 à 2024.')))
             faq = [(ty(a), ty(b)) for a, b in faq]
             others = ''.join(f'<li><a href="{reg_slug[o]}.html">{E(o)}</a></li>' for o in sorted(regs, key=lambda s: norm(s)) if o != g)
             crumbs = [(home_l, up + 'index.html'), (hub_l, up + 'quebec-home-values.html'), (g, None)]
@@ -345,14 +345,14 @@ def build_locations(D, MTL, ctx):
 <h1>{T(L, f"Home values in {E(g)}", f"{E(g)} : valeur des maisons")}</h1>
 <div class="kfig">
  <div><b>{fmt(L, rg["a24"])}</b><span>{T(L, "Average house, 2024", "Maison moyenne, 2024")}</span></div>
- <div><b>{pc(L, rg["pct"])}</b><span>{T(L, "Since 2015", "Depuis 2015")} ({fmt(L, rg["a15"])} {T(L, "in 2015", "en 2015")})</span></div>
+ <div><b>{pc(L, rg["pct"])}</b><span>{T(L, "Since 2017", "Depuis 2017")} ({fmt(L, rg["a15"])} {T(L, "in 2017", "en 2017")})</span></div>
  <div><b>{num(L, rg["n24"])}</b><span>{T(L, "Single-family houses, 2024", "Maisons unifamiliales, 2024")}</span></div>
  <div><b>{num(L, len(towns))}</b><span>{T(L, "Municipalities", "Municipalités")}</span></div>
 </div>
 <h2>{T(L, f"Every municipality in {E(g)}", f"Toutes les municipalités de la région administrative {E(g)}")}</h2>
 <p class="note">{T(L, "Sorted by number of single-family houses. Select a municipality for its figures.", "Triées selon le nombre de maisons unifamiliales. Sélectionnez une municipalité pour voir ses données.")}</p>
-<div class="scroll"><table><thead><tr><th class="l">{T(L, "Municipality", "Municipalité")}</th><th class="hide-s">{T(L, "Houses", "Maisons")}</th><th>2015</th><th>2024</th><th>{T(L, "Change", "Variation")}</th></tr></thead><tbody>{trs}</tbody></table></div>
-<p class="note">{T(L, "Assessed values, not sale prices. Municipalities with fewer than 100 houses or a large provincial adjustment can swing sharply. Source: Ministère des Affaires municipales et de l'Habitation, uniformized assessment-roll data by municipality, 2015 to 2024.", "Valeurs d'évaluation, et non prix de vente. Les municipalités de moins de 100 maisons ou dont l'ajustement provincial est important peuvent connaître de fortes variations. Source : ministère des Affaires municipales et de l'Habitation, données uniformisées des rôles d'évaluation par municipalité, 2015 à 2024.")}</p>
+<div class="scroll"><table><thead><tr><th class="l">{T(L, "Municipality", "Municipalité")}</th><th class="hide-s">{T(L, "Houses", "Maisons")}</th><th>2017</th><th>2024</th><th>{T(L, "Change", "Variation")}</th></tr></thead><tbody>{trs}</tbody></table></div>
+<p class="note">{T(L, "Assessed values, not sale prices. Municipalities with fewer than 100 houses or a large provincial adjustment can swing sharply. Source: author's calculations from the open assessment-roll data of the Ministère des Affaires municipales et de l'Habitation (CC BY 4.0), 2017 to 2024.", "Valeurs d'évaluation, et non prix de vente. Les municipalités de moins de 100 maisons ou dont l'ajustement provincial est important peuvent connaître de fortes variations. Source : calculs de l'auteur à partir des données ouvertes des rôles d'évaluation du ministère des Affaires municipales et de l'Habitation (CC BY 4.0), 2017 à 2024.")}</p>
 {faq_html(L, faq, lambda x: x)}
 <h2>{T(L, "Other regions", "Autres régions")}</h2>
 <ul class="reglist">{others}</ul>
@@ -371,7 +371,7 @@ def build_locations(D, MTL, ctx):
 def regions_block(L, regs, reg_slug):
     li = ''.join(f'<li><a href="{LOC_DIR[L]}/{reg_slug[g]}.html">{E(g)}</a></li>' for g in regs)
     return (f'<section class="band"><h2>{T(L, "Browse by region", "Parcourir par région")}</h2>'
-            f'<p class="sub">{T(L, "Every municipality of each administrative region, with its 2015 and 2024 averages.", "Toutes les municipalités de chaque région administrative, avec leurs moyennes 2015 et 2024.")}</p>'
+            f'<p class="sub">{T(L, "Every municipality of each administrative region, with its 2017 and 2024 averages.", "Toutes les municipalités de chaque région administrative, avec leurs moyennes 2017 et 2024.")}</p>'
             f'<ul class="reglist">{li}</ul></section>')
 
 
