@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Source+Serif+4:opsz,wght@8..60,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/chrome.css">
+<title>Quebec Mortgage and Rental Calculators</title>
+<meta name="description" content="Estimate a monthly mortgage payment in Quebec, including default insurance, and see how much a rental property could bring in or cost you each month. Educational estimates by a residential real estate student.">
+<style>
+.calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start;margin-top:20px}
+.calc + .calc{margin-top:20px}
+.sec-head{grid-column:1/-1;padding:clamp(22px,3.5vw,36px)}
+.sec-head h2{font-size:clamp(30px,3.6vw,42px)}
+.sec-head p{margin:10px 0 0;color:var(--mute);max-width:70ch}
+.inputs,.results{padding:clamp(22px,3.5vw,34px)}
+.inputs{display:grid;gap:14px}
+.inputs h3,.results h3{font-size:24px;margin-bottom:2px}
+.grp{font:600 11px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:#333;margin:8px 0 -4px}
+.f{display:grid;align-content:start;gap:6px;font:600 14px var(--sans);color:var(--ink)}
+.f small{font-weight:400;color:var(--mute);font-size:12.5px;line-height:1.4}
+.box{position:relative;display:flex;align-items:center}
+.box input,.box select{width:100%;min-height:48px;border:0;border-radius:999px;padding:0 18px;font:500 16px var(--sans);color:var(--ink);background:rgba(255,255,255,.75);
+  box-shadow:inset 0 1px 3px rgba(0,0,0,.12),inset 0 -1px 0 rgba(255,255,255,.8);-moz-appearance:textfield;appearance:none}
+.box input::-webkit-outer-spin-button,.box input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.box.pre input{padding-left:32px}.box.pre::before{content:attr(data-pre);position:absolute;left:18px;color:#444;font:500 16px var(--sans);pointer-events:none}
+.box.suf input{padding-right:54px}.box.suf::after{content:attr(data-suf);position:absolute;right:18px;color:#444;font:500 14px var(--sans);pointer-events:none}
+.box select{background-image:linear-gradient(45deg,transparent 50%,#333 50%),linear-gradient(135deg,#333 50%,transparent 50%);background-position:calc(100% - 22px) 21px,calc(100% - 17px) 21px;background-size:5px 5px;background-repeat:no-repeat;padding-right:40px}
+.box input:focus,.box select:focus{outline:3px solid rgba(45,106,75,.35)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.chk{display:flex;gap:10px;align-items:flex-start;font:400 14px/1.45 var(--sans);color:var(--ink)}
+.chk input{width:18px;height:18px;margin-top:2px;flex:none;accent-color:#1d4a34}
+.tag{display:inline-block;font:600 11px var(--sans);letter-spacing:.12em;text-transform:uppercase;padding:5px 10px;border-radius:999px;background:rgba(0,0,0,.06);color:#222}
+.big{font:600 clamp(44px,6vw,64px)/1 var(--serif);margin:12px 0 4px;font-variant-numeric:tabular-nums}
+.big.neg{color:#8a2c22}.big.pos{color:#1d4a34}
+.sub{color:var(--mute);margin:0 0 16px;font-size:15px}
+.rows{display:grid;gap:2px;margin:6px 0 0}
+.row{display:grid;grid-template-columns:1fr auto;gap:4px 14px;padding:9px 0;border-bottom:1px solid rgba(0,0,0,.08);font-size:15px}
+.row b{font-weight:600;font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+.row.total{border-bottom:0;border-top:2px solid rgba(0,0,0,.6);margin-top:4px;font-weight:600}
+.row .bar{grid-column:1/-1;height:7px;border-radius:4px;background:rgba(0,0,0,.06);overflow:hidden}
+.row .bar i{display:block;height:100%;border-radius:4px;background:#1d4a34}
+.row.minus .bar i{background:#a8746a}
+.row .why{grid-column:1/-1;font-size:12.5px;color:var(--mute);line-height:1.4}
+.warn{margin:12px 0 0;padding:12px 16px;border-radius:16px;background:rgba(138,44,34,.08);color:#5c1d16;font-size:14px;line-height:1.45}
+.warn:empty{display:none}
+.split{display:flex;height:14px;border-radius:7px;overflow:hidden;margin:8px 0 6px;background:rgba(0,0,0,.06)}
+.split i{display:block;height:100%}
+.split .p{background:#1d4a34}.split .n{background:#a8746a}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--mute)}
+.legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px;background:var(--c)}
+.fine{font-size:12.5px;color:var(--mute);line-height:1.5;margin:16px 0 0}
+.copy{justify-self:start}
+@media(max-width:900px){.calc{grid-template-columns:1fr}}
+@media(max-width:460px){.two{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<main class="page" id="main">
+<header class="page-head frost">
+  <div class="eyebrow">Calculators</div>
+  <h1>Run the numbers, the Quebec way</h1>
+  <p>Two simple tools to see how a mortgage payment and a rental property's monthly numbers come together. Every result is an estimate to help you learn. Your lender, notary and accountant will give you the real figures.</p>
+</header>
+
+<!-- 1. Mortgage payment -->
+<section class="calc" aria-labelledby="m-title">
+  <div class="sec-head frost">
+    <div class="eyebrow">Tool 1</div>
+    <h2 id="m-title">Monthly mortgage payment</h2>
+    <p>Enter a purchase price, your down payment, an interest rate and an amortization. It follows the Canadian rules: fixed-rate mortgage interest is compounded twice a year, and with less than 20% down the loan needs default insurance (CMHC or a private insurer), which is added to the mortgage.</p>
+  </div>
+  <form class="inputs frost" id="mform" novalidate>
+    <h3>Your numbers</h3>
+    <label class="f">Purchase price<span class="box pre" data-pre="$"><input id="m-price" type="number" inputmode="decimal" min="0" step="1000" value="450000"></span></label>
+    <div class="two">
+      <label class="f">Down payment<span class="box pre" data-pre="$"><input id="m-down" type="number" inputmode="decimal" min="0" step="1000" value="45000"></span></label>
+      <label class="f">or as a percentage<span class="box suf" data-suf="%"><input id="m-downp" type="number" inputmode="decimal" min="0" max="100" step="0.5" value="10"></span></label>
+    </div>
+    <div class="two">
+      <label class="f">Interest rate<span class="box suf" data-suf="% / yr"><input id="m-rate" type="number" inputmode="decimal" min="0" max="30" step="0.05" value="4.5"></span><small>Example only. Use the rate your lender offers you.</small></label>
+      <label class="f">Amortization<span class="box"><select id="m-am"></select></span><small>The total time to pay off the loan.</small></label>
+    </div>
+    <label class="chk"><input id="m-ftb" type="checkbox"> I'm a first-time buyer or buying a newly built home <small style="display:contents"></small></label>
+    <p class="fine" style="margin-top:0">With less than 20% down, an insured mortgage can go up to 30 years only for first-time buyers and newly built homes. Otherwise the limit is 25 years.</p>
+  </form>
+  <div class="results frost" aria-live="polite">
+    <span class="tag">Estimate</span>
+    <div class="big" id="m-pay">$0</div>
+    <p class="sub" id="m-paysub">per month</p>
+    <div class="rows" id="m-rows"></div>
+    <div class="warn" id="m-warn"></div>
+    <h3 style="margin-top:22px">Your first year of payments</h3>
+    <div class="split" aria-hidden="true"><i class="p" id="m-sp"></i><i class="n" id="m-si"></i></div>
+    <div class="legend"><span style="--c:#1d4a34" id="m-lp">Principal</span><span style="--c:#a8746a" id="m-li">Interest</span></div>
+    <p class="fine">This assumes the rate stays the same for the whole amortization. In real life most terms last 1 to 5 years and the rate is renegotiated at renewal. Not included: the welcome tax (property transfer duties), notary fees, inspection, home insurance and municipal and school taxes.</p>
+  </div>
+</section>
+
+<!-- 2. Rental property -->
+<section class="calc" aria-labelledby="r-title">
+  <div class="sec-head frost">
+    <div class="eyebrow">Tool 2</div>
+    <h2 id="r-title">Rental property: monthly cash flow</h2>
+    <p>See whether a rental could put money in your pocket or take money out of it each month, after vacancies, operating expenses and the mortgage. The breakdown shows how each number moves the result. The starting values are only an example; replace them with the real numbers for the property you're looking at.</p>
+  </div>
+  <form class="inputs frost" id="rform" novalidate>
+    <h3>The property</h3>
+    <div class="two">
+      <label class="f">Purchase price<span class="box pre" data-pre="$"><input id="r-price" type="number" inputmode="decimal" min="0" step="1000" value="750000"></span></label>
+      <label class="f">Number of units<span class="box"><select id="r-units"><option>1</option><option>2</option><option selected>3</option><option>4</option></select></span></label>
+    </div>
+    <label class="chk"><input id="r-own" type="checkbox"> I will live in one of the units</label>
+    <div class="two">
+      <label class="f">Down payment<span class="box pre" data-pre="$"><input id="r-down" type="number" inputmode="decimal" min="0" step="1000" value="150000"></span></label>
+      <label class="f">Interest rate<span class="box suf" data-suf="% / yr"><input id="r-rate" type="number" inputmode="decimal" min="0" max="30" step="0.05" value="4.75"></span></label>
+    </div>
+    <label class="f">Amortization<span class="box"><select id="r-am"></select></span></label>
+    <button class="gbtn copy" type="button" id="r-copy">Use the numbers from Tool 1</button>
+
+    <div class="grp">Income</div>
+    <label class="f">Total monthly rent<span class="box pre" data-pre="$"><input id="r-rent" type="number" inputmode="decimal" min="0" step="25" value="4200"></span><small>All rented units together. If you live in one, leave yours out.</small></label>
+    <div class="two">
+      <label class="f">Other monthly income<span class="box pre" data-pre="$"><input id="r-other" type="number" inputmode="decimal" min="0" step="10" value="0"></span><small>Parking, storage, laundry.</small></label>
+      <label class="f">Vacancy and unpaid rent<span class="box suf" data-suf="%"><input id="r-vac" type="number" inputmode="decimal" min="0" max="100" step="0.5" value="3"></span><small>Share of the year a unit sits empty.</small></label>
+    </div>
+
+    <div class="grp">Operating expenses</div>
+    <div class="two">
+      <label class="f">Municipal taxes<span class="box pre suf" data-pre="$" data-suf="/ yr"><input id="r-mtax" type="number" inputmode="decimal" min="0" step="50" value="5400"></span></label>
+      <label class="f">School taxes<span class="box pre suf" data-pre="$" data-suf="/ yr"><input id="r-stax" type="number" inputmode="decimal" min="0" step="10" value="700"></span></label>
+    </div>
+    <div class="two">
+      <label class="f">Building insurance<span class="box pre suf" data-pre="$" data-suf="/ yr"><input id="r-ins" type="number" inputmode="decimal" min="0" step="50" value="2400"></span></label>
+      <label class="f">Utilities you pay<span class="box pre suf" data-pre="$" data-suf="/ mo"><input id="r-util" type="number" inputmode="decimal" min="0" step="10" value="150"></span><small>Heating, electricity, water if the owner pays.</small></label>
+    </div>
+    <div class="two">
+      <label class="f">Maintenance and repairs<span class="box suf" data-suf="% of rent"><input id="r-maint" type="number" inputmode="decimal" min="0" max="100" step="0.5" value="5"></span></label>
+      <label class="f">Property management<span class="box suf" data-suf="% of rent"><input id="r-mgmt" type="number" inputmode="decimal" min="0" max="100" step="0.5" value="0"></span><small>0 if you manage it yourself.</small></label>
+    </div>
+    <div class="two">
+      <label class="f">Condo fees<span class="box pre suf" data-pre="$" data-suf="/ mo"><input id="r-condo" type="number" inputmode="decimal" min="0" step="10" value="0"></span></label>
+      <label class="f">Other costs<span class="box pre suf" data-pre="$" data-suf="/ mo"><input id="r-oth" type="number" inputmode="decimal" min="0" step="10" value="50"></span><small>Snow removal, lawn, permits.</small></label>
+    </div>
+  </form>
+  <div class="results frost" aria-live="polite">
+    <span class="tag">Estimate</span>
+    <div class="big" id="r-cf">$0</div>
+    <p class="sub" id="r-cfsub">per month</p>
+    <div class="rows" id="r-rows"></div>
+    <div class="warn" id="r-warn"></div>
+    <div class="rows" id="r-ratios" style="margin-top:18px"></div>
+    <p class="fine">Educational estimate only. It leaves out income tax, the welcome tax, notary fees, major renovations and rent changes. In Quebec, rent increases for existing tenants are set by agreement or by the Tribunal administratif du logement, so plan with today's leases, not hoped-for rents.</p>
+  </div>
+</section>
+
+<section class="page-head frost" style="margin-top:20px">
+  <div class="eyebrow">How these work</div>
+  <h2 style="font-size:clamp(26px,3vw,34px)">The rules behind the numbers</h2>
+  <div class="prose" style="max-width:76ch">
+    <p><b>Interest.</b> Canada's Interest Act has fixed-rate mortgages state their rate compounded twice a year (semi-annually). A 4.50% rate becomes a monthly rate of about 0.3715%, so payments come out slightly lower than an American calculator would show.</p>
+    <p><b>Minimum down payment.</b> For a home you'll live in with 1 or 2 units: 5% of the first $500,000 and 10% of the part between $500,000 and $1,500,000. A property of $1,500,000 or more needs 20%. With 3 or 4 units and you living in one, the minimum is 10%. For a rental you won't live in, plan on at least 20%.</p>
+    <p><b>Default insurance.</b> With less than 20% down, the mortgage must be insured. The premium is a percentage of the loan, based on how much you borrow compared with the price: 2.80% (80.01% to 85%), 3.10% (85.01% to 90%) or 4.00% (90.01% to 95%), plus 0.20% if the amortization is longer than 25 years. The premium is added to the mortgage. In Quebec, a 9% tax on the premium is paid in cash at the notary's office; the rate rises to 9.975% for premiums paid from January 1, 2027.</p>
+    <p><b>Cash flow.</b> Rent, minus vacancy, minus operating expenses gives the net operating income. Subtract the mortgage payment and you get the monthly cash flow. Part of each mortgage payment pays down the loan, so a small negative cash flow can still build equity, but it's money you have to cover every month.</p>
+    <p class="fine">Sources: Interest Act (R.S.C. 1985, c. I-15), CMHC homeowner mortgage loan insurance premiums and down payment rules, Revenu Québec tax on insurance premiums. Rules can change; check with a lender or mortgage broker before you decide. I'm a residential real estate student, not a mortgage broker or a licensed real estate broker.</p>
+  </div>
+</section>
+</main>
+
+<script src="assets/site.js"></script>
+<script>
+(function(){
+  const $ = id => document.getElementById(id);
+  const money = new Intl.NumberFormat('en-CA', {style: 'currency', currency: 'CAD', maximumFractionDigits: 0});
+  const money2 = new Intl.NumberFormat('en-CA', {style: 'currency', currency: 'CAD', minimumFractionDigits: 2, maximumFractionDigits: 2});
+  const pct = (x, d = 2) => (x * 100).toFixed(d).replace(/\.?0+$/, '') + '%';
+  const num = id => { const v = parseFloat($(id).value); return isFinite(v) && v >= 0 ? v : 0 };
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+  /* ---- Canadian mortgage math ---- */
+  /* fixed rates are compounded semi-annually: monthly rate = (1 + r/2)^(1/6) - 1 */
+  const monthlyRate = ratePct => Math.pow(1 + ratePct / 200, 1 / 6) - 1;
+  const payment = (loan, ratePct, years) => { const i = monthlyRate(ratePct), n = years * 12; if (loan <= 0 || n <= 0) return 0; return i === 0 ? loan / n : loan * i / (1 - Math.pow(1 + i, -n)) };
+  /* minimum down payment */
+  function minDown(price, units, ownerOccupied) {
+    if (!ownerOccupied || price >= 1500000) return price * .20;
+    if (units >= 3) return price * .10;
+    return price <= 500000 ? price * .05 : 25000 + (price - 500000) * .10;
+  }
+  /* default insurance premium on the loan, by loan-to-value */
+  function premiumRate(ltv) {
+    if (ltv <= .80) return 0;
+    if (ltv <= .85) return .028;
+    if (ltv <= .90) return .031;
+    if (ltv <= .95) return .04;
+    return null;   /* above 95%: not insurable */
+  }
+  const premiumTaxRate = () => (new Date() >= new Date(2027, 0, 1)) ? .09975 : .09;   /* Quebec tax on insurance premiums */
+
+  /* one function used by both tools */
+  function mortgage({price, down, ratePct, years, units = 1, owner = true, ftb = false}) {
+    const out = {warn: []};
+    down = Math.min(down, price);
+    const base = price - down, ltv = price > 0 ? Math.round(base / price * 10000) / 10000 : 0;
+    out.min = minDown(price, units, owner); out.base = base; out.ltv = ltv;
+    if (price > 0 && down + .5 < out.min) out.warn.push(`The minimum down payment for this property is about ${money.format(Math.ceil(out.min))} (${pct(out.min / price, 1)}). The payment below is shown anyway so you can compare.`);
+    out.insured = owner && price < 1500000 && ltv > .80;
+    out.prem = 0; out.premRate = 0; out.premTax = 0;
+    if (out.insured) {
+      const r = premiumRate(ltv);
+      if (r === null) { out.warn.push('Borrowing more than 95% of the price cannot be insured, so no lender will offer this loan.'); }
+      else {
+        out.premRate = r + (years > 25 ? .002 : 0);
+        out.prem = base * out.premRate; out.premTax = out.prem * premiumTaxRate();
+      }
+      if (years > 25 && !ftb) out.warn.push('With less than 20% down, a 30-year amortization is only available to first-time buyers and for newly built homes. Otherwise the maximum is 25 years.');
+      if (units >= 3 && ltv > .90) out.warn.push('With 3 or 4 units, insured loans go up to 90% of the price (10% down).');
+    }
+    if (!owner && ltv > .80) out.warn.push('For a rental property you won\'t live in, lenders generally require at least 20% down.');
+    out.loan = base + out.prem;
+    out.i = monthlyRate(ratePct);
+    out.pay = payment(out.loan, ratePct, years);
+    /* first year split */
+    let bal = out.loan, yi = 0, yp = 0;
+    for (let m = 0; m < 12 && bal > 0; m++) { const int = bal * out.i, pr = Math.min(out.pay - int, bal); yi += int; yp += pr; bal -= pr }
+    out.y1i = yi; out.y1p = yp;
+    out.totalInt = out.pay * years * 12 - out.loan;
+    out.firstPrincipal = out.pay - out.loan * out.i;
+    return out;
+  }
+
+  /* amortization choices */
+  for (const id of ['m-am', 'r-am']) { const s = $(id); for (let y = 5; y <= 30; y += 5) { const o = document.createElement('option'); o.value = y; o.textContent = y + ' years'; if (y === 25) o.selected = true; s.appendChild(o) } }
+
+  const row = (label, value, opts = {}) => `<div class="row${opts.cls ? ' ' + opts.cls : ''}"><span>${label}</span><b>${value}</b>${opts.bar != null ? `<span class="bar"><i style="width:${Math.max(0, Math.min(100, opts.bar)).toFixed(1)}%"></i></span>` : ''}${opts.why ? `<span class="why">${opts.why}</span>` : ''}</div>`;
+
+  /* ---- Tool 1 ---- */
+  let lastEdit = 'down';
+  $('m-down').addEventListener('input', () => { lastEdit = 'down'; calcM() });
+  $('m-downp').addEventListener('input', () => { lastEdit = 'pct'; calcM() });
+  $('m-price').addEventListener('input', calcM);
+  ['m-rate', 'm-am', 'm-ftb'].forEach(id => $(id).addEventListener('input', calcM));
+  $('m-ftb').addEventListener('change', calcM);
+  function calcM() {
+    const price = num('m-price');
+    let down;
+    if (lastEdit === 'pct') { down = price * Math.min(100, num('m-downp')) / 100; $('m-down').value = Math.round(down) }
+    else { down = num('m-down'); $('m-downp').value = price > 0 ? Math.round(down / price * 1000) / 10 : 0 }
+    const years = +$('m-am').value, ratePct = num('m-rate');
+    const r = mortgage({price, down, ratePct, years, ftb: $('m-ftb').checked});
+    $('m-pay').textContent = money2.format(r.pay);
+    $('m-paysub').textContent = `per month, over ${years} years at ${ratePct}%`;
+    let h = '';
+    h += row('Purchase price', money.format(price));
+    h += row('Down payment', `${money.format(Math.min(down, price))} (${price ? pct(Math.min(down, price) / price, 1) : '0%'})`, {why: `Minimum for this price: ${money.format(Math.ceil(r.min))}.`});
+    h += row('Mortgage before insurance', money.format(r.base), {why: `You borrow ${pct(r.ltv, 2)} of the price.`});
+    if (r.insured && r.premRate) {
+      h += row(`Default insurance premium (${pct(r.premRate, 2)})`, '+ ' + money.format(r.prem), {why: 'Required with less than 20% down. Added to the mortgage.'});
+    } else if (r.ltv <= .80 && price > 0) {
+      h += row('Default insurance premium', money.format(0), {why: 'Not required with 20% or more down.'});
+    }
+    h += row('Total mortgage', money.format(r.loan), {cls: 'total'});
+    h += row('Monthly payment', money2.format(r.pay), {why: `Monthly rate of ${(r.i * 100).toFixed(4)}% (your ${ratePct}% compounded twice a year).`});
+    h += row('Total interest over the amortization', money.format(Math.max(0, r.totalInt)), {why: 'If the rate never changed.'});
+    if (r.premTax) h += row(`Quebec tax on the premium (${pct(premiumTaxRate(), 3)})`, money.format(r.premTax), {why: 'Paid in cash at the notary, on top of your down payment. Not part of the monthly payment.'});
+    $('m-rows').innerHTML = h;
+    $('m-warn').innerHTML = r.warn.map(esc).join('<br><br>');
+    const tot = r.y1i + r.y1p || 1;
+    $('m-sp').style.width = (r.y1p / tot * 100) + '%'; $('m-si').style.width = (r.y1i / tot * 100) + '%';
+    $('m-lp').textContent = `Principal ${money.format(r.y1p)}`; $('m-li').textContent = `Interest ${money.format(r.y1i)}`;
+  }
+
+  /* ---- Tool 2 ---- */
+  const rIds = ['r-price','r-units','r-own','r-down','r-rate','r-am','r-rent','r-other','r-vac','r-mtax','r-stax','r-ins','r-util','r-maint','r-mgmt','r-condo','r-oth'];
+  rIds.forEach(id => { $(id).addEventListener('input', calcR); $(id).addEventListener('change', calcR) });
+  $('r-copy').addEventListener('click', () => { $('r-price').value = $('m-price').value; $('r-down').value = $('m-down').value; $('r-rate').value = $('m-rate').value; $('r-am').value = $('m-am').value; calcR() });
+  function calcR() {
+    const price = num('r-price'), down = num('r-down'), units = +$('r-units').value, owner = $('r-own').checked, years = +$('r-am').value, ratePct = num('r-rate');
+    const m = mortgage({price, down, ratePct, years, units, owner, ftb: true});
+    const rent = num('r-rent'), other = num('r-other');
+    const gross = rent + other;
+    const vacancy = gross * Math.min(100, num('r-vac')) / 100;
+    const effective = gross - vacancy;
+    const exp = [
+      ['Municipal taxes', num('r-mtax') / 12, 'Yearly amount divided by 12.'],
+      ['School taxes', num('r-stax') / 12, 'Yearly amount divided by 12.'],
+      ['Building insurance', num('r-ins') / 12, 'Yearly amount divided by 12.'],
+      ['Utilities', num('r-util'), ''],
+      ['Maintenance and repairs', rent * num('r-maint') / 100, `${num('r-maint')}% of rent.`],
+      ['Property management', effective * num('r-mgmt') / 100, `${num('r-mgmt')}% of collected rent.`],
+      ['Condo fees', num('r-condo'), ''],
+      ['Other costs', num('r-oth'), '']].filter(e => e[1] > 0);
+    const opex = exp.reduce((a, e) => a + e[1], 0);
+    const noi = effective - opex;
+    const cf = noi - m.pay;
+    const scale = Math.max(gross, 1);
+    $('r-cf').textContent = (cf < 0 ? '−' : '+') + money2.format(Math.abs(cf)).replace('-', '');
+    $('r-cf').className = 'big ' + (cf < 0 ? 'neg' : 'pos');
+    $('r-cfsub').textContent = cf < 0 ? 'per month that you would have to cover' : 'per month left over';
+    let h = '';
+    h += row('Rent', money2.format(rent), {bar: rent / scale * 100});
+    if (other) h += row('Other income', '+ ' + money2.format(other), {bar: other / scale * 100});
+    if (vacancy) h += row(`Vacancy (${num('r-vac')}%)`, '− ' + money2.format(vacancy), {cls: 'minus', bar: vacancy / scale * 100});
+    h += row('Collected income', money2.format(effective), {cls: 'total'});
+    for (const [l, v, w] of exp) h += row(l, '− ' + money2.format(v), {cls: 'minus', bar: v / scale * 100, why: w});
+    h += row('Net operating income', (noi < 0 ? '− ' : '') + money2.format(Math.abs(noi)), {cls: 'total', why: 'What the building earns before the mortgage.'});
+    h += row('Mortgage payment', '− ' + money2.format(m.pay), {cls: 'minus', bar: m.pay / scale * 100, why: `${money.format(m.loan)} over ${years} years at ${ratePct}%${m.prem ? `, including a ${money.format(m.prem)} insurance premium` : ''}.`});
+    h += row('Monthly cash flow', (cf < 0 ? '− ' : '+ ') + money2.format(Math.abs(cf)), {cls: 'total'});
+    $('r-rows').innerHTML = h;
+    $('r-warn').innerHTML = m.warn.map(esc).join('<br><br>');
+    const cashIn = Math.min(down, price) + m.premTax;
+    let k = '';
+    k += row('Part of the first payment that pays down the loan', money2.format(Math.max(0, m.firstPrincipal)), {why: 'This builds your equity, so it is not lost money.'});
+    k += row('Cap rate', price ? pct(noi * 12 / price, 2) : '–', {why: 'Yearly net operating income divided by the price. Ignores financing.'});
+    k += row('Cash-on-cash return', cashIn ? pct(cf * 12 / cashIn, 2) : '–', {why: 'Yearly cash flow divided by your down payment' + (m.premTax ? ' and the insurance tax' : '') + '.'});
+    $('r-ratios').innerHTML = k;
+  }
+  calcM(); calcR();
+})();
+</script>
+</body>
+</html>

@@ -30,7 +30,7 @@ function siteInit(){
   }
 
   /* navigation */
-  const links = [['index','Home'],['quebec-home-values','Neighbourhood insights'],['articles','Articles'],['videos','Videos'],['about','About me'],['ask','Ask me']];
+  const links = [['index','Home'],['quebec-home-values','Neighbourhood insights'],['calculators','Calculators'],['articles','Articles'],['videos','Videos'],['about','About me'],['ask','Ask me']];
   const nav = document.createElement('nav'); nav.className = 'nav frost'; nav.setAttribute('aria-label','Main');
   const cur = inArticles ? 'articles' : here;
   nav.innerHTML = `<a class="brand" href="${root}index.html"><b>${esc(S.name)}</b><small>Residential Real Estate Student</small></a>
@@ -186,7 +186,7 @@ function navGlass(nav, root) {
     const host = document.createElement('div'); host.className = 'navglass'; host.setAttribute('aria-hidden', 'true'); document.body.appendChild(host);
     const items = [
       {el: nav, tint: [1,1,1,.08], bezel: 20},
-      {get el() { return links && nav.classList.contains('open') && !row() ? links : null }, tint: [1,1,1,.1], bezel: 20},
+      {get el() { return links && nav.classList.contains('open') && !row() ? links : null }, tint: [.95,.95,.93,.5], bezel: 7},
       {el: pill, tint: [1,1,1,.16], bezel: 14}];
     let g = null; try { g = createGlass({host, items, source: () => src.canvas, sourceBox: src.box, alwaysUpload: true, maxDpr: 1.5}) } catch (e) {}
     if (g) nav.classList.add('lgnav'); else host.remove();
