@@ -1,11 +1,11 @@
-/* Minimal design: white page, dark green text, one accent green, thin rules, lots of space.
+/* Minimal design: black, grey and white only, thin rules, lots of space.
    One column on every page so you scroll down for more instead of seeing everything at once. */
 :root{
   color-scheme:light;
   --bg:#ffffff;--cream:#ffffff;--soft:#f5f7f6;
-  --ink:#132018;--forest:#132018;--accent:#1F5A3D;--accent-2:#174a32;
-  --mute:#56635b;--line:#e3e8e5;--line-2:#cdd5d0;
-  --gold:#56635b;--frost:transparent;--frost-strong:#fff;--shadow:none;
+  --ink:#111111;--forest:#111111;--accent:#111111;--accent-2:#333333;
+  --mute:#6b6b6b;--line:#e8e8e8;--line-2:#d4d4d4;
+  --gold:#6b6b6b;--frost:transparent;--frost-strong:#fff;--shadow:none;
   --r-lg:0px;--r-md:6px;--r-pill:6px;
   --serif:"Cormorant Garamond",Georgia,serif;--sans:Inter,system-ui,sans-serif;
 }

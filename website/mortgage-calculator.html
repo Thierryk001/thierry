@@ -85,7 +85,7 @@
     <div id="back-wrap"><h3 style="margin-top:24px">Money that can come back to you</h3><div class="rows" id="back"></div></div>
     <h3 style="margin-top:24px">Your first year of payments</h3>
     <div class="split" aria-hidden="true"><i class="p" id="sp"></i><i class="n" id="si"></i></div>
-    <div class="legend"><span style="--c:#1d4a34" id="lp">Principal</span><span style="--c:#a8746a" id="li">Interest</span></div>
+    <div class="legend"><span style="--c:#111111" id="lp">Principal</span><span style="--c:#bdbdbd" id="li">Interest</span></div>
     <button class="gbtn open-btn" type="button" data-open="life" data-close="Hide the full cost"><span class="lbl">See the full cost over the life of the loan</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
   </div>
 </section>
@@ -97,7 +97,7 @@
     <p id="life-sub"></p>
     <div class="totals" id="totals"></div>
     <h3>Each year: how much goes to interest and how much pays down the loan</h3>
-    <div class="legend" style="margin-top:8px"><span style="--c:#1d4a34">Principal (pays down the loan)</span><span style="--c:#a8746a">Interest (the cost of borrowing)</span><span style="--c:#111">Balance still owed (right scale)</span></div>
+    <div class="legend" style="margin-top:8px"><span style="--c:#111111">Principal (pays down the loan)</span><span style="--c:#bdbdbd">Interest (the cost of borrowing)</span><span style="--c:#111">Balance still owed (right scale)</span></div>
     <div class="chartbox" id="chart"></div>
     <div class="tablewrap"><table id="table"></table></div>
     <p class="fine">This assumes the same rate for the whole amortization. In real life a term usually lasts 1 to 5 years and the rate is renegotiated at each renewal, so the true total can be higher or lower. Paying a bit more each month, or making lump-sum payments allowed by your contract, cuts the total interest.</p>
@@ -273,7 +273,7 @@
     T += t('Everything you pay for the home', m(everything), `down payment + all payments + closing costs${credit ? ' − the welcome tax credit' : ''}${extra ? '. Not counting the monthly costs of owning' : ''}`);
     if (extra) T += t(`Costs of owning over ${years} years`, m(extra * 12 * years), 'taxes, insurance, fees and heating at today\'s amounts');
     $('totals').innerHTML = T;
-    $('chart').innerHTML = QC.chart(r.sched, {series: [{key: 'principal', color: '#1d4a34', label: 'Principal'}, {key: 'interest', color: '#a8746a', label: 'Interest'}], width: $('chart').clientWidth || 720, line: {key: 'balance', color: '#111'}});
+    $('chart').innerHTML = QC.chart(r.sched, {series: [{key: 'principal', color: '#111111', label: 'Principal'}, {key: 'interest', color: '#bdbdbd', label: 'Interest'}], width: $('chart').clientWidth || 720, line: {key: 'balance', color: '#111'}});
     let ci = 0, rowsT = r.sched.map(y => { ci += y.interest; return `<tr><td>${y.year}</td><td>${m(y.paid)}</td><td>${m(y.interest)}</td><td>${m(y.principal)}</td><td>${m(y.balance)}</td><td>${m(ci)}</td></tr>` }).join('');
     $('table').innerHTML = `<thead><tr><th>Year</th><th>Payments</th><th>Interest</th><th>Principal</th><th>Balance owed</th><th>Interest so far</th></tr></thead><tbody>${rowsT}</tbody><tfoot><tr><td>Total</td><td>${m(r.totalPaid)}</td><td>${m(r.totalInt)}</td><td>${m(r.loan)}</td><td>${m(0)}</td><td></td></tr></tfoot>`;
 

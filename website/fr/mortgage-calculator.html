@@ -85,7 +85,7 @@
     <div id="back-wrap"><h3 style="margin-top:24px">Sommes qui peuvent vous être remboursées</h3><div class="rows" id="back"></div></div>
     <h3 style="margin-top:24px">Votre première année de versements</h3>
     <div class="split" aria-hidden="true"><i class="p" id="sp"></i><i class="n" id="si"></i></div>
-    <div class="legend"><span style="--c:#1d4a34" id="lp">Capital</span><span style="--c:#a8746a" id="li">Intérêts</span></div>
+    <div class="legend"><span style="--c:#111111" id="lp">Capital</span><span style="--c:#bdbdbd" id="li">Intérêts</span></div>
     <button class="gbtn open-btn" type="button" data-open="life" data-close="Masquer le coût total"><span class="lbl">Voir le coût total sur la durée du prêt</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
   </div>
 </section>
@@ -97,7 +97,7 @@
     <p id="life-sub"></p>
     <div class="totals" id="totals"></div>
     <h3>Chaque année : la part des intérêts et la part qui rembourse le prêt</h3>
-    <div class="legend" style="margin-top:8px"><span style="--c:#1d4a34">Capital (rembourse le prêt)</span><span style="--c:#a8746a">Intérêts (le coût de l'emprunt)</span><span style="--c:#111">Solde restant dû (échelle de droite)</span></div>
+    <div class="legend" style="margin-top:8px"><span style="--c:#111111">Capital (rembourse le prêt)</span><span style="--c:#bdbdbd">Intérêts (le coût de l'emprunt)</span><span style="--c:#111">Solde restant dû (échelle de droite)</span></div>
     <div class="chartbox" id="chart"></div>
     <div class="tablewrap"><table id="table"></table></div>
     <p class="fine">Ce calcul suppose le même taux pendant toute la période d'amortissement. En réalité, un terme dure habituellement de 1 à 5 ans et le taux est renégocié à chaque renouvellement; le total réel peut donc être plus élevé ou plus bas. Verser un peu plus chaque mois, ou effectuer les remboursements anticipés permis par votre contrat, réduit le total des intérêts.</p>
@@ -273,7 +273,7 @@
     T += t('Coût total de la propriété', m(everything), `mise de fonds + tous les versements + frais d'acquisition${credit ? ' − le crédit pour les droits de mutation' : ''}${extra ? '. Sans les frais mensuels de propriété' : ''}`);
     if (extra) T += t(`Frais de propriété sur ${years} ans`, m(extra * 12 * years), 'taxes, assurance, frais et chauffage aux montants actuels');
     $('totals').innerHTML = T;
-    $('chart').innerHTML = QC.chart(r.sched, {series: [{key: 'principal', color: '#1d4a34', label: 'Capital'}, {key: 'interest', color: '#a8746a', label: 'Intérêts'}], width: $('chart').clientWidth || 720, line: {key: 'balance', color: '#111'}});
+    $('chart').innerHTML = QC.chart(r.sched, {series: [{key: 'principal', color: '#111111', label: 'Capital'}, {key: 'interest', color: '#bdbdbd', label: 'Intérêts'}], width: $('chart').clientWidth || 720, line: {key: 'balance', color: '#111'}});
     let ci = 0, rowsT = r.sched.map(y => { ci += y.interest; return `<tr><td>${y.year}</td><td>${m(y.paid)}</td><td>${m(y.interest)}</td><td>${m(y.principal)}</td><td>${m(y.balance)}</td><td>${m(ci)}</td></tr>` }).join('');
     $('table').innerHTML = `<thead><tr><th>Année</th><th>Versements</th><th>Intérêts</th><th>Capital</th><th>Solde dû</th><th>Intérêts cumulés</th></tr></thead><tbody>${rowsT}</tbody><tfoot><tr><td>Total</td><td>${m(r.totalPaid)}</td><td>${m(r.totalInt)}</td><td>${m(r.loan)}</td><td>${m(0)}</td><td></td></tr></tfoot>`;
 

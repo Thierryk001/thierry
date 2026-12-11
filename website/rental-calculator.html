@@ -112,7 +112,7 @@
     <p id="life-sub"></p>
     <div class="totals" id="totals"></div>
     <h3>Cash flow each year</h3>
-    <div class="legend" style="margin-top:8px"><span style="--c:#1d4a34">Money left over that year</span><span style="--c:#8a2c22">Money you had to add that year</span><span style="--c:#111">Total so far (right scale)</span></div>
+    <div class="legend" style="margin-top:8px"><span style="--c:#111111">Money left over that year</span><span style="--c:#9a9a9a">Money you had to add that year</span><span style="--c:#111">Total so far (right scale)</span></div>
     <div class="chartbox" id="chart"></div>
     <div class="tablewrap"><table id="table"></table></div>
     <p class="fine">Not included: income tax on the profit, a change in the property's value, major renovations, and rate changes at renewal. Equity here only counts your down payment plus the loan you've repaid; if the property gains or loses value, your real equity changes by that amount.</p>
@@ -255,7 +255,7 @@
     T += t('Cash you put in to buy', m(cashIn), 'down payment and buying costs');
     T += t('Equity at the end', m(r.down + r.loan), 'down payment + loan fully repaid, before any change in value');
     $('totals').innerHTML = T;
-    $('chart').innerHTML = QC.chart(yrs, {series: [{key: 'cf', color: v => v < 0 ? '#8a2c22' : '#1d4a34', label: 'Cash flow'}], signed: true, width: $('chart').clientWidth || 720, line: {key: 'cum', color: '#111', signed: true}});
+    $('chart').innerHTML = QC.chart(yrs, {series: [{key: 'cf', color: v => v < 0 ? '#9a9a9a' : '#111111', label: 'Cash flow'}], signed: true, width: $('chart').clientWidth || 720, line: {key: 'cum', color: '#111', signed: true}});
     const sg = v => (v < 0 ? '−' : '') + m(Math.abs(v));
     $('table').innerHTML = `<thead><tr><th>Year</th><th>Rent collected</th><th>Expenses</th><th>Mortgage paid</th><th>Cash flow</th><th>Total so far</th><th>Loan balance</th><th>Equity</th></tr></thead><tbody>${yrs.map(y => `<tr><td>${y.year}</td><td>${m(y.income)}</td><td>${m(y.expenses)}</td><td>${m(y.paid)}</td><td>${sg(y.cf)}</td><td>${sg(y.cum)}</td><td>${m(y.balance)}</td><td>${m(y.equity)}</td></tr>`).join('')}</tbody><tfoot><tr><td>Total</td><td>${m(sum('income'))}</td><td>${m(sum('expenses'))}</td><td>${m(sum('paid'))}</td><td>${sg(cum)}</td><td></td><td></td><td></td></tr></tfoot>`;
   }

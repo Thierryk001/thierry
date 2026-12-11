@@ -1,13 +1,13 @@
 /* Shared pieces on every page (including the insights map): top bar, buttons, sign-up, footer. Minimal and flat. */
-:where(.gbtn,.badge,.nav,.foot,.nudge,.signup){--ink:#132018;--forest:#132018;--accent:#1F5A3D;--mute:#56635b;--line:#e3e8e5;
+:where(.gbtn,.badge,.nav,.foot,.nudge,.signup){--ink:#111111;--forest:#111111;--accent:#111111;--mute:#6b6b6b;--line:#e8e8e8;
   --serif:"Cormorant Garamond",Georgia,serif;--sans:Inter,system-ui,sans-serif;font-family:var(--sans);color:var(--ink)}
 
-/* buttons: one solid green style for the main action, an outlined one for the rest */
+/* buttons: solid black for the main action, outlined for the rest */
 .gbtn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 22px;border:1px solid var(--accent);border-radius:6px;cursor:pointer;
   font:600 15px var(--sans);color:var(--accent);background:#fff;text-decoration:none;transition:background .15s ease,color .15s ease}
-.gbtn:hover{background:#f1f5f3}
+.gbtn:hover{background:#f4f4f4}
 .gbtn.solid{background:var(--accent);color:#fff}
-.gbtn.solid:hover{background:#174a32}
+.gbtn.solid:hover{background:#333333}
 .gbtn:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .gbtn:disabled{opacity:.6;cursor:default}
 
@@ -49,7 +49,7 @@
 .signup p{margin:8px 0 18px;color:var(--mute)}
 .signup form{display:grid;gap:12px}
 .signup .su-row{display:flex;gap:10px;flex-wrap:wrap}
-.signup input[type=email],.signup input[type=text]{flex:1 1 220px;min-height:48px;padding:0 14px;border:1px solid #cdd5d0;border-radius:6px;font:16px var(--sans);color:var(--ink);background:#fff}
+.signup input[type=email],.signup input[type=text]{flex:1 1 220px;min-height:48px;padding:0 14px;border:1px solid #d4d4d4;border-radius:6px;font:16px var(--sans);color:var(--ink);background:#fff}
 .signup input:focus{outline:2px solid var(--accent);outline-offset:-1px;border-color:var(--accent)}
 .signup label.c{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;color:var(--mute);line-height:1.5}
 .signup label.c input{margin-top:2px;width:18px;height:18px;accent-color:var(--accent);flex:none}
