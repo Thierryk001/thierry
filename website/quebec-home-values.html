@@ -218,8 +218,6 @@ dialog.gate.lensed,dialog#prof.lensed{background-color:rgba(10,36,24,.38)}
 /* WebGL glass in the hero: the canvas draws the glass body; elements keep only tint, text and shadow */
 .gglass{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none}
 .hero.glx .sbar.glass,.hero.glx .sugg.glass,.hero.glx .hcard.glass{-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border-color:transparent!important;box-shadow:0 26px 60px -12px rgba(0,0,0,.42),0 8px 18px rgba(0,0,0,.18)!important;background-image:none!important;background-color:transparent!important}
-.hero.glx .sugg.glass,.hero.glx .hcard.glass{background-color:rgba(10,40,26,.38)!important}
-.hero.glx.light .sbar.glass{background-color:rgba(10,40,26,.24)!important}
 .hero.glx .sbox:focus-within .sbar{box-shadow:0 26px 60px -12px rgba(0,0,0,.42),0 8px 18px rgba(0,0,0,.18),0 0 0 3px rgba(255,255,255,.14)!important}
 .sugg li{border-radius:18px}
 .sugg li small,.hcard .m,.hfig span{color:rgba(255,255,255,.8)}
@@ -769,7 +767,7 @@ function start(DATA){
   const vs=`attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}`;
   const fs=`precision highp float;
 uniform sampler2D uMap,uCl,uSh; uniform vec2 uRes; uniform float uDpr;
-uniform vec4 uS[3]; uniform vec3 uP[3]; uniform int uN;
+uniform vec4 uS[3]; uniform vec3 uP[3]; uniform vec4 uT[3]; uniform int uN;
 uniform vec4 uCR,uSR; uniform float uCO,uSO; uniform vec2 uL; uniform float uHasMap;
 vec3 scene(vec2 p){
  vec2 res=uRes/uDpr; vec2 uv=clamp(p/res,0.,1.);
@@ -795,12 +793,20 @@ void main(){
   vec3 col=vec3(scene(p+rr.xy/-rr.z*th+mag).r, scene(p+rg.xy/-rg.z*th+mag).g, scene(p+rb.xy/-rb.z*th+mag).b);
   float F=.04+.96*pow(1.-N.z,5.);
   vec3 env=mix(vec3(.80,.88,.86),vec3(1.),clamp(.5-N.y*.6,0.,1.));
-  col=mix(col,env,F*.55);
+  col=mix(col,env,F*.75);
   vec3 L=normalize(vec3(uL,.75)), H=normalize(L+vec3(0.,0.,1.));
   float sp=pow(max(dot(N,H),0.),90.)*1.1+pow(max(dot(N,H),0.),14.)*.12;
   vec3 L2=normalize(vec3(-uL,.9)), H2=normalize(L2+vec3(0.,0.,1.));
   sp+=pow(max(dot(N,H2),0.),70.)*.35;
   col+=sp;
+  vec2 ld=normalize(uL+1e-5); float fc=dot(n,ld), st=pow(1.-N.z,1.3), ins=smoothstep(0.,1.2,dist);
+  vec4 T=uT[i]; col=mix(col,T.rgb,T.a);
+  col*=mix(vec3(1.),vec3(.70,.78,.74),st*.85);           /* thick edge absorbs light */
+  float band=exp(-u*5.5)*ins, wide=exp(-u*2.2)*ins;
+  float hot=band*(pow(max(fc,0.),5.)*.95+pow(max(-fc,0.),7.)*.55);      /* bright crescents on the edges facing the light */
+  float sheen=wide*(pow(max(fc,0.),2.)*.14+pow(max(-fc,0.),3.)*.07);
+  col+=(hot+sheen)*vec3(1.,.985,.95);
+  col+=smoothstep(1.8,.3,dist)*ins*pow(max(abs(fc),0.),4.)*.6;          /* the cut catches the light, only where it faces it */
   col*=1.+.05*smoothstep(0.,1.,u);
   float a=clamp(.5-d,0.,1.);
   gl_FragColor=vec4(col*a,a); return;
@@ -812,7 +818,7 @@ void main(){
   gl.useProgram(pr);
   const buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW);
   const al=gl.getAttribLocation(pr,'a');gl.enableVertexAttribArray(al);gl.vertexAttribPointer(al,2,gl.FLOAT,false,0,0);
-  const U={};['uMap','uCl','uSh','uRes','uDpr','uS','uP','uN','uCR','uSR','uCO','uSO','uL','uHasMap'].forEach(k=>U[k]=gl.getUniformLocation(pr,k));
+  const U={};['uMap','uCl','uSh','uRes','uDpr','uS','uP','uN','uCR','uSR','uCO','uSO','uL','uHasMap','uT'].forEach(k=>U[k]=gl.getUniformLocation(pr,k));
   const tex=unit=>{const t=gl.createTexture();gl.activeTexture(gl.TEXTURE0+unit);gl.bindTexture(gl.TEXTURE_2D,t);
    [[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]].forEach(([a,b])=>gl.texParameteri(gl.TEXTURE_2D,a,b));
    gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,1,1,0,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array([0,0,0,0]));return t};
@@ -835,13 +841,13 @@ void main(){
    const op=+getComputedStyle($('clouds').parentNode).opacity;
    gl.uniform4fv(U.uCR,rel(ccv.getBoundingClientRect()));gl.uniform4fv(U.uSR,rel(scv.getBoundingClientRect()));
    gl.uniform1f(U.uCO,op);gl.uniform1f(U.uSO,op*(+getComputedStyle(scv).opacity));
-   const S=[],P=[];let n=0;
+   const S=[],P=[],T=[];let n=0;const lightMap=hero.classList.contains('light');
    for(const el of els){if(!el||el.hidden||!el.offsetWidth)continue;const b=el.getBoundingClientRect();const rad=Math.min(parseFloat(getComputedStyle(el).borderTopLeftRadius)||0,b.width/2,b.height/2);
-    S.push(...rel(b));P.push(rad,Math.max(8,Math.min(el===sugg?20:26,rad,b.height*.45)),0);n++}
-   while(S.length<12){S.push(0,0,0,0);P.push(0,1,0)}
+    S.push(...rel(b));P.push(rad,Math.max(8,Math.min(el===sugg?20:26,rad,b.height*.45)),0);T.push(10/255,40/255,26/255,el===els[0]?(lightMap?.24:.12):.38);n++}
+   while(S.length<12){S.push(0,0,0,0);P.push(0,1,0);T.push(0,0,0,0)}
    if(!matchMedia('(pointer:fine)').matches){const a=t/5200;tgt=[-.5+.25*Math.sin(a),-.8+.15*Math.cos(a*1.3)]}
    lt[0]+=(tgt[0]-lt[0])*.08;lt[1]+=(tgt[1]-lt[1])*.08;{const l=Math.hypot(lt[0],lt[1])||1;lt[0]/=l;lt[1]/=l}
-   gl.viewport(0,0,W,H);gl.uniform2f(U.uRes,W,H);gl.uniform1f(U.uDpr,dpr);gl.uniform4fv(U.uS,S);gl.uniform3fv(U.uP,P);gl.uniform1i(U.uN,n);gl.uniform2f(U.uL,lt[0]*.9,lt[1]*.9);gl.uniform1f(U.uHasMap,hasMap?1:0);
+   gl.viewport(0,0,W,H);gl.uniform2f(U.uRes,W,H);gl.uniform1f(U.uDpr,dpr);gl.uniform4fv(U.uS,S);gl.uniform3fv(U.uP,P);gl.uniform4fv(U.uT,T);gl.uniform1i(U.uN,n);gl.uniform2f(U.uL,lt[0]*.9,lt[1]*.9);gl.uniform1f(U.uHasMap,hasMap?1:0);
    gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
    requestAnimationFrame(frame);
   }
