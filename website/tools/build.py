@@ -12,7 +12,7 @@ sys.path.insert(0, HERE)
 import articles_en, articles_fr, fr_pages, seo_build, seo_content, legal_content
 
 # The live address of the site, without a trailing slash. Change this one line once the domain is known.
-BASE = 'https://www.example.com'
+BASE = 'https://thierryknafo.com'
 PUBLISHED = '2026-12-11'
 AUTHOR = 'Thierry Knafo'
 
