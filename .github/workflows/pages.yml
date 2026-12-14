@@ -1,0 +1,41 @@
+# Publishes the website folder to GitHub Pages (no badge, free for public repos).
+# It runs by itself whenever something in website/ changes on the main branch,
+# and can be started by hand from the Actions tab with "Run workflow".
+# The build scripts in website/tools are left out, as they were on Netlify.
+name: Publish website to GitHub Pages
+
+on:
+  push:
+    branches: [claude/montreal-neighborhood-value-growth-wwmrxq]
+    paths: ['website/**']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Copy the site, without the build scripts
+        run: |
+          mkdir _site
+          cp -R website/. _site/
+          rm -rf _site/tools _site/.gitignore
+          touch _site/.nojekyll
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@v4
