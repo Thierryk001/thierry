@@ -95,17 +95,18 @@ def person_ld(L, url):
     return {'@context': 'https://schema.org', '@type': 'Person', '@id': url('en', 'about.html') + '#person',
             'name': PERSON_NAME, 'url': url(L, 'about.html'),
             'jobTitle': T(L, 'Residential real estate brokerage student', 'Étudiant en courtage immobilier résidentiel'),
-            'description': T(L, 'A residential real estate brokerage student in Quebec who shares official data on home values in a clear form. Not a licensed real estate broker.',
-                             "Étudiant en courtage immobilier résidentiel au Québec qui présente les données officielles sur la valeur des propriétés sous une forme claire. N'est pas courtier immobilier titulaire d'un permis."),
-            'knowsAbout': T(L, ['Quebec real estate', 'Municipal assessment', 'Mortgage', 'Rental property'],
-                            ['Immobilier au Québec', 'Évaluation municipale', 'Prêt hypothécaire', 'Immeuble locatif']),
-            'address': {'@type': 'PostalAddress', 'addressRegion': 'QC', 'addressCountry': 'CA'}}
+            'description': T(L, 'A residential real estate brokerage student in Montreal, Quebec, who shares official data on home values in a clear form. Not a licensed real estate broker.',
+                             "Étudiant en courtage immobilier résidentiel à Montréal, au Québec, qui présente les données officielles sur la valeur des propriétés sous une forme claire. N'est pas courtier immobilier titulaire d'un permis."),
+            'knowsAbout': T(L, ['Montreal real estate', 'Quebec real estate', 'Municipal assessment', 'Mortgage', 'Rental property'],
+                            ['Immobilier à Montréal', 'Immobilier au Québec', 'Évaluation municipale', 'Prêt hypothécaire', 'Immeuble locatif']),
+            'homeLocation': {'@type': 'City', 'name': T(L, 'Montreal', 'Montréal'), 'sameAs': 'https://en.wikipedia.org/wiki/Montreal'},
+            'address': {'@type': 'PostalAddress', 'addressLocality': T(L, 'Montreal', 'Montréal'), 'addressRegion': 'QC', 'addressCountry': 'CA'}}
 
 
 def author_box(L, root):
     return (f'<aside class="author" aria-label="{T(L, "About the author", "À propos de l\'auteur")}">'
             f'<h2>{T(L, "About the author", "À propos de l\'auteur")}</h2>'
-            f'<p>{T(L, "Written by a residential real estate brokerage student in Quebec who explains official data and rules in plain language. This content is for information only. The author is not a licensed real estate broker and does not offer brokerage services.", "Rédigé par un étudiant en courtage immobilier résidentiel au Québec qui explique les données et les règles officielles en termes clairs. Ce contenu est fourni à titre informatif seulement. L\'auteur n\'est pas courtier immobilier titulaire d\'un permis et n\'offre aucun service de courtage.")}'
+            f'<p>{T(L, "Written by Thierry Knafo, a residential real estate brokerage student in Montreal who explains official data and rules in plain language. This content is for information only. The author is not a licensed real estate broker and does not offer brokerage services.", "Rédigé par Thierry Knafo, étudiant en courtage immobilier résidentiel à Montréal, qui explique les données et les règles officielles en termes clairs. Ce contenu est fourni à titre informatif seulement. L\'auteur n\'est pas courtier immobilier titulaire d\'un permis et n\'offre aucun service de courtage.")}'
             f' <a href="{root}about.html">{T(L, "More about me", "En savoir plus")}</a></p></aside>')
 
 

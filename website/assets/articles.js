@@ -5,7 +5,7 @@ window.ARTICLES_BY_LANG = {
    "slug": "sale-without-legal-warranty",
    "title": "Why Are So Many Quebec Homes Sold Without Legal Warranty?",
    "date": "2026-12-11",
-   "summary": "What \"sale without legal warranty\" and \"at the buyer's own risk\" mean under the Civil Code of Québec, why the clause is increasingly common, and how it affects buyers and sellers.",
+   "summary": "What \"sale without legal warranty\" and \"at the buyer's own risk\" mean under the Civil Code of Québec, why buyers in Montreal and across Quebec see the clause more and more, and how it affects buyers and sellers.",
    "tags": [
     "legal warranty",
     "garantie légale",
@@ -21,7 +21,7 @@ window.ARTICLES_BY_LANG = {
    "slug": "declarations-by-the-seller",
    "title": "What Is the DS (Declarations by the Seller) and Why Does It Matter So Much?",
    "date": "2026-12-11",
-   "summary": "One of the most important documents a buyer receives in a brokered Quebec sale. This article covers what the DS contains, when it is mandatory, why it matters and what its limits are.",
+   "summary": "One of the most important documents a buyer receives in a brokered sale, in Montreal or anywhere in Quebec. This article covers what the DS contains, when it is mandatory, why it matters and what its limits are.",
    "tags": [
     "DS",
     "DV",
@@ -37,7 +37,7 @@ window.ARTICLES_BY_LANG = {
    "slug": "asking-price-vs-municipal-assessment",
    "title": "Why Is the Asking Price Different From the Municipal Assessment?",
    "date": "2026-12-11",
-   "summary": "A home may be listed at $599,000 while its assessment shows $480,000. The two figures measure different things, at different times, for different purposes.",
+   "summary": "A Montreal home may be listed at $599,000 while its assessment shows $480,000. The two figures measure different things, at different times, for different purposes.",
    "tags": [
     "assessment",
     "évaluation foncière",
@@ -52,7 +52,7 @@ window.ARTICLES_BY_LANG = {
    "slug": "certificate-of-location",
    "title": "What Is a Certificate of Location in Quebec, and Why Should You Care?",
    "date": "2026-12-11",
-   "summary": "It can reveal that a shed encroaches on a neighbouring lot, that a property lies in a flood zone, or that a deck does not comply with municipal by-laws.",
+   "summary": "Whether you buy in Montreal or elsewhere in Quebec, it can reveal that a shed encroaches on a neighbouring lot, that a property lies in a flood zone, or that a deck does not comply with municipal by-laws.",
    "tags": [
     "certificate of location",
     "certificat de localisation",
@@ -67,7 +67,7 @@ window.ARTICLES_BY_LANG = {
    "slug": "brrrr-strategy-quebec",
    "title": "How the BRRRR Strategy (Buy, Renovate, Refinance, Repeat) Really Works in Quebec",
    "date": "2026-12-11",
-   "summary": "Acquire, improve, rent, then refinance to recover capital for the next purchase. How it operates in Quebec, which rules apply, and what investors should weigh first.",
+   "summary": "Acquire, improve, rent, then refinance to recover capital for the next purchase. How it operates in Montreal and across Quebec, which rules apply, and what investors should weigh first.",
    "tags": [
     "BRRRR",
     "refinance",
@@ -100,7 +100,7 @@ window.ARTICLES_BY_LANG = {
    "slug": "vente-sans-garantie-legale",
    "title": "Pourquoi tant de propriétés au Québec sont-elles vendues sans garantie légale?",
    "date": "2026-12-11",
-   "summary": "Ce que signifient les mentions « vente sans garantie légale » et « aux risques et périls de l'acheteur » selon le Code civil du Québec, pourquoi cette clause est de plus en plus courante et ses effets pour l'acheteur et le vendeur.",
+   "summary": "Ce que signifient les mentions « vente sans garantie légale » et « aux risques et périls de l'acheteur » selon le Code civil du Québec, pourquoi cette clause est de plus en plus courante à Montréal et partout au Québec, et ses effets pour l'acheteur et le vendeur.",
    "tags": [
     "garantie légale",
     "legal warranty",
@@ -116,7 +116,7 @@ window.ARTICLES_BY_LANG = {
    "slug": "declarations-du-vendeur",
    "title": "Qu'est-ce que la DV (Déclarations du vendeur) et pourquoi est-elle si importante?",
    "date": "2026-12-11",
-   "summary": "L'un des documents les plus importants que reçoit l'acheteur lors d'une vente avec courtier au Québec. Cet article présente son contenu, les cas où il est obligatoire, son utilité et ses limites.",
+   "summary": "L'un des documents les plus importants que reçoit l'acheteur lors d'une vente avec courtier, à Montréal comme ailleurs au Québec. Cet article présente son contenu, les cas où il est obligatoire, son utilité et ses limites.",
    "tags": [
     "DV",
     "DS",
@@ -132,7 +132,7 @@ window.ARTICLES_BY_LANG = {
    "slug": "prix-demande-et-evaluation-municipale",
    "title": "Pourquoi le prix demandé diffère-t-il de l'évaluation municipale?",
    "date": "2026-12-11",
-   "summary": "Une propriété peut être inscrite à 599 000 $ alors que son évaluation indique 480 000 $. Les deux chiffres mesurent des choses différentes, à des moments différents et à des fins différentes.",
+   "summary": "Une propriété à Montréal peut être inscrite à 599 000 $ alors que son évaluation indique 480 000 $. Les deux chiffres mesurent des choses différentes, à des moments différents et à des fins différentes.",
    "tags": [
     "évaluation foncière",
     "assessment",
@@ -148,7 +148,7 @@ window.ARTICLES_BY_LANG = {
    "slug": "certificat-de-localisation",
    "title": "Qu'est-ce qu'un certificat de localisation au Québec, et pourquoi est-il important?",
    "date": "2026-12-11",
-   "summary": "Il peut révéler qu'un cabanon empiète sur le terrain voisin, qu'une propriété se trouve en zone inondable ou qu'une terrasse n'est pas conforme à la réglementation municipale.",
+   "summary": "Que vous achetiez à Montréal ou ailleurs au Québec, il peut révéler qu'un cabanon empiète sur le terrain voisin, qu'une propriété se trouve en zone inondable ou qu'une terrasse n'est pas conforme à la réglementation municipale.",
    "tags": [
     "certificat de localisation",
     "certificate of location",
@@ -163,7 +163,7 @@ window.ARTICLES_BY_LANG = {
    "slug": "strategie-brrrr-quebec",
    "title": "Le fonctionnement réel de la stratégie BRRRR (acheter, rénover, refinancer, répéter) au Québec",
    "date": "2026-12-11",
-   "summary": "Acheter, améliorer, louer, puis refinancer pour récupérer du capital en vue du prochain achat. Son fonctionnement au Québec, les règles applicables et les éléments à considérer avant de l'utiliser.",
+   "summary": "Acheter, améliorer, louer, puis refinancer pour récupérer du capital en vue du prochain achat. Son fonctionnement à Montréal et partout au Québec, les règles applicables et les éléments à considérer avant de l'utiliser.",
    "tags": [
     "BRRRR",
     "refinancement",

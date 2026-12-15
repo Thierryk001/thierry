@@ -8,13 +8,13 @@ A['warranty'] = dict(
 slug='sale-without-legal-warranty',
 eyebrow='Buying and selling',
 title='Why Are So Many Quebec Homes Sold Without Legal Warranty?',
-seo='What a Sale Without Legal Warranty Means in Quebec | Thierry Knafo',
-desc='What "sale without legal warranty, at the buyer\'s own risk" means under the Civil Code of Québec, why it has become more common, and what protection the buyer keeps.',
-summary='What "sale without legal warranty" and "at the buyer\'s own risk" mean under the Civil Code of Québec, why the clause is increasingly common, and how it affects buyers and sellers.',
+seo='What a Sale Without Legal Warranty Means in Quebec | Thierry Knafo, Montreal',
+desc='What "sale without legal warranty, at the buyer\'s own risk" means under the Civil Code of Québec, why buyers in Montreal and across Quebec see it more often, and what protection the buyer keeps.',
+summary='What "sale without legal warranty" and "at the buyer\'s own risk" mean under the Civil Code of Québec, why buyers in Montreal and across Quebec see the clause more and more, and how it affects buyers and sellers.',
 tags=['legal warranty', 'garantie légale', 'hidden defects', 'vices cachés', 'buying', 'selling', 'inspection', 'Civil Code'],
 related=['ds', 'certificate', 'assessment'],
 body='''
-<p class="lead">Many residential listings in Quebec include the words "sale without legal warranty" or "at the buyer's own risk" ("aux risques et périls de l'acheteur"). This article explains what the clause means under the Civil Code of Québec, why it is increasingly common, and how it affects buyers and sellers.</p>
+<p class="lead">Many residential listings in Montreal and across Quebec include the words "sale without legal warranty" or "at the buyer's own risk" ("aux risques et périls de l'acheteur"). This article explains what the clause means under the Civil Code of Québec, why it is increasingly common, and how it affects buyers and sellers.</p>
 <div class="keys"><h2>Key points</h2><ul>
 <li>Every residential sale in Quebec includes a legal warranty by default. The seller guarantees the property's title and that it is free of serious hidden defects.</li>
 <li>A seller who is not a professional seller (such as a builder or developer) may limit or exclude that warranty in the contract.</li>
@@ -127,13 +127,13 @@ A['ds'] = dict(
 slug='declarations-by-the-seller',
 eyebrow='Buying and selling',
 title='What Is the DS (Declarations by the Seller) and Why Does It Matter So Much?',
-seo='Declarations by the Seller (DS) in Quebec, Explained | Thierry Knafo',
-desc='What the Declarations by the seller form (DS, or DV in French) contains, when the OACIQ makes it mandatory, why it matters to buyers and sellers, and what its limits are.',
-summary='One of the most important documents a buyer receives in a brokered Quebec sale. This article covers what the DS contains, when it is mandatory, why it matters and what its limits are.',
+seo='Declarations by the Seller (DS) in Quebec, Explained | Thierry Knafo, Montreal',
+desc='What the Declarations by the seller form (DS, or DV in French) contains, when the OACIQ makes it mandatory, why it matters to buyers and sellers in Montreal and across Quebec, and what its limits are.',
+summary='One of the most important documents a buyer receives in a brokered sale, in Montreal or anywhere in Quebec. This article covers what the DS contains, when it is mandatory, why it matters and what its limits are.',
 tags=['DS', 'DV', 'Declarations by the seller', 'Déclarations du vendeur', 'OACIQ', 'buying', 'selling', 'inspection'],
 related=['warranty', 'certificate', 'brrrr'],
 body='''
-<p class="lead">In a brokered residential sale in Quebec, one of the most important documents a buyer receives is the Declarations by the seller, known as the "DS" in English and the "DV" (Déclarations du vendeur) in French. This article explains what the form contains, when it is mandatory, why it matters and what its limits are.</p>
+<p class="lead">In a brokered residential sale in Quebec, whether it is a duplex in Montreal or a house in the suburbs, one of the most important documents a buyer receives is the Declarations by the seller, known as the "DS" in English and the "DV" (Déclarations du vendeur) in French. This article explains what the form contains, when it is mandatory, why it matters and what its limits are.</p>
 <div class="keys"><h2>Key points</h2><ul>
 <li>The DS is a mandatory OACIQ form in which the seller discloses what they know about the property, including water damage, foundation issues, the roof, mould, renovations and more.</li>
 <li>It is required when a broker represents a natural person selling a residential property with fewer than five dwellings. Condominiums use a separate form, the DSD.</li>
@@ -253,13 +253,13 @@ A['assessment'] = dict(
 slug='asking-price-vs-municipal-assessment',
 eyebrow='Prices and assessments',
 title='Why Is the Asking Price Different From the Municipal Assessment?',
-seo='Asking Price vs. Municipal Assessment in Quebec | Thierry Knafo',
-desc='Why a Quebec home\'s asking price can differ from its municipal assessment, including the reference date, mass appraisal, pricing strategy, and where the assessment still matters.',
-summary='A home may be listed at $599,000 while its assessment shows $480,000. The two figures measure different things, at different times, for different purposes.',
+seo='Asking Price vs. Municipal Assessment in Quebec | Thierry Knafo, Montreal',
+desc='Why a home\'s asking price in Montreal or elsewhere in Quebec can differ from its municipal assessment, including the reference date, mass appraisal, pricing strategy, and where the assessment still matters.',
+summary='A Montreal home may be listed at $599,000 while its assessment shows $480,000. The two figures measure different things, at different times, for different purposes.',
 tags=['assessment', 'évaluation foncière', 'asking price', 'welcome tax', 'droits de mutation', 'Montréal', 'property taxes'],
 related=['values', 'brrrr', 'certificate'],
 body='''
-<p class="lead">It is common in Quebec for a property's asking price to differ significantly from its municipal assessment. A home may be listed at $599,000 while its assessment shows $480,000. This does not necessarily mean the property is overpriced. The two figures measure different things, at different times, for different purposes. This article explains why.</p>
+<p class="lead">It is common in Montreal, and across Quebec, for a property's asking price to differ significantly from its municipal assessment. A home may be listed at $599,000 while its assessment shows $480,000. This does not necessarily mean the property is overpriced. The two figures measure different things, at different times, for different purposes. This article explains why.</p>
 <div class="keys"><h2>Key points</h2><ul>
 <li>The municipal assessment is the value a municipality uses to calculate property taxes. It is not a price tag.</li>
 <li>In Quebec, it reflects market conditions about <strong>18 months before</strong> the assessment roll takes effect, and the roll then generally remains in force for <strong>three years</strong>.</li>
@@ -369,13 +369,13 @@ A['certificate'] = dict(
 slug='certificate-of-location',
 eyebrow='Buying and selling',
 title='What Is a Certificate of Location in Quebec, and Why Should You Care?',
-seo='What a Certificate of Location Shows in Quebec | Thierry Knafo',
-desc='What a Quebec certificate of location is, what it can reveal, how long it stays useful, who pays for it, how long it takes, and why title insurance is not a substitute.',
-summary='It can reveal that a shed encroaches on a neighbouring lot, that a property lies in a flood zone, or that a deck does not comply with municipal by-laws.',
+seo='What a Certificate of Location Shows in Quebec | Thierry Knafo, Montreal',
+desc='What a certificate of location is for a home in Montreal or anywhere in Quebec, what it can reveal, how long it stays useful, who pays for it, how long it takes, and why title insurance is not a substitute.',
+summary='Whether you buy in Montreal or elsewhere in Quebec, it can reveal that a shed encroaches on a neighbouring lot, that a property lies in a flood zone, or that a deck does not comply with municipal by-laws.',
 tags=['certificate of location', 'certificat de localisation', 'land surveyor', 'arpenteur-géomètre', 'notary', 'buying', 'selling'],
 related=['warranty', 'ds', 'assessment'],
 body='''
-<p class="lead">The certificate of location is one of the most technical documents in a Quebec real estate transaction, and one of the most important. It can reveal that a shed encroaches on a neighbouring lot, that a property lies in a flood zone, or that a deck does not comply with municipal by-laws. This article explains what the certificate is, what it covers and why it matters to both buyers and sellers.</p>
+<p class="lead">The certificate of location is one of the most technical documents in a real estate transaction in Montreal and the rest of Quebec, and one of the most important. It can reveal that a shed encroaches on a neighbouring lot, that a property lies in a flood zone, or that a deck does not comply with municipal by-laws. This article explains what the certificate is, what it covers and why it matters to both buyers and sellers.</p>
 <div class="keys"><h2>Key points</h2><ul>
 <li>A certificate of location is a report and a plan prepared by a <strong>land surveyor</strong> (arpenteur-géomètre).</li>
 <li>It sets out the surveyor's opinion on the property's <strong>current situation</strong>, including its boundaries, buildings, servitudes and compliance with applicable rules.</li>
@@ -481,13 +481,13 @@ A['brrrr'] = dict(
 slug='brrrr-strategy-quebec',
 eyebrow='Investing',
 title='How the BRRRR Strategy (Buy, Renovate, Refinance, Repeat) Really Works in Quebec',
-seo='The BRRRR Strategy in Quebec, With Rules, Risks and an Example | Thierry Knafo',
-desc='How the BRRRR strategy (Buy, Rehab, Rent, Refinance, Repeat) works in Quebec, covering the 80% refinance ceiling, the stress test, welcome tax, regulated rents and a worked example.',
-summary='Acquire, improve, rent, then refinance to recover capital for the next purchase. How it operates in Quebec, which rules apply, and what investors should weigh first.',
+seo='The BRRRR Strategy in Quebec, With Rules, Risks and an Example | Thierry Knafo, Montreal',
+desc='How the BRRRR strategy (Buy, Rehab, Rent, Refinance, Repeat) works in Quebec, covering the 80% refinance ceiling, the stress test, welcome tax, regulated rents and a worked example on a Montreal triplex.',
+summary='Acquire, improve, rent, then refinance to recover capital for the next purchase. How it operates in Montreal and across Quebec, which rules apply, and what investors should weigh first.',
 tags=['BRRRR', 'refinance', 'refinancement', 'investing', 'plex', 'rental', 'TAL', 'welcome tax'],
 related=['ds', 'assessment', 'warranty'],
 body='''
-<p class="lead">The BRRRR strategy (Buy, Rehab, Rent, Refinance, Repeat) is a well-known approach to building a rental portfolio. The investor acquires a property, improves it, rents it out, then refinances it to recover capital for the next acquisition. The strategy can work, but it carries significant risks. This article explains how it operates in Quebec, which rules apply, and what investors should weigh before using it.</p>
+<p class="lead">The BRRRR strategy (Buy, Rehab, Rent, Refinance, Repeat) is a well-known approach to building a rental portfolio. The investor acquires a property, improves it, rents it out, then refinances it to recover capital for the next acquisition. The strategy can work, but it carries significant risks. This article explains how it operates in Quebec, which rules apply, and what investors should weigh before using it, with a worked example on a Montreal triplex.</p>
 <div class="keys"><h2>Key points</h2><ul>
 <li>The principle is to acquire a property below its potential, improve it, rent it, then borrow against its higher value to recover capital for the next purchase.</li>
 <li>In Canada, a refinance is generally capped at <strong>80% of the property's appraised value</strong>. Investors rarely recover 100% of the capital they put in.</li>
@@ -517,7 +517,7 @@ body='''
 <p><strong>Notary fees on every refinance.</strong> In Quebec, a hypothec on an immovable must be granted by notarial act, so each refinance involves notary fees.</p>
 <p><strong>Regulated rent increases.</strong> Since January 1, 2026, Quebec has used a new method to calculate rent increases, based mainly on the average change in the consumer price index over three years. When the Tribunal administratif du logement (TAL) fixes a rent, the base percentage for leases beginning between April 2, 2026 and April 1, 2027 is <strong>3.1%</strong>. According to Éducaloi, the new method allows an owner to add <strong>up to 5%</strong> of the cost of major work to the new rent. A tenant may refuse a proposed increase, in which case the owner must apply to the TAL. The main exception is a dwelling in a building completed within the past five years, where the tenant must accept the increase or leave.</p>
 <p>This differs markedly from markets where owners can raise rents to market levels immediately after renovating. In Quebec, rents are generally brought up to market when a unit becomes vacant.</p>
-<p><strong>Protections for sitting tenants.</strong> As of December 2026, Quebec has a moratorium that prevents owners from evicting a tenant in order to <strong>subdivide a dwelling, substantially enlarge it or change its use</strong>. It currently runs until June 6, 2027. On December 4, 2026, the government tabled Bill 2 to extend it to June 6, 2029. The bill had not been adopted at the time of writing.</p>
+<p><strong>Protections for sitting tenants.</strong> As of December 2026, Quebec has a moratorium that prevents owners from evicting a tenant in order to <strong>subdivide a dwelling, substantially enlarge it or change its use</strong>. It currently runs until June 6, 2027. Bill 2, tabled on December 4, 2026 to extend it by two years, to June 6, 2029, was adopted unanimously by the National Assembly on December 11, 2026.</p>
 
 <h2>Illustrative example</h2>
 <p>The following example is hypothetical and simplified. Figures are rounded and several costs are excluded. It is intended as an illustration, not a financial plan.</p>
@@ -601,8 +601,8 @@ A['values'] = dict(
 slug='quebec-home-values-2017-2024',
 eyebrow='Quebec market',
 title='How much did Quebec home values rise from 2017 to 2024?',
-seo='How Much Did Quebec Home Values Rise From 2017 to 2024?',
-desc="The average single-family house on Quebec's assessment rolls went from $266,551 in 2017 to $465,061 in 2024, up 74.5%. Here is when it happened and which regions rose most.",
+seo='How Much Did Quebec Home Values Rise From 2017 to 2024? | Thierry Knafo, Montreal',
+desc="The average single-family house on Quebec's assessment rolls went from $266,551 in 2017 to $465,061 in 2024, up 74.5%. Here is when it happened and how Montreal compares.",
 summary='The average single-family house in Quebec went from $266,551 to $465,061 on the assessment rolls. Most of that rise happened after 2021, and some regions moved far more than others.',
 tags=['Quebec', 'Laurentides', 'Lanaudière', 'Montérégie', 'Laval', 'Montréal', 'Capitale-Nationale'],
 related=['assessment', 'brrrr'],

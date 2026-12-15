@@ -21,50 +21,50 @@ PAGES = ['index.html', 'quebec-home-values.html', 'calculators.html', 'mortgage-
 
 SEO = {
  'index.html': (
-  ('Quebec Home Values by Municipality and Neighbourhood | Thierry Knafo',
-   'Home values for every Quebec municipality from 2017 to 2024, with articles, calculators and videos, presented by Thierry Knafo, a residential real estate student.'),
-  ('Valeur des propriétés au Québec par municipalité et par quartier | Thierry Knafo',
-   "La valeur des propriétés de chaque municipalité du Québec de 2017 à 2024, avec des articles, des calculateurs et des vidéos, présentée par Thierry Knafo, étudiant en courtage immobilier résidentiel.")),
+  ('Thierry Knafo, Montreal Real Estate Student | Quebec Home Values',
+   'Home values for every Quebec municipality and every Montreal borough from 2017 to 2024, with articles, calculators and videos, presented by Thierry Knafo, a residential real estate student in Montreal.'),
+  ('Thierry Knafo, étudiant en immobilier à Montréal | Valeur des propriétés au Québec',
+   "La valeur des propriétés de chaque municipalité du Québec et de chaque arrondissement de Montréal de 2017 à 2024, avec des articles, des calculateurs et des vidéos, présentée par Thierry Knafo, étudiant en courtage immobilier résidentiel à Montréal.")),
  'quebec-home-values.html': (
-  ('Quebec Home Values by Municipality, 2017 to 2024 | Thierry Knafo',
-   "Average single-family house values in every Quebec municipality from 2017 to 2024, based on the province's uniformized assessment-roll data. Search a city or town."),
-  ('Valeur des maisons par municipalité au Québec, 2017 à 2024 | Thierry Knafo',
-   "Valeur moyenne des maisons unifamiliales dans chaque municipalité du Québec de 2017 à 2024, selon les données uniformisées des rôles d'évaluation de la province. Recherchez une ville ou une municipalité.")),
+  ('Quebec and Montreal Home Values by Municipality, 2017 to 2024 | Thierry Knafo',
+   "Average single-family house values in every Quebec municipality from 2017 to 2024, with a borough-by-borough table for Montreal, based on the province's uniformized assessment-roll data. Search a city or town."),
+  ('Valeur des maisons au Québec et à Montréal par municipalité, 2017 à 2024 | Thierry Knafo',
+   "Valeur moyenne des maisons unifamiliales dans chaque municipalité du Québec de 2017 à 2024, avec un tableau par arrondissement pour Montréal, selon les données uniformisées des rôles d'évaluation de la province. Recherchez une ville ou une municipalité.")),
  'calculators.html': (
-  ('Quebec Mortgage and Rental Property Calculators | Thierry Knafo',
+  ('Quebec Mortgage and Rental Property Calculators | Thierry Knafo, Montreal',
    'Two educational calculators for Quebec, a mortgage payment calculator with closing costs and the full cost of the loan, and a rental property cash-flow calculator.'),
-  ('Calculateurs hypothécaire et pour immeuble locatif au Québec | Thierry Knafo',
+  ('Calculateurs hypothécaire et pour immeuble locatif au Québec | Thierry Knafo, Montréal',
    "Deux calculateurs éducatifs pour le Québec, soit un calculateur de versements hypothécaires incluant les frais de clôture et le coût total du prêt, et un calculateur de flux de trésorerie pour immeuble locatif.")),
  'mortgage-calculator.html': (
-  ('Quebec Mortgage Calculator for Payments, Welcome Tax and Closing Costs',
-   'Estimate a monthly mortgage payment in Quebec, the funds required at closing, the transfer duties (welcome tax), GST and QST on a new home, and the total cost of the loan.'),
-  ('Calculateur hypothécaire au Québec pour les versements, les droits de mutation et les frais de clôture',
-   "Estimez le versement hypothécaire mensuel au Québec, les fonds requis à la signature, les droits de mutation (taxe de bienvenue), la TPS et la TVQ sur une maison neuve, ainsi que le coût total du prêt.")),
+  ('Montreal and Quebec Mortgage Calculator for Payments, Welcome Tax and Closing Costs',
+   'Estimate a monthly mortgage payment in Montreal or anywhere in Quebec, the funds required at closing, the transfer duties (welcome tax) at Montreal or provincial rates, GST and QST on a new home, and the total cost of the loan.'),
+  ('Calculateur hypothécaire pour Montréal et le Québec : versements, droits de mutation et frais de clôture',
+   "Estimez le versement hypothécaire mensuel à Montréal ou ailleurs au Québec, les fonds requis à la signature, les droits de mutation (taxe de bienvenue) selon les taux de Montréal ou de la province, la TPS et la TVQ sur une maison neuve, ainsi que le coût total du prêt.")),
  'rental-calculator.html': (
-  ('Quebec Rental Property Calculator for Monthly Cash Flow | Thierry Knafo',
+  ('Quebec Rental Property Calculator for Monthly Cash Flow | Thierry Knafo, Montreal',
    'Estimate the monthly cash flow of a rental property in Quebec after vacancies, expenses and the mortgage, the funds required to purchase it, and the key ratios.'),
-  ('Calculateur de flux de trésorerie mensuel pour immeuble locatif au Québec | Thierry Knafo',
+  ('Calculateur de flux de trésorerie mensuel pour immeuble locatif au Québec | Thierry Knafo, Montréal',
    "Estimez le flux de trésorerie mensuel d'un immeuble locatif au Québec après l'inoccupation, les dépenses et l'hypothèque, les fonds requis pour l'acquérir et les principaux ratios.")),
  'articles.html': (
-  ('Quebec Real Estate Articles | Thierry Knafo',
-   'Articles on the Quebec real estate market, including the legal warranty, the Declarations by the seller, municipal assessments, the certificate of location, home values and investment strategies.'),
-  ('Articles sur l\'immobilier au Québec | Thierry Knafo',
-   "Articles sur le marché immobilier québécois, notamment la garantie légale, Déclarations du vendeur, évaluation municipale, certificat de localisation, valeur des propriétés et stratégies d'investissement.")),
+  ('Quebec Real Estate Articles | Thierry Knafo, Montreal',
+   'Articles on the Quebec real estate market by Thierry Knafo, a residential real estate student in Montreal, including the legal warranty, the Declarations by the seller, municipal assessments, the certificate of location, home values and investment strategies.'),
+  ('Articles sur l\'immobilier au Québec | Thierry Knafo, Montréal',
+   "Articles sur le marché immobilier québécois par Thierry Knafo, étudiant en courtage immobilier résidentiel à Montréal, notamment la garantie légale, Déclarations du vendeur, évaluation municipale, certificat de localisation, valeur des propriétés et stratégies d'investissement.")),
  'videos.html': (
-  ('Quebec Real Estate Videos | Thierry Knafo',
-   'Short videos on home values in Quebec municipalities and neighbourhoods, presented by a residential real estate student.'),
-  ('Vidéos sur l\'immobilier au Québec | Thierry Knafo',
-   "Courtes vidéos sur la valeur des propriétés dans les municipalités et les quartiers du Québec, présentées par un étudiant en courtage immobilier résidentiel.")),
+  ('Quebec Real Estate Videos | Thierry Knafo, Montreal',
+   'Short videos on home values in Quebec municipalities and neighbourhoods, presented by Thierry Knafo, a residential real estate student in Montreal.'),
+  ('Vidéos sur l\'immobilier au Québec | Thierry Knafo, Montréal',
+   "Courtes vidéos sur la valeur des propriétés dans les municipalités et les quartiers du Québec, présentées par Thierry Knafo, étudiant en courtage immobilier résidentiel à Montréal.")),
  'about.html': (
-  ('About Thierry Knafo, Residential Real Estate Student',
-   'Thierry Knafo is a residential real estate brokerage student in Quebec who shares official data on home values in a clear and accessible form, free of charge.'),
-  ('À propos de Thierry Knafo, étudiant en courtage immobilier résidentiel',
-   "Thierry Knafo est étudiant en courtage immobilier résidentiel au Québec. Il présente gratuitement, sous une forme claire et accessible, les données officielles sur la valeur des propriétés.")),
+  ('About Thierry Knafo, Residential Real Estate Student in Montreal',
+   'Thierry Knafo is a residential real estate brokerage student in Montreal, Quebec, who shares official data on home values in a clear and accessible form, free of charge.'),
+  ('À propos de Thierry Knafo, étudiant en courtage immobilier résidentiel à Montréal',
+   "Thierry Knafo est étudiant en courtage immobilier résidentiel à Montréal, au Québec. Il présente gratuitement, sous une forme claire et accessible, les données officielles sur la valeur des propriétés.")),
  'ask.html': (
-  ('Ask a Real Estate Question | Thierry Knafo',
-   'Submit a question about buying, selling or the value of a property in Quebec. Each question receives a personal answer in clear language.'),
-  ('Poser une question sur l\'immobilier | Thierry Knafo',
-   "Soumettez une question sur l'achat, la vente ou la valeur d'une propriété au Québec. Chaque question reçoit une réponse personnelle, en termes clairs.")),
+  ('Ask a Real Estate Question | Thierry Knafo, Montreal',
+   'Submit a question about buying, selling or the value of a property in Montreal or anywhere in Quebec. Each question receives a personal answer in clear language.'),
+  ('Poser une question sur l\'immobilier | Thierry Knafo, Montréal',
+   "Soumettez une question sur l'achat, la vente ou la valeur d'une propriété à Montréal ou ailleurs au Québec. Chaque question reçoit une réponse personnelle, en termes clairs.")),
 }
 
 UI = {
@@ -179,8 +179,8 @@ def render_article(L, k):
     rel = ''.join(f'<li><a href="{DATA[L][r]["slug"]}.html">{html.escape(DATA[L][r]["title"])}<small>{html.escape(DATA[L][r]["summary"])}</small></a></li>' for r in a['related'])
     byline = ''
     if a.get('byline'):
-        byline = ('<p class="byline">Rédigé par un étudiant en courtage immobilier résidentiel</p>' if L == 'fr'
-                  else '<p class="byline">Written by a residential real estate student</p>')
+        byline = ('<p class="byline">Rédigé par Thierry Knafo, étudiant en courtage immobilier résidentiel à Montréal</p>' if L == 'fr'
+                  else '<p class="byline">Written by Thierry Knafo, a residential real estate student in Montreal</p>')
     who_js = ''
     path = ('fr/' if L == 'fr' else '') + 'articles/' + a['slug'] + '.html'
     en_path = 'articles/' + DATA['en'][k]['slug'] + '.html'
@@ -190,7 +190,7 @@ def render_article(L, k):
         '@context': 'https://schema.org', '@type': 'Article',
         'headline': strip_tags(a['title'])[:110], 'description': a['desc'],
         'inLanguage': ui['lang'], 'datePublished': PUBLISHED, 'dateModified': PUBLISHED,
-        'author': {'@type': 'Person', 'name': AUTHOR, 'url': url(L, 'about.html'),
+        'author': {'@type': 'Person', '@id': url('en', 'about.html') + '#person', 'name': AUTHOR, 'url': url(L, 'about.html'),
                    'jobTitle': 'Étudiant en courtage immobilier résidentiel' if L == 'fr' else 'Residential real estate brokerage student'},
         'mainEntityOfPage': {'@type': 'WebPage', '@id': me},
         'keywords': ', '.join(a['tags']),

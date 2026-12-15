@@ -9,8 +9,8 @@ P = {}
 
 P['index.html'] = [
     ('<a class="skip" href="#hq">Skip to search</a>', '<a class="skip" href="#hq">Passer à la recherche</a>'),
-    ('<small>Residential Real Estate Student</small>', '<small>Étudiant en courtage immobilier résidentiel</small>'),
-    ('<h1>Your starting point for real estate all over Québec</h1>', '<h1>Votre point de départ en immobilier partout au Québec</h1>'),
+    ('<small>Residential Real Estate Student in Montreal</small>', '<small>Étudiant en courtage immobilier résidentiel à Montréal</small>'),
+    ('<h1>Your starting point for real estate in Montreal and all over Québec</h1>', '<h1>Votre point de départ en immobilier, à Montréal et partout au Québec</h1>'),
     ('aria-label="Search a city, neighbourhood or real estate topic in Quebec"', 'aria-label="Rechercher une ville, un quartier ou un sujet immobilier au Québec"'),
     ('<button class="sgo" id="sgo" type="submit">Search</button>', '<button class="sgo" id="sgo" type="submit">Rechercher</button>'),
 ]
@@ -25,12 +25,12 @@ P['articles.html'] = [
 ]
 
 P['about.html'] = [
-    ('alt="Portrait of Thierry Knafo"', 'alt="Portrait de Thierry Knafo"'),
+    ('alt="Thierry Knafo, residential real estate student in Montreal"', 'alt="Thierry Knafo, étudiant en courtage immobilier résidentiel à Montréal"'),
     ('<h1>About me</h1>', '<h1>À propos</h1>'),
-    ('<p>I am studying residential real estate brokerage in Quebec. Every week I learn how homes are valued, what influences prices and what people should know before they buy or sell.</p>',
-     "<p>J'étudie le courtage immobilier résidentiel au Québec. Chaque semaine, j'apprends comment les propriétés sont évaluées, ce qui influence les prix et ce qu'il faut savoir avant d'acheter ou de vendre.</p>"),
-    ("<p>I built this site to share that knowledge free of charge. It presents the province's official figures in a form anyone can understand, covering what homes are worth in your town, how values have changed, and what it means.</p>",
-     "<p>J'ai créé ce site pour partager ces connaissances gratuitement. Il présente les données officielles de la province sous une forme accessible à tous, en présentant la valeur des propriétés dans votre municipalité, leur évolution et ce qu'elle signifie.</p>"),
+    ('<p>I live in Montreal, where I am studying residential real estate brokerage. Every week I learn how homes are valued, what influences prices and what people should know before they buy or sell.</p>',
+     "<p>J'habite à Montréal, où j'étudie le courtage immobilier résidentiel. Chaque semaine, j'apprends comment les propriétés sont évaluées, ce qui influence les prix et ce qu'il faut savoir avant d'acheter ou de vendre.</p>"),
+    ("<p>I built this site to share that knowledge free of charge. It presents the province's official figures in a form anyone can understand, covering what homes are worth in your town or your Montreal borough, how values have changed, and what it means.</p>",
+     "<p>J'ai créé ce site pour partager ces connaissances gratuitement. Il présente les données officielles de la province sous une forme accessible à tous, en présentant la valeur des propriétés dans votre municipalité ou votre arrondissement de Montréal, leur évolution et ce qu'elle signifie.</p>"),
     ('<p>If you wish, I can notify you when something changes in your neighbourhood. You will receive a brief update only when there is something worth knowing.</p>',
      "<p>Si vous le souhaitez, je peux vous aviser lorsqu'un changement survient dans votre quartier. Vous recevrez une brève mise à jour seulement lorsqu'il y a une information utile à communiquer.</p>"),
     ('<p>Do you have a question about buying, selling or the value of your home? <a href="ask.html">Send it to me</a>. I answer every question personally.</p>',
@@ -40,8 +40,8 @@ P['about.html'] = [
 P['ask.html'] = [
     ('<div class="eyebrow">Ask me</div>', '<div class="eyebrow">Questions</div>'),
     ('<h1>Ask a real estate question</h1>', '<h1>Posez une question sur l\'immobilier</h1>'),
-    ('<p>As a residential real estate student, I enjoy explaining how the real estate process works. Send me your question and I will answer you personally, in plain language.</p>',
-     "<p>À titre d'étudiant en courtage immobilier résidentiel, j'aime expliquer le fonctionnement du processus immobilier. Transmettez-moi votre question et je vous répondrai personnellement, en termes clairs.</p>"),
+    ('<p>As a residential real estate student in Montreal, I enjoy explaining how the real estate process works. Send me your question about Montreal or anywhere else in Quebec, and I will answer you personally, in plain language.</p>',
+     "<p>À titre d'étudiant en courtage immobilier résidentiel à Montréal, j'aime expliquer le fonctionnement du processus immobilier. Transmettez-moi votre question sur Montréal ou ailleurs au Québec, et je vous répondrai personnellement, en termes clairs.</p>"),
     ("<p class=\"small\">As a student I can explain how things work and point you to the right resources, but I can't act as your broker or give advice on a specific purchase or sale.</p>",
      "<p class=\"small\">À titre d'étudiant, je peux expliquer le fonctionnement des choses et vous diriger vers les bonnes ressources, mais je ne peux pas agir comme votre courtier ni donner de conseils sur un achat ou une vente en particulier.</p>"),
     ('<label>Your name <span class="opt">(optional)</span>', '<label>Votre nom <span class="opt">(facultatif)</span>'),
@@ -93,8 +93,8 @@ P['calculators.html'] = [
     ('<li>The numbers year by year</li>', '<li>Les résultats année par année</li>'),
     ('<li>Quebec rules on leases, rents and taxes</li>', '<li>Les règles québécoises sur les baux, les loyers et l\'impôt</li>'),
     ('<span class="gbtn">Open the rental calculator</span>', '<span class="gbtn">Ouvrir le calculateur pour immeuble locatif</span>'),
-    ("<p class=\"fine\" style=\"margin-top:20px\">I'm a residential real estate student, not a mortgage broker or a licensed real estate broker.</p>",
-     "<p class=\"fine\" style=\"margin-top:20px\">Je suis étudiant en courtage immobilier résidentiel, et non courtier hypothécaire ni courtier immobilier titulaire d'un permis.</p>"),
+    ("<p class=\"fine\" style=\"margin-top:20px\">I'm a residential real estate student in Montreal, not a mortgage broker or a licensed real estate broker.</p>",
+     "<p class=\"fine\" style=\"margin-top:20px\">Je suis étudiant en courtage immobilier résidentiel à Montréal, et non courtier hypothécaire ni courtier immobilier titulaire d'un permis.</p>"),
 ]
 
 MORT_RENT_COMMON = [
