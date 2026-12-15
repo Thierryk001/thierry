@@ -8,12 +8,12 @@ slug='vente-sans-garantie-legale',
 eyebrow='Achat et vente',
 title='Pourquoi tant de propriétés au Québec sont-elles vendues sans garantie légale?',
 seo='Ce que signifie une vente sans garantie légale au Québec | Thierry Knafo, Montréal',
-desc="Ce que signifie une vente « sans garantie légale, aux risques et périls de l'acheteur » selon le Code civil du Québec, pourquoi elle est plus fréquente et quels recours conserve l'acheteur.",
-summary="Ce que signifient les mentions « vente sans garantie légale » et « aux risques et périls de l'acheteur » selon le Code civil du Québec, pourquoi cette clause est de plus en plus courante et ses effets pour l'acheteur et le vendeur.",
+desc="Ce que signifie une vente « sans garantie légale, aux risques et périls de l'acheteur » selon le Code civil du Québec, pourquoi on la voit de plus en plus à Montréal et partout au Québec, et quels recours conserve l'acheteur.",
+summary="Ce que signifient les mentions « vente sans garantie légale » et « aux risques et périls de l'acheteur » selon le Code civil du Québec, pourquoi cette clause est de plus en plus courante à Montréal et partout au Québec, et ses effets pour l'acheteur et le vendeur.",
 tags=['garantie légale', 'legal warranty', 'vices cachés', 'risques et périls', 'achat', 'vente', 'inspection', 'Code civil'],
 related=['ds', 'certificate', 'assessment'],
 body='''
-<p class="lead">De nombreuses inscriptions résidentielles au Québec comportent la mention « vente sans garantie légale » ou « aux risques et périls de l'acheteur ». Cet article explique ce que signifie cette clause selon le Code civil du Québec, pourquoi elle est de plus en plus courante et quelles sont ses conséquences pour l'acheteur et le vendeur.</p>
+<p class="lead">De nombreuses inscriptions résidentielles à Montréal et partout au Québec comportent la mention « vente sans garantie légale » ou « aux risques et périls de l'acheteur ». Cet article explique ce que signifie cette clause selon le Code civil du Québec, pourquoi elle est de plus en plus courante et quelles sont ses conséquences pour l'acheteur et le vendeur.</p>
 <div class="keys"><h2>Points clés</h2><ul>
 <li>Toute vente résidentielle au Québec comporte, par défaut, une garantie légale. Le vendeur garantit le droit de propriété et l'absence de vices cachés graves.</li>
 <li>Un vendeur qui n'est pas un vendeur professionnel (comme un constructeur ou un promoteur) peut limiter ou exclure cette garantie dans le contrat.</li>
@@ -127,12 +127,12 @@ slug='declarations-du-vendeur',
 eyebrow='Achat et vente',
 title="Qu'est-ce que la DV (Déclarations du vendeur) et pourquoi est-elle si importante?",
 seo='Guide des Déclarations du vendeur (DV) au Québec | Thierry Knafo, Montréal',
-desc="Ce que contient le formulaire Déclarations du vendeur (DV, ou DS en anglais), quand l'OACIQ le rend obligatoire, pourquoi il compte pour l'acheteur et le vendeur, et quelles sont ses limites.",
-summary="L'un des documents les plus importants que reçoit l'acheteur lors d'une vente avec courtier au Québec. Cet article présente son contenu, les cas où il est obligatoire, son utilité et ses limites.",
+desc="Ce que contient le formulaire Déclarations du vendeur (DV, ou DS en anglais), quand l'OACIQ le rend obligatoire, pourquoi il compte pour l'acheteur et le vendeur à Montréal et partout au Québec, et quelles sont ses limites.",
+summary="L'un des documents les plus importants que reçoit l'acheteur lors d'une vente avec courtier, à Montréal comme ailleurs au Québec. Cet article présente son contenu, les cas où il est obligatoire, son utilité et ses limites.",
 tags=['DV', 'DS', 'Déclarations du vendeur', 'Declarations by the seller', 'OACIQ', 'achat', 'vente', 'inspection'],
 related=['warranty', 'certificate', 'brrrr'],
 body='''
-<p class="lead">Lors d'une vente résidentielle avec courtier au Québec, l'un des documents les plus importants que reçoit l'acheteur est le formulaire Déclarations du vendeur, appelé « DV » en français et « DS » (Declarations by the seller) en anglais. Cet article explique ce que contient le formulaire, quand il est obligatoire, pourquoi il est important et quelles sont ses limites.</p>
+<p class="lead">Lors d'une vente résidentielle avec courtier au Québec, qu'il s'agisse d'un duplex à Montréal ou d'une maison en banlieue, l'un des documents les plus importants que reçoit l'acheteur est le formulaire Déclarations du vendeur, appelé « DV » en français et « DS » (Declarations by the seller) en anglais. Cet article explique ce que contient le formulaire, quand il est obligatoire, pourquoi il est important et quelles sont ses limites.</p>
 <div class="keys"><h2>Points clés</h2><ul>
 <li>La DV est un formulaire obligatoire de l'OACIQ dans lequel le vendeur déclare ce qu'il sait de l'immeuble, notamment les dégâts d'eau, les problèmes de fondation, la toiture, la moisissure, les rénovations et plus encore.</li>
 <li>Elle est exigée lorsqu'un courtier représente une personne physique qui vend un immeuble résidentiel de moins de cinq logements. Les copropriétés divises utilisent un formulaire distinct.</li>
@@ -253,12 +253,12 @@ slug='prix-demande-et-evaluation-municipale',
 eyebrow='Prix et évaluation',
 title="Pourquoi le prix demandé diffère-t-il de l'évaluation municipale?",
 seo="Prix demandé et évaluation municipale au Québec | Thierry Knafo, Montréal",
-desc="Pourquoi le prix demandé d'une propriété au Québec peut différer de son évaluation municipale, notamment la date de référence, évaluation de masse, stratégie de prix et rôle de l'évaluation dans les droits de mutation.",
-summary="Une propriété peut être inscrite à 599 000 $ alors que son évaluation indique 480 000 $. Les deux chiffres mesurent des choses différentes, à des moments différents et à des fins différentes.",
+desc="Pourquoi le prix demandé d'une propriété à Montréal ou ailleurs au Québec peut différer de son évaluation municipale, notamment la date de référence, évaluation de masse, stratégie de prix et rôle de l'évaluation dans les droits de mutation.",
+summary="Une propriété à Montréal peut être inscrite à 599 000 $ alors que son évaluation indique 480 000 $. Les deux chiffres mesurent des choses différentes, à des moments différents et à des fins différentes.",
 tags=['évaluation foncière', 'assessment', 'rôle d\'évaluation', 'prix demandé', 'droits de mutation', 'taxe de bienvenue', 'Montréal', 'taxes foncières'],
 related=['values', 'brrrr', 'certificate'],
 body='''
-<p class="lead">Au Québec, il est courant que le prix demandé pour une propriété diffère sensiblement de son évaluation municipale. Une maison peut être inscrite à 599 000 $ alors que son évaluation indique 480 000 $. Cela ne signifie pas nécessairement que la propriété est surévaluée. Les deux chiffres mesurent des choses différentes, à des moments différents et à des fins différentes. Cet article explique pourquoi.</p>
+<p class="lead">À Montréal comme partout au Québec, il est courant que le prix demandé pour une propriété diffère sensiblement de son évaluation municipale. Une maison peut être inscrite à 599 000 $ alors que son évaluation indique 480 000 $. Cela ne signifie pas nécessairement que la propriété est surévaluée. Les deux chiffres mesurent des choses différentes, à des moments différents et à des fins différentes. Cet article explique pourquoi.</p>
 <div class="keys"><h2>Points clés</h2><ul>
 <li>L'évaluation municipale est la valeur qu'une municipalité utilise pour calculer les taxes foncières. Ce n'est pas un prix de vente.</li>
 <li>Au Québec, elle reflète les conditions du marché environ <strong>18 mois avant</strong> l'entrée en vigueur du rôle d'évaluation, et le rôle demeure ensuite généralement en vigueur pendant <strong>trois ans</strong>.</li>
@@ -369,12 +369,12 @@ slug='certificat-de-localisation',
 eyebrow='Achat et vente',
 title="Qu'est-ce qu'un certificat de localisation au Québec, et pourquoi est-il important?",
 seo='Ce que révèle un certificat de localisation au Québec | Thierry Knafo, Montréal',
-desc="Ce qu'est un certificat de localisation au Québec, ce qu'il peut révéler, combien de temps il demeure utile, qui le paie, les délais de préparation et pourquoi l'assurance titres ne le remplace pas.",
-summary="Il peut révéler qu'un cabanon empiète sur le terrain voisin, qu'une propriété se trouve en zone inondable ou qu'une terrasse n'est pas conforme à la réglementation municipale.",
+desc="Ce qu'est un certificat de localisation pour une propriété à Montréal ou ailleurs au Québec, ce qu'il peut révéler, combien de temps il demeure utile, qui le paie, les délais de préparation et pourquoi l'assurance titres ne le remplace pas.",
+summary="Que vous achetiez à Montréal ou ailleurs au Québec, il peut révéler qu'un cabanon empiète sur le terrain voisin, qu'une propriété se trouve en zone inondable ou qu'une terrasse n'est pas conforme à la réglementation municipale.",
 tags=['certificat de localisation', 'certificate of location', 'arpenteur-géomètre', 'land surveyor', 'notaire', 'achat', 'vente'],
 related=['warranty', 'ds', 'assessment'],
 body='''
-<p class="lead">Le certificat de localisation est l'un des documents les plus techniques d'une transaction immobilière au Québec, et l'un des plus importants. Il peut révéler qu'un cabanon empiète sur le terrain voisin, qu'une propriété se trouve en zone inondable ou qu'une terrasse n'est pas conforme à la réglementation municipale. Cet article explique ce qu'est le certificat, ce qu'il couvre et pourquoi il est important tant pour l'acheteur que pour le vendeur.</p>
+<p class="lead">Le certificat de localisation est l'un des documents les plus techniques d'une transaction immobilière à Montréal et dans le reste du Québec, et l'un des plus importants. Il peut révéler qu'un cabanon empiète sur le terrain voisin, qu'une propriété se trouve en zone inondable ou qu'une terrasse n'est pas conforme à la réglementation municipale. Cet article explique ce qu'est le certificat, ce qu'il couvre et pourquoi il est important tant pour l'acheteur que pour le vendeur.</p>
 <div class="keys"><h2>Points clés</h2><ul>
 <li>Le certificat de localisation est un rapport accompagné d'un plan, préparé par un <strong>arpenteur-géomètre</strong>.</li>
 <li>Il exprime l'opinion de l'arpenteur-géomètre sur la <strong>situation actuelle</strong> de la propriété, y compris ses limites, ses bâtiments, ses servitudes et sa conformité aux règles applicables.</li>
@@ -481,12 +481,12 @@ slug='strategie-brrrr-quebec',
 eyebrow='Investissement',
 title='Le fonctionnement réel de la stratégie BRRRR (acheter, rénover, refinancer, répéter) au Québec',
 seo='La stratégie BRRRR au Québec, ses règles, ses risques et un exemple | Thierry Knafo, Montréal',
-desc="Le fonctionnement de la stratégie BRRRR (acheter, rénover, louer, refinancer, répéter) au Québec, notamment le plafond de refinancement de 80 %, simulation de crise, droits de mutation, loyers encadrés et exemple chiffré.",
-summary="Acheter, améliorer, louer, puis refinancer pour récupérer du capital en vue du prochain achat. Son fonctionnement au Québec, les règles applicables et les éléments à considérer avant de l'utiliser.",
+desc="Le fonctionnement de la stratégie BRRRR (acheter, rénover, louer, refinancer, répéter) au Québec, notamment le plafond de refinancement de 80 %, simulation de crise, droits de mutation, loyers encadrés et exemple chiffré d'un triplex à Montréal.",
+summary="Acheter, améliorer, louer, puis refinancer pour récupérer du capital en vue du prochain achat. Son fonctionnement à Montréal et partout au Québec, les règles applicables et les éléments à considérer avant de l'utiliser.",
 tags=['BRRRR', 'refinancement', 'refinance', 'investissement', 'plex', 'immeuble locatif', 'TAL', 'droits de mutation'],
 related=['ds', 'assessment', 'warranty'],
 body='''
-<p class="lead">La stratégie BRRRR (de l'anglais <em>Buy, Rehab, Rent, Refinance, Repeat</em>, soit acheter, rénover, louer, refinancer, répéter) est une approche bien connue pour bâtir un portefeuille locatif. L'investisseur acquiert une propriété, l'améliore, la loue, puis la refinance pour récupérer du capital en vue de la prochaine acquisition. La stratégie peut fonctionner, mais elle comporte des risques importants. Cet article explique son fonctionnement au Québec, les règles qui s'appliquent et les éléments que les investisseurs devraient évaluer avant de l'utiliser.</p>
+<p class="lead">La stratégie BRRRR (de l'anglais <em>Buy, Rehab, Rent, Refinance, Repeat</em>, soit acheter, rénover, louer, refinancer, répéter) est une approche bien connue pour bâtir un portefeuille locatif. L'investisseur acquiert une propriété, l'améliore, la loue, puis la refinance pour récupérer du capital en vue de la prochaine acquisition. La stratégie peut fonctionner, mais elle comporte des risques importants. Cet article explique son fonctionnement au Québec, les règles qui s'appliquent et les éléments que les investisseurs devraient évaluer avant de l'utiliser, avec un exemple chiffré d'un triplex à Montréal.</p>
 <div class="keys"><h2>Points clés</h2><ul>
 <li>Le principe consiste à acquérir une propriété sous son potentiel, l'améliorer, la louer, puis emprunter sur sa valeur accrue pour récupérer du capital en vue du prochain achat.</li>
 <li>Au Canada, un refinancement est généralement plafonné à <strong>80 % de la valeur établie par l'évaluation</strong>. Les investisseurs récupèrent rarement la totalité du capital investi.</li>
@@ -516,7 +516,7 @@ body='''
 <p><strong>Des frais de notaire à chaque refinancement.</strong> Au Québec, l'hypothèque immobilière doit être consentie par acte notarié; chaque refinancement entraîne donc des frais de notaire.</p>
 <p><strong>Des hausses de loyer encadrées.</strong> Depuis le 1er janvier 2026, le Québec utilise une nouvelle méthode de calcul des hausses de loyer, fondée principalement sur la variation moyenne de l'indice des prix à la consommation sur trois ans. Lorsque le Tribunal administratif du logement (TAL) fixe un loyer, le pourcentage de base applicable aux baux qui commencent entre le 2 avril 2026 et le 1er avril 2027 est de <strong>3,1 %</strong>. Selon Éducaloi, la nouvelle méthode permet au propriétaire d'ajouter au nouveau loyer <strong>jusqu'à 5 %</strong> du coût des travaux majeurs. Le locataire peut refuser une hausse proposée; le propriétaire doit alors s'adresser au TAL. La principale exception vise un logement situé dans un immeuble construit depuis cinq ans ou moins, où le locataire doit accepter la hausse ou quitter le logement.</p>
 <p>La situation diffère nettement de celle des marchés où les propriétaires peuvent porter les loyers au niveau du marché dès la fin des rénovations. Au Québec, les loyers sont généralement ramenés au niveau du marché lorsqu'un logement devient vacant.</p>
-<p><strong>La protection des locataires en place.</strong> En date de décembre 2026, le Québec applique un moratoire qui empêche les propriétaires d'évincer un locataire pour <strong>subdiviser un logement, l'agrandir substantiellement ou en changer l'affectation</strong>. Il est actuellement en vigueur jusqu'au 6 juin 2027. Le 4 décembre 2026, le gouvernement a déposé le projet de loi no 2 afin de le prolonger jusqu'au 6 juin 2029. Le projet de loi n'avait pas été adopté au moment de la rédaction.</p>
+<p><strong>La protection des locataires en place.</strong> En date de décembre 2026, le Québec applique un moratoire qui empêche les propriétaires d'évincer un locataire pour <strong>subdiviser un logement, l'agrandir substantiellement ou en changer l'affectation</strong>. Il est actuellement en vigueur jusqu'au 6 juin 2027. Le projet de loi no 2, déposé le 4 décembre 2026 pour le prolonger de deux ans, jusqu'au 6 juin 2029, a été adopté à l'unanimité par l'Assemblée nationale le 11 décembre 2026.</p>
 
 <h2>Exemple illustratif</h2>
 <p>L'exemple suivant est hypothétique et simplifié. Les chiffres sont arrondis et plusieurs coûts sont exclus. Il est présenté à titre d'illustration et ne constitue pas un plan financier.</p>
@@ -600,8 +600,8 @@ A['values'] = dict(
 slug='valeur-des-maisons-au-quebec-2017-2024',
 eyebrow='Marché québécois',
 title='De combien la valeur des maisons a-t-elle augmenté au Québec de 2017 à 2024?',
-seo='Hausse de la valeur des maisons au Québec, 2017 à 2024',
-desc="La valeur moyenne des maisons unifamiliales inscrites aux rôles d'évaluation du Québec est passée de 266 551 $ en 2017 à 465 061 $ en 2024, une hausse de 74,5 %. Quand et dans quelles régions.",
+seo='Hausse de la valeur des maisons au Québec, 2017 à 2024 | Thierry Knafo, Montréal',
+desc="La valeur moyenne des maisons unifamiliales inscrites aux rôles d'évaluation du Québec est passée de 266 551 $ en 2017 à 465 061 $ en 2024, une hausse de 74,5 %. Quand, et comment Montréal se compare.",
 summary="La valeur moyenne des maisons unifamiliales au Québec est passée de 266 551 $ à 465 061 $ aux rôles d'évaluation. La majeure partie de la hausse est survenue après 2021, et certaines régions ont progressé beaucoup plus que d'autres.",
 tags=['Québec', 'Laurentides', 'Lanaudière', 'Montérégie', 'Laval', 'Montréal', 'Capitale-Nationale'],
 related=['assessment', 'brrrr'],
