@@ -10,7 +10,10 @@ window.SITE = {
   dataProvidersFr: 'Brevo (Sendinblue SAS, France; données conservées dans l\'Union européenne)',                // the services that store or send what visitors submit, e.g. 'Mailchimp (Intuit, United States)'. Shown in the privacy policy.
   instagramHandle: '',                // e.g. 'yourhandle' (without the @)
   instagramPosts: [],                 // links to reels to show on the Videos page, e.g. 'https://www.instagram.com/reel/XXXX/'
-  nudgeAfterSeconds: 0                // 0 = no slide-up sign-up card (the sign-up forms on the pages stay)
+  nudgeAfterSeconds: 0,               // 0 = no slide-up sign-up card (the sign-up forms on the pages stay)
+  askConsent: false                   // false = small notice with an OK button (the site sets no cookies). Set to true only if you add
+                                      // analytics or ad tracking: the notice then shows Accept / Decline, and that code must wait for
+                                      // window.siteConsent(fn), which calls fn only after the visitor presses Accept.
 };
 /* ============================================================== */
 
@@ -45,6 +48,28 @@ function siteInit(){
   foot.innerHTML = `${S.instagramHandle||S.privacyUrl?`<div class="links">${S.instagramHandle?`<a href="https://www.instagram.com/${encodeURIComponent(S.instagramHandle)}/" rel="noopener">Instagram</a>`:''}${S.privacyUrl?`<a href="${esc(S.privacyUrl)}">${T('Privacy','Confidentialité')}</a>`:''}</div>`:''}
     <p class="disc">${FR ? `${esc(S.name)}, l'auteur de ce site, est étudiant en courtage immobilier résidentiel à Montréal, et non courtier immobilier titulaire d'un permis. Rien sur ce site n'est un service de courtage, une évaluation ou un conseil d'achat ou de vente. Les valeurs proviennent des rôles d'évaluation foncière municipaux (valeurs uniformisées publiées par le ministère des Affaires municipales et de l'Habitation) et ne sont pas des prix de vente.` : `${esc(S.name)}, the author of this site, is a residential real estate student in Montreal, not a licensed real estate broker. Nothing on this site is a brokerage service, an appraisal or advice to buy or sell. Home values come from Quebec's municipal assessment rolls (uniformized values published by the Ministère des Affaires municipales et de l'Habitation) and are not sale prices.`}</p>`;
   document.body.append(foot);
+
+  /* cookie notice at the bottom of the page: shown until the visitor presses OK (or Accept / Decline when askConsent is on) */
+  const cKey = 'qhv-consent', cNow = store.get(cKey), consentWaiting = [];
+  window.siteConsent = fn => { const c = store.get(cKey); if (c && c.choice === 'accepted') fn(); else consentWaiting.push(fn) };
+  if (!cNow || (S.askConsent && cNow.choice === 'ok')) {
+    const st = document.createElement('style');
+    st.textContent = `.cnote{position:fixed;left:12px;right:12px;bottom:12px;z-index:60;max-width:560px;margin:0 auto;background:#fff;color:#111;border:1px solid #d4d4d4;border-radius:6px;padding:12px 14px;display:flex;gap:12px;align-items:center;font:14px/1.5 Inter,system-ui,sans-serif;box-shadow:0 4px 18px rgba(0,0,0,.06)}
+.cnote p{margin:0;flex:1}.cnote a{color:#111}.cnote .cb{display:flex;gap:8px;flex-shrink:0}
+.cnote button{font:600 14px Inter,system-ui,sans-serif;padding:8px 16px;border-radius:6px;border:1px solid #111;background:#111;color:#fff;cursor:pointer;min-height:40px}
+.cnote button.alt{background:#fff;color:#111}
+@media (max-width:520px){.cnote{flex-direction:column;align-items:stretch}.cnote .cb{justify-content:flex-end}}`;
+    document.head.append(st);
+    const cn = document.createElement('aside'); cn.className = 'cnote'; cn.setAttribute('aria-label', T('Cookies', 'Témoins'));
+    const pol = S.privacyUrl ? ` <a href="${esc(S.privacyUrl)}">${T('Privacy policy', 'Politique de confidentialité')}</a>` : '';
+    cn.innerHTML = S.askConsent
+      ? `<p>${T('With your permission, this site uses cookies to measure visits. Fonts load from Google.', 'Avec votre permission, ce site utilise des témoins pour mesurer les visites. Les polices sont chargées par Google.')}${pol}</p><div class="cb"><button type="button" class="alt" data-c="declined">${T('Decline', 'Refuser')}</button><button type="button" data-c="accepted">${T('Accept', 'Accepter')}</button></div>`
+      : `<p>${T('This site uses no tracking or advertising cookies. Fonts load from Google.', "Ce site n'utilise aucun témoin de suivi ni de publicité. Les polices sont chargées par Google.")}${pol}</p><div class="cb"><button type="button" data-c="ok">OK</button></div>`;
+    cn.addEventListener('click', e => { const b = e.target.closest('button[data-c]'); if (!b) return;
+      store.set(cKey, {choice: b.dataset.c, at: new Date().toISOString()}); cn.remove();
+      if (b.dataset.c === 'accepted') consentWaiting.splice(0).forEach(fn => fn()) });
+    document.body.append(cn);
+  }
 
   /* sign-up: same form used inline and in the slide-up card */
   function townNow(){ return store.get('qhv-town') }
