@@ -54,17 +54,17 @@ function siteInit(){
   window.siteConsent = fn => { const c = store.get(cKey); if (c && c.choice === 'accepted') fn(); else consentWaiting.push(fn) };
   if (!cNow || (S.askConsent && cNow.choice === 'ok')) {
     const st = document.createElement('style');
-    st.textContent = `.cnote{position:fixed;left:12px;right:12px;bottom:12px;z-index:60;max-width:560px;margin:0 auto;background:#fff;color:#111;border:1px solid #d4d4d4;border-radius:6px;padding:12px 14px;display:flex;gap:12px;align-items:center;font:14px/1.5 Inter,system-ui,sans-serif;box-shadow:0 4px 18px rgba(0,0,0,.06)}
-.cnote p{margin:0;flex:1}.cnote a{color:#111}.cnote .cb{display:flex;gap:8px;flex-shrink:0}
-.cnote button{font:600 14px Inter,system-ui,sans-serif;padding:8px 16px;border-radius:6px;border:1px solid #111;background:#111;color:#fff;cursor:pointer;min-height:40px}
-.cnote button.alt{background:#fff;color:#111}
+    st.textContent = `.cnote{position:fixed;left:12px;right:12px;bottom:12px;z-index:60;max-width:600px;margin:0 auto;background:#fff;color:var(--ink,#111);border:1px solid var(--line-2,#d4d4d4);border-radius:var(--r-md,6px);padding:16px 18px;display:flex;gap:16px;align-items:center;font:15px/1.6 var(--sans,Inter,system-ui,sans-serif)}
+.cnote .ct{flex:1}.cnote h2{font:600 20px/1.15 var(--serif,'Cormorant Garamond',Georgia,serif);margin:0 0 4px;color:var(--ink,#111)}
+.cnote p{margin:0;color:var(--mute,#6b6b6b);font-size:14px}.cnote a{color:var(--ink,#111);text-underline-offset:3px}
+.cnote .cb{display:flex;gap:8px;flex-shrink:0}.cnote .gbtn{min-height:42px;padding:0 20px;font-size:14px}
 @media (max-width:520px){.cnote{flex-direction:column;align-items:stretch}.cnote .cb{justify-content:flex-end}}`;
     document.head.append(st);
     const cn = document.createElement('aside'); cn.className = 'cnote'; cn.setAttribute('aria-label', T('Cookies', 'Témoins'));
     const pol = S.privacyUrl ? ` <a href="${esc(S.privacyUrl)}">${T('Privacy policy', 'Politique de confidentialité')}</a>` : '';
     cn.innerHTML = S.askConsent
-      ? `<p>${T('With your permission, this site uses cookies to measure visits. Fonts load from Google.', 'Avec votre permission, ce site utilise des témoins pour mesurer les visites. Les polices sont chargées par Google.')}${pol}</p><div class="cb"><button type="button" class="alt" data-c="declined">${T('Decline', 'Refuser')}</button><button type="button" data-c="accepted">${T('Accept', 'Accepter')}</button></div>`
-      : `<p>${T('This site uses no tracking or advertising cookies. Fonts load from Google.', "Ce site n'utilise aucun témoin de suivi ni de publicité. Les polices sont chargées par Google.")}${pol}</p><div class="cb"><button type="button" data-c="ok">OK</button></div>`;
+      ? `<div class="ct"><h2>${T('Cookies', 'Témoins')}</h2><p>${T('With your permission, this site uses cookies to measure visits. Fonts load from Google.', 'Avec votre permission, ce site utilise des témoins pour mesurer les visites. Les polices sont chargées par Google.')}${pol}</p></div><div class="cb"><button type="button" class="gbtn" data-c="declined">${T('Decline', 'Refuser')}</button><button type="button" class="gbtn solid" data-c="accepted">${T('Accept', 'Accepter')}</button></div>`
+      : `<div class="ct"><h2>${T('Cookies', 'Témoins')}</h2><p>${T('This site uses no tracking or advertising cookies. Fonts load from Google.', "Ce site n'utilise aucun témoin de suivi ni de publicité. Les polices sont chargées par Google.")}${pol}</p></div><div class="cb"><button type="button" class="gbtn solid" data-c="ok">OK</button></div>`;
     cn.addEventListener('click', e => { const b = e.target.closest('button[data-c]'); if (!b) return;
       store.set(cKey, {choice: b.dataset.c, at: new Date().toISOString()}); cn.remove();
       if (b.dataset.c === 'accepted') consentWaiting.splice(0).forEach(fn => fn()) });
