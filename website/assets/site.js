@@ -50,7 +50,7 @@ function siteInit(){
   document.body.append(foot);
 
   /* cookie notice at the bottom of the page: shown until the visitor presses OK (or Accept / Decline when askConsent is on) */
-  const cKey = 'qhv-consent', cNow = store.get(cKey), consentWaiting = [];
+  const cKey = 'qhv-cookie-notice', cNow = store.get(cKey), consentWaiting = [];
   window.siteConsent = fn => { const c = store.get(cKey); if (c && c.choice === 'accepted') fn(); else consentWaiting.push(fn) };
   if (!cNow || (S.askConsent && cNow.choice === 'ok')) {
     const st = document.createElement('style');
