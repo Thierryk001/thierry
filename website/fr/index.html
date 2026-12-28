@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <!--seo-->
 <title>Valeur des propriétés au Québec par municipalité et par quartier | Thierry Knafo</title>
-<meta name="description" content="La valeur des propriétés de chaque municipalité du Québec de 2017 à 2024, avec des articles, des calculateurs et des vidéos, présentée par Thierry Knafo, étudiant en courtage immobilier résidentiel.">
+<meta name="description" content="La valeur des propriétés de chaque municipalité du Québec de 2017 à 2024, avec des articles et des calculateurs, présentée par Thierry Knafo, étudiant en courtage immobilier résidentiel.">
 <link rel="canonical" href="https://thierryknafo.com/fr/">
 <link rel="alternate" hreflang="en-CA" href="https://thierryknafo.com/">
 <link rel="alternate" hreflang="fr-CA" href="https://thierryknafo.com/fr/">
@@ -13,7 +13,7 @@
 <meta name="alt-lang" content="../index.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Valeur des propriétés au Québec par municipalité et par quartier | Thierry Knafo">
-<meta property="og:description" content="La valeur des propriétés de chaque municipalité du Québec de 2017 à 2024, avec des articles, des calculateurs et des vidéos, présentée par Thierry Knafo, étudiant en courtage immobilier résidentiel.">
+<meta property="og:description" content="La valeur des propriétés de chaque municipalité du Québec de 2017 à 2024, avec des articles et des calculateurs, présentée par Thierry Knafo, étudiant en courtage immobilier résidentiel.">
 <meta property="og:url" content="https://thierryknafo.com/fr/">
 <meta property="og:locale" content="fr_CA">
 <meta property="og:locale:alternate" content="en_CA">
@@ -27,8 +27,8 @@
 /* home: like the reference picture. The name at the top left, a headline and the search in the open paper,
    and the blue ink skyline of Montreal across the bottom. Nothing else. */
 .home-main{max-width:none;min-height:100svh;display:flex;flex-direction:column;padding:0}
-.hero{width:100%;max-width:1100px;margin:0 auto;padding:calc(env(safe-area-inset-top,0px) + clamp(150px,22svh,230px)) 20px 0}
-.hero h1{font-size:clamp(34px,5.2vw,58px);font-weight:300;line-height:1.08;letter-spacing:-.025em;max-width:15ch;text-wrap:balance;color:var(--accent)}
+.hero{position:relative;z-index:2;width:100%;max-width:1140px;margin:0 auto;padding:calc(env(safe-area-inset-top,0px) + clamp(140px,20svh,210px)) 20px 0}
+.hero h1{font-size:clamp(34px,5.2vw,58px);font-weight:300;line-height:1.08;letter-spacing:-.025em;max-width:19ch;text-wrap:balance;color:var(--accent)}
 .sbox{position:relative;width:100%;max-width:460px;margin:40px 0 0}
 .sbar{display:flex;align-items:center;gap:16px;height:60px;padding:0;border:0;border-bottom:1px solid var(--accent);border-radius:0;background:transparent;box-shadow:none;transition:border-color .15s}
 .sbox:focus-within .sbar{border-bottom-color:var(--accent-2);box-shadow:0 1px 0 var(--accent-2)}
@@ -49,10 +49,12 @@
 .sugg li[aria-selected=true],.sugg li:hover{background:#f2ead9}
 .sugg .k{font:500 12px var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--accent);padding:8px 16px 2px;cursor:default}
 .sugg .k:hover{background:none}
-.skyline{margin-top:auto;padding-top:48px;width:100%;pointer-events:none;
-  -webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 30%);mask-image:linear-gradient(to bottom,transparent 0,#000 30%)}
-.skyline img{display:block;width:100%;height:clamp(240px,46svh,560px);object-fit:cover;object-position:42% 100%;mix-blend-mode:multiply}
-@media (max-width:520px){.hero{padding-top:calc(env(safe-area-inset-top,0px) + 132px)}.sbar input{font-size:21px}.skyline img{height:clamp(220px,36svh,330px)}}
+.skyline{position:relative;z-index:1;margin-top:auto;width:100%;pointer-events:none;
+  -webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 22%);mask-image:linear-gradient(to bottom,transparent 0,#000 22%)}
+.skyline img{display:block;width:100%;height:auto;mix-blend-mode:multiply}
+@media (min-width:761px){.skyline{margin-top:max(-8vw,-130px)}.skyline:first-child{margin-top:auto}}
+@media (max-width:760px){.skyline{padding-top:32px}.skyline img{height:clamp(240px,44svh,400px);object-fit:cover;object-position:42% 100%}}
+@media (max-width:520px){.hero{padding-top:calc(env(safe-area-inset-top,0px) + 128px)}.sbar input{font-size:21px}}
 @media (max-width:350px){.sbar{gap:8px}.sbar input{font-size:19px}}
 </style>
 </head>
@@ -70,7 +72,7 @@
     <ul class="sugg" id="sugg" role="listbox" hidden></ul>
   </div>
 </header>
-<div class="skyline" aria-hidden="true"><img src="../assets/ink/skyline-760.webp" srcset="../assets/ink/skyline-760.webp 760w, assets/ink/skyline-full-1344.webp 1344w" sizes="100vw" alt="" width="1344" height="756" fetchpriority="low" decoding="async"></div>
+<div class="skyline" aria-hidden="true"><picture><source media="(min-width:761px)" srcset="../assets/ink/skyline-1344.webp"><img src="../assets/ink/skyline-full-1344.webp" alt="" width="1344" height="756" decoding="async"></picture></div>
 </main>
 
 <script src="../assets/site.js"></script>

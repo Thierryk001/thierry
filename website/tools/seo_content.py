@@ -107,7 +107,6 @@ SYNONYMS = [
  'first premier premiere celiapp fhsa',
  'gst qst tps tvq tax taxes taxe',
  'calculator calculators calculateur calculateurs calculate calculer simulator',
- 'video videos reels instagram',
  'question questions ask poser',
  'blog blogue article articles',
  'about propos student etudiant',
@@ -124,7 +123,6 @@ PAGE_KW = {
  'mortgage-calculator.html': 'mortgage payment welcome tax transfer duties closing costs notary down payment first-time buyer default insurance cmhc stress test gst qst new home hypotheque versement taxe de bienvenue droits de mutation frais de cloture notaire mise de fonds premier acheteur assurance pret test de resistance tps tvq maison neuve',
  'rental-calculator.html': 'rental property duplex triplex quadruplex plex investment cash flow cap rate rent tenant lease landlord tal immeuble locatif revenus flux de tresorerie taux de capitalisation loyer locataire bail proprietaire investissement',
  'articles.html': 'blog articles guides blogue',
- 'videos.html': 'videos reels instagram',
  'about.html': 'about student who contact propos etudiant',
  'ask.html': 'ask question contact help poser question aide',
 }

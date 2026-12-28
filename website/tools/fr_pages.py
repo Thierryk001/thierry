@@ -67,10 +67,6 @@ P['ask.html'] = [
     ("msg.textContent='Questions are not connected yet.'", "msg.textContent='Le formulaire de questions n\\'est pas encore branché.'"),
 ]
 
-P['videos.html'] = [
-    ('<div class="eyebrow">Videos</div><h1>Quebec real estate, explained in short videos</h1><p>Buying, renting and home values in Montréal and across Quebec. Each video opens on Instagram.</p>',
-     '<div class="eyebrow">Vidéos</div><h1>L\'immobilier au Québec, expliqué en courtes vidéos</h1><p>Achat, location et valeur des propriétés à Montréal et partout au Québec. Les vidéos sont en anglais et s\'ouvrent sur Instagram.</p>'),
-]
 
 P['calculators.html'] = [
     ('<div class="eyebrow">Calculators</div>\n  <h1>Mortgage and rental calculators for Quebec</h1>', '<div class="eyebrow">Calculateurs</div>\n  <h1>Calculateurs hypothécaire et locatif pour le Québec</h1>'),
