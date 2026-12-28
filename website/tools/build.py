@@ -9,8 +9,7 @@ import html, json, os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
-import articles_en, articles_fr, articles_more_en, articles_more_fr, article_charts, article_groups
-import fr_pages, seo_build, seo_content, legal_content
+import articles_en, articles_fr, fr_pages, seo_build, seo_content, legal_content
 
 # The live address of the site, without a trailing slash. Change this one line once the domain is known.
 BASE = 'https://thierryknafo.com'
@@ -146,6 +145,8 @@ def h1_count(s):
 
 
 # ---------- articles ----------
+
+import articles_more_en, articles_more_fr, article_charts, article_groups   # the articles added December 28, 2026, their charts, and the topics
 
 DATA = {'en': {**articles_en.A, **articles_more_en.A}, 'fr': {**articles_fr.A, **articles_more_fr.A}}
 NEW = list(articles_more_en.A)                # written December 28, 2026; the others are from December 11
