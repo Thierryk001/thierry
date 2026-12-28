@@ -13,6 +13,9 @@ P['index.html'] = [
     ('placeholder="Enter your town"', 'placeholder="Entrez votre ville"'),
     ('aria-label="Search a city, neighbourhood or real estate topic in Quebec"', 'aria-label="Rechercher une ville, un quartier ou un sujet immobilier au Québec"'),
     ('<button class="sgo" id="sgo" type="submit">Search</button>', '<button class="sgo" id="sgo" type="submit">Rechercher</button>'),
+    ('<dl class="groups" aria-label="Tools">\n    <dt>Tools</dt>', '<dl class="groups" aria-label="Outils">\n    <dt>Outils</dt>'),
+    ('#buying">Buying</a>', '#buying">Acheter</a>'), ('#selling">Selling</a>', '#selling">Vendre</a>'),
+    ('#renting">Renting</a>', '#renting">Louer</a>'), ('#investing">Investing</a>', '#investing">Investir</a>'),
 ]
 
 P['articles.html'] = [

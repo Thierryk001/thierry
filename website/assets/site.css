@@ -83,4 +83,4 @@ a.card:hover h2,a.card:hover h3{color:var(--accent-2);text-decoration:underline;
 /* the drawing at the foot of every page, fading up into the paper like the reference */
 .inkband{display:block;width:100%;max-width:1344px;margin:24px auto 0;pointer-events:none;
   -webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 34%);mask-image:linear-gradient(to bottom,transparent 0,#000 34%)}
-.inkband img{display:block;width:100%;height:auto;mix-blend-mode:multiply}
+.inkband img{display:block;width:100%;height:auto}
