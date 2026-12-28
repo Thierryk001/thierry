@@ -136,7 +136,7 @@ T['newbuild'] = dict(grp='cash', main=['price', 'mode', 'city', 'pr', 'first'],
          'Always ask the builder if the price shown includes the taxes, and who claims the rebate. The answer can change the price by tens of thousands of dollars.'],
   faq=[('Do I pay GST and QST on a used home?', 'Usually no. These taxes are for new homes, and for homes that were almost completely rebuilt.'),
        ('Who gets the first-time buyers’ GST rebate?', 'First-time buyers of a new home to live in, when the contract was signed after March 19, 2025 and before 2031, and the price before taxes is under $1,500,000. The rebate is up to $50,000 and shrinks between $1,000,000 and $1,500,000.'),
-       ('Is there a QST rebate for first-time buyers?', 'Not yet. Quebec announced one in November 2026, but the rules aren’t published and it isn’t law. The regular QST rebate stops at $300,000.')]),
+       ('Is there a bigger QST rebate coming?', 'Not yet. On December 2, 2026, the premier promised a rebate of up to $45,000 of the QST on a new home, for buyers in general. The rules and the start date aren’t published. The regular QST rebate stops at $300,000.')]),
  fr=dict(slug='remboursement-tps-tvq-maison-neuve', short='TPS et TVQ sur le neuf', line='Les taxes sur une propriété neuve et ce que vous récupérez.',
   h1='Calcul du remboursement TPS et TVQ pour une maison neuve', title='Remboursement TPS TVQ maison neuve : calcul 2027 au Québec',
   desc='Calculez la TPS et la TVQ sur une maison ou un condo neuf au Québec, les remboursements habituels et le remboursement de TPS pour premier acheteur, jusqu’à 50 000 $.',
@@ -146,7 +146,7 @@ T['newbuild'] = dict(grp='cash', main=['price', 'mode', 'city', 'pr', 'first'],
          'Demandez toujours au constructeur si le prix affiché comprend les taxes, et qui réclame le remboursement. La réponse peut changer le prix de dizaines de milliers de dollars.'],
   faq=[('Paie-t-on la TPS et la TVQ sur une maison existante?', 'En général, non. Ces taxes visent les propriétés neuves et celles qui ont été presque entièrement reconstruites.'),
        ('Qui a droit au remboursement de TPS pour premier acheteur?', 'Les premiers acheteurs d’une propriété neuve qu’ils habiteront, si le contrat est signé après le 19 mars 2025 et avant 2031, et si le prix avant taxes est de moins de 1 500 000 $. Le remboursement va jusqu’à 50 000 $ et diminue entre 1 000 000 $ et 1 500 000 $.'),
-       ('Y a-t-il un remboursement de TVQ pour premier acheteur?', 'Pas encore. Le Québec en a annoncé un en novembre 2026, mais les règles ne sont pas publiées et la loi n’est pas adoptée. Le remboursement de TVQ habituel s’arrête à 300 000 $.')]))
+       ('Y aura-t-il un plus gros remboursement de TVQ?', 'Pas encore. Le 2 décembre 2026, le premier ministre a promis un remboursement de la TVQ allant jusqu’à 45 000 $ sur une propriété neuve, pour les acheteurs en général. Les règles et la date de début ne sont pas publiées. Le remboursement de TVQ habituel s’arrête à 300 000 $.')]))
 
 T['partners'] = dict(grp='buying', main=['price', 'd1', 'd2', 'm1', 'm2'],
  en=dict(slug='buying-a-house-with-a-partner-or-friend-calculator', short='Buying with someone', line='Fair shares when two to four people buy together.',
