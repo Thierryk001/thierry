@@ -10,7 +10,8 @@ P = {}
 P['index.html'] = [
     ('<a class="skip" href="#hq">Skip to search</a>', '<a class="skip" href="#hq">Passer à la recherche</a>'),
     ('<small>Residential Real Estate Student</small>', '<small>Étudiant en courtage immobilier résidentiel</small>'),
-    ('<h1>Your starting point for real estate all over Québec</h1>', '<h1>Votre point de départ en immobilier partout au Québec</h1>'),
+    ('<h1>See how much home values rose in your town</h1>', '<h1>Voyez de combien la valeur des maisons a augmenté dans votre ville</h1>'),
+    ('placeholder="Enter your town"', 'placeholder="Entrez votre ville"'),
     ('aria-label="Search a city, neighbourhood or real estate topic in Quebec"', 'aria-label="Rechercher une ville, un quartier ou un sujet immobilier au Québec"'),
     ('<button class="sgo" id="sgo" type="submit">Search</button>', '<button class="sgo" id="sgo" type="submit">Rechercher</button>'),
 ]
@@ -25,6 +26,8 @@ P['articles.html'] = [
 ]
 
 P['about.html'] = [
+    ('<p>I also share short videos on Instagram, <a href="https://www.instagram.com/thierryknafo/" rel="me noopener">@thierryknafo</a>.</p>',
+     '<p>Je publie aussi de courtes vidéos en anglais sur Instagram, <a href="https://www.instagram.com/thierryknafo/" rel="me noopener">@thierryknafo</a>.</p>'),
     ('alt="Portrait of Thierry Knafo"', 'alt="Portrait de Thierry Knafo"'),
     ('<h1>About me</h1>', '<h1>À propos</h1>'),
     ('<p>I am studying residential real estate brokerage in Quebec. Every week I learn how homes are valued, what influences prices and what people should know before they buy or sell.</p>',
@@ -66,13 +69,8 @@ P['ask.html'] = [
 ]
 
 P['videos.html'] = [
-    ('<div class="eyebrow">Videos</div><h1>Quebec real estate videos, one neighbourhood at a time</h1><p>Short videos on home values across Quebec, and what drives them.</p>',
-     '<div class="eyebrow">Vidéos</div><h1>Vidéos sur l\'immobilier au Québec, un quartier à la fois</h1><p>De courtes vidéos sur la valeur des propriétés partout au Québec et sur les facteurs qui l\'influencent.</p>'),
-    ('<h2>Videos coming soon</h2><p>New videos will appear here as soon as they are published.</p>', '<h2>Vidéos à venir</h2><p>Les nouvelles vidéos apparaîtront ici dès leur publication.</p>'),
-    ('>Follow on Instagram</a>', '>Suivre sur Instagram</a>'),
-    ('>Watch on Instagram</a>', '>Voir sur Instagram</a>'),
-    ("<p>These videos are hosted on Instagram. Showing them here connects your browser to Instagram, which may set cookies and collect information under its own privacy policy.</p><button class=\"gbtn solid\" type=\"button\" id=\"igload\">Show the videos</button>",
-     "<p>Ces vidéos sont hébergées sur Instagram. Les afficher ici connecte votre navigateur à Instagram, qui peut déposer des témoins et recueillir des renseignements selon sa propre politique de confidentialité.</p><button class=\"gbtn solid\" type=\"button\" id=\"igload\">Afficher les vidéos</button>"),
+    ('<div class="eyebrow">Videos</div><h1>Quebec real estate, explained in short videos</h1><p>Buying, renting and home values in Montréal and across Quebec. Each video opens on Instagram.</p>',
+     '<div class="eyebrow">Vidéos</div><h1>L\'immobilier au Québec, expliqué en courtes vidéos</h1><p>Achat, location et valeur des propriétés à Montréal et partout au Québec. Les vidéos sont en anglais et s\'ouvrent sur Instagram.</p>'),
 ]
 
 P['calculators.html'] = [
@@ -384,6 +382,7 @@ P['rental-calculator.html'] = MORT_RENT_COMMON + [
 ]
 
 P['quebec-home-values.html'] = [
+    ('placeholder="Enter your town"', 'placeholder="Entrez votre ville"'),
     ('<h1 id="title">Quebec home values by city and town</h1><p>Search any Quebec city or town to see how its home values changed from 2017 to 2024.</p>',
      "<h1 id=\"title\">Valeur des maisons au Québec par ville et municipalité</h1><p>Recherchez une ville ou une municipalité du Québec pour voir l'évolution de la valeur des maisons de 2017 à 2024.</p>"),
     ('aria-label="Search a Quebec municipality"><span class="caret" aria-hidden="true"></span><button type="submit">Search</button>', 'aria-label="Rechercher une municipalité du Québec"><span class="caret" aria-hidden="true"></span><button type="submit">Rechercher</button>'),

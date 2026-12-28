@@ -4,6 +4,7 @@
 # Figures on the location pages are computed exactly as on the interactive page (quebec-home-values.html).
 
 import html, json, re, unicodedata
+import videos
 from seo_content import PAGE_FAQ, SYNONYMS, STOP
 
 E = lambda t: html.escape(str(t), quote=True)
@@ -99,6 +100,7 @@ def person_ld(L, url):
                              "Étudiant en courtage immobilier résidentiel au Québec qui présente les données officielles sur la valeur des propriétés sous une forme claire. N'est pas courtier immobilier titulaire d'un permis."),
             'knowsAbout': T(L, ['Quebec real estate', 'Municipal assessment', 'Mortgage', 'Rental property'],
                             ['Immobilier au Québec', 'Évaluation municipale', 'Prêt hypothécaire', 'Immeuble locatif']),
+            'sameAs': [videos.PROFILE],
             'address': {'@type': 'PostalAddress', 'addressRegion': 'QC', 'addressCountry': 'CA'}}
 
 

@@ -18,7 +18,7 @@
 <meta property="og:locale" content="fr_CA">
 <meta property="og:locale:alternate" content="en_CA">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "Thierry Knafo", "url": "https://thierryknafo.com/fr/", "inLanguage": "fr-CA", "potentialAction": {"@type": "SearchAction", "target": "https://thierryknafo.com/fr/articles.html?q={search_term_string}", "query-input": "required name=search_term_string"}}</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "@id": "https://thierryknafo.com/about.html#person", "name": "Thierry Knafo", "url": "https://thierryknafo.com/fr/about.html", "jobTitle": "Étudiant en courtage immobilier résidentiel", "description": "Étudiant en courtage immobilier résidentiel au Québec qui présente les données officielles sur la valeur des propriétés sous une forme claire. N'est pas courtier immobilier titulaire d'un permis.", "knowsAbout": ["Immobilier au Québec", "Évaluation municipale", "Prêt hypothécaire", "Immeuble locatif"], "address": {"@type": "PostalAddress", "addressRegion": "QC", "addressCountry": "CA"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Person", "@id": "https://thierryknafo.com/about.html#person", "name": "Thierry Knafo", "url": "https://thierryknafo.com/fr/about.html", "jobTitle": "Étudiant en courtage immobilier résidentiel", "description": "Étudiant en courtage immobilier résidentiel au Québec qui présente les données officielles sur la valeur des propriétés sous une forme claire. N'est pas courtier immobilier titulaire d'un permis.", "knowsAbout": ["Immobilier au Québec", "Évaluation municipale", "Prêt hypothécaire", "Immeuble locatif"], "sameAs": ["https://www.instagram.com/thierryknafo/"], "address": {"@type": "PostalAddress", "addressRegion": "QC", "addressCountry": "CA"}}</script>
 <!--/seo-->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Source+Serif+4:opsz,wght@8..60,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -29,14 +29,14 @@
 .home-main{max-width:1100px;min-height:calc(100svh - 160px);display:flex;flex-direction:column;justify-content:flex-start;padding-top:calc(env(safe-area-inset-top,0px) + 96px)}
 .hero{width:100%}
 .hhead{min-height:calc(45svh - env(safe-area-inset-top,0px) - 140px);display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start}
-.hero h1{font-size:clamp(32px,5vw,48px);line-height:1.06;max-width:18ch}
+.hero h1{font-size:clamp(32px,5vw,48px);line-height:1.06;max-width:18ch;text-wrap:balance}
 .hname{width:100%;max-width:18ch;margin:0 0 20px;padding-bottom:16px;border-bottom:1px solid var(--ink);font-size:clamp(28px,4.3vw,41px);line-height:1.06}
 .hname b{display:block;font:600 1em/1.06 var(--serif);color:var(--ink)}
 .hname small{display:block;margin-top:8px;font:500 11px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
 body.home .nav .brand{display:none}body.home .nav .links{margin-left:0}body.home .nav .tools{margin-left:auto}
 .hero .sub{margin:18px 0 0;font-size:19px;color:var(--mute);max-width:46ch}
 .sbox{position:relative;width:100%;max-width:440px;margin:44px auto 0}
-.sbar{display:flex;align-items:center;gap:16px;height:64px;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;transition:border-color .15s}
+.sbar{display:flex;align-items:center;gap:16px;height:64px;padding:0;border:0;border-bottom:1px solid var(--mute);border-radius:0;background:transparent;box-shadow:none;transition:border-color .15s}
 .sbox:focus-within .sbar{border-bottom-color:var(--ink);box-shadow:none}
 .sic{display:none}
 .sbar{position:relative}
@@ -44,8 +44,8 @@ body.home .nav .brand{display:none}body.home .nav .links{margin-left:0}body.home
 @keyframes blink{50%{opacity:0}}
 #hq:focus~.caret,#hq:not(:placeholder-shown)~.caret{display:none}
 @media (prefers-reduced-motion:reduce){.caret{animation:none}}
-.sbar input{flex:1;height:100%;border:0;background:transparent;font:500 26px var(--serif);color:var(--ink);outline:none;-webkit-appearance:none;appearance:none}
-.sbar input::placeholder{color:#8a8a8a}
+.sbar input{flex:1;height:100%;padding:0 0 0 10px;border:0;background:transparent;font:500 26px var(--serif);color:var(--ink);outline:none;-webkit-appearance:none;appearance:none}
+.sbar input::placeholder{color:#6b6b6b;opacity:1}
 .sbar input::-webkit-search-cancel-button{display:none}
 .sgo{flex:none;height:44px;padding:0 4px;border:0;border-radius:0;background:none;color:var(--ink);font:600 15px var(--sans);cursor:pointer}
 .sgo::after{content:" \2192"}.sgo:hover{color:var(--mute)}
@@ -62,7 +62,8 @@ body.home .nav .brand{display:none}body.home .nav .links{margin-left:0}body.home
 .tile::after{content:"\2192";grid-column:2;grid-row:1/3;color:var(--accent);font-size:20px}
 .tile:hover b{color:var(--accent)}
 .signup-home{margin-top:72px}
-@media (max-width:520px){.sgo{padding:0 16px}.hero .sub{font-size:17px}.tiles,.signup-home{margin-top:56px}}
+@media (max-width:520px){.sgo{padding:0 4px}.hero .sub{font-size:17px}.tiles,.signup-home{margin-top:56px}}
+@media (max-width:350px){.sbar{gap:8px}.sbar input{font-size:22px}}
 </style>
 </head>
 <body class="home">
@@ -70,11 +71,11 @@ body.home .nav .brand{display:none}body.home .nav .links{margin-left:0}body.home
 <main class="page home-main" id="main">
 <header class="hero" id="hero">
   <div class="hhead"><p class="hname"><b>Thierry Knafo</b><small>Étudiant en courtage immobilier résidentiel</small></p>
-  <h1>Votre point de départ en immobilier partout au Québec</h1></div>
+  <h1>Voyez de combien la valeur des maisons a augmenté dans votre ville</h1></div>
   <div class="sbox" id="sbox">
     <form class="sbar" id="sbar" role="search" autocomplete="off">
       <svg class="sic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
-      <input id="hq" type="search" placeholder=" " aria-label="Rechercher une ville, un quartier ou un sujet immobilier au Québec" role="combobox" aria-expanded="false" aria-controls="sugg" aria-autocomplete="list"><span class="caret" aria-hidden="true"></span>
+      <input id="hq" type="search" placeholder="Entrez votre ville" aria-label="Rechercher une ville, un quartier ou un sujet immobilier au Québec" role="combobox" aria-expanded="false" aria-controls="sugg" aria-autocomplete="list"><span class="caret" aria-hidden="true"></span>
       <button class="sgo" id="sgo" type="submit">Rechercher</button>
     </form>
     <ul class="sugg" id="sugg" role="listbox" hidden></ul>
