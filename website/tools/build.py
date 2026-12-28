@@ -165,8 +165,8 @@ def strip_tags(t):
 
 
 def fr_marks(t):
-    """French punctuation: non-breaking space inside guillemets and before a colon (text only, not inside tags)."""
-    return re.sub(r'>[^<]+', lambda m: m.group(0).replace('« ', '«' + NBSP).replace(' »', NBSP + '»').replace(' : ', NBSP + ': '), t)
+    """French spacing for numbers, guillemets and colons, in the text only: never inside a tag, where it would break a drawing."""
+    return re.sub(r'>[^<]+', lambda m: fr_typo(m.group(0)).replace('« ', '«' + NBSP).replace(' »', NBSP + '»').replace(' : ', NBSP + ': '), t)
 
 
 def article_body(L, k):
@@ -274,7 +274,7 @@ def render_article(L, k):
     crumbs = seo_build.crumbs_html(L, [(home_l, '../index.html'), (blog_l, '../articles.html'), (short_name, None)])
     title, desc, h1 = a['seo'], a['desc'], a['title']
     if L == 'fr':
-        body, rel, title, desc, h1 = fr_marks(fr_typo(body)), fr_typo(rel), fr_typo(title), fr_typo(desc), fr_typo(h1).replace(' : ', NBSP + ': ')
+        body, rel, title, desc, h1 = fr_marks(body), fr_typo(rel), fr_typo(title), fr_typo(desc), fr_typo(h1).replace(' : ', NBSP + ': ')
     page = f'''<!doctype html>
 <html lang="{'fr-CA' if L == 'fr' else 'en'}">
 <head>
