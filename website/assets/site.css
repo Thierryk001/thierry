@@ -1,21 +1,26 @@
-/* Minimal design: black, grey and white only, thin rules, lots of space.
+/* Blue ink on cream, after Thierry's reference picture: one quiet serif (Newsreader, served from this site),
+   cobalt for names, headings, links and buttons, deep navy for reading, thin ink rules, lots of space.
    One column on every page so you scroll down for more instead of seeing everything at once. */
+@font-face{font-family:"Newsreader";src:url(fonts/newsreader.woff2) format("woff2");font-weight:200 800;font-style:normal;font-display:swap}
+@font-face{font-family:"Newsreader";src:url(fonts/newsreader-italic.woff2) format("woff2");font-weight:200 800;font-style:italic;font-display:swap}
 :root{
   color-scheme:light;
-  --bg:#ffffff;--cream:#ffffff;--soft:#f5f7f6;
-  --ink:#111111;--forest:#111111;--accent:#111111;--accent-2:#333333;
-  --mute:#6b6b6b;--line:#e8e8e8;--line-2:#d4d4d4;
-  --gold:#6b6b6b;--frost:transparent;--frost-strong:#fff;--shadow:none;
-  --r-lg:0px;--r-md:6px;--r-pill:6px;
-  --serif:"Cormorant Garamond",Georgia,serif;--sans:Inter,system-ui,sans-serif;
+  --bg:#faf3e6;--cream:#faf3e6;--paper:#fffbf3;--soft:#f3ecdd;
+  --ink:#1e2b4d;--forest:#2445a6;--accent:#2445a6;--accent-2:#1b3684;--blue:#2445a6;
+  --mute:#56607c;--line:#e0dcd5;--line-2:#c9cbd6;
+  --gold:#56607c;--frost:transparent;--frost-strong:#fffbf3;--shadow:none;
+  --r-lg:0px;--r-md:4px;--r-pill:4px;
+  --serif:"Newsreader",Georgia,"Times New Roman",serif;--sans:"Newsreader",Georgia,"Times New Roman",serif;
 }
 *{box-sizing:border-box;min-width:0}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 var(--sans);overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 18px/1.7 var(--sans);font-optical-sizing:auto;letter-spacing:.003em;overflow-x:clip;-webkit-font-smoothing:antialiased}
+::selection{background:#d6def3}
 a{color:var(--accent);text-underline-offset:3px}
-h1,h2,h3{font-family:var(--serif);font-weight:600;letter-spacing:-.005em;line-height:1.15;margin:0;color:var(--ink)}
+h1,h2,h3{font-family:var(--serif);font-weight:500;letter-spacing:-.012em;line-height:1.12;margin:0;color:var(--accent)}
+h1{font-weight:400;letter-spacing:-.02em}
 img{max-width:100%}
-.skip{position:absolute;left:-999px}.skip:focus{left:16px;top:16px;z-index:100;background:#fff;padding:8px 14px;border:1px solid var(--line-2)}
+.skip{position:absolute;left:-999px}.skip:focus{left:16px;top:16px;z-index:100;background:#fffbf3;padding:8px 14px;border:1px solid var(--line-2)}
 .ambient{display:none}
 
 /* page layout: one readable column */
@@ -23,7 +28,7 @@ img{max-width:100%}
 .page-head{margin:0 0 48px}
 .page-head h1{font-size:clamp(34px,5vw,48px)}
 .page-head p{margin:14px 0 0;font-size:18px;color:var(--mute);max-width:60ch}
-.eyebrow{font:600 12px var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin-bottom:12px}
+.eyebrow{font:500 13px var(--sans);letter-spacing:.12em;color:var(--accent)!important;text-transform:uppercase;color:var(--mute);margin-bottom:12px}
 
 /* panels are plain: no boxes, just space */
 .frost{background:none;border:0;border-radius:0;box-shadow:none}
@@ -31,15 +36,16 @@ img{max-width:100%}
 /* lists of things (articles, videos): one per row, separated by a thin rule */
 .grid{display:block;border-top:1px solid var(--line)}
 .card{display:block;padding:26px 0;border-bottom:1px solid var(--line);text-decoration:none;color:inherit}
-.card h2,.card h3{font-size:24px;color:var(--ink);margin:4px 0 6px}
-a.card:hover h2,a.card:hover h3{color:var(--accent)}
+.card h2,.card h3{font-size:25px;color:var(--accent);margin:4px 0 6px}
+a.card:hover h2,a.card:hover h3{color:var(--accent-2);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
 .card p{margin:0;color:var(--mute)}
 .card .meta{font-size:13px;color:var(--mute)}
 .empty{padding:32px 0}
 .empty p{color:var(--mute);margin:8px 0 18px;max-width:46ch}
 
 /* reading */
-.prose{font-size:18px;line-height:1.75}
+.prose{font-size:19px;line-height:1.75;max-width:66ch}
+.prose strong,.prose b{font-weight:600}
 .prose h1{font-size:clamp(32px,5vw,46px);margin-bottom:14px}
 .prose h2{font-size:28px;margin:44px 0 12px}
 .prose p{margin:0 0 18px}
@@ -70,6 +76,11 @@ a.card:hover h2,a.card:hover h3{color:var(--accent)}
 .related{margin-top:56px;padding-top:28px;border-top:1px solid var(--line)}
 .related h2{font-size:24px;margin:0 0 10px}
 .related ul{list-style:none;margin:0;padding:0}
-.related a{display:block;padding:14px 0;border-bottom:1px solid var(--line);text-decoration:none;color:var(--ink);font-weight:500}
+.related a{display:block;padding:14px 0;border-bottom:1px solid var(--line);text-decoration:none;color:var(--accent);font-weight:500}
 .related a:hover{color:var(--accent)}
 .related small{display:block;color:var(--mute);font-weight:400;font-size:14px;margin-top:2px}
+
+/* the drawing at the foot of every page, fading up into the paper like the reference */
+.inkband{display:block;width:100%;max-width:1344px;margin:24px auto 0;pointer-events:none;
+  -webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 34%);mask-image:linear-gradient(to bottom,transparent 0,#000 34%)}
+.inkband img{display:block;width:100%;height:auto;mix-blend-mode:multiply}

@@ -22,11 +22,10 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "en-CA", "mainEntity": [{"@type": "Question", "name": "Where do these Quebec home values come from?", "acceptedAnswer": {"@type": "Answer", "text": "From the open data of the Ministère des Affaires municipales et de l'Habitation (MAMH): the assessment rolls of every Quebec municipality from 2017 to 2024 and the comparative factors of each roll, published under the CC BY 4.0 licence. The averages are the author's own calculations from these files."}}, {"@type": "Question", "name": "Are these figures sale prices?", "acceptedAnswer": {"@type": "Answer", "text": "No. They are assessed values, not sale prices. Assessments trail the market, so a price change can take a year or more to appear, and they do not value any one home."}}, {"@type": "Question", "name": "Which homes are counted?", "acceptedAnswer": {"@type": "Answer", "text": "Every unit on the municipal assessment roll that is used as a single-family dwelling, contains one dwelling and is not a condominium unit, meaning detached, semi-detached and row houses. Condos and buildings with 2 to 5 dwellings are shown separately in each profile."}}, {"@type": "Question", "name": "Why are some municipalities left out of the ranking?", "acceptedAnswer": {"@type": "Answer", "text": "Municipalities with fewer than 100 houses in 2017 or 2024 can swing sharply, and where the comparative factor is 2 or more, most of the value comes from the province's adjustment rather than the roll itself. Both are left out of the ranking by default."}}, {"@type": "Question", "name": "How are the Montréal boroughs measured?", "acceptedAnswer": {"@type": "Answer", "text": "The province reports Montréal as one city. For the 19 boroughs, the houses on Montréal's assessment roll are grouped by borough and averaged with the same method as the rest of the page. The 14 other island cities have their own rolls."}}]}</script>
 <!--/seo-->
 <meta name="claude:search" content="A plain search for any Quebec city or town showing its average house value and change from 2017 to 2024, followed by a regional chart, a sortable table of every municipality, borough figures for Montreal and a profile for each town. Like a real-estate town lookup.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Source+Serif+4:opsz,wght@8..60,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" href="assets/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
 <style>
 /* Minimal: black, grey and white, one column, thin rules. Same look as the rest of the site. */
-:root{color-scheme:light;--bg:#ffffff;--ink:#111111;--mute:#6b6b6b;--rule:#e8e8e8;--line-2:#d4d4d4;--tint:#f5f5f5;--field:#d4d4d4;--link:#111111;--new:#111111;--old:#bdbdbd;--navyl:#6b6b6b;--accent:#111111;--serif:"Cormorant Garamond",Georgia,serif;--sans:Inter,system-ui,sans-serif}
+:root{color-scheme:light;--bg:#fffbf3;--ink:#1e2b4d;--mute:#56607c;--rule:#e0dcd5;--line-2:#c9cbd6;--tint:#f2ead9;--field:#c9cbd6;--link:#1e2b4d;--new:#1e2b4d;--old:#b4bcd4;--navyl:#56607c;--accent:#1e2b4d;--serif:"Cormorant Garamond",Georgia,serif;--sans:Inter,system-ui,sans-serif}
 *{box-sizing:border-box;min-width:0}
 body{background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans);margin:0;overflow-x:clip}
 a{color:var(--link);text-underline-offset:3px}
@@ -45,12 +44,12 @@ h3{font:600 15px var(--sans);margin:0 0 8px}
 #hq:focus~.caret,#hq:not(:placeholder-shown)~.caret{display:none}
 @media (prefers-reduced-motion:reduce){.caret{animation:none}}
 .sbar input{flex:1;height:100%;border:0;background:transparent;font:500 26px var(--serif);color:var(--ink);outline:none;-webkit-appearance:none;appearance:none}
-.sbar input::placeholder{color:#6b6b6b;opacity:1}
+.sbar input::placeholder{color:#56607c;opacity:1}
 .sbar input::-webkit-search-cancel-button{display:none}
 .sbar button{flex:none;height:44px;padding:0 4px;border:0;border-radius:0;background:none;color:var(--ink);font:600 15px var(--sans);cursor:pointer}
 .sbar button::after{content:" \2192"}
 .sbar button:hover{color:var(--mute)}
-.sugg{position:absolute;z-index:6;left:0;right:0;top:calc(100% + 6px);list-style:none;margin:0;padding:6px 0;max-height:min(360px,46svh);overflow:auto;background:#fff;border:1px solid var(--line-2);border-radius:6px;box-shadow:0 12px 30px -16px rgba(0,0,0,.25)}
+.sugg{position:absolute;z-index:6;left:0;right:0;top:calc(100% + 6px);list-style:none;margin:0;padding:6px 0;max-height:min(360px,46svh);overflow:auto;background:#fffbf3;border:1px solid var(--line-2);border-radius:6px;box-shadow:0 12px 30px -16px rgba(27,40,80,.25)}
 .sugg li{display:flex;justify-content:space-between;gap:12px;padding:10px 16px;cursor:pointer}
 .sugg li small{color:var(--mute);white-space:nowrap}
 .sugg li[aria-selected=true],.sugg li:hover{background:var(--tint)}
@@ -87,12 +86,12 @@ h3{font:600 15px var(--sans);margin:0 0 8px}
 .ticks span{position:absolute;transform:translateX(-50%);white-space:nowrap}
 .tools{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1.2fr) minmax(0,1.2fr);gap:12px;margin-bottom:10px}
 label.f{display:block;font-size:13px;font-weight:600;color:var(--mute);margin-bottom:4px}
-input[type=search],input[type=email],input[type=text],select{width:100%;font:16px var(--sans);padding:10px 12px;min-height:44px;border:1px solid var(--field);border-radius:6px;background:#fff;color:var(--ink)}
+input[type=search],input[type=email],input[type=text],select{width:100%;font:16px var(--sans);padding:10px 12px;min-height:44px;border:1px solid var(--field);border-radius:6px;background:#fffbf3;color:var(--ink)}
 .sbar input[type=search],.sbar input[type=search]:focus{border:0;padding:0 0 0 10px;min-height:0;border-radius:0;box-shadow:none;background:transparent;font:500 26px var(--serif)}
 input:focus,select:focus{outline:none;border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
 button:focus-visible,a:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 .check{display:flex;gap:10px;align-items:flex-start;font-size:14px;color:var(--mute);margin:4px 0 14px}
-.check input{width:18px;height:18px;flex:none;margin-top:2px;accent-color:#111}
+.check input{width:18px;height:18px;flex:none;margin-top:2px;accent-color:#1e2b4d}
 .count{font-size:14px;color:var(--mute);margin-bottom:8px}
 .scroll{overflow-x:auto}
 table{border-collapse:collapse;width:100%;font-size:14px}
@@ -108,10 +107,10 @@ tbody tr{cursor:pointer}
 tbody tr:hover td{background:var(--tint)}
 .flag{display:inline-block;font-size:11.5px;font-weight:600;color:var(--mute);border:1px solid currentColor;border-radius:4px;padding:0 5px;margin-left:6px;vertical-align:1px;white-space:nowrap}
 tr.dim td{color:var(--mute)}
-.btn{font:600 15px var(--sans);padding:11px 20px;min-height:44px;border-radius:6px;border:1px solid var(--ink);background:#fff;color:var(--ink);cursor:pointer}
+.btn{font:600 15px var(--sans);padding:11px 20px;min-height:44px;border-radius:6px;border:1px solid var(--ink);background:#fffbf3;color:var(--ink);cursor:pointer}
 .btn:hover{background:var(--tint)}
-.btn.pri{background:#111;border-color:#111;color:#fff}
-.btn.pri:hover{background:#333}
+.btn.pri{background:#1e2b4d;border-color:#1e2b4d;color:#fffbf3}
+.btn.pri:hover{background:#34406a}
 .btn[disabled]{opacity:.55;cursor:default}
 .more{margin-top:16px}
 .empty{padding:22px 0;color:var(--mute)}
@@ -124,13 +123,13 @@ tr.dim td{color:var(--mute)}
 .src p{margin:.4em 0}
 .loading{color:var(--mute)}
 /* dialogs: plain white sheets */
-dialog{border:1px solid var(--line-2);padding:0;background:#fff;color:var(--ink);border-radius:8px;box-shadow:0 24px 60px -20px rgba(0,0,0,.35);width:min(860px,calc(100vw - 32px));max-height:calc(100dvh - 32px)}
-dialog::backdrop{background:rgba(0,0,0,.4)}
+dialog{border:1px solid var(--line-2);padding:0;background:#fffbf3;color:var(--ink);border-radius:8px;box-shadow:0 24px 60px -20px rgba(27,40,80,.35);width:min(860px,calc(100vw - 32px));max-height:calc(100dvh - 32px)}
+dialog::backdrop{background:rgba(27,40,80,.4)}
 dialog.gate{width:min(460px,calc(100vw - 32px))}
 .dbar{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding:26px 28px 0}
 .dbody{padding:8px 28px 28px}
 #prof .dbody{overflow:auto;max-height:calc(100dvh - 140px)}
-.x{flex:none;width:40px;height:40px;border-radius:6px;border:1px solid var(--line-2);background:#fff;color:var(--ink);font-size:22px;line-height:1;cursor:pointer}
+.x{flex:none;width:40px;height:40px;border-radius:6px;border:1px solid var(--line-2);background:#fffbf3;color:var(--ink);font-size:22px;line-height:1;cursor:pointer}
 .x:hover{background:var(--tint)}
 #pname{font-size:clamp(28px,3.4vw,36px)}
 .pmeta{color:var(--mute);font-size:14px;margin-top:6px}
@@ -140,7 +139,7 @@ dialog.gate{width:min(460px,calc(100vw - 32px))}
 .pk span{font-size:13px;color:var(--mute)}
 .fig{position:relative;height:300px;margin:6px 0 8px}
 .fig svg{position:absolute;inset:0;width:100%;height:100%}
-.fig svg text{font:13px var(--sans);fill:var(--mute);paint-order:stroke;stroke:#fff;stroke-width:4px}
+.fig svg text{font:13px var(--sans);fill:var(--mute);paint-order:stroke;stroke:#fffbf3;stroke-width:4px}
 .fig svg text.v{fill:var(--ink);font-weight:600}
 #pbody h3{margin-top:28px}
 .say{font-size:15px;max-width:70ch;margin:6px 0 18px}
@@ -151,7 +150,7 @@ summary{cursor:pointer;font-weight:600;padding:6px 0}
 .gate p{margin:.4em 0 1em;color:var(--mute)}
 .gate .row2{display:grid;gap:12px;margin-bottom:6px}
 .gate #gsend{width:100%;margin-top:6px}
-.err{color:#111;font-weight:600;font-size:14px;min-height:1.4em;margin:4px 0}
+.err{color:#1e2b4d;font-weight:600;font-size:14px;min-height:1.4em;margin:4px 0}
 .fine{font-size:12.5px;color:var(--mute);margin-top:12px;text-align:center}
 @media(max-width:760px){.tools{grid-template-columns:1fr 1fr}.tools .s{grid-column:1/-1}.pk{grid-template-columns:1fr 1fr}}
 @media(max-width:640px){

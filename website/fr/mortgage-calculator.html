@@ -21,13 +21,12 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Calculateur hypothécaire", "url": "https://thierryknafo.com/fr/mortgage-calculator.html", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "inLanguage": "fr-CA", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "CAD"}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "fr-CA", "mainEntity": [{"@type": "Question", "name": "Comment le versement hypothécaire est-il calculé au Québec?", "acceptedAnswer": {"@type": "Answer", "text": "Selon la Loi sur l'intérêt du Canada, le taux d'un prêt hypothécaire à taux fixe est composé deux fois par année (semestriellement), et non mensuellement. Un taux de 4,50 % correspond à un taux mensuel d'environ 0,3715 %; les versements sont donc légèrement inférieurs à ceux d'un calculateur américain."}}, {"@type": "Question", "name": "Quelle est la mise de fonds minimale?", "acceptedAnswer": {"@type": "Answer", "text": "Pour une propriété de 1 ou 2 logements que vous habiterez, 5 % du prix jusqu'à 500 000 $, 5 % des premiers 500 000 $ plus 10 % du reste jusqu'à 1 499 999 $, et 20 % du prix à partir de 1 500 000 $. Pour 3 ou 4 logements dont vous habitez un, le minimum est de 10 %."}}, {"@type": "Question", "name": "Comment la taxe de bienvenue est-elle calculée?", "acceptedAnswer": {"@type": "Answer", "text": "Elle est calculée sur le plus élevé des montants suivants : le prix payé, le prix inscrit dans l'acte de vente, ou l'évaluation municipale multipliée par le facteur comparatif de la ville. La TPS et la TVQ ne sont pas incluses dans la base. La municipalité envoie la facture quelques semaines après la vente."}}, {"@type": "Question", "name": "Qu'est-ce que le test de résistance hypothécaire?", "acceptedAnswer": {"@type": "Answer", "text": "Même si votre taux est plus bas, le prêteur vérifie que vous pourriez assumer le versement au plus élevé de 5,25 % ou de votre taux plus 2 points."}}, {"@type": "Question", "name": "Le résultat est-il une offre de prêt?", "acceptedAnswer": {"@type": "Answer", "text": "Non. Chaque résultat est une estimation à des fins d'apprentissage. Votre prêteur, votre notaire et votre comptable vous fournissent les chiffres réels."}}]}</script>
 <!--/seo-->
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Source+Serif+4:opsz,wght@8..60,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" href="../assets/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/site.css">
 <link rel="stylesheet" href="../assets/chrome.css">
 <link rel="stylesheet" href="../assets/calc.css">
 </head>
-<body class="cream flat">
+<body class="cream flat" data-ink="stone">
 <main class="page" id="main">
 <!--crumbs--><nav class="crumbs" aria-label="Fil d'Ariane"><a href="index.html">Accueil</a><span aria-hidden="true"> / </span><span aria-current="page">Calculateur hypothécaire</span></nav><!--/crumbs-->
 <header class="page-head frost">
@@ -89,7 +88,7 @@
     <div id="back-wrap"><h3 style="margin-top:24px">Sommes qui peuvent vous être remboursées</h3><div class="rows" id="back"></div></div>
     <h3 style="margin-top:24px">Votre première année de versements</h3>
     <div class="split" aria-hidden="true"><i class="p" id="sp"></i><i class="n" id="si"></i></div>
-    <div class="legend"><span style="--c:#111111" id="lp">Capital</span><span style="--c:#bdbdbd" id="li">Intérêts</span></div>
+    <div class="legend"><span style="--c:#1e2b4d" id="lp">Capital</span><span style="--c:#b4bcd4" id="li">Intérêts</span></div>
     <button class="gbtn open-btn" type="button" data-open="life" data-close="Masquer le coût total"><span class="lbl">Voir le coût total sur la durée du prêt</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
   </div>
 </section>
@@ -101,7 +100,7 @@
     <p id="life-sub"></p>
     <div class="totals" id="totals"></div>
     <h3>Chaque année : la part des intérêts et la part qui rembourse le prêt</h3>
-    <div class="legend" style="margin-top:8px"><span style="--c:#111111">Capital (rembourse le prêt)</span><span style="--c:#bdbdbd">Intérêts (le coût de l'emprunt)</span><span style="--c:#111">Solde restant dû (échelle de droite)</span></div>
+    <div class="legend" style="margin-top:8px"><span style="--c:#1e2b4d">Capital (rembourse le prêt)</span><span style="--c:#b4bcd4">Intérêts (le coût de l'emprunt)</span><span style="--c:#1e2b4d">Solde restant dû (échelle de droite)</span></div>
     <div class="chartbox" id="chart"></div>
     <div class="tablewrap"><table id="table"></table></div>
     <p class="fine">Ce calcul suppose le même taux pendant toute la période d'amortissement. En réalité, un terme dure habituellement de 1 à 5 ans et le taux est renégocié à chaque renouvellement; le total réel peut donc être plus élevé ou plus bas. Verser un peu plus chaque mois, ou effectuer les remboursements anticipés permis par votre contrat, réduit le total des intérêts.</p>
@@ -290,7 +289,7 @@
     T += t('Coût total de la propriété', m(everything), `mise de fonds + tous les versements + frais d'acquisition${credit ? ' − le crédit pour les droits de mutation' : ''}${extra ? '. Sans les frais mensuels de propriété' : ''}`);
     if (extra) T += t(`Frais de propriété sur ${years} ans`, m(extra * 12 * years), 'taxes, assurance, frais et chauffage aux montants actuels');
     $('totals').innerHTML = T;
-    $('chart').innerHTML = QC.chart(r.sched, {series: [{key: 'principal', color: '#111111', label: 'Capital'}, {key: 'interest', color: '#bdbdbd', label: 'Intérêts'}], width: $('chart').clientWidth || 720, line: {key: 'balance', color: '#111'}});
+    $('chart').innerHTML = QC.chart(r.sched, {series: [{key: 'principal', color: '#1e2b4d', label: 'Capital'}, {key: 'interest', color: '#b4bcd4', label: 'Intérêts'}], width: $('chart').clientWidth || 720, line: {key: 'balance', color: '#1e2b4d'}});
     let ci = 0, rowsT = r.sched.map(y => { ci += y.interest; return `<tr><td>${y.year}</td><td>${m(y.paid)}</td><td>${m(y.interest)}</td><td>${m(y.principal)}</td><td>${m(y.balance)}</td><td>${m(ci)}</td></tr>` }).join('');
     $('table').innerHTML = `<thead><tr><th>Année</th><th>Versements</th><th>Intérêts</th><th>Capital</th><th>Solde dû</th><th>Intérêts cumulés</th></tr></thead><tbody>${rowsT}</tbody><tfoot><tr><td>Total</td><td>${m(r.totalPaid)}</td><td>${m(r.totalInt)}</td><td>${m(r.loan)}</td><td>${m(0)}</td><td></td></tr></tfoot>`;
 

@@ -41,6 +41,16 @@ function siteInit(){
   const mb = $('.menu', nav); mb.addEventListener('click', () => { const o = nav.classList.toggle('open'); mb.setAttribute('aria-expanded', o) });
   document.addEventListener('click', e => { if (nav.classList.contains('open') && !nav.contains(e.target)) { nav.classList.remove('open'); mb.setAttribute('aria-expanded', false) } });
 
+  /* a blue ink drawing of Montreal or Quebec at the foot of the page, chosen by <body data-ink="..."> (the home page has its own) */
+  const ink = document.body.dataset.ink || 'skyline';
+  if (!document.body.classList.contains('home') && ink !== 'none') {
+    const fig = document.createElement('div'); fig.className = 'inkband'; fig.setAttribute('aria-hidden', 'true');
+    const src = aroot + 'assets/ink/' + ink;
+    fig.innerHTML = `<img src="${src}-760.webp" srcset="${src}-760.webp 760w, ${src}-1344.webp 1344w" sizes="(max-width:760px) 100vw, 1344px" alt="" loading="lazy" decoding="async" width="760" height="428">`;
+    if (innerWidth > 760) fig.querySelector('img').setAttribute('height', '560'), fig.querySelector('img').setAttribute('width', '1344');
+    document.body.append(fig);
+  }
+
   /* footer */
   const foot = document.createElement('footer'); foot.className = 'foot frost';
   foot.innerHTML = `${S.instagramHandle||S.privacyUrl?`<div class="links">${S.instagramHandle?`<a href="${igUrl}" rel="me noopener">Instagram</a>`:''}${S.privacyUrl?`<a href="${esc(S.privacyUrl)}">${T('Privacy','Confidentialité')}</a>`:''}</div>`:''}

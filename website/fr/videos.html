@@ -19,27 +19,26 @@
 <meta property="og:locale:alternate" content="en_CA">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://thierryknafo.com/fr/"}, {"@type": "ListItem", "position": 2, "name": "Vidéos", "item": "https://thierryknafo.com/fr/videos.html"}]}</script>
 <!--/seo-->
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Source+Serif+4:opsz,wght@8..60,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" href="../assets/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/site.css">
 <link rel="stylesheet" href="../assets/chrome.css">
 <style>
 .vids{display:grid;grid-template-columns:repeat(2,1fr);gap:28px 16px}
 .vid{display:block;color:var(--ink);text-decoration:none}
-.vpic{display:block;aspect-ratio:9/16;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:#fff}
+.vpic{display:block;aspect-ratio:9/16;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:#fffbf3}
 .vpic img{display:block;width:100%;height:100%;object-fit:cover}
-.vtext{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;height:100%;padding:12px;background:#111;color:#fff;text-align:center}
+.vtext{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;height:100%;padding:12px;background:#1e2b4d;color:#fffbf3;text-align:center}
 .vtext b{font:600 clamp(52px,15vw,72px)/1 var(--serif)}
 .vtext i{font:600 24px/1.2 var(--serif)}
-.vtext small{font:500 13px var(--sans);color:#c4c4c4}
-.vtext.vmore{background:#fff;color:var(--ink)}.vtext.vmore i{font:600 16px var(--sans)}
+.vtext small{font:500 13px var(--sans);color:#bcc3d8}
+.vtext.vmore{background:#fffbf3;color:var(--ink)}.vtext.vmore i{font:600 16px var(--sans)}
 .vt{display:block;margin-top:10px;font:500 15px/1.4 var(--sans)}
 .vid:hover .vt{text-decoration:underline;text-underline-offset:3px}
 .vid:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
 @media(min-width:640px){.vids{grid-template-columns:repeat(3,1fr);gap:36px 20px}}
 </style>
 </head>
-<body>
+<body data-ink="chateau">
 <main class="page" id="main">
 <!--crumbs--><nav class="crumbs" aria-label="Fil d'Ariane"><a href="index.html">Accueil</a><span aria-hidden="true"> / </span><span aria-current="page">Vidéos</span></nav><!--/crumbs-->
 <header class="page-head frost"><div class="eyebrow">Vidéos</div><h1>L'immobilier au Québec, expliqué en courtes vidéos</h1><p>Achat, location et valeur des propriétés à Montréal et partout au Québec. Les vidéos sont en anglais et s'ouvrent sur Instagram.</p></header>

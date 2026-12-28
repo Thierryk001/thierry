@@ -21,13 +21,12 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Calculateur locatif", "url": "https://thierryknafo.com/fr/rental-calculator.html", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "inLanguage": "fr-CA", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "CAD"}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "fr-CA", "mainEntity": [{"@type": "Question", "name": "Comment le flux de trésorerie d'un immeuble locatif est-il calculé?", "acceptedAnswer": {"@type": "Answer", "text": "Les revenus perçus correspondent aux loyers plus les autres revenus, moins l'inoccupation. Le revenu net d'exploitation correspond aux revenus perçus moins les dépenses d'exploitation. Le flux de trésorerie correspond au revenu net d'exploitation moins le versement hypothécaire."}}, {"@type": "Question", "name": "Qu'est-ce que le taux de capitalisation?", "acceptedAnswer": {"@type": "Answer", "text": "Le taux de capitalisation est le revenu net d'exploitation annuel divisé par le prix. Il permet de comparer des immeubles sans tenir compte du financement."}}, {"@type": "Question", "name": "Quelle mise de fonds faut-il pour un plex?", "acceptedAnswer": {"@type": "Answer", "text": "Si vous habitez une propriété de 2 logements, la même que pour une maison : 5 % des premiers 500 000 $ et 10 % du reste, avec assurance prêt hypothécaire. Si vous habitez une propriété de 3 ou 4 logements, au moins 10 %. Si vous ne l'habitez pas, généralement au moins 20 %."}}, {"@type": "Question", "name": "Puis-je augmenter les loyers après l'achat d'un immeuble locatif au Québec?", "acceptedAnswer": {"@type": "Answer", "text": "Les baux existants se poursuivent avec vous comme nouveau propriétaire. Pour augmenter le loyer, vous envoyez un avis au renouvellement. Si le locataire refuse, le Tribunal administratif du logement (TAL) peut fixer l'augmentation; prévoyez donc vos calculs selon les baux actuels."}}, {"@type": "Question", "name": "La taxe de bienvenue s'applique-t-elle aux immeubles locatifs?", "acceptedAnswer": {"@type": "Answer", "text": "Oui. La taxe de bienvenue s'applique aussi aux immeubles locatifs. À Montréal, les taux augmentent avec le prix."}}]}</script>
 <!--/seo-->
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Source+Serif+4:opsz,wght@8..60,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" href="../assets/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/site.css">
 <link rel="stylesheet" href="../assets/chrome.css">
 <link rel="stylesheet" href="../assets/calc.css">
 </head>
-<body class="cream flat">
+<body class="cream flat" data-ink="stone">
 <main class="page" id="main">
 <!--crumbs--><nav class="crumbs" aria-label="Fil d'Ariane"><a href="index.html">Accueil</a><span aria-hidden="true"> / </span><span aria-current="page">Calculateur locatif</span></nav><!--/crumbs-->
 <header class="page-head frost">
@@ -116,7 +115,7 @@
     <p id="life-sub"></p>
     <div class="totals" id="totals"></div>
     <h3>Flux de trésorerie annuel</h3>
-    <div class="legend" style="margin-top:8px"><span style="--c:#111111">Excédent de l'année</span><span style="--c:#9a9a9a">Somme à ajouter pendant l'année</span><span style="--c:#111">Total cumulé (échelle de droite)</span></div>
+    <div class="legend" style="margin-top:8px"><span style="--c:#1e2b4d">Excédent de l'année</span><span style="--c:#6c7591">Somme à ajouter pendant l'année</span><span style="--c:#1e2b4d">Total cumulé (échelle de droite)</span></div>
     <div class="chartbox" id="chart"></div>
     <div class="tablewrap"><table id="table"></table></div>
     <p class="fine">Éléments non inclus : l'impôt sur le profit, la variation de la valeur de l'immeuble, les rénovations majeures et les changements de taux au renouvellement. L'avoir propre comprend ici seulement votre mise de fonds et le capital remboursé; si l'immeuble prend ou perd de la valeur, votre avoir réel varie d'autant.</p>
@@ -272,7 +271,7 @@
     T += t('Liquidités investies à l\'acquisition', m(cashIn), 'mise de fonds et frais d\'acquisition');
     T += t('Avoir propre à la fin', m(r.down + r.loan), 'mise de fonds + prêt entièrement remboursé, avant toute variation de valeur');
     $('totals').innerHTML = T;
-    $('chart').innerHTML = QC.chart(yrs, {series: [{key: 'cf', color: v => v < 0 ? '#9a9a9a' : '#111111', label: 'Flux de trésorerie'}], signed: true, width: $('chart').clientWidth || 720, line: {key: 'cum', color: '#111', signed: true}});
+    $('chart').innerHTML = QC.chart(yrs, {series: [{key: 'cf', color: v => v < 0 ? '#6c7591' : '#1e2b4d', label: 'Flux de trésorerie'}], signed: true, width: $('chart').clientWidth || 720, line: {key: 'cum', color: '#1e2b4d', signed: true}});
     const sg = v => (v < 0 ? '−' : '') + m(Math.abs(v));
     $('table').innerHTML = `<thead><tr><th>Année</th><th>Loyers perçus</th><th>Dépenses</th><th>Versements hypothécaires</th><th>Flux de trésorerie</th><th>Total cumulé</th><th>Solde du prêt</th><th>Avoir propre</th></tr></thead><tbody>${yrs.map(y => `<tr><td>${y.year}</td><td>${m(y.income)}</td><td>${m(y.expenses)}</td><td>${m(y.paid)}</td><td>${sg(y.cf)}</td><td>${sg(y.cum)}</td><td>${m(y.balance)}</td><td>${m(y.equity)}</td></tr>`).join('')}</tbody><tfoot><tr><td>Total</td><td>${m(sum('income'))}</td><td>${m(sum('expenses'))}</td><td>${m(sum('paid'))}</td><td>${sg(cum)}</td><td></td><td></td><td></td></tr></tfoot>`;
   }

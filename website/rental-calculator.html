@@ -21,13 +21,12 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Rental property calculator calculator", "url": "https://thierryknafo.com/rental-calculator.html", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "inLanguage": "en-CA", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "CAD"}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "en-CA", "mainEntity": [{"@type": "Question", "name": "How is the cash flow of a rental property calculated?", "acceptedAnswer": {"@type": "Answer", "text": "Collected income is the rent plus other income, minus vacancy. Net operating income is collected income minus operating expenses. Cash flow is net operating income minus the mortgage payment."}}, {"@type": "Question", "name": "What is a cap rate?", "acceptedAnswer": {"@type": "Answer", "text": "The cap rate is the yearly net operating income divided by the price. It compares buildings without looking at the financing."}}, {"@type": "Question", "name": "How much down payment does a plex need?", "acceptedAnswer": {"@type": "Answer", "text": "If you live in a 2-unit property, the same as a house: 5% of the first $500,000 and 10% of the rest, with default insurance. If you live in a 3 or 4-unit property, at least 10% down. If you do not live in it, generally at least 20% down."}}, {"@type": "Question", "name": "Can I raise the rent when I buy a rental property in Quebec?", "acceptedAnswer": {"@type": "Answer", "text": "The existing leases continue with you as the new landlord. To raise the rent, you send a notice at renewal. If the tenant refuses, the Tribunal administratif du logement (TAL) can set the increase, so plan with today's leases."}}, {"@type": "Question", "name": "Is the welcome tax paid on rental properties?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. You pay the welcome tax on rental properties too. In Montréal the rates go up with the price."}}]}</script>
 <!--/seo-->
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Source+Serif+4:opsz,wght@8..60,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" href="assets/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/site.css">
 <link rel="stylesheet" href="assets/chrome.css">
 <link rel="stylesheet" href="assets/calc.css">
 </head>
-<body class="cream flat">
+<body class="cream flat" data-ink="stone">
 <main class="page" id="main">
 <!--crumbs--><nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true"> / </span><span aria-current="page">Rental property calculator</span></nav><!--/crumbs-->
 <header class="page-head frost">
@@ -116,7 +115,7 @@
     <p id="life-sub"></p>
     <div class="totals" id="totals"></div>
     <h3>Cash flow each year</h3>
-    <div class="legend" style="margin-top:8px"><span style="--c:#111111">Money left over that year</span><span style="--c:#9a9a9a">Money you had to add that year</span><span style="--c:#111">Total so far (right scale)</span></div>
+    <div class="legend" style="margin-top:8px"><span style="--c:#1e2b4d">Money left over that year</span><span style="--c:#6c7591">Money you had to add that year</span><span style="--c:#1e2b4d">Total so far (right scale)</span></div>
     <div class="chartbox" id="chart"></div>
     <div class="tablewrap"><table id="table"></table></div>
     <p class="fine">Not included: income tax on the profit, a change in the property's value, major renovations, and rate changes at renewal. Equity here only counts your down payment plus the loan you've repaid; if the property gains or loses value, your real equity changes by that amount.</p>
@@ -272,7 +271,7 @@
     T += t('Cash you put in to buy', m(cashIn), 'down payment and buying costs');
     T += t('Equity at the end', m(r.down + r.loan), 'down payment + loan fully repaid, before any change in value');
     $('totals').innerHTML = T;
-    $('chart').innerHTML = QC.chart(yrs, {series: [{key: 'cf', color: v => v < 0 ? '#9a9a9a' : '#111111', label: 'Cash flow'}], signed: true, width: $('chart').clientWidth || 720, line: {key: 'cum', color: '#111', signed: true}});
+    $('chart').innerHTML = QC.chart(yrs, {series: [{key: 'cf', color: v => v < 0 ? '#6c7591' : '#1e2b4d', label: 'Cash flow'}], signed: true, width: $('chart').clientWidth || 720, line: {key: 'cum', color: '#1e2b4d', signed: true}});
     const sg = v => (v < 0 ? '−' : '') + m(Math.abs(v));
     $('table').innerHTML = `<thead><tr><th>Year</th><th>Rent collected</th><th>Expenses</th><th>Mortgage paid</th><th>Cash flow</th><th>Total so far</th><th>Loan balance</th><th>Equity</th></tr></thead><tbody>${yrs.map(y => `<tr><td>${y.year}</td><td>${m(y.income)}</td><td>${m(y.expenses)}</td><td>${m(y.paid)}</td><td>${sg(y.cf)}</td><td>${sg(y.cum)}</td><td>${m(y.balance)}</td><td>${m(y.equity)}</td></tr>`).join('')}</tbody><tfoot><tr><td>Total</td><td>${m(sum('income'))}</td><td>${m(sum('expenses'))}</td><td>${m(sum('paid'))}</td><td>${sg(cum)}</td><td></td><td></td><td></td></tr></tfoot>`;
   }

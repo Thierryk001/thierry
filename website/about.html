@@ -20,12 +20,11 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://thierryknafo.com/"}, {"@type": "ListItem", "position": 2, "name": "About me", "item": "https://thierryknafo.com/about.html"}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "ProfilePage", "url": "https://thierryknafo.com/about.html", "mainEntity": {"@context": "https://schema.org", "@type": "Person", "@id": "https://thierryknafo.com/about.html#person", "name": "Thierry Knafo", "url": "https://thierryknafo.com/about.html", "jobTitle": "Residential real estate brokerage student", "description": "A residential real estate brokerage student in Quebec who shares official data on home values in a clear form. Not a licensed real estate broker.", "knowsAbout": ["Quebec real estate", "Municipal assessment", "Mortgage", "Rental property"], "sameAs": ["https://www.instagram.com/thierryknafo/"], "address": {"@type": "PostalAddress", "addressRegion": "QC", "addressCountry": "CA"}}}</script>
 <!--/seo-->
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Source+Serif+4:opsz,wght@8..60,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" href="assets/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/site.css">
 <link rel="stylesheet" href="assets/chrome.css">
 </head>
-<body>
+<body data-ink="corner">
 <main class="page" id="main">
 <!--crumbs--><nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true"> / </span><span aria-current="page">About me</span></nav><!--/crumbs-->
 <section class="frost about">
@@ -45,8 +44,8 @@
 <script src="assets/site.js"></script>
 <style>.about{display:grid;grid-template-columns:1fr;gap:32px;align-items:start}
 .about h1{font-size:clamp(32px,4vw,44px);color:var(--forest)}.about p{font-size:18px;line-height:1.7;margin:12px 0 0;max-width:62ch}
-.photo{position:relative;width:200px;height:250px;border-radius:4px;overflow:hidden;background:#eeeeee;display:grid;place-items:center;box-shadow:inset 0 1px 0 rgba(255,255,255,.4),var(--shadow)}
-.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;z-index:1}.mono{font:600 64px var(--serif);color:#6b6b6b}
+.photo{position:relative;width:200px;height:250px;border-radius:4px;overflow:hidden;background:#ebe4d6;display:grid;place-items:center;box-shadow:inset 0 1px 0 rgba(255,255,255,.4),var(--shadow)}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;z-index:1}.mono{font:600 64px var(--serif);color:#56607c}
 @media(max-width:640px){.about{grid-template-columns:1fr}.photo{width:160px;height:200px;border-radius:28px}.mono{font-size:44px}}</style>
 <script>(function(){const n=SITE.name;document.querySelector('.mono').textContent=n.split(/\s+/).filter(Boolean).map(w=>w[0]).slice(0,2).join('').toUpperCase()})()</script>
 </body>

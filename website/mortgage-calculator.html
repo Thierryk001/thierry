@@ -21,13 +21,12 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Mortgage payment calculator calculator", "url": "https://thierryknafo.com/mortgage-calculator.html", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "inLanguage": "en-CA", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "CAD"}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "en-CA", "mainEntity": [{"@type": "Question", "name": "How is a mortgage payment calculated in Quebec?", "acceptedAnswer": {"@type": "Answer", "text": "Canada's Interest Act has fixed-rate mortgages state their rate compounded twice a year (semi-annually), not monthly. A 4.50% rate becomes a monthly rate of about 0.3715%, so payments come out slightly lower than an American calculator would show."}}, {"@type": "Question", "name": "What is the minimum down payment?", "acceptedAnswer": {"@type": "Answer", "text": "For a home you will live in with 1 or 2 units, 5% of the price up to $500,000, 5% of the first $500,000 plus 10% of the rest up to $1,499,999, and 20% of the price from $1,500,000. With 3 or 4 units and you living in one, the minimum is 10%."}}, {"@type": "Question", "name": "How is the welcome tax calculated?", "acceptedAnswer": {"@type": "Answer", "text": "It is calculated on the highest of the price paid, the price written in the deed of sale, or the municipal assessment multiplied by the city's comparative factor. GST and QST are not included in the base. The municipality sends the invoice a few weeks after the sale."}}, {"@type": "Question", "name": "What is the mortgage stress test?", "acceptedAnswer": {"@type": "Answer", "text": "Even if your rate is lower, the lender checks that you could still afford the payment at the higher of 5.25% or your rate plus 2 points."}}, {"@type": "Question", "name": "Is the result a loan offer?", "acceptedAnswer": {"@type": "Answer", "text": "No. Every result is an estimate to help you learn. Your lender, notary and accountant give you the real figures."}}]}</script>
 <!--/seo-->
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Source+Serif+4:opsz,wght@8..60,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" href="assets/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/site.css">
 <link rel="stylesheet" href="assets/chrome.css">
 <link rel="stylesheet" href="assets/calc.css">
 </head>
-<body class="cream flat">
+<body class="cream flat" data-ink="stone">
 <main class="page" id="main">
 <!--crumbs--><nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true"> / </span><span aria-current="page">Mortgage payment calculator</span></nav><!--/crumbs-->
 <header class="page-head frost">
@@ -89,7 +88,7 @@
     <div id="back-wrap"><h3 style="margin-top:24px">Money that can come back to you</h3><div class="rows" id="back"></div></div>
     <h3 style="margin-top:24px">Your first year of payments</h3>
     <div class="split" aria-hidden="true"><i class="p" id="sp"></i><i class="n" id="si"></i></div>
-    <div class="legend"><span style="--c:#111111" id="lp">Principal</span><span style="--c:#bdbdbd" id="li">Interest</span></div>
+    <div class="legend"><span style="--c:#1e2b4d" id="lp">Principal</span><span style="--c:#b4bcd4" id="li">Interest</span></div>
     <button class="gbtn open-btn" type="button" data-open="life" data-close="Hide the full cost"><span class="lbl">See the full cost over the life of the loan</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
   </div>
 </section>
@@ -101,7 +100,7 @@
     <p id="life-sub"></p>
     <div class="totals" id="totals"></div>
     <h3>Each year: how much goes to interest and how much pays down the loan</h3>
-    <div class="legend" style="margin-top:8px"><span style="--c:#111111">Principal (pays down the loan)</span><span style="--c:#bdbdbd">Interest (the cost of borrowing)</span><span style="--c:#111">Balance still owed (right scale)</span></div>
+    <div class="legend" style="margin-top:8px"><span style="--c:#1e2b4d">Principal (pays down the loan)</span><span style="--c:#b4bcd4">Interest (the cost of borrowing)</span><span style="--c:#1e2b4d">Balance still owed (right scale)</span></div>
     <div class="chartbox" id="chart"></div>
     <div class="tablewrap"><table id="table"></table></div>
     <p class="fine">This assumes the same rate for the whole amortization. In real life a term usually lasts 1 to 5 years and the rate is renegotiated at each renewal, so the true total can be higher or lower. Paying a bit more each month, or making lump-sum payments allowed by your contract, cuts the total interest.</p>
@@ -290,7 +289,7 @@
     T += t('Everything you pay for the home', m(everything), `down payment + all payments + closing costs${credit ? ' − the welcome tax credit' : ''}${extra ? '. Not counting the monthly costs of owning' : ''}`);
     if (extra) T += t(`Costs of owning over ${years} years`, m(extra * 12 * years), 'taxes, insurance, fees and heating at today\'s amounts');
     $('totals').innerHTML = T;
-    $('chart').innerHTML = QC.chart(r.sched, {series: [{key: 'principal', color: '#111111', label: 'Principal'}, {key: 'interest', color: '#bdbdbd', label: 'Interest'}], width: $('chart').clientWidth || 720, line: {key: 'balance', color: '#111'}});
+    $('chart').innerHTML = QC.chart(r.sched, {series: [{key: 'principal', color: '#1e2b4d', label: 'Principal'}, {key: 'interest', color: '#b4bcd4', label: 'Interest'}], width: $('chart').clientWidth || 720, line: {key: 'balance', color: '#1e2b4d'}});
     let ci = 0, rowsT = r.sched.map(y => { ci += y.interest; return `<tr><td>${y.year}</td><td>${m(y.paid)}</td><td>${m(y.interest)}</td><td>${m(y.principal)}</td><td>${m(y.balance)}</td><td>${m(ci)}</td></tr>` }).join('');
     $('table').innerHTML = `<thead><tr><th>Year</th><th>Payments</th><th>Interest</th><th>Principal</th><th>Balance owed</th><th>Interest so far</th></tr></thead><tbody>${rowsT}</tbody><tfoot><tr><td>Total</td><td>${m(r.totalPaid)}</td><td>${m(r.totalInt)}</td><td>${m(r.loan)}</td><td>${m(0)}</td><td></td></tr></tfoot>`;
 
