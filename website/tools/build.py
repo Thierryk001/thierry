@@ -9,7 +9,7 @@ import html, json, os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
-import articles_en, articles_fr, fr_pages, seo_build, seo_content, legal_content, videos
+import articles_en, articles_fr, fr_pages, seo_build, seo_content, legal_content
 
 # The live address of the site, without a trailing slash. Change this one line once the domain is known.
 BASE = 'https://thierryknafo.com'
@@ -18,14 +18,16 @@ UPDATED = '2026-12-28'   # last change to the pages, for the sitemap
 AUTHOR = 'Thierry Knafo'
 
 PAGES = ['index.html', 'quebec-home-values.html', 'calculators.html', 'mortgage-calculator.html',
-         'rental-calculator.html', 'articles.html', 'videos.html', 'about.html', 'ask.html']
+         'rental-calculator.html', 'articles.html', 'about.html', 'ask.html']
+
+GONE = ['videos.html']   # taken off the site Dec 28, 2026 at his request; no video goes back unless he picks it (old page is in git history, commit 7992207)
 
 SEO = {
  'index.html': (
   ('Quebec Home Values by Municipality and Neighbourhood | Thierry Knafo',
-   'Home values for every Quebec municipality from 2017 to 2024, with articles, calculators and videos, presented by Thierry Knafo, a residential real estate student.'),
+   'Home values for every Quebec municipality from 2017 to 2024, with articles and calculators, presented by Thierry Knafo, a residential real estate student.'),
   ('Valeur des propriétés au Québec par municipalité et par quartier | Thierry Knafo',
-   "La valeur des propriétés de chaque municipalité du Québec de 2017 à 2024, avec des articles, des calculateurs et des vidéos, présentée par Thierry Knafo, étudiant en courtage immobilier résidentiel.")),
+   "La valeur des propriétés de chaque municipalité du Québec de 2017 à 2024, avec des articles et des calculateurs, présentée par Thierry Knafo, étudiant en courtage immobilier résidentiel.")),
  'quebec-home-values.html': (
   ('Quebec Home Values by Municipality, 2017 to 2024 | Thierry Knafo',
    "Average single-family house values in every Quebec municipality from 2017 to 2024, based on the province's uniformized assessment-roll data. Search a city or town."),
@@ -51,11 +53,6 @@ SEO = {
    'Articles on the Quebec real estate market, including the legal warranty, the Declarations by the seller, municipal assessments, the certificate of location, home values and investment strategies.'),
   ('Articles sur l\'immobilier au Québec | Thierry Knafo',
    "Articles sur le marché immobilier québécois, notamment la garantie légale, Déclarations du vendeur, évaluation municipale, certificat de localisation, valeur des propriétés et stratégies d'investissement.")),
- 'videos.html': (
-  ('Quebec Real Estate Videos | Thierry Knafo',
-   'Short videos on buying, renting and home values in Montréal and across Quebec, presented by a residential real estate student.'),
-  ('Vidéos sur l\'immobilier au Québec | Thierry Knafo',
-   "Courtes vidéos sur l'achat, la location et la valeur des propriétés à Montréal et partout au Québec, présentées par un étudiant en courtage immobilier résidentiel.")),
  'about.html': (
   ('About Thierry Knafo, Residential Real Estate Student',
    'Thierry Knafo is a residential real estate brokerage student in Quebec who shares official data on home values in a clear and accessible form, free of charge.'),
@@ -271,7 +268,7 @@ def to_fr(name, s):
 LABEL = {  # breadcrumb label of each page
  'quebec-home-values.html': ('Your neighbourhood', 'Votre quartier'), 'calculators.html': ('Calculators', 'Calculateurs'),
  'mortgage-calculator.html': ('Mortgage payment calculator', 'Calculateur hypothécaire'), 'rental-calculator.html': ('Rental property calculator', 'Calculateur locatif'),
- 'articles.html': ('Blog', 'Blogue'), 'videos.html': ('Videos', 'Vidéos'), 'about.html': ('About me', 'À propos'), 'ask.html': ('Ask me', 'Questions'),
+ 'articles.html': ('Blog', 'Blogue'), 'about.html': ('About me', 'À propos'), 'ask.html': ('Ask me', 'Questions'),
 }
 PAGE_ARTICLES = {'quebec-home-values.html': ['assessment', 'values'], 'mortgage-calculator.html': ['assessment', 'certificate', 'warranty'],
                  'rental-calculator.html': ['brrrr', 'values']}
@@ -410,7 +407,6 @@ def main():
         c_en, m_en, ld_en = page_extras('en', name, regs, reg_slug)
         c_fr, m_fr, ld_fr = page_extras('fr', name, regs, reg_slug)
         src, fr_src = fill(fill(src, 'crumbs', c_en), 'more', m_en), fill(fill(fr_src, 'crumbs', c_fr), 'more', m_fr)
-        src, fr_src = fill(src, 'vids', videos.grid('en', fr_typo)), fill(fr_src, 'vids', videos.grid('fr', fr_typo))
         en = inject(src, head_block('en', name, name, t_en, d_en, ld_en, name))
         fr = inject(fr_src, head_block('fr', name, name, t_fr, d_fr, ld_fr, 'fr/' + name))
         page_html[name] = {'en': en, 'fr': fr}
@@ -419,6 +415,13 @@ def main():
         write(name, en)
         write('fr/' + name, fr)
         built += [name, 'fr/' + name]
+
+    # pages taken off the site: their old address sends people to the home page
+    for name in GONE:
+        for p, lang in ((name, 'en'), ('fr/' + name, 'fr-CA')):
+            write(p, f'<!DOCTYPE html>\n<html lang="{lang}"><head><meta charset="utf-8"><title>Thierry Knafo</title><meta name="robots" content="noindex">'
+                     '<meta http-equiv="refresh" content="0; url=index.html"><meta name="viewport" content="width=device-width,initial-scale=1"></head>'
+                     '<body><p><a href="index.html">Thierry Knafo</a></p></body></html>\n')
 
     # site search index used by the home page search
     idx = {}
