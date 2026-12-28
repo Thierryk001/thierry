@@ -34,7 +34,7 @@ function siteInit(){
     : [['quebec-home-values','Your neighbourhood'],['mortgage-calculator','Mortgage payment calculator'],['rental-calculator','Rental property calculator'],['articles','Blog'],['videos','Videos'],['about','About me'],['ask','Ask me']];
   const nav = document.createElement('nav'); nav.className = 'nav frost'; nav.setAttribute('aria-label', T('Main', 'Menu principal'));
   const cur = inPlaces ? 'quebec-home-values' : inArticles ? 'articles' : here;
-  nav.innerHTML = `<a class="brand" href="${root}index.html"><b>${esc(S.name)}</b><small>${T('Residential Real Estate Student', 'Étudiant en courtage immobilier résidentiel')}</small></a>
+  nav.innerHTML = `<a class="brand" href="${root}index.html"><b>${esc(S.name)}</b><small>${T('Residential real estate student', 'Étudiant en courtage immobilier résidentiel')}</small></a>
     <div class="links" id="navlinks">${links.map(([h,t]) => `<a href="${root}${h}.html"${h===cur?' aria-current="page"':''}>${t}</a>`).join('')}${S.instagramHandle?`<a href="${igUrl}" rel="me noopener">Instagram</a>`:''}${langSwitch('lsin')}</div>
     <div class="tools">${langSwitch()}<button class="menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="navlinks"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div>`;
   document.body.prepend(nav);
