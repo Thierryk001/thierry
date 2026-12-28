@@ -8,7 +8,7 @@ window.SITE = {
   privacyUrl: 'privacy.html',         // the privacy policy page (Quebec Law 25). Keep it true: update tools/legal_content.py if what you collect changes.
   dataProviders: 'Brevo (Sendinblue SAS, France; data stored in the European Union)',
   dataProvidersFr: 'Brevo (Sendinblue SAS, France; données conservées dans l\'Union européenne)',                // the services that store or send what visitors submit, e.g. 'Mailchimp (Intuit, United States)'. Shown in the privacy policy.
-  instagramHandle: 'thierryknafo',    // without the @. Shown in the menu and at the bottom of every page. The Videos page list is in tools/videos.py.
+  instagramHandle: 'thierryknafo',    // without the @. Shown in the menu and at the bottom of every page.
   nudgeAfterSeconds: 0,               // 0 = no slide-up sign-up card (the sign-up forms on the pages stay)
   askConsent: false                   // false = small notice with an OK button (the site sets no cookies). Set to true only if you add
                                       // analytics or ad tracking: the notice then shows Accept / Decline, and that code must wait for
@@ -33,8 +33,8 @@ function siteInit(){
   const igUrl = 'https://www.instagram.com/' + encodeURIComponent(S.instagramHandle || '') + '/';
 
   /* navigation */
-  const links = FR ? [['quebec-home-values','Votre quartier'],['mortgage-calculator','Calculateur hypothécaire'],['rental-calculator','Calculateur locatif'],['articles','Blogue'],['videos','Vidéos'],['about','À propos'],['ask','Questions']]
-    : [['quebec-home-values','Your neighbourhood'],['mortgage-calculator','Mortgage payment calculator'],['rental-calculator','Rental property calculator'],['articles','Blog'],['videos','Videos'],['about','About me'],['ask','Ask me']];
+  const links = FR ? [['quebec-home-values','Votre quartier'],['mortgage-calculator','Calculateur hypothécaire'],['rental-calculator','Calculateur locatif'],['articles','Blogue'],['about','À propos'],['ask','Questions']]
+    : [['quebec-home-values','Your neighbourhood'],['mortgage-calculator','Mortgage payment calculator'],['rental-calculator','Rental property calculator'],['articles','Blog'],['about','About me'],['ask','Ask me']];
   const nav = document.createElement('nav'); nav.className = 'nav frost'; nav.setAttribute('aria-label', T('Main', 'Menu principal'));
   const cur = inPlaces ? 'quebec-home-values' : inArticles ? 'articles' : here;
   nav.innerHTML = `<a class="brand" href="${root}index.html"><b>${esc(S.name)}</b><small>${T('Residential Real Estate Student', 'Étudiant en courtage immobilier résidentiel')}</small></a>

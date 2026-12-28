@@ -42,7 +42,7 @@ PRIVACY = {
 
 <h2>Your browser</h2>
 <p>This site does not set cookies. To save you from typing it again, it keeps in your browser's local storage the last municipality you looked at, whether you already signed up, whether you closed the sign-up reminder, and whether you pressed OK on the cookie notice. During a visit, it also keeps the time the visit started, so the reminder does not appear right away. This information stays on your device and is not sent to me. You can clear it at any time in your browser settings.</p>
-<p>The fonts of this site are loaded from Google Fonts, so your browser connects to Google's servers, which receive your IP address. The Videos page and the Instagram links take you to Instagram, and nothing from Instagram loads on this site. Once you are there, Instagram may set cookies and collect information under its own policy.</p>
+<p>The fonts of this site are loaded from Google Fonts, so your browser connects to Google's servers, which receive your IP address. The Instagram links take you to Instagram, and nothing from Instagram loads on this site. Once you are there, Instagram may set cookies and collect information under its own policy.</p>
 <p>You can stop email activity from being recorded by turning off images in your email app.</p>
 
 <h2>Children</h2>
@@ -93,7 +93,7 @@ PRIVACY = {
 
 <h2>Votre navigateur</h2>
 <p>Ce site ne dépose aucun témoin. Pour vous éviter de la saisir de nouveau, il garde dans le stockage local de votre navigateur la dernière municipalité consultée, l'indication que vous êtes déjà inscrit, le fait que vous avez fermé le rappel d'inscription et le fait que vous avez appuyé sur OK dans l'avis sur les témoins. Pendant une visite, il garde aussi l'heure du début de la visite, afin que le rappel ne s'affiche pas tout de suite. Ces données restent sur votre appareil et ne me sont pas transmises. Vous pouvez les effacer en tout temps dans les réglages de votre navigateur.</p>
-<p>Les polices de ce site sont chargées à partir de Google Fonts; votre navigateur se connecte donc aux serveurs de Google, qui reçoivent votre adresse IP. La page Vidéos et les liens Instagram vous mènent vers Instagram, et rien d'Instagram ne se charge sur ce site. Une fois sur place, Instagram peut déposer des témoins et recueillir des renseignements selon sa propre politique.</p>
+<p>Les polices de ce site sont chargées à partir de Google Fonts; votre navigateur se connecte donc aux serveurs de Google, qui reçoivent votre adresse IP. Les liens Instagram vous mènent vers Instagram, et rien d'Instagram ne se charge sur ce site. Une fois sur place, Instagram peut déposer des témoins et recueillir des renseignements selon sa propre politique.</p>
 <p>Vous pouvez empêcher l'enregistrement de l'activité liée aux courriels en désactivant les images dans votre application de courriel.</p>
 
 <h2>Enfants</h2>

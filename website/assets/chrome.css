@@ -40,8 +40,8 @@
   .nav .links a[aria-current=page]{text-decoration:none;color:var(--accent);font-weight:600}
   .nav .links a.lsin{display:none}
 }
-/* French labels are longer, so on these widths the menu links get a little smaller instead of folding */
-@media (min-width:1181px) and (max-width:1300px){
+/* the bar is never wider than 1100px, so the eight links stay small enough to fit beside the name at every width */
+@media (min-width:1181px){
   html[lang^="fr"] .nav .brand small{letter-spacing:.08em}
   .nav .links{gap:0}
   .nav .links a{padding:8px 7px;font-size:12.5px}
