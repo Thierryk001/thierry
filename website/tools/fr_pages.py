@@ -350,6 +350,13 @@ P['rental-calculator.html'] = MORT_RENT_COMMON + [
 ]
 
 P['quebec-home-values.html'] = [
+    ("<p class=\"quiet\">Assessed values from Quebec's municipal assessment rolls (MAMH), 2017 to 2024. They are not sale prices.</p>",
+     "<p class=\"quiet\">Valeurs tirées des rôles d'évaluation foncière municipaux du Québec (MAMH), 2017 à 2024. Ce ne sont pas des prix de vente.</p>"),
+    ('<p class="fhead">More about home values in Quebec</p>', '<p class="fhead">En savoir plus sur la valeur des maisons au Québec</p>'),
+    ('<h2>Quebec at a glance</h2>', "<h2>Le Québec en un coup d'œil</h2>"),
+    ('<h2>Fastest growth and largest cities</h2>', '<h2>Plus forte croissance et plus grandes villes</h2>'),
+    ('<p class="hcap">Average house value by year</p>', '<p class="hcap">Valeur moyenne des maisons par année</p>'),
+    ('aria-label="Average house value by year, ', 'aria-label="Valeur moyenne des maisons par année, '),
     ('placeholder="Enter your town"', 'placeholder="Entrez votre ville"'),
     ('<h1 id="title">Quebec home values by city and town</h1><p>Search any Quebec city or town to see how its home values changed from 2017 to 2024.</p>',
      "<h1 id=\"title\">Valeur des maisons au Québec par ville et municipalité</h1><p>Recherchez une ville ou une municipalité du Québec pour voir l'évolution de la valeur des maisons de 2017 à 2024.</p>"),
