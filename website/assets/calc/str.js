@@ -35,7 +35,7 @@ RT.add({
       if (v.boro === 'no') { legal = false; why.push(tr('Lachine, Saint-Laurent and Saint-Léonard are not part of the program.', 'Lachine, Saint-Laurent et Saint-Léonard ne font pas partie du programme.')); }
     } else if (!v.pr) why.push(tr('Outside Montreal, a home that is not your principal residence needs zoning that allows tourist lodging. Check with the town before anything else.', 'Hors Montréal, un logement qui n’est pas votre résidence principale doit être dans un zonage qui permet l’hébergement touristique. Vérifiez auprès de la ville avant tout.'));
     if (v.tenant && !v.okLease) { legal = false; why.push(tr('A tenant needs the lease or the landlord’s written permission, and the OK of any co-tenant.', 'Un locataire a besoin du bail ou de la permission écrite du propriétaire, et de l’accord des colocataires au bail.')); }
-    if (v.condo && !v.okCondo) { legal = false; why.push(tr('Many condo declarations ban short-term rental. Read it, or ask the syndicate for written permission.', 'Plusieurs déclarations de copropriété interdisent la location courte durée. Lisez-la ou demandez une autorisation écrite au syndicat.')); }
+    if (v.condo && !v.okCondo) { legal = false; why.push(tr('A condo declaration can ban short-term rental. Read yours, or ask the syndicate for written permission.', 'Une déclaration de copropriété peut interdire la location courte durée. Lisez la vôtre ou demandez une autorisation écrite au syndicat.')); }
     const nights = Math.min(v.nights, Math.max(0, v.maxN));
     if (v.nights > v.maxN) warn.push(tr(`You planned ${v.nights} nights but only ${v.maxN} are allowed, so the numbers use ${v.maxN}.`, `Vous prévoyez ${v.nights} nuits mais seulement ${v.maxN} sont permises : les calculs en utilisent ${v.maxN}.`));
     const gross = nights * v.rate, stays = nights > 0 ? Math.ceil(nights / Math.max(1, v.stay)) : 0;
@@ -68,7 +68,7 @@ RT.add({
         tr('Register with the CITQ (Quebec tourist lodging registry) and show the number on every listing.', 'S’enregistrer à la CITQ et afficher le numéro sur chaque annonce.'),
         ...(mtl ? [tr('Montreal permit: $350 each year, taxes included, with your latest tax notice, photo ID and CITQ certificate.', 'Permis de Montréal : 350 $ chaque année, taxes incluses, avec votre dernier avis de cotisation, une pièce d’identité et le certificat CITQ.')] : []),
         tr(`Lodging tax: 3.5% of the price per night, about ${$$m(lodging)} on these stays. Platforms usually collect it from guests.`, `Taxe sur l’hébergement : 3,5 % du prix par nuit, environ ${$$m(lodging)} pour ces séjours. Les plateformes la perçoivent en général auprès des clients.`),
-        tr('Tell your home insurer: a regular home policy often does not cover paying guests.', 'Avisez votre assureur : une police habitation ordinaire ne couvre souvent pas les clients payants.')
+        tr('Tell your home insurer: ask if your policy covers paying guests.', 'Avisez votre assureur : demandez si votre police couvre les clients payants.')
       ] }]
     };
   },
