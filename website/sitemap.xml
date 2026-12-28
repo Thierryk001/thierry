@@ -29,20 +29,6 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://thierryknafo.com/quebec-home-values.html"/>
   </url>
   <url>
-    <loc>https://thierryknafo.com/calculators.html</loc>
-    <lastmod>2026-12-28</lastmod>
-    <xhtml:link rel="alternate" hreflang="en-CA" href="https://thierryknafo.com/calculators.html"/>
-    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://thierryknafo.com/fr/calculators.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://thierryknafo.com/calculators.html"/>
-  </url>
-  <url>
-    <loc>https://thierryknafo.com/fr/calculators.html</loc>
-    <lastmod>2026-12-28</lastmod>
-    <xhtml:link rel="alternate" hreflang="en-CA" href="https://thierryknafo.com/calculators.html"/>
-    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://thierryknafo.com/fr/calculators.html"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://thierryknafo.com/calculators.html"/>
-  </url>
-  <url>
     <loc>https://thierryknafo.com/mortgage-calculator.html</loc>
     <lastmod>2026-12-28</lastmod>
     <xhtml:link rel="alternate" hreflang="en-CA" href="https://thierryknafo.com/mortgage-calculator.html"/>
@@ -1973,5 +1959,327 @@
     <xhtml:link rel="alternate" hreflang="en-CA" href="https://thierryknafo.com/privacy.html"/>
     <xhtml:link rel="alternate" hreflang="fr-CA" href="https://thierryknafo.com/fr/privacy.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://thierryknafo.com/privacy.html"/>
+  </url>
+  <url>
+    <loc>https://thierryknafo.com/calculators.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://thierryknafo.com/calculators.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://thierryknafo.com/fr/calculators.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://thierryknafo.com/calculators.html"/>
+  </url>
+  <url>
+    <loc>https://thierryknafo.com/fr/calculators.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://thierryknafo.com/calculators.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://thierryknafo.com/fr/calculators.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://thierryknafo.com/calculators.html"/>
+  </url>
+  <url>
+    <loc>https://thierryknafo.com/all-tools.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://thierryknafo.com/all-tools.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://thierryknafo.com/fr/tous-les-outils.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://thierryknafo.com/all-tools.html"/>
+  </url>
+  <url>
+    <loc>https://thierryknafo.com/fr/tous-les-outils.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://thierryknafo.com/all-tools.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://thierryknafo.com/fr/tous-les-outils.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://thierryknafo.com/all-tools.html"/>
+  </url>
+  <url>
+    <loc>https://thierryknafo.com/quebec-real-estate/buying-a-home-in-quebec.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://thierryknafo.com/quebec-real-estate/buying-a-home-in-quebec.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://thierryknafo.com/fr/immobilier-quebec/acheter-une-maison-au-quebec.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://thierryknafo.com/quebec-real-estate/buying-a-home-in-quebec.html"/>
+  </url>
+  <url>
+    <loc>https://thierryknafo.com/fr/immobilier-quebec/acheter-une-maison-au-quebec.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://thierryknafo.com/quebec-real-estate/buying-a-home-in-quebec.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://thierryknafo.com/fr/immobilier-quebec/acheter-une-maison-au-quebec.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://thierryknafo.com/quebec-real-estate/buying-a-home-in-quebec.html"/>
+  </url>
+  <url>
+    <loc>https://thierryknafo.com/quebec-real-estate/quebec-mortgage-calculators.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://thierryknafo.com/quebec-real-estate/quebec-mortgage-calculators.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://thierryknafo.com/fr/immobilier-quebec/calculateurs-hypothecaires-quebec.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://thierryknafo.com/quebec-real-estate/quebec-mortgage-calculators.html"/>
+  </url>
+  <url>
+    <loc>https://thierryknafo.com/fr/immobilier-quebec/calculateurs-hypothecaires-quebec.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://thierryknafo.com/quebec-real-estate/quebec-mortgage-calculators.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://thierryknafo.com/fr/immobilier-quebec/calculateurs-hypothecaires-quebec.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://thierryknafo.com/quebec-real-estate/quebec-mortgage-calculators.html"/>
+  </url>
+  <url>
+    <loc>https://thierryknafo.com/quebec-real-estate/selling-a-property-in-quebec.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://thierryknafo.com/quebec-real-estate/selling-a-property-in-quebec.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://thierryknafo.com/fr/immobilier-quebec/vendre-une-propriete-au-quebec.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://thierryknafo.com/quebec-real-estate/selling-a-property-in-quebec.html"/>
+  </url>
+  <url>
+    <loc>https://thierryknafo.com/fr/immobilier-quebec/vendre-une-propriete-au-quebec.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://thierryknafo.com/quebec-real-estate/selling-a-property-in-quebec.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://thierryknafo.com/fr/immobilier-quebec/vendre-une-propriete-au-quebec.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://thierryknafo.com/quebec-real-estate/selling-a-property-in-quebec.html"/>
+  </url>
+  <url>
+    <loc>https://thierryknafo.com/quebec-real-estate/renting-in-quebec.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://thierryknafo.com/quebec-real-estate/renting-in-quebec.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://thierryknafo.com/fr/immobilier-quebec/louer-au-quebec.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://thierryknafo.com/quebec-real-estate/renting-in-quebec.html"/>
+  </url>
+  <url>
+    <loc>https://thierryknafo.com/fr/immobilier-quebec/louer-au-quebec.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://thierryknafo.com/quebec-real-estate/renting-in-quebec.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://thierryknafo.com/fr/immobilier-quebec/louer-au-quebec.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://thierryknafo.com/quebec-real-estate/renting-in-quebec.html"/>
+  </url>
+  <url>
+    <loc>https://thierryknafo.com/quebec-real-estate/investing-in-a-plex-quebec.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://thierryknafo.com/quebec-real-estate/investing-in-a-plex-quebec.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://thierryknafo.com/fr/immobilier-quebec/investir-dans-un-plex-quebec.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://thierryknafo.com/quebec-real-estate/investing-in-a-plex-quebec.html"/>
+  </url>
+  <url>
+    <loc>https://thierryknafo.com/fr/immobilier-quebec/investir-dans-un-plex-quebec.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://thierryknafo.com/quebec-real-estate/investing-in-a-plex-quebec.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://thierryknafo.com/fr/immobilier-quebec/investir-dans-un-plex-quebec.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://thierryknafo.com/quebec-real-estate/investing-in-a-plex-quebec.html"/>
+  </url>
+  <url>
+    <loc>https://thierryknafo.com/quebec-real-estate/real-estate-taxes-quebec.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://thierryknafo.com/quebec-real-estate/real-estate-taxes-quebec.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://thierryknafo.com/fr/immobilier-quebec/impot-immobilier-quebec.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://thierryknafo.com/quebec-real-estate/real-estate-taxes-quebec.html"/>
+  </url>
+  <url>
+    <loc>https://thierryknafo.com/fr/immobilier-quebec/impot-immobilier-quebec.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://thierryknafo.com/quebec-real-estate/real-estate-taxes-quebec.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://thierryknafo.com/fr/immobilier-quebec/impot-immobilier-quebec.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://thierryknafo.com/quebec-real-estate/real-estate-taxes-quebec.html"/>
+  </url>
+  <url>
+    <loc>https://thierryknafo.com/quebec-real-estate/commercial-and-multi-unit-quebec.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://thierryknafo.com/quebec-real-estate/commercial-and-multi-unit-quebec.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://thierryknafo.com/fr/immobilier-quebec/immeubles-commerciaux-et-multilogements-quebec.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://thierryknafo.com/quebec-real-estate/commercial-and-multi-unit-quebec.html"/>
+  </url>
+  <url>
+    <loc>https://thierryknafo.com/fr/immobilier-quebec/immeubles-commerciaux-et-multilogements-quebec.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://thierryknafo.com/quebec-real-estate/commercial-and-multi-unit-quebec.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://thierryknafo.com/fr/immobilier-quebec/immeubles-commerciaux-et-multilogements-quebec.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://thierryknafo.com/quebec-real-estate/commercial-and-multi-unit-quebec.html"/>
+  </url>
+  <url>
+    <loc>https://thierryknafo.com/quebec-real-estate/montreal-welcome-tax-calculator.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://thierryknafo.com/quebec-real-estate/montreal-welcome-tax-calculator.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://thierryknafo.com/fr/immobilier-quebec/calcul-taxe-de-bienvenue-montreal.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://thierryknafo.com/quebec-real-estate/montreal-welcome-tax-calculator.html"/>
+  </url>
+  <url>
+    <loc>https://thierryknafo.com/fr/immobilier-quebec/calcul-taxe-de-bienvenue-montreal.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://thierryknafo.com/quebec-real-estate/montreal-welcome-tax-calculator.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://thierryknafo.com/fr/immobilier-quebec/calcul-taxe-de-bienvenue-montreal.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://thierryknafo.com/quebec-real-estate/montreal-welcome-tax-calculator.html"/>
+  </url>
+  <url>
+    <loc>https://thierryknafo.com/quebec-real-estate/how-much-house-can-i-afford-quebec.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://thierryknafo.com/quebec-real-estate/how-much-house-can-i-afford-quebec.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://thierryknafo.com/fr/immobilier-quebec/combien-puis-je-payer-pour-une-maison-quebec.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://thierryknafo.com/quebec-real-estate/how-much-house-can-i-afford-quebec.html"/>
+  </url>
+  <url>
+    <loc>https://thierryknafo.com/fr/immobilier-quebec/combien-puis-je-payer-pour-une-maison-quebec.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://thierryknafo.com/quebec-real-estate/how-much-house-can-i-afford-quebec.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://thierryknafo.com/fr/immobilier-quebec/combien-puis-je-payer-pour-une-maison-quebec.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://thierryknafo.com/quebec-real-estate/how-much-house-can-i-afford-quebec.html"/>
+  </url>
+  <url>
+    <loc>https://thierryknafo.com/quebec-real-estate/down-payment-calculator-quebec-fhsa.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://thierryknafo.com/quebec-real-estate/down-payment-calculator-quebec-fhsa.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://thierryknafo.com/fr/immobilier-quebec/calcul-mise-de-fonds-quebec-celiapp.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://thierryknafo.com/quebec-real-estate/down-payment-calculator-quebec-fhsa.html"/>
+  </url>
+  <url>
+    <loc>https://thierryknafo.com/fr/immobilier-quebec/calcul-mise-de-fonds-quebec-celiapp.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://thierryknafo.com/quebec-real-estate/down-payment-calculator-quebec-fhsa.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://thierryknafo.com/fr/immobilier-quebec/calcul-mise-de-fonds-quebec-celiapp.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://thierryknafo.com/quebec-real-estate/down-payment-calculator-quebec-fhsa.html"/>
+  </url>
+  <url>
+    <loc>https://thierryknafo.com/quebec-real-estate/gst-qst-new-home-rebate-calculator-quebec.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://thierryknafo.com/quebec-real-estate/gst-qst-new-home-rebate-calculator-quebec.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://thierryknafo.com/fr/immobilier-quebec/remboursement-tps-tvq-maison-neuve.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://thierryknafo.com/quebec-real-estate/gst-qst-new-home-rebate-calculator-quebec.html"/>
+  </url>
+  <url>
+    <loc>https://thierryknafo.com/fr/immobilier-quebec/remboursement-tps-tvq-maison-neuve.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://thierryknafo.com/quebec-real-estate/gst-qst-new-home-rebate-calculator-quebec.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://thierryknafo.com/fr/immobilier-quebec/remboursement-tps-tvq-maison-neuve.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://thierryknafo.com/quebec-real-estate/gst-qst-new-home-rebate-calculator-quebec.html"/>
+  </url>
+  <url>
+    <loc>https://thierryknafo.com/quebec-real-estate/buying-a-house-with-a-partner-or-friend-calculator.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://thierryknafo.com/quebec-real-estate/buying-a-house-with-a-partner-or-friend-calculator.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://thierryknafo.com/fr/immobilier-quebec/acheter-une-maison-a-deux-calcul-des-parts.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://thierryknafo.com/quebec-real-estate/buying-a-house-with-a-partner-or-friend-calculator.html"/>
+  </url>
+  <url>
+    <loc>https://thierryknafo.com/fr/immobilier-quebec/acheter-une-maison-a-deux-calcul-des-parts.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://thierryknafo.com/quebec-real-estate/buying-a-house-with-a-partner-or-friend-calculator.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://thierryknafo.com/fr/immobilier-quebec/acheter-une-maison-a-deux-calcul-des-parts.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://thierryknafo.com/quebec-real-estate/buying-a-house-with-a-partner-or-friend-calculator.html"/>
+  </url>
+  <url>
+    <loc>https://thierryknafo.com/quebec-real-estate/mortgage-renewal-and-penalty-calculator.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://thierryknafo.com/quebec-real-estate/mortgage-renewal-and-penalty-calculator.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://thierryknafo.com/fr/immobilier-quebec/renouvellement-hypotheque-calcul-penalite.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://thierryknafo.com/quebec-real-estate/mortgage-renewal-and-penalty-calculator.html"/>
+  </url>
+  <url>
+    <loc>https://thierryknafo.com/fr/immobilier-quebec/renouvellement-hypotheque-calcul-penalite.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://thierryknafo.com/quebec-real-estate/mortgage-renewal-and-penalty-calculator.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://thierryknafo.com/fr/immobilier-quebec/renouvellement-hypotheque-calcul-penalite.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://thierryknafo.com/quebec-real-estate/mortgage-renewal-and-penalty-calculator.html"/>
+  </url>
+  <url>
+    <loc>https://thierryknafo.com/quebec-real-estate/should-i-sell-my-rental-property-calculator.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://thierryknafo.com/quebec-real-estate/should-i-sell-my-rental-property-calculator.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://thierryknafo.com/fr/immobilier-quebec/vendre-ou-garder-immeuble-locatif-calcul.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://thierryknafo.com/quebec-real-estate/should-i-sell-my-rental-property-calculator.html"/>
+  </url>
+  <url>
+    <loc>https://thierryknafo.com/fr/immobilier-quebec/vendre-ou-garder-immeuble-locatif-calcul.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://thierryknafo.com/quebec-real-estate/should-i-sell-my-rental-property-calculator.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://thierryknafo.com/fr/immobilier-quebec/vendre-ou-garder-immeuble-locatif-calcul.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://thierryknafo.com/quebec-real-estate/should-i-sell-my-rental-property-calculator.html"/>
+  </url>
+  <url>
+    <loc>https://thierryknafo.com/quebec-real-estate/rent-increase-calculator-quebec.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://thierryknafo.com/quebec-real-estate/rent-increase-calculator-quebec.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://thierryknafo.com/fr/immobilier-quebec/calcul-augmentation-loyer-quebec.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://thierryknafo.com/quebec-real-estate/rent-increase-calculator-quebec.html"/>
+  </url>
+  <url>
+    <loc>https://thierryknafo.com/fr/immobilier-quebec/calcul-augmentation-loyer-quebec.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://thierryknafo.com/quebec-real-estate/rent-increase-calculator-quebec.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://thierryknafo.com/fr/immobilier-quebec/calcul-augmentation-loyer-quebec.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://thierryknafo.com/quebec-real-estate/rent-increase-calculator-quebec.html"/>
+  </url>
+  <url>
+    <loc>https://thierryknafo.com/quebec-real-estate/airbnb-montreal-rules-and-income-calculator.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://thierryknafo.com/quebec-real-estate/airbnb-montreal-rules-and-income-calculator.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://thierryknafo.com/fr/immobilier-quebec/airbnb-montreal-regles-et-calcul-de-revenu.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://thierryknafo.com/quebec-real-estate/airbnb-montreal-rules-and-income-calculator.html"/>
+  </url>
+  <url>
+    <loc>https://thierryknafo.com/fr/immobilier-quebec/airbnb-montreal-regles-et-calcul-de-revenu.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://thierryknafo.com/quebec-real-estate/airbnb-montreal-rules-and-income-calculator.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://thierryknafo.com/fr/immobilier-quebec/airbnb-montreal-regles-et-calcul-de-revenu.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://thierryknafo.com/quebec-real-estate/airbnb-montreal-rules-and-income-calculator.html"/>
+  </url>
+  <url>
+    <loc>https://thierryknafo.com/quebec-real-estate/plex-calculator-quebec-duplex-triplex.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://thierryknafo.com/quebec-real-estate/plex-calculator-quebec-duplex-triplex.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://thierryknafo.com/fr/immobilier-quebec/calcul-rentabilite-plex-quebec.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://thierryknafo.com/quebec-real-estate/plex-calculator-quebec-duplex-triplex.html"/>
+  </url>
+  <url>
+    <loc>https://thierryknafo.com/fr/immobilier-quebec/calcul-rentabilite-plex-quebec.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://thierryknafo.com/quebec-real-estate/plex-calculator-quebec-duplex-triplex.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://thierryknafo.com/fr/immobilier-quebec/calcul-rentabilite-plex-quebec.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://thierryknafo.com/quebec-real-estate/plex-calculator-quebec-duplex-triplex.html"/>
+  </url>
+  <url>
+    <loc>https://thierryknafo.com/quebec-real-estate/rental-property-tax-calculator-quebec-cca.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://thierryknafo.com/quebec-real-estate/rental-property-tax-calculator-quebec-cca.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://thierryknafo.com/fr/immobilier-quebec/impot-immeuble-locatif-quebec-amortissement.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://thierryknafo.com/quebec-real-estate/rental-property-tax-calculator-quebec-cca.html"/>
+  </url>
+  <url>
+    <loc>https://thierryknafo.com/fr/immobilier-quebec/impot-immeuble-locatif-quebec-amortissement.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://thierryknafo.com/quebec-real-estate/rental-property-tax-calculator-quebec-cca.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://thierryknafo.com/fr/immobilier-quebec/impot-immeuble-locatif-quebec-amortissement.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://thierryknafo.com/quebec-real-estate/rental-property-tax-calculator-quebec-cca.html"/>
+  </url>
+  <url>
+    <loc>https://thierryknafo.com/quebec-real-estate/cmhc-mli-select-calculator.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://thierryknafo.com/quebec-real-estate/cmhc-mli-select-calculator.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://thierryknafo.com/fr/immobilier-quebec/aph-select-schl-calculateur.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://thierryknafo.com/quebec-real-estate/cmhc-mli-select-calculator.html"/>
+  </url>
+  <url>
+    <loc>https://thierryknafo.com/fr/immobilier-quebec/aph-select-schl-calculateur.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://thierryknafo.com/quebec-real-estate/cmhc-mli-select-calculator.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://thierryknafo.com/fr/immobilier-quebec/aph-select-schl-calculateur.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://thierryknafo.com/quebec-real-estate/cmhc-mli-select-calculator.html"/>
+  </url>
+  <url>
+    <loc>https://thierryknafo.com/quebec-real-estate/commercial-property-value-calculator-cap-rate.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://thierryknafo.com/quebec-real-estate/commercial-property-value-calculator-cap-rate.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://thierryknafo.com/fr/immobilier-quebec/valeur-immeuble-commercial-calcul-taux-de-capitalisation.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://thierryknafo.com/quebec-real-estate/commercial-property-value-calculator-cap-rate.html"/>
+  </url>
+  <url>
+    <loc>https://thierryknafo.com/fr/immobilier-quebec/valeur-immeuble-commercial-calcul-taux-de-capitalisation.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://thierryknafo.com/quebec-real-estate/commercial-property-value-calculator-cap-rate.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://thierryknafo.com/fr/immobilier-quebec/valeur-immeuble-commercial-calcul-taux-de-capitalisation.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://thierryknafo.com/quebec-real-estate/commercial-property-value-calculator-cap-rate.html"/>
+  </url>
+  <url>
+    <loc>https://thierryknafo.com/quebec-real-estate/land-value-calculator-montreal-development.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://thierryknafo.com/quebec-real-estate/land-value-calculator-montreal-development.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://thierryknafo.com/fr/immobilier-quebec/valeur-terrain-projet-immobilier-montreal.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://thierryknafo.com/quebec-real-estate/land-value-calculator-montreal-development.html"/>
+  </url>
+  <url>
+    <loc>https://thierryknafo.com/fr/immobilier-quebec/valeur-terrain-projet-immobilier-montreal.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://thierryknafo.com/quebec-real-estate/land-value-calculator-montreal-development.html"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://thierryknafo.com/fr/immobilier-quebec/valeur-terrain-projet-immobilier-montreal.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://thierryknafo.com/quebec-real-estate/land-value-calculator-montreal-development.html"/>
   </url>
 </urlset>

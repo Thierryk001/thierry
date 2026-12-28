@@ -1,0 +1,119 @@
+/* Calculator pages. Uses the site's own colours and font from site.css. */
+.kwide{max-width:1140px}
+.khead{margin-bottom:36px}
+.khead h1{font-size:clamp(32px,4.4vw,46px);max-width:22ch;text-wrap:balance}
+.khead p{font-size:19px;max-width:56ch}
+[hidden]{display:none!important}
+
+/* the way in: groups side by side */
+.kgroups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:44px 48px}
+.kgroups section{border-top:1px solid var(--accent);padding-top:18px;display:flex;flex-direction:column;scroll-margin-top:110px}
+.kgroups h2{font-size:27px}
+.kgroups h2 a,.ksections h2 a{color:inherit;text-decoration:none}
+.kgroups h2 a:hover,.ksections h2 a:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
+.kgroups p{margin:8px 0 14px;color:var(--mute);font-size:17px;line-height:1.5}
+.kgroups ul{list-style:none;margin:0 0 14px;padding:0}
+.kgroups li a{display:block;padding:7px 0;color:var(--ink);text-decoration:none}
+.kgroups li a:hover{color:var(--accent);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.kall{margin-top:auto;font-weight:500;font-size:16px}
+.kfoot{margin:52px 0 0}
+
+/* All tools: every page by section, filling the width */
+.kfind{display:block;max-width:420px;margin-top:22px}
+.kfind span{display:block;font-size:16px;font-weight:500;margin-bottom:6px}
+.kfind input,.kfields input:not([type=checkbox]),.kfields select,.kfields textarea{width:100%;min-height:50px;padding:0 14px;border:1px solid var(--line-2);border-radius:4px;background:var(--paper,#fffbf3);color:var(--ink);font:400 18px var(--sans);font-variant-numeric:lining-nums tabular-nums}
+.kfind input:focus,.kfields input:focus,.kfields select:focus,.kfields textarea:focus{outline:2px solid var(--accent);outline-offset:-1px;border-color:var(--accent)}
+.ksections{columns:4 220px;column-gap:44px}
+.ksections section{break-inside:avoid;padding:16px 0 34px;border-top:1px solid var(--accent)}
+.ksections h2{font-size:23px}
+.ksub{margin:2px 0 10px;font-size:15px;color:var(--mute)}
+.ksections ul{list-style:none;margin:0;padding:0}
+.ksections li a{display:block;padding:7px 0;font-size:17px;line-height:1.35;color:var(--ink);text-decoration:none}
+.ksections li a:hover{color:var(--accent);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.knone{color:var(--mute)}
+
+/* one group */
+.kcards{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:0 48px}
+.kcards a{display:block;height:100%;padding:20px 0 24px;border-top:1px solid var(--line-2);text-decoration:none;color:var(--ink)}
+.kcards b{display:block;font:500 23px/1.25 var(--serif);color:var(--accent);margin-bottom:6px}
+.kcards a:hover b{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
+.kcards span{color:var(--mute);font-size:17px;line-height:1.5;display:block}
+.kothers{margin-top:56px}
+.kothers h2{font-size:21px;margin-bottom:8px}
+.kothers ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:4px 28px}
+.kothers a{display:inline-block;padding:8px 0}
+
+/* one calculator */
+.khow{margin:0 0 40px}
+.khow h2{font-size:21px;margin-bottom:10px}
+.khow ol{list-style:none;counter-reset:k;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 40px}
+.khow li{counter-increment:k;display:flex;gap:12px;line-height:1.45}
+.khow li::before{content:counter(k);font:400 28px/1 var(--serif);color:var(--accent);flex:none}
+.ktool{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:56px;align-items:start;border-top:1px solid var(--accent);padding-top:30px}
+.ktool h2{font-size:27px;margin-bottom:6px}
+.knote{font-size:16px;color:var(--mute);margin:0 0 18px;line-height:1.5}
+.kfields{display:grid;grid-template-columns:1fr 1fr;gap:0 20px}
+.kf{display:grid;grid-row:span 3;grid-template-rows:subgrid;align-content:start;padding-bottom:20px}
+.kf label{display:block;font-size:17px;font-weight:500;line-height:1.3;margin-bottom:7px;align-self:end}
+.kf.wide{grid-column:1/-1}
+.kf small,.kchk small{display:block;font-size:15px;line-height:1.4;color:var(--mute);margin-top:6px}
+.kfields select{appearance:none;-webkit-appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--accent) 50%),linear-gradient(135deg,var(--accent) 50%,transparent 50%);background-position:calc(100% - 20px) 22px,calc(100% - 15px) 22px;background-size:5px 5px;background-repeat:no-repeat;padding-right:34px;text-overflow:ellipsis}
+.kfields textarea{padding:12px 14px;line-height:1.5}
+.kchk{grid-column:1/-1;display:flex;gap:12px;align-items:flex-start;line-height:1.4;padding:4px 0 14px;cursor:pointer}
+.kchk input{width:22px;height:22px;margin:2px 0 0;flex:none;accent-color:var(--accent)}
+.kmore{border-top:1px solid var(--line-2);margin-top:26px}
+.kmore summary{cursor:pointer;padding:15px 0;color:var(--accent);font-weight:500;list-style:none;display:flex;justify-content:space-between;gap:16px}
+.kmore summary::-webkit-details-marker{display:none}
+.kmore summary::after{content:"+";font-size:24px;line-height:1}
+.kmore[open]>summary::after{content:"–"}
+.kmore summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.kmore fieldset{border:0;margin:0 0 26px;padding:0;min-width:0}
+.kmore legend{font:500 20px var(--serif);color:var(--accent);padding:0;margin-bottom:12px}
+.kmore ul{margin:0 0 14px;padding-left:1.1em}
+.kmore li{margin-bottom:9px;line-height:1.5}
+.ksay{font:400 clamp(22px,2.3vw,27px)/1.35 var(--serif);color:var(--accent);margin:12px 0 24px;text-wrap:pretty}
+.kbig{display:grid;grid-template-columns:1fr 1fr;gap:0 32px;margin:0 0 20px}
+.kbig>div{border-top:1px solid var(--line-2);padding:13px 0 17px}
+.kbig span{display:block;font-size:16px;color:var(--mute);line-height:1.3}
+.kbig b{display:block;font:500 clamp(23px,2.4vw,29px)/1.2 var(--serif);margin-top:3px;font-variant-numeric:lining-nums tabular-nums;overflow-wrap:break-word}
+.kbig small{display:block;font-size:15px;color:var(--mute);line-height:1.35;margin-top:2px}
+.kbig b.bad,.krow.bad b{color:#9c2f2f}
+.kpoints{margin:0;padding-left:1.1em}
+.kpoints li{margin-bottom:10px;line-height:1.5}
+.kpart{margin:6px 0 30px}
+.kpart h3{font-size:21px;margin-bottom:8px}
+.krow{display:flex;justify-content:space-between;gap:18px;padding:9px 0;border-bottom:1px solid var(--line);line-height:1.35}
+.krow b{font-weight:500;white-space:nowrap;font-variant-numeric:lining-nums tabular-nums}
+.krow.tot{border-bottom:0;border-top:1px solid var(--accent);font-weight:600}
+.krow.tot b{font-weight:600}
+.kbars>div{display:grid;grid-template-columns:1fr auto;gap:4px 16px;padding:8px 0}
+.kbars b{font-weight:500;font-variant-numeric:lining-nums tabular-nums}
+.kbars i{grid-column:1/-1;height:8px;background:var(--line);border-radius:4px;overflow:hidden;display:block}
+.kbars u{display:block;height:100%;background:var(--accent)}
+.kbars i.b u{background:#8f9bbd}
+.kscroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.kscroll table{border-collapse:collapse;width:100%;font-size:16px;font-variant-numeric:lining-nums tabular-nums}
+.kscroll th,.kscroll td{padding:9px 14px 9px 0;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap;vertical-align:bottom}
+.kscroll th:last-child,.kscroll td:last-child{padding-right:2px}
+.kscroll th:first-child,.kscroll td:first-child{text-align:left}
+.kscroll th{font-weight:500;color:var(--mute);font-size:15px;white-space:normal}
+.kscroll td:first-child{white-space:normal;min-width:88px}
+.kscroll tr.me td{font-weight:600}
+.kpart .knote{margin:10px 0 0}
+.kbtns{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:26px}
+.kbtns .gbtn{font-size:16px;min-height:46px;padding:0 18px}
+.ktext{margin-top:64px}
+.ktext>h2:first-child{margin-top:0}
+.ksrc{margin-top:40px;font-size:17px}
+.kstudent{margin:44px 0 0;font-size:16px;color:var(--mute);max-width:66ch;line-height:1.55}
+@media(min-width:1000px){.kresult{position:sticky;top:96px;max-height:calc(100vh - 110px);overflow-y:auto;padding-right:6px;scrollbar-width:thin}}
+@media(max-width:999px){.ktool{grid-template-columns:1fr;gap:36px}.kresult{border-top:1px solid var(--accent);padding-top:26px}.kgroups{grid-template-columns:1fr 1fr;gap:36px 32px}}
+@media(max-width:700px){
+  .khow ol{grid-template-columns:1fr}
+  .kgroups{grid-template-columns:1fr;gap:32px}
+  .ksections{columns:auto;column-count:1}
+  .ksections section{padding-bottom:26px}
+  .ksections ul{display:grid;grid-template-columns:1fr 1fr;gap:2px 20px}
+}
+@media(max-width:430px){.kfields{gap:0 14px}.kbig{gap:0 20px}}
+@media(max-width:360px){.kfields,.kbig{grid-template-columns:1fr}}

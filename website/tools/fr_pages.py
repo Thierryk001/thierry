@@ -71,28 +71,6 @@ P['ask.html'] = [
 ]
 
 
-P['calculators.html'] = [
-    ('<div class="eyebrow">Calculators</div>\n  <h1>Mortgage and rental calculators for Quebec</h1>', '<div class="eyebrow">Calculateurs</div>\n  <h1>Calculateurs hypothécaire et locatif pour le Québec</h1>'),
-    ('<p>Two tools, each with the full breakdown, the cost over the whole loan, and the rules explained. Every result is an estimate to help you learn. Your lender, notary and accountant give you the real figures.</p>',
-     "<p>Deux outils, chacun avec la ventilation complète, le coût sur toute la durée du prêt et l'explication des règles. Chaque résultat est une estimation à des fins d'apprentissage. Votre prêteur, votre notaire et votre comptable vous fourniront les chiffres exacts.</p>"),
-    ('<div class="eyebrow">Calculator 1</div>\n    <h2>Mortgage payment</h2>\n    <p>For buying a home to live in.</p>', '<div class="eyebrow">Calculateur 1</div>\n    <h2>Versement hypothécaire</h2>\n    <p>Pour l\'achat d\'une propriété que vous habiterez.</p>'),
-    ('<li>Monthly payment with default insurance</li>', '<li>Versement mensuel avec l\'assurance prêt hypothécaire</li>'),
-    ('<li>Every dollar you need on closing day</li>', '<li>Toutes les sommes requises le jour de la signature</li>'),
-    ('<li>Welcome tax, and GST and QST on a new home</li>', '<li>Droits de mutation (taxe de bienvenue), TPS et TVQ sur une propriété neuve</li>'),
-    ('<li>First-time buyer credits and rebates</li>', '<li>Crédits et remboursements pour premiers acheteurs</li>'),
-    ('<li>What you pay over the whole loan</li>', '<li>Ce que vous payez sur toute la durée du prêt</li>'),
-    ('<span class="gbtn">Open the mortgage calculator</span>', '<span class="gbtn">Ouvrir le calculateur hypothécaire</span>'),
-    ('<div class="eyebrow">Calculator 2</div>\n    <h2>Rental property</h2>\n    <p>For a duplex, triplex or other rental.</p>', '<div class="eyebrow">Calculateur 2</div>\n    <h2>Immeuble locatif</h2>\n    <p>Pour un duplex, un triplex ou un autre immeuble locatif.</p>'),
-    ('<li>Monthly cash flow after every expense</li>', '<li>Flux de trésorerie mensuel après toutes les dépenses</li>'),
-    ('<li>Cap rate, cash-on-cash and break-even rent</li>', '<li>Taux de capitalisation, rendement sur liquidités investies et loyer d\'équilibre</li>'),
-    ('<li>Cash you need to buy it</li>', '<li>Liquidités requises pour l\'acquisition</li>'),
-    ('<li>The numbers year by year</li>', '<li>Les résultats année par année</li>'),
-    ('<li>Quebec rules on leases, rents and taxes</li>', '<li>Les règles québécoises sur les baux, les loyers et l\'impôt</li>'),
-    ('<span class="gbtn">Open the rental calculator</span>', '<span class="gbtn">Ouvrir le calculateur pour immeuble locatif</span>'),
-    ("<p class=\"fine\" style=\"margin-top:20px\">I'm a residential real estate student, not a mortgage broker or a licensed real estate broker.</p>",
-     "<p class=\"fine\" style=\"margin-top:20px\">Je suis étudiant en courtage immobilier résidentiel, et non courtier hypothécaire ni courtier immobilier titulaire d'un permis.</p>"),
-]
-
 MORT_RENT_COMMON = [
     ('<button class="gbtn solid calc-go" type="submit">Calculate</button>', '<button class="gbtn solid calc-go" type="submit">Calculer</button>'),
     ('<span class="tag">Estimate</span>', '<span class="tag">Estimation</span>'),

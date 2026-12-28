@@ -15,10 +15,11 @@ window.SITE = {
 
 function siteInit(){
   const S = window.SITE, $ = (s, r=document) => r.querySelector(s);
-  if (S.privacyUrl && !/^(https?:)?\/\//.test(S.privacyUrl) && !S.privacyUrl.startsWith('/')) S.privacyUrl = (/\/(articles|home-values|valeur-maisons)\/[^/]+$/.test(location.pathname) ? '../' : '') + S.privacyUrl;
+  if (S.privacyUrl && !/^(https?:)?\/\//.test(S.privacyUrl) && !S.privacyUrl.startsWith('/')) S.privacyUrl = (/\/(articles|home-values|valeur-maisons|quebec-real-estate|immobilier-quebec)\/[^/]+$/.test(location.pathname) ? '../' : '') + S.privacyUrl;
   const store = {get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}}, set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
   const here = (location.pathname.split('/').pop() || 'index.html').replace(/\.html$/,'') || 'index';
-  const inArticles = /\/(articles|home-values|valeur-maisons)\/[^/]+$/.test(location.pathname), inPlaces = /\/(home-values|valeur-maisons)\/[^/]+$/.test(location.pathname);
+  const inArticles = /\/(articles|home-values|valeur-maisons|quebec-real-estate|immobilier-quebec)\/[^/]+$/.test(location.pathname), inPlaces = /\/(home-values|valeur-maisons)\/[^/]+$/.test(location.pathname),
+    inNumbers = /\/(quebec-real-estate|immobilier-quebec)\/[^/]+$/.test(location.pathname) || /^(calculators|all-tools|tous-les-outils|mortgage-calculator|rental-calculator)$/.test(here);
   const FR = /^fr/i.test(document.documentElement.lang || ''), T = (en, fr) => FR ? fr : en;
   /* pages link within their own language folder; shared files (assets) sit at the site root */
   const root = inArticles ? '../' : '', aroot = root + (FR ? '../' : '');
@@ -30,10 +31,10 @@ function siteInit(){
   const igUrl = 'https://www.instagram.com/' + encodeURIComponent(S.instagramHandle || '') + '/';
 
   /* navigation */
-  const links = FR ? [['quebec-home-values','Votre quartier'],['mortgage-calculator','Calculateur hypothécaire'],['rental-calculator','Calculateur locatif'],['articles','Blogue'],['about','À propos'],['ask','Questions']]
-    : [['quebec-home-values','Your neighbourhood'],['mortgage-calculator','Mortgage payment calculator'],['rental-calculator','Rental property calculator'],['articles','Blog'],['about','About me'],['ask','Ask me']];
+  const links = FR ? [['quebec-home-values','Votre quartier'],['calculators','Vos chiffres'],['articles','Blogue'],['about','À propos'],['ask','Questions']]
+    : [['quebec-home-values','Your neighbourhood'],['calculators','Know your numbers'],['articles','Blog'],['about','About me'],['ask','Ask me']];
   const nav = document.createElement('nav'); nav.className = 'nav frost'; nav.setAttribute('aria-label', T('Main', 'Menu principal'));
-  const cur = inPlaces ? 'quebec-home-values' : inArticles ? 'articles' : here;
+  const cur = inPlaces ? 'quebec-home-values' : inNumbers ? 'calculators' : inArticles ? 'articles' : here;
   nav.innerHTML = `<a class="brand" href="${root}index.html"><b>${esc(S.name)}</b><small>${T('Residential real estate student', 'Étudiant en courtage immobilier résidentiel')}</small></a>
     <div class="links" id="navlinks">${links.map(([h,t]) => `<a href="${root}${h}.html"${h===cur?' aria-current="page"':''}>${t}</a>`).join('')}${S.instagramHandle?`<a href="${igUrl}" rel="me noopener">Instagram</a>`:''}${langSwitch('lsin')}</div>
     <div class="tools">${langSwitch()}<button class="menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="navlinks"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div>`;

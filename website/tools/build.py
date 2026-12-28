@@ -9,7 +9,7 @@ import html, json, os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
-import articles_en, articles_fr, fr_pages, seo_build, seo_content, legal_content
+import articles_en, articles_fr, fr_pages, seo_build, seo_content, legal_content, calc_build
 
 # The live address of the site, without a trailing slash. Change this one line once the domain is known.
 BASE = 'https://thierryknafo.com'
@@ -17,7 +17,7 @@ PUBLISHED = '2026-12-11'
 UPDATED = '2026-12-28'   # last change to the pages, for the sitemap
 AUTHOR = 'Thierry Knafo'
 
-PAGES = ['index.html', 'quebec-home-values.html', 'calculators.html', 'mortgage-calculator.html',
+PAGES = ['index.html', 'quebec-home-values.html', 'mortgage-calculator.html',
          'rental-calculator.html', 'articles.html', 'about.html', 'ask.html']
 
 GONE = ['videos.html']   # taken off the site Dec 28, 2026 at his request; no video goes back unless he picks it (old page is in git history, commit 7992207)
@@ -33,11 +33,6 @@ SEO = {
    "Average single-family house values in every Quebec municipality from 2017 to 2024, based on the province's uniformized assessment-roll data. Search a city or town."),
   ('Valeur des maisons par municipalité au Québec, 2017 à 2024 | Thierry Knafo',
    "Valeur moyenne des maisons unifamiliales dans chaque municipalité du Québec de 2017 à 2024, selon les données uniformisées des rôles d'évaluation de la province. Recherchez une ville ou une municipalité.")),
- 'calculators.html': (
-  ('Quebec Mortgage and Rental Property Calculators | Thierry Knafo',
-   'Two educational calculators for Quebec, a mortgage payment calculator with closing costs and the full cost of the loan, and a rental property cash-flow calculator.'),
-  ('Calculateurs hypothécaire et pour immeuble locatif au Québec | Thierry Knafo',
-   "Deux calculateurs éducatifs pour le Québec, soit un calculateur de versements hypothécaires incluant les frais de clôture et le coût total du prêt, et un calculateur de flux de trésorerie pour immeuble locatif.")),
  'mortgage-calculator.html': (
   ('Quebec Mortgage Calculator for Payments, Welcome Tax and Closing Costs',
    'Estimate a monthly mortgage payment in Quebec, the funds required at closing, the transfer duties (welcome tax), GST and QST on a new home, and the total cost of the loan.'),
@@ -396,6 +391,11 @@ def main():
         write(here, page_shell(L, here, P['title'], P['desc'], ld, body, 'privacy.html', 'privacy.html'))
         built.append(here)
     loc_pairs.append(('privacy.html', 'privacy.html'))
+
+    # the calculator pages: groups, All tools and one page per calculator
+    k_built, k_pairs, k_search = calc_build.build(dict(url=url, write=write, page_shell=page_shell, fr_typo=fr_typo))
+    built += k_built
+    loc_pairs += [('calculators.html', 'calculators.html')] + k_pairs
     page_html = {}
 
     for name in PAGES:
@@ -435,6 +435,7 @@ def main():
             # only the page's own content: not the breadcrumbs, related links, next steps or region list shared with other pages
             h = re.sub(r'<nav class="crumbs".*?</nav>|<aside class="related".*?</aside>|<section class="cta".*?</section>|<section class="band"><h2>(?:Browse by region|Parcourir par région).*?</section>', '', h, flags=re.S)
             pages.append((LABEL[name][1 if L == 'fr' else 0], name, ((tf + ' ' + df) if L == 'fr' else (te + ' ' + de)) + ' ' + seo_content.PAGE_KW.get(name, ''), h))
+        pages += [(t(n), p, t(d), '<p>' + html.escape(t(x)) + '</p>') for n, p, d, x in k_search[L]]
         arts = []
         for k in ORDER:
             a = DATA[L][k]
