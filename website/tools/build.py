@@ -408,7 +408,14 @@ def page_extras(L, name, regs, reg_slug):
     if name == 'articles.html':
         ld.append({'@context': 'https://schema.org', '@type': 'ItemList', 'name': lab, 'itemListElement': [
             {'@type': 'ListItem', 'position': i + 1, 'name': strip_tags(DATA[L][k]['title']), 'url': url(L, 'articles/' + DATA[L][k]['slug'] + '.html')} for i, k in enumerate(ORDER)]})
-    if name not in ('ask.html',):
+    if name == 'quebec-home-values.html':
+        # each part is a closed section under its own heading, so the page opens on the search alone
+        rel = re.search(r'<aside class="related".*?</aside>', more, flags=re.S)
+        if rel:
+            more = more.replace(rel.group(0), '')
+        more = re.sub(r'<section class="([^"]*)">\n?<h2>(.*?)</h2>', r'<details class="fold \1"><summary><h2>\2</h2></summary>', more)
+        more = more.replace('</section>', '</details>') + '\n</div>' + (rel.group(0) if rel else '')   # closes .folds; related stays open
+    elif name not in ('ask.html',):
         more += seo_build.cta_html(L, '')
     return crumbs, more, ld
 

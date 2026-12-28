@@ -97,3 +97,15 @@
 .inkband{display:block;width:100%;margin:24px 0 0;pointer-events:none;
   -webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 34%);mask-image:linear-gradient(to bottom,transparent 0,#000 34%)}
 .inkband img{display:block;width:100%;height:auto;max-height:440px;object-fit:cover;object-position:50% 100%}
+
+/* closed sections: a heading you tap to open, so a page shows the key facts first */
+.fold{margin:0;border-bottom:1px solid var(--line,#e0dcd5)}
+.fold>summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 0;cursor:pointer}
+.fold>summary::-webkit-details-marker{display:none}
+.fold>summary h2{font-size:21px;font-weight:500;margin:0;line-height:1.25;color:#2445a6}
+.fold>summary::after{content:"+";flex:none;font-size:24px;line-height:1;color:#2445a6}
+.fold[open]>summary::after{content:"\2212"}
+.fold>summary:hover h2{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
+.fold>summary:focus-visible{outline:2px solid #2445a6;outline-offset:2px}
+.fold>.fold-in{padding-bottom:28px}
+.fold-in h3{margin-top:18px}

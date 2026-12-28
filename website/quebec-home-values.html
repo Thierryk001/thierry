@@ -108,10 +108,10 @@ tbody tr{cursor:pointer}
 tbody tr:hover td{background:var(--tint)}
 .flag{display:inline-block;font-size:13px;font-weight:600;color:var(--mute);border:1px solid currentColor;border-radius:4px;padding:0 5px;margin-left:6px;vertical-align:1px;white-space:nowrap}
 tr.dim td{color:var(--mute)}
-.btn{font:600 15px var(--sans);padding:11px 20px;min-height:44px;border-radius:6px;border:1px solid var(--ink);background:#fffbf3;color:var(--ink);cursor:pointer}
+.btn{font:500 16px var(--sans);padding:11px 20px;min-height:46px;border-radius:3px;border:1px solid var(--accent);background:#fffbf3;color:var(--accent);cursor:pointer}
 .btn:hover{background:var(--tint)}
-.btn.pri{background:#1e2b4d;border-color:#1e2b4d;color:#fffbf3}
-.btn.pri:hover{background:#34406a}
+.btn.pri{background:#2445a6;border-color:#2445a6;color:#fffbf3}
+.btn.pri:hover{background:#1b3684}
 .btn[disabled]{opacity:.55;cursor:default}
 .more{margin-top:16px}
 .empty{padding:22px 0;color:var(--mute)}
@@ -167,6 +167,40 @@ summary{cursor:pointer;font-weight:600;padding:6px 0}
  dialog.gate{width:calc(100vw - 16px);margin:auto auto calc(8px + env(safe-area-inset-bottom,0px))}
  .dbar{padding:calc(18px + env(safe-area-inset-top,0px)) 18px 0}.dbody{padding:8px 18px calc(24px + env(safe-area-inset-bottom,0px))}
  .fig{height:240px}}
+
+/* the page opens on the search alone; everything else sits in closed sections below it */
+.quiet{margin:16px auto 0;max-width:440px;font-size:15px;color:var(--mute)}
+.hcard{margin:36px auto 0}
+.hcap{margin:6px 0 8px;font-size:15px;color:var(--mute)}
+.hbars{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px;height:150px;align-items:end;margin:0 0 22px}
+.hb{display:flex;flex-direction:column;justify-content:flex-end;height:100%;text-align:center}
+.hb i{display:block;background:#9aaad8;border-radius:2px 2px 0 0;min-height:2px}
+.hb.e i{background:var(--accent)}
+.hv{font-size:13px;color:var(--ink);white-space:nowrap;margin-bottom:4px}
+.hb:first-child .hv{align-self:flex-start}.hb:last-child .hv{align-self:flex-end}
+.hy{font-size:13px;color:var(--mute);margin-top:6px}
+.folds{margin-top:80px;border-top:1px solid var(--line-2)}
+.fhead{margin:22px 0 4px;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:500}
+.fold{margin:0;border-bottom:1px solid var(--rule)}
+.fold>summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 0;cursor:pointer;font-weight:400}
+.fold>summary::-webkit-details-marker{display:none}
+.fold>summary h2{font-size:21px;font-weight:500;margin:0;line-height:1.25}
+.fold>summary::after{content:"+";flex:none;font-size:24px;line-height:1;color:var(--accent)}
+.fold[open]>summary::after{content:"\2212"}
+.fold>summary:hover h2{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
+.fold>summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.fold>:not(summary){padding-bottom:28px}
+.fold .wrap>h2,.fold .two h2{font-size:19px}
+.folds .band{margin:0;padding:0;border:0}
+.folds .loading{padding:18px 0}
+.fold.page-faq{margin:0;padding:0;border-top:0}
+.fold.page-faq h3{margin-top:16px}
+.related{margin-top:48px}
+.related h2{font-size:19px;margin:0 0 6px}
+.related ul{list-style:none;margin:0;padding:0}
+.related a{display:block;padding:12px 0;border-bottom:1px solid var(--rule);text-decoration:none;color:var(--accent);font-weight:500}
+.related a:hover{text-decoration:underline;text-underline-offset:4px}
+.related small{display:block;margin-top:2px;font-size:15px;font-weight:400;color:var(--mute)}
 </style>
 <link rel="stylesheet" href="assets/chrome.css">
 </head>
@@ -180,14 +214,16 @@ summary{cursor:pointer;font-weight:600;padding:6px 0}
  <form class="sbar" id="sbar" role="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg><input id="hq" type="search" placeholder="Enter your town" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="sugg" aria-label="Search a Quebec municipality"><span class="caret" aria-hidden="true"></span><button type="submit">Search</button></form>
  <ul class="sugg" id="sugg" role="listbox" hidden></ul>
 </div>
+<p class="quiet">Assessed values from Quebec's municipal assessment rolls (MAMH), 2017 to 2024. They are not sale prices.</p>
 <div class="hcard" id="hcard" hidden aria-live="polite"></div>
-<section class="band kband"><div class="kpis" id="kpis"></div></section>
-
+<div class="folds">
+<p class="fhead">More about home values in Quebec</p>
+<details class="fold"><summary><h2>Quebec at a glance</h2></summary><div class="kpis" id="kpis"></div></details>
 <main id="main"><p class="band loading" id="loading">Loading data…</p></main>
 
-<section class="band method"><div class="two">
+<details class="fold method"><summary><h2>How the figures are built</h2></summary><div class="two">
 <div>
-<h2>How the figures are built</h2>
+
 <p><b>What is counted.</b> Every unit on the municipal assessment roll that is used as a single-family dwelling, contains one dwelling and is not a condominium unit, meaning detached, semi-detached and row houses. Condos and buildings with 2 to 5 dwellings are shown separately in each profile.</p>
 <p><b>The value.</b> For each municipality and year, the roll value of each house (land and building) is multiplied by the comparative factor the Ministère sets for that roll, then averaged. The factor brings rolls made at different dates to a comparable market level, which is what the province calls a uniformized value.</p>
 <p><b>The change.</b> The later average compared with the earlier one. It is an average of all houses on the roll each year, so new construction is included.</p>
@@ -202,15 +238,14 @@ summary{cursor:pointer;font-weight:600;padding:6px 0}
 <li>A year is left blank when the open data has no roll file for that municipality.</li>
 </ul>
 </div>
-</div></section>
+</div></details>
 
-<section class="band src">
+<details class="fold src"><summary><h2>Sources</h2></summary>
 <p><b>Sources.</b> Ministère des Affaires municipales et de l'Habitation, <a href="https://www.donneesquebec.ca/recherche/dataset/roles-d-evaluation-fonciere-du-quebec">Rôle d'évaluation foncière du Québec</a>, open data files of the 2017 to 2024 assessment rolls, and <a href="https://www.donneesquebec.ca/recherche/dataset/richesse-fonciere-uniformisee">Richesse foncière uniformisée</a>, 2017 to 2024, for the comparative factors and population. Montréal borough names: Ville de Montréal, <a href="https://donnees.montreal.ca/dataset/limites-administratives-agglomeration">Limites administratives de l'agglomération de Montréal</a>. These datasets are published under the Creative Commons Attribution 4.0 licence (CC BY 4.0). The averages on this page are the author's own calculations from these files and are not published or endorsed by the Ministère or the City.</p>
 <p>Population figures are the 2024 population listed in the Ministère's Richesse foncière uniformisée file.</p>
 <p id="privacy"></p>
-</section>
-<!--more--><section class="band"><h2>Browse by region</h2><p class="sub">Every municipality of each administrative region, with its 2017 and 2024 averages.</p><ul class="reglist"><li><a href="home-values/region-abitibi-temiscamingue.html">Abitibi-Témiscamingue</a></li><li><a href="home-values/region-bas-saint-laurent.html">Bas-Saint-Laurent</a></li><li><a href="home-values/region-capitale-nationale.html">Capitale-Nationale</a></li><li><a href="home-values/region-centre-du-quebec.html">Centre-du-Québec</a></li><li><a href="home-values/region-chaudiere-appalaches.html">Chaudière-Appalaches</a></li><li><a href="home-values/region-cote-nord.html">Côte-Nord</a></li><li><a href="home-values/region-estrie.html">Estrie</a></li><li><a href="home-values/region-gaspesie-iles-de-la-madeleine.html">Gaspésie–Îles-de-la-Madeleine</a></li><li><a href="home-values/region-lanaudiere.html">Lanaudière</a></li><li><a href="home-values/region-laurentides.html">Laurentides</a></li><li><a href="home-values/region-laval.html">Laval</a></li><li><a href="home-values/region-mauricie.html">Mauricie</a></li><li><a href="home-values/region-monteregie.html">Montérégie</a></li><li><a href="home-values/region-montreal.html">Montréal</a></li><li><a href="home-values/region-nord-du-quebec.html">Nord-du-Québec</a></li><li><a href="home-values/region-outaouais.html">Outaouais</a></li><li><a href="home-values/region-saguenay-lac-saint-jean.html">Saguenay–Lac-Saint-Jean</a></li></ul></section><section class="faq page-faq">
-<h2>Frequently asked questions</h2>
+</details>
+<!--more--><details class="fold band"><summary><h2>Browse by region</h2></summary><p class="sub">Every municipality of each administrative region, with its 2017 and 2024 averages.</p><ul class="reglist"><li><a href="home-values/region-abitibi-temiscamingue.html">Abitibi-Témiscamingue</a></li><li><a href="home-values/region-bas-saint-laurent.html">Bas-Saint-Laurent</a></li><li><a href="home-values/region-capitale-nationale.html">Capitale-Nationale</a></li><li><a href="home-values/region-centre-du-quebec.html">Centre-du-Québec</a></li><li><a href="home-values/region-chaudiere-appalaches.html">Chaudière-Appalaches</a></li><li><a href="home-values/region-cote-nord.html">Côte-Nord</a></li><li><a href="home-values/region-estrie.html">Estrie</a></li><li><a href="home-values/region-gaspesie-iles-de-la-madeleine.html">Gaspésie–Îles-de-la-Madeleine</a></li><li><a href="home-values/region-lanaudiere.html">Lanaudière</a></li><li><a href="home-values/region-laurentides.html">Laurentides</a></li><li><a href="home-values/region-laval.html">Laval</a></li><li><a href="home-values/region-mauricie.html">Mauricie</a></li><li><a href="home-values/region-monteregie.html">Montérégie</a></li><li><a href="home-values/region-montreal.html">Montréal</a></li><li><a href="home-values/region-nord-du-quebec.html">Nord-du-Québec</a></li><li><a href="home-values/region-outaouais.html">Outaouais</a></li><li><a href="home-values/region-saguenay-lac-saint-jean.html">Saguenay–Lac-Saint-Jean</a></li></ul></details><details class="fold faq page-faq"><summary><h2>Frequently asked questions</h2></summary>
 <h3>Where do these Quebec home values come from?</h3>
 <p>From the open data of the Ministère des Affaires municipales et de l&#x27;Habitation (MAMH): the assessment rolls of every Quebec municipality from 2017 to 2024 and the comparative factors of each roll, published under the CC BY 4.0 licence. The averages are the author&#x27;s own calculations from these files.</p>
 <h3>Are these figures sale prices?</h3>
@@ -221,7 +256,8 @@ summary{cursor:pointer;font-weight:600;padding:6px 0}
 <p>Municipalities with fewer than 100 houses in 2017 or 2024 can swing sharply, and where the comparative factor is 2 or more, most of the value comes from the province&#x27;s adjustment rather than the roll itself. Both are left out of the ranking by default.</p>
 <h3>How are the Montréal boroughs measured?</h3>
 <p>The province reports Montréal as one city. For the 19 boroughs, the houses on Montréal&#x27;s assessment roll are grouped by borough and averaged with the same method as the rest of the page. The 14 other island cities have their own rolls.</p>
-</section><aside class="related" aria-labelledby="rel2"><h2 id="rel2">Related</h2><ul><li><a href="articles/asking-price-vs-municipal-assessment.html">Why Is the Asking Price Different From the Municipal Assessment?<small>A home may be listed at $599,000 while its assessment shows $480,000. The two figures measure different things, at different times, for different purposes.</small></a></li><li><a href="articles/quebec-home-values-2017-2024.html">How much did Quebec home values rise from 2017 to 2024?<small>The average single-family house in Quebec went from $266,551 to $465,061 on the assessment rolls. Most of that rise happened after 2021, and some regions moved far more than others.</small></a></li></ul></aside><section class="cta" aria-label="Next steps"><h2>Keep going</h2><div class="cta-row"><a class="gbtn solid" href="quebec-home-values.html">Check your town</a><a class="gbtn" href="mortgage-calculator.html">Estimate a mortgage payment</a><a class="gbtn" href="ask.html">Ask a real estate question</a></div></section><!--/more-->
+</details>
+</div><aside class="related" aria-labelledby="rel2"><h2 id="rel2">Related</h2><ul><li><a href="articles/asking-price-vs-municipal-assessment.html">Why Is the Asking Price Different From the Municipal Assessment?<small>A home may be listed at $599,000 while its assessment shows $480,000. The two figures measure different things, at different times, for different purposes.</small></a></li><li><a href="articles/quebec-home-values-2017-2024.html">How much did Quebec home values rise from 2017 to 2024?<small>The average single-family house in Quebec went from $266,551 to $465,061 on the assessment rolls. Most of that rise happened after 2021, and some regions moved far more than others.</small></a></li></ul></aside><!--/more-->
 </div>
 
 <dialog id="prof" aria-labelledby="pname"><div class="dbar"><div><h2 id="pname"></h2><div class="pmeta" id="pmeta"></div></div><button class="x" id="pclose" type="button" aria-label="Close">×</button></div><div class="dbody" id="pbody"></div></dialog>
@@ -300,15 +336,13 @@ function start(DATA){
  ].map(([b,s])=>`<div class="kpi"><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join('');
 
  $('main').innerHTML=`
-<section class="band"><div class="wrap">
-<h2>Growth was fastest around Montréal and slowest on the Côte-Nord</h2>
+<details class="fold"><summary><h2>Growth was fastest around Montréal and slowest on the Côte-Nord</h2></summary><div class="wrap">
 <p class="sub">Average single-family house value in each administrative region. All houses in the region are counted, so larger towns weigh more.</p>
 <div class="legend"><span><i style="background:var(--old)"></i>2017</span><span><i style="background:var(--new)"></i>2024</span></div>
 <div class="chart" id="chart"></div>
 <div class="axis"><span class="sp"></span><div class="ticks" id="ticks"></div><span class="sp"></span></div>
-</div></section>
-<section class="band"><div class="wrap">
-<h2>Find a municipality</h2>
+</div></details>
+<details class="fold" id="all-towns"><summary><h2>Find a municipality</h2></summary><div class="wrap">
 <p class="sub">All ${num(rows.length)} municipalities with single-family houses on their roll. Rank is by % change from 2017 to 2024, among the ${num(ranked.length)} with reliable figures. Click a municipality for its profile.</p>
 <div class="tools">
  <div class="s"><label class="f" for="q">Search</label><input id="q" type="search" placeholder="Town, city or MRC" autocomplete="off"></div>
@@ -325,16 +359,15 @@ function start(DATA){
 </tr></thead><tbody></tbody></table></div>
 <div class="empty" id="empty" hidden>No municipality matches. Check the spelling, or tick the box above to include small municipalities.</div>
 <button class="btn more" id="more" type="button">Show 25 more</button>
-</div></section>
-<section class="band"><div class="wrap two">
+</div></details>
+<details class="fold"><summary><h2>Fastest growth and largest cities</h2></summary><div class="wrap two">
 <div><h2>Fastest growth</h2><p class="sub">Municipalities with at least 1,000 single-family houses.</p><div class="scroll"><table id="top"></table></div></div>
 <div><h2>Largest cities</h2><p class="sub">The ten municipalities with the most single-family houses.</p><div class="scroll"><table id="big"></table></div></div>
-</div></section>
-<section class="band" id="boroughs"><div class="wrap">
-<h2>Montréal by borough</h2>
+</div></details>
+<details class="fold" id="boroughs"><summary><h2>Montréal by borough</h2></summary><div class="wrap">
 <p class="sub">The province reports Montréal as one city. For the 19 boroughs, this table groups the houses on Montréal's roll by borough; the 14 other island cities have their own rolls. The same method as the table above is used.</p>
 <div class="scroll"><table id="mtl"><thead><tr><th>Rank</th><th class="l">Borough or city</th><th>2017</th><th>2024</th><th>Change</th></tr></thead><tbody></tbody></table></div>
-</div></section>`;
+</div></details>`;
 
  /* region chart */
  const MAX=1000000, X=v=>(Math.min(v,MAX)/MAX*100).toFixed(2)+'%', grid=[0,250000,500000,750000,1000000];
@@ -505,11 +538,15 @@ function start(DATA){
   hq.value=r.name; sugg.hidden=true; hq.blur();
   hcard.innerHTML=`<h2>${esc(r.name)}</h2><div class="m">${esc(DES[r.des]||r.des)} · ${esc(r.mrc)} · ${esc(r.region)}</div>
   <div class="hfig"><div><b>${k(r.a24)}</b><span>2024 average</span></div><div><b>${sp(r.pct)}</b><span>Since 2017</span></div><div><b>${r.rank?ord(r.rank):'–'}</b><span>${r.rank?'of '+num(ranked.length)+' in Quebec':'Not ranked'}</span></div></div>
+  ${(()=>{const P=DATA.p[code],h=(P&&P.h)||[],mx=Math.max(...h.map(x=>x?x[1]:0));return mx?`<p class="hcap">Average house value by year</p><div class="hbars" role="img" aria-label="Average house value by year, ${YRS[0]} to ${YRS[YRS.length-1]}">${YRS.map((y,i)=>{const a=h[i]&&h[i][1],end=i===0||i===YRS.length-1;return `<div class="hb${end?' e':''}"><span class="hv">${a&&end?k(a):''}</span><i style="height:${a?(a/mx*100).toFixed(1):0}%"></i><span class="hy">${end?y:"’"+String(y).slice(2)}</span></div>`}).join('')}</div>`:''})()}
   <div class="hact"><button class="btn pri" type="button" data-code="${esc(r.code)}">See the full profile</button><button class="btn" type="button" id="hback">New search</button></div>
   ${SUCC[code]?`<p class="m" style="margin:12px 0 0">Now part of ${esc(SUCC[code][1])}.</p>`:''}`;
   hcard.hidden=false; $('hback').addEventListener('click',reset);
  }
  function reset(){hcard.hidden=true; hq.value=''; hq.focus()}
+ /* a link to a part of the page opens the folded section it is in */
+ const openHash=()=>{const id=location.hash.slice(1); if(!id||/^m-/.test(id))return; const el=document.getElementById(id); const d=el&&el.closest('details'); if(d){d.open=true; el.scrollIntoView()}};
+ window.addEventListener('hashchange',openHash); openHash();
  /* deep link: #m-<code> */
  const fromHash=()=>{const m=location.hash.match(/^#m-(\d{5})$/); if(m&&byCode[m[1]])pick(m[1])};
  window.addEventListener('hashchange',fromHash); fromHash();

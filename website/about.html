@@ -36,37 +36,37 @@
     <p>My interest in real estate goes beyond houses and buildings. I’m fascinated by how property values are determined, what drives the market, why prices change and all the different factors that influence one of the biggest financial decisions people make in their lives.</p>
     <p>As I work through my studies, I’m constantly discovering just how much there is to learn. From property valuation and municipal assessments to real estate regulations, market conditions and the buying and selling process, every subject opens the door to something new.</p>
     <p>And I want to share that knowledge.</p>
-
-    <h2>Why I Created This Website</h2>
+    <details class="fold"><summary><h2>Why I Created This Website</h2></summary><div class="fold-in">
     <p>I started building this platform because I wanted to do more than just learn about real estate for myself. I wanted to take the information I come across, research the things people are curious about and make it easier for others to understand.</p>
     <p>Real estate information can sometimes feel overwhelming. There are numbers, reports, terminology and rules that aren’t always easy to follow, especially if you’re not familiar with the industry.</p>
     <p>I believe that shouldn’t be the case.</p>
     <p>My goal is to make this website a place where anyone can explore real estate in Quebec, find useful information and learn something new without having to pay for access.</p>
-
-    <h2>Explore Real Estate Across Quebec</h2>
+    </div></details>
+    <details class="fold"><summary><h2>Explore Real Estate Across Quebec</h2></summary><div class="fold-in">
     <p>One of the main things you’ll find here is information about property values and the Quebec real estate market.</p>
     <p>I’ve brought together official figures and publicly available information to make it easier to explore what’s happening across the province.</p>
     <p>You can <a href="quebec-home-values.html">discover municipal property assessments in your area</a>, see how assessed values have changed over time, explore different municipalities and get a better understanding of the numbers behind the local housing market.</p>
     <p>Whether you’re living in Montreal, the West Island, Laval, the South Shore or somewhere else in Quebec, I want you to be able to find information that’s relevant to your area.</p>
     <p>I’m also continuously working on adding more educational content, explanations and resources to help make real estate easier to understand.</p>
-
-    <h2>Let’s Stay Connected</h2>
+    </div></details>
+    <details class="fold"><summary><h2>Let’s Stay Connected</h2></summary><div class="fold-in">
     <p>Real estate is constantly changing, and I think it’s worth staying informed about what’s happening in the communities around us.</p>
     <p>If you’d like, you can <a href="#updates">sign up for neighbourhood updates</a>. I’ll send you an occasional email when there’s something meaningful worth sharing about your area.</p>
     <p>No unnecessary emails or constant promotions. Just information that I think is worth your time.</p>
-
-    <h2>Have a Question? I’d Love to Hear From You.</h2>
+    </div></details>
+    <details class="fold"><summary><h2>Have a Question? I’d Love to Hear From You.</h2></summary><div class="fold-in">
     <p>One of the things I enjoy most about learning real estate is researching questions and discovering answers to things I hadn’t thought about before.</p>
     <p>If you have a question about buying a home, selling a property, municipal assessments, property values or anything else related to real estate in Quebec, feel free to <a href="ask.html">send it my way</a>.</p>
     <p>I personally read and respond to every question. If I don’t know the answer, I’ll take the time to look into it and learn something along the way.</p>
     <p>You don’t have to be planning to buy or sell a home. If you’re curious about something, that’s reason enough to reach out.</p>
-
-    <h2>A Little More About My Journey</h2>
+    </div></details>
+    <details class="fold"><summary><h2>A Little More About My Journey</h2></summary><div class="fold-in">
     <p>I’m still a student, and I have a lot ahead of me. I’m approaching this journey with the mindset that there’s always something new to learn, someone new to learn from and another way to improve.</p>
     <p>I don’t claim to know everything, and I’m not here to pretend otherwise. I’m here to learn, share what I discover and hopefully make a difference by helping more people understand real estate.</p>
     <p>I also share short educational videos on Instagram, <a href="https://www.instagram.com/thierryknafo/" rel="me noopener">@thierryknafo</a>, where I cover real estate topics, explain concepts and share what I’m learning along the way.</p>
     <p>Ultimately, I want to build something that people can come back to whenever they have a question about real estate. A place where information is accessible, explanations are understandable and learning is always free.</p>
     <p>Thank you for taking the time to visit. I hope you find something useful here.</p>
+    </div></details>
     <p class="sign">— Thierry Knafo</p>
     <p class="disc">I’m currently a residential real estate student in Quebec and am not yet a licensed real estate broker. The content on this website is provided for general educational and informational purposes only and does not constitute professional real estate, financial or legal advice.</p>
   </div>
@@ -83,7 +83,9 @@
 .photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;z-index:1}.mono{font:500 60px var(--serif);color:#56607c}
 .about-text h1{font-size:clamp(32px,4vw,44px);margin:0 0 18px}
 .about-text .lead{font-size:22px;color:var(--accent);margin-bottom:22px}
-.about-text h2{font-size:25px;margin:48px 0 14px;padding-top:28px;border-top:1px solid var(--line)}
+.about-text .fold:first-of-type{margin-top:28px;border-top:1px solid var(--line)}
+.about-text .fold h2{font-size:22px}
+.about-text .fold-in p:last-child{margin-bottom:0}
 .about-text p{margin:0 0 16px}
 .about-text .sign{margin-top:24px;color:var(--accent);font-size:20px}
 .about-text .disc{margin-top:36px;padding-top:18px;border-top:1px solid var(--line);font-size:15.5px;line-height:1.6;color:var(--mute)}
