@@ -1,6 +1,6 @@
 # Builds the bilingual site from the English pages and the article data.
 #   python3 tools/build.py
-# It writes: articles/*.html, fr/*.html, fr/articles/*.html, assets/articles.js, sitemap.xml, robots.txt,
+# It writes: articles/*.html, fr/*.html, fr/articles/*.html, assets/search-index.js, sitemap.xml, robots.txt,
 # and the search-engine tags (title, description, canonical, hreflang, structured data) in every page.
 # English pages are edited in place between <!--seo--> and <!--/seo-->; everything else in them is left alone.
 
@@ -9,7 +9,8 @@ import html, json, os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
-import articles_en, articles_fr, fr_pages, seo_build, seo_content, legal_content
+import articles_en, articles_fr, articles_more_en, articles_more_fr, article_charts, article_groups
+import fr_pages, seo_build, seo_content, legal_content
 
 # The live address of the site, without a trailing slash. Change this one line once the domain is known.
 BASE = 'https://thierryknafo.com'
@@ -49,10 +50,10 @@ SEO = {
   ('Calculateur de flux de trésorerie mensuel pour immeuble locatif au Québec | Thierry Knafo',
    "Estimez le flux de trésorerie mensuel d'un immeuble locatif au Québec après l'inoccupation, les dépenses et l'hypothèque, les fonds requis pour l'acquérir et les principaux ratios.")),
  'articles.html': (
-  ('Quebec Real Estate Articles | Thierry Knafo',
-   'Articles on the Quebec real estate market, including the legal warranty, the Declarations by the seller, municipal assessments, the certificate of location, home values and investment strategies.'),
-  ('Articles sur l\'immobilier au Québec | Thierry Knafo',
-   "Articles sur le marché immobilier québécois, notamment la garantie légale, Déclarations du vendeur, évaluation municipale, certificat de localisation, valeur des propriétés et stratégies d'investissement.")),
+  ('Quebec Real Estate Articles: Buying, Mortgages, Prices | Thierry Knafo',
+   'Clear articles on Quebec real estate, sorted by topic: buying a home, mortgages, documents and protection, prices and the market, and investing.'),
+  ('Articles sur l\'immobilier au Québec : achat, hypothèque, prix | Thierry Knafo',
+   "Des articles clairs sur l'immobilier au Québec, classés par sujet : acheter une propriété, hypothèque, documents et protection, prix et marché, et investir.")),
  'about.html': (
   ('About Thierry Knafo, Residential Real Estate Student',
    'Thierry Knafo is a residential real estate student in Quebec who shares clear, free information on property values, municipal assessments and how real estate works, and answers every question personally.'),
@@ -146,8 +147,13 @@ def h1_count(s):
 
 # ---------- articles ----------
 
-DATA = {'en': articles_en.A, 'fr': articles_fr.A}
-ORDER = ['warranty', 'ds', 'assessment', 'certificate', 'brrrr', 'values']   # newest first in the list
+DATA = {'en': {**articles_en.A, **articles_more_en.A}, 'fr': {**articles_fr.A, **articles_more_fr.A}}
+NEW = list(articles_more_en.A)                # written December 28, 2026; the others are from December 11
+NEW_DATE = '2026-12-28'
+GROUPS = article_groups.GROUPS                # topics of the Blog page, in order
+ORDER = [k for g in GROUPS for k in g[3]]
+GROUP_OF = {k: g for g in GROUPS for k in g[3]}
+assert sorted(ORDER) == sorted(DATA['en']) and len(set(ORDER)) == len(ORDER), 'every article belongs to one topic'
 for k in ORDER:
     for L in 'en', 'fr':
         assert k in DATA[L], (L, k)
@@ -157,29 +163,93 @@ def strip_tags(t):
     return re.sub(r'<[^>]+>', '', t)
 
 
-def render_article(L, k):
+def fr_marks(t):
+    """French punctuation: non-breaking space inside guillemets and before a colon (text only, not inside tags)."""
+    return re.sub(r'>[^<]+', lambda m: m.group(0).replace('« ', '«' + NBSP).replace(' »', NBSP + '»').replace(' : ', NBSP + ': '), t)
+
+
+def article_body(L, k):
+    """The article text with its links, charts and heading ids, before it is laid out."""
     a = DATA[L][k]
-    other = 'fr' if L == 'en' else 'en'
-    ui = UI[L]
-    up = '../../' if L == 'fr' else '../'   # from the article to the site root
-    body = a['body']
     faq = a.get('faq') or []
-    if '{FAQ}' in body:
-        assert faq, (L, k, 'FAQ token without questions')
-        sec = f'<section class="faq">\n<h2>{ui["faq"]}</h2>\n' + '\n'.join(f'<h3>{q}</h3>\n<p>{ans}</p>' for q, ans in faq) + '\n</section>'
-        body = body.replace('{FAQ}', sec)
-    else:
-        assert not faq, (L, k, 'questions without FAQ token')
+    body = a['body']
+    assert ('{FAQ}' in body) == bool(faq), (L, k, 'questions and FAQ token do not match')
+    body = body.replace('{FAQ}', f'<h2>{UI[L]["faq"]}</h2>\n' + '\n'.join(f'<h3>{q}</h3>\n<p>{ans}</p>' for q, ans in faq))
     body = re.sub(r'\{link:(\w+)\}', lambda m: DATA[L][m.group(1)]['slug'] + '.html', body)
     body = re.sub(r'\{page:([\w-]+)\}', lambda m: '../' + m.group(1) + '.html', body)
-    body = seo_build.add_heading_ids(body)
-    assert '{' not in re.sub(r'<script.*?</script>', '', body, flags=re.S) or True
-    rel = ''.join(f'<li><a href="{DATA[L][r]["slug"]}.html">{html.escape(DATA[L][r]["title"])}<small>{html.escape(DATA[L][r]["summary"])}</small></a></li>' for r in a['related'])
-    byline = ''
-    if a.get('byline'):
-        byline = ('<p class="byline">Rédigé par un étudiant en courtage immobilier résidentiel</p>' if L == 'fr'
-                  else '<p class="byline">Written by a residential real estate student</p>')
-    who_js = ''
+    body = re.sub(r'\{chart:(\w+)\}', lambda m: article_charts.CHARTS[m.group(1)](L), body)
+    return seo_build.add_heading_ids(body)
+
+
+def closed(head, inner, cls=''):
+    return f'<details{cls}><summary>{head}</summary><div class="in">\n{inner.strip()}\n</div></details>'
+
+
+def lay_out(L, k):
+    """One layout for every article: the answer, the key points, the main sections, then the details in sections that open.
+    Nothing is removed: closed sections stay in the page for search engines and for "find in page"."""
+    a, body = DATA[L][k], article_body(L, k)
+    T = lambda en, fr: fr if L == 'fr' else en
+    body, _, tail = body.partition('<hr>')
+    disc, src = re.match(r'\s*(<p class="disc">.*?</p>)?\s*(.*)', tail, flags=re.S).groups()
+    keys = re.search(r'<div class="keys">.*?</div>', body, flags=re.S)
+    if keys:
+        body = body.replace(keys.group(0), '')
+    parts = re.split(r'(?=<h2[\s>])', body)
+    lead, parts = parts[0].strip(), parts[1:]
+    lead = f'<p class="short">{a["short"]}</p>' if a.get('short') else re.sub(r'^<p( class="lead")?>', '<p class="short">', lead)
+    top, more, faq = [], [], ''
+    for n, part in enumerate(parts):
+        head, inner = re.match(r'(<h2.*?</h2>)(.*)', part, flags=re.S).groups()
+        if strip_tags(head) == UI[L]['faq']:
+            qs = re.findall(r'(<h3.*?</h3>)(.*?)(?=<h3|$)', inner, flags=re.S)
+            faq = f'<section class="faq">\n{head}\n' + '\n'.join(closed(q, x) for q, x in qs) + '\n</section>'
+        elif 'data-more' in head or (k not in NEW and n > 0):      # older articles keep their first section open
+            more.append(closed(head.replace(' data-more', ''), inner))
+        else:
+            top.append(part.strip())
+    out = [lead]
+    if keys:
+        out.append(keys.group(0))
+    out += top
+    links = []
+    for c in a.get('calc') or article_groups.OLD_CALC.get(k, []):
+        en, fr, n_en, n_fr = article_groups.CALC[c]
+        page = fr if L == 'fr' else en
+        if os.path.exists(os.path.join(ROOT, 'fr/' * (L == 'fr') + page)):
+            links.append(f'<a href="../{page}">{T(n_en, n_fr)}</a>')
+    if links:
+        out.append(f'<div class="try"><p>{T("Try it with your own numbers", "Essayez avec vos propres chiffres")}</p>{"".join(links)}</div>')
+    if more:
+        out.append(f'<section class="more"><p class="eyebrow">{T("More detail", "Plus de détails")}</p>\n' + '\n'.join(more) + '\n</section>')
+    out.append(faq)
+    if disc:
+        out.append(disc)
+    m = re.match(r'(<h2.*?</h2>)(.*)', src.strip(), flags=re.S)
+    if m:
+        out.append(closed(*m.groups(), cls=' class="srcs"'))
+    return '\n'.join(x for x in out if x)
+
+
+OPEN_JS = ('<script>(function(){function o(){var e=location.hash&&document.getElementById(decodeURIComponent(location.hash.slice(1)));'
+           'for(var d=e&&e.closest("details");d;d=d.parentElement.closest("details"))d.open=true;if(e)e.scrollIntoView()}'
+           'addEventListener("hashchange",o);if(location.hash)addEventListener("load",o);'
+           'addEventListener("beforeprint",function(){document.querySelectorAll("details").forEach(function(d){d.open=true})})})()</script>')
+
+
+def render_article(L, k):
+    a = DATA[L][k]
+    ui = UI[L]
+    fi = 1 if L == 'fr' else 0
+    up = '../../' if L == 'fr' else '../'   # from the article to the site root
+    faq = a.get('faq') or []
+    body = lay_out(L, k)
+    group = GROUP_OF[k]
+    date = NEW_DATE if k in NEW else PUBLISHED
+    day = {'2026-12-28': ('December 28, 2026', '28 décembre 2026'), '2026-12-11': ('December 11, 2026', '11 décembre 2026')}[date][fi]
+    checked = (('By Thierry Knafo, residential real estate student', 'Par Thierry Knafo, étudiant en courtage immobilier résidentiel')[fi] + '<br>'
+               + (('Figures checked on ', 'Chiffres vérifiés le ') if k in NEW else ('Figures as of ', 'Chiffres en date du '))[fi] + day)
+    rel = ''.join(f'<li><a href="{DATA[L][r]["slug"]}.html">{html.escape(article_groups.LIST[r][fi][0])}<small>{html.escape(article_groups.LIST[r][fi][1])}</small></a></li>' for r in a['related'])
     path = ('fr/' if L == 'fr' else '') + 'articles/' + a['slug'] + '.html'
     en_path = 'articles/' + DATA['en'][k]['slug'] + '.html'
     fr_path = 'articles/' + DATA['fr'][k]['slug'] + '.html'
@@ -187,9 +257,9 @@ def render_article(L, k):
     ld = [{
         '@context': 'https://schema.org', '@type': 'Article',
         'headline': strip_tags(a['title'])[:110], 'description': a['desc'],
-        'inLanguage': ui['lang'], 'datePublished': PUBLISHED, 'dateModified': PUBLISHED,
+        'inLanguage': ui['lang'], 'datePublished': date, 'dateModified': NEW_DATE, 'articleSection': group[1][fi],
         'author': {'@type': 'Person', 'name': AUTHOR, 'url': url(L, 'about.html'),
-                   'jobTitle': 'Étudiant en courtage immobilier résidentiel' if L == 'fr' else 'Residential real estate brokerage student'},
+                   'jobTitle': 'Étudiant en courtage immobilier résidentiel' if L == 'fr' else 'Residential real estate student'},
         'mainEntityOfPage': {'@type': 'WebPage', '@id': me},
         'keywords': ', '.join(a['tags']),
     }]
@@ -198,14 +268,12 @@ def render_article(L, k):
                    'mainEntity': [{'@type': 'Question', 'name': strip_tags(q),
                                    'acceptedAnswer': {'@type': 'Answer', 'text': strip_tags(ans)}} for q, ans in faq]})
     home_l, blog_l = ('Accueil', 'Blogue') if L == 'fr' else ('Home', 'Blog')
-    tt = strip_tags(a['title'])
+    tt, short_name = strip_tags(a['title']), article_groups.LIST[k][fi][0]
     ld.append(seo_build.crumbs_ld([(home_l, url(L, 'index.html')), (blog_l, url(L, 'articles.html')), (tt, me)]))
-    crumbs = seo_build.crumbs_html(L, [(home_l, '../index.html'), (blog_l, '../articles.html'), (tt, None)])
-    title, desc = a['seo'], a['desc']
+    crumbs = seo_build.crumbs_html(L, [(home_l, '../index.html'), (blog_l, '../articles.html'), (short_name, None)])
+    title, desc, h1 = a['seo'], a['desc'], a['title']
     if L == 'fr':
-        body, rel, title, desc = fr_typo(body), fr_typo(rel), fr_typo(title), fr_typo(desc)
-        for b in ld:
-            pass
+        body, rel, title, desc, h1 = fr_marks(fr_typo(body)), fr_typo(rel), fr_typo(title), fr_typo(desc), fr_typo(h1).replace(' : ', NBSP + ': ')
     page = f'''<!doctype html>
 <html lang="{'fr-CA' if L == 'fr' else 'en'}">
 <head>
@@ -214,36 +282,50 @@ def render_article(L, k):
 <link rel="preload" href="{up}assets/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{up}assets/site.css">
 <link rel="stylesheet" href="{up}assets/chrome.css">
+<link rel="stylesheet" href="{up}assets/article.css">
 </head>
 <body data-ink="facade">
 <main class="page" id="main">
 {crumbs}
-<article class="prose frost">
-<div class="eyebrow">{html.escape(a['eyebrow'])}</div>
-<h1>{a['title']}</h1>
-{byline}
-{body.strip()}
+<article class="prose art">
+<div class="eyebrow">{html.escape(group[1][fi])}</div>
+<h1>{h1}</h1>
+<p class="checked">{checked}</p>
+{body}
 </article>
-{seo_build.author_box(L, '../')}
-<aside class="related frost" aria-labelledby="rel-h">
+<aside class="related" aria-labelledby="rel-h">
 <h2 id="rel-h">{ui['related']}</h2>
 <ul>{rel}</ul>
 </aside>
-{seo_build.cta_html(L, '../')}
-<div class="frost" style="margin-top:64px;padding-top:40px;border-top:1px solid var(--line)" data-signup="article"></div>
+{seo_build.author_box(L, '../')}
+<div style="margin-top:64px;padding-top:40px;border-top:1px solid var(--line)" data-signup="article"></div>
 </main>
-<script src="{up}assets/site.js"></script>{who_js}
+<script src="{up}assets/site.js"></script>
+{OPEN_JS}
 </body>
 </html>
 '''
-    if L == 'fr':
-        page = page.replace('<h1>' + a['title'] + '</h1>', '<h1>' + fr_typo(a['title']) + '</h1>')
     page = inject(page, head_block(L, en_path, fr_path, title, desc, ld, path))
-    leftover = re.findall(r'\{(?:link|page|FAQ)[^}]*\}', page)
+    leftover = re.findall(r'\{(?:link|page|chart|FAQ)[^}]*\}|data-more', page)
     assert not leftover, (L, k, leftover)
     assert h1_count(page) == 1, (L, k)
     write(path, page)
     return path
+
+
+def blog_topics(L):
+    """The Blog page list: a line of topics, then each topic with its articles."""
+    fi = 1 if L == 'fr' else 0
+    E = html.escape
+    out = '<ul class="topics">' + ''.join(f'<li><a href="#{g[0]}">{E(g[1][fi])}</a></li>' for g in GROUPS) + '</ul>\n'
+    for gid, name, line, keys in GROUPS:
+        li = ''
+        for k in keys:
+            a, (n, d) = DATA[L][k], article_groups.LIST[k][fi]
+            words = seo_build.norm(' '.join([strip_tags(a['title']), n, d, a['summary'], *a['tags']]))
+            li += f'<li data-k="{E(words)}"><a href="articles/{a["slug"]}.html"><b>{E(n)}</b>{E(fr_typo(d) if fi else d)}</a></li>\n'
+        out += f'<section class="topic" id="{gid}"><h2>{E(name[fi])}</h2><p>{E(line[fi])}</p>\n<ul>{li}</ul></section>\n'
+    return out
 
 
 # ---------- French site pages ----------
@@ -323,6 +405,9 @@ def page_extras(L, name, regs, reg_slug):
         ld.append(seo_build.faq_ld(L, faq, lambda x: x))
     if name in PAGE_ARTICLES:
         more += seo_build.related_html(L, art_links(L, '', PAGE_ARTICLES[name]))
+    if name == 'articles.html':
+        ld.append({'@context': 'https://schema.org', '@type': 'ItemList', 'name': lab, 'itemListElement': [
+            {'@type': 'ListItem', 'position': i + 1, 'name': strip_tags(DATA[L][k]['title']), 'url': url(L, 'articles/' + DATA[L][k]['slug'] + '.html')} for i, k in enumerate(ORDER)]})
     if name not in ('ask.html',):
         more += seo_build.cta_html(L, '')
     return crumbs, more, ld
@@ -359,20 +444,6 @@ def main():
         for k in ORDER:
             built.append(render_article(L, k))
 
-    # article list used by the articles page and the home search
-    def lst(L):
-        out = []
-        for k in ORDER:
-            a = DATA[L][k]
-            t = (lambda x: fr_typo(x)) if L == 'fr' else (lambda x: x)
-            out.append({'slug': a['slug'], 'title': t(strip_tags(a['title'])), 'date': PUBLISHED,
-                        'summary': t(a['summary']), 'tags': a['tags']})
-        return out
-    js = ('/* Generated by tools/build.py from tools/articles_en.py and tools/articles_fr.py. Edit those files, then run the build. */\n'
-          'window.ARTICLES_BY_LANG = ' + json.dumps({'en': lst('en'), 'fr': lst('fr')}, ensure_ascii=False, indent=1) + ';\n'
-          "window.ARTICLES = window.ARTICLES_BY_LANG[/^fr/i.test(document.documentElement.lang || '') ? 'fr' : 'en'];\n")
-    write('assets/articles.js', js)
-
     # location pages: every region and the larger municipalities
     D = json.loads(read('quebec-home-values-data.json'))
     MTL = json.loads(re.search(r'const MTL=(\[.*?\]);', read('quebec-home-values.html')).group(1))
@@ -405,6 +476,7 @@ def main():
         c_en, m_en, ld_en = page_extras('en', name, regs, reg_slug)
         c_fr, m_fr, ld_fr = page_extras('fr', name, regs, reg_slug)
         src, fr_src = fill(fill(src, 'crumbs', c_en), 'more', m_en), fill(fill(fr_src, 'crumbs', c_fr), 'more', m_fr)
+        src, fr_src = fill(src, 'topics', blog_topics('en')), fill(fr_src, 'topics', blog_topics('fr'))
         en = inject(src, head_block('en', name, name, t_en, d_en, ld_en, name))
         fr = inject(fr_src, head_block('fr', name, name, t_fr, d_fr, ld_fr, 'fr/' + name))
         page_html[name] = {'en': en, 'fr': fr}
@@ -438,7 +510,7 @@ def main():
         arts = []
         for k in ORDER:
             a = DATA[L][k]
-            body = seo_build.add_heading_ids(re.sub(r'\{FAQ\}', '<h2>FAQ</h2>' + ''.join(f'<h3>{q}</h3><p>{an}</p>' for q, an in (a.get('faq') or [])), a['body']))
+            body = article_body(L, k).partition('<hr>')[0]
             arts.append((t(strip_tags(a['title'])), 'articles/' + a['slug'] + '.html', t(a['summary']), a['tags'], body))
         idx[L] = seo_build.search_index(L, pages, arts, regs, reg_slug, slugs, trows, MTL, t)
     write('assets/search-index.js', '/* Generated by tools/build.py: keywords of every page, article, region and borough, for the home page search. */\n'

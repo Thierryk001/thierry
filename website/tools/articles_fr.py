@@ -320,7 +320,7 @@ body='''
 <tr><td>De 2 136 500 $ à 3 113 000 $</td><td>3,5 %</td></tr>
 <tr><td>Plus de 3 113 000 $</td><td>4 %</td></tr>
 </tbody></table></div>
-<p>Appliquées à une base d'imposition de 700 000 $, ces tranches donnent des droits de 9 349 $. Les autres municipalités fixent leurs propres tranches, qu'il convient de vérifier localement.</p>
+<p>Appliquées à une base d'imposition de 700 000 $, ces tranches donnent des droits de 9 349 $. Pour 2027, le facteur comparatif est de 1,04 et les deux premiers seuils passent à 64 400 $ et à 322 600 $, ce qui ramène les droits sur 700 000 $ à 9 304 $. Les autres municipalités fixent leurs propres tranches, qu'il convient de vérifier localement.</p>
 <p><strong>Ce qui, en général, ne s'y fie pas :</strong> les prêteurs hypothécaires. Les prêteurs se fondent généralement sur le prix d'achat et, au besoin, sur une évaluation commandée à cette fin. Le rapport d'un évaluateur agréé est une opinion détaillée de la valeur à une date précise, ce qui en fait un outil différent d'un rôle établi pour l'ensemble d'une municipalité.</p>
 
 <h2>Avantages et limites de l'évaluation</h2>
