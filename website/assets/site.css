@@ -1,8 +1,6 @@
 /* Blue ink on cream, after Thierry's reference picture: one quiet serif (Newsreader, served from this site),
    cobalt for names, headings, links and buttons, deep navy for reading, thin ink rules, lots of space.
    One column on every page so you scroll down for more instead of seeing everything at once. */
-@font-face{font-family:"Newsreader";src:url(fonts/newsreader.woff2) format("woff2");font-weight:200 800;font-style:normal;font-display:swap}
-@font-face{font-family:"Newsreader";src:url(fonts/newsreader-italic.woff2) format("woff2");font-weight:200 800;font-style:italic;font-display:swap}
 :root{
   color-scheme:light;
   --bg:#faf3e6;--cream:#faf3e6;--paper:#fffbf3;--soft:#f3ecdd;
@@ -24,11 +22,11 @@ img{max-width:100%}
 .ambient{display:none}
 
 /* page layout: one readable column */
-.page{padding:calc(env(safe-area-inset-top,0px) + 128px) 20px 72px;max-width:760px;margin:0 auto}
+.page{padding:calc(env(safe-area-inset-top,0px) + 108px) 20px 72px;max-width:760px;margin:0 auto}
 .page-head{margin:0 0 48px}
 .page-head h1{font-size:clamp(34px,5vw,48px)}
 .page-head p{margin:14px 0 0;font-size:18px;color:var(--mute);max-width:60ch}
-.eyebrow{font:500 13px var(--sans);letter-spacing:.12em;color:var(--accent)!important;text-transform:uppercase;color:var(--mute);margin-bottom:12px}
+.eyebrow{font:500 15px var(--sans);letter-spacing:.12em;color:var(--accent)!important;text-transform:uppercase;color:var(--mute);margin-bottom:12px}
 
 /* panels are plain: no boxes, just space */
 .frost{background:none;border:0;border-radius:0;box-shadow:none}
@@ -39,7 +37,7 @@ img{max-width:100%}
 .card h2,.card h3{font-size:25px;color:var(--accent);margin:4px 0 6px}
 a.card:hover h2,a.card:hover h3{color:var(--accent-2);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
 .card p{margin:0;color:var(--mute)}
-.card .meta{font-size:13px;color:var(--mute)}
+.card .meta{font-size:15px;color:var(--mute)}
 .empty{padding:32px 0}
 .empty p{color:var(--mute);margin:8px 0 18px;max-width:46ch}
 
@@ -54,9 +52,9 @@ a.card:hover h2,a.card:hover h3{color:var(--accent-2);text-decoration:underline;
 .prose th,.prose td{text-align:right;padding:9px 10px;border-bottom:1px solid var(--line)}
 .prose td:not(:first-child){font-variant-numeric:tabular-nums}
 .prose th:first-child,.prose td:first-child{text-align:left}
-.prose th{font-weight:600;color:var(--mute);font-size:13px}
+.prose th{font-weight:600;color:var(--mute);font-size:15px}
 .tablewrap{overflow-x:auto}
-.note{font-size:14px;color:var(--mute)}
+.note{font-size:15.5px;color:var(--mute)}
 .prose .lead{font-size:20px;color:var(--ink)}
 .prose ul,.prose ol{margin:0 0 20px;padding-left:1.3em}
 .prose li{margin:0 0 8px}
@@ -78,9 +76,5 @@ a.card:hover h2,a.card:hover h3{color:var(--accent-2);text-decoration:underline;
 .related ul{list-style:none;margin:0;padding:0}
 .related a{display:block;padding:14px 0;border-bottom:1px solid var(--line);text-decoration:none;color:var(--accent);font-weight:500}
 .related a:hover{color:var(--accent)}
-.related small{display:block;color:var(--mute);font-weight:400;font-size:14px;margin-top:2px}
+.related small{display:block;color:var(--mute);font-weight:400;font-size:15.5px;margin-top:2px}
 
-/* the drawing at the foot of every page, fading up into the paper like the reference */
-.inkband{display:block;width:100%;max-width:1344px;margin:24px auto 0;pointer-events:none;
-  -webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 34%);mask-image:linear-gradient(to bottom,transparent 0,#000 34%)}
-.inkband img{display:block;width:100%;height:auto}
