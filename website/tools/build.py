@@ -314,7 +314,7 @@ def page_extras(L, name, regs, reg_slug):
     if name == 'about.html':
         ld.append({'@context': 'https://schema.org', '@type': 'ProfilePage', 'url': url(L, name), 'mainEntity': seo_build.person_ld(L, url)})
     if faq:
-        more += seo_build.faq_html(L, faq, lambda x: x)
+        more += (seo_build.fold_faq if name in ('mortgage-calculator.html', 'rental-calculator.html') else lambda l, f: seo_build.faq_html(l, f, lambda x: x))(L, faq)
         ld.append(seo_build.faq_ld(L, faq, lambda x: x))
     if name in PAGE_ARTICLES:
         more += seo_build.related_html(L, art_links(L, '', PAGE_ARTICLES[name]))

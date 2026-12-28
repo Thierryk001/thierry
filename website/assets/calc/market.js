@@ -22,13 +22,13 @@ var MKT = (() => {
     const st = nice((y1 - y0) / 4 || 1); y0 = Math.floor(y0 / st + 1e-9) * st; y1 = Math.ceil(y1 / st - 1e-9) * st;
     const X = t => L + (t - x0) / (x1 - x0 || 1) * (W - L - R), Y = v => T + (1 - (v - y0) / (y1 - y0 || 1)) * (H - T - B);
     let g = '';
-    for (let v = y0; v <= y1 + st / 1e6; v += st) g += `<line class="g" x1="${L}" x2="${W - R}" y1="${Y(v).toFixed(1)}" y2="${Y(v).toFixed(1)}"/><text x="${L - 8}" y="${(Y(v) + 5).toFixed(1)}" text-anchor="end">${E(fy(Math.abs(v) < st / 1e6 ? 0 : v))}</text>`;
+    for (let v = y0; v <= y1 + st / 1e6; v += st) g += `<line class="g" stroke="#ddd3bf" x1="${L}" x2="${W - R}" y1="${Y(v).toFixed(1)}" y2="${Y(v).toFixed(1)}"/><text fill="#5b6070" x="${L - 8}" y="${(Y(v) + 5).toFixed(1)}" text-anchor="end">${E(fy(Math.abs(v) < st / 1e6 ? 0 : v))}</text>`;
     const ya = new Date(x0).getUTCFullYear(), yb = new Date(x1).getUTCFullYear();
-    for (let y = ya; y <= yb; y++) { const t = Date.UTC(y, 0, 1); if (t >= x0 - 864e5 && X(t) < W - 40) g += `<text x="${X(Math.max(t, x0)).toFixed(1)}" y="${H - 6}">${y}</text>`; }
+    for (let y = ya; y <= yb; y++) { const t = Date.UTC(y, 0, 1); if (t >= x0 - 864e5 && X(t) < W - 40) g += `<text fill="#5b6070" x="${X(Math.max(t, x0)).toFixed(1)}" y="${H - 6}">${y}</text>`; }
     series.slice().reverse().forEach(s => {
       const i = series.indexOf(s); let d = '';
       s.p.forEach(([k, v], j) => { const x = X(pd(k).getTime()).toFixed(1), y = Y(v).toFixed(1); d += !j ? `M${x},${y}` : s.step ? `H${x}V${y}` : `L${x},${y}`; });
-      if (s.step) d += 'H' + (W - R); g += `<path class="s${i}" d="${d}"/>`;
+      if (s.step) d += 'H' + (W - R); g += `<path class="s${i}" fill="none" stroke="${i ? '#8f9bbd' : '#2445a6'}" stroke-width="2.5" d="${d}"/>`;
     });
     return `<figure class="kfig"><figcaption>${E(title)}</figcaption>${series.length > 1 ? `<p class="kleg">${series.map((s, i) => `<span class="s${i}">${E(s.n)}</span>`).join('')}</p>` : ''}<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${E(title)}">${g}</svg></figure>`;
   }

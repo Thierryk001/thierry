@@ -93,9 +93,8 @@ MORT_RENT_COMMON = [
 
 P['mortgage-calculator.html'] = MORT_RENT_COMMON + [
     ('<p class="sub" id="paysub">per month</p>', '<p class="sub" id="paysub">par mois</p>'),
-    ('<div class="eyebrow">Calculator 1 of 2</div>\n  <h1>Mortgage payment calculator for Quebec</h1>', '<div class="eyebrow">Calculateur 1 de 2</div>\n  <h1>Calculateur de versement hypothécaire pour le Québec</h1>'),
-    ('<p>See your monthly payment, every dollar you need on closing day, and what the home costs you over the full life of the loan. Every result is an estimate to help you learn. Your lender, notary and accountant give you the real figures.</p>',
-     "<p>Consultez votre versement mensuel, toutes les sommes requises le jour de la signature et le coût de la propriété sur toute la durée du prêt. Chaque résultat est une estimation à des fins d'apprentissage. Votre prêteur, votre notaire et votre comptable vous fourniront les chiffres exacts.</p>"),
+    ('<h1>Mortgage payment calculator for Quebec</h1>', '<h1>Calculateur de versement hypothécaire pour le Québec</h1>'),
+    ('<p>Your monthly payment, the cash you need on closing day, and the cost of the whole loan.</p>', "<p>Votre versement mensuel, l'argent à prévoir le jour de la signature et le coût de tout le prêt.</p>"),
     ('aria-label="Mortgage calculator"', 'aria-label="Calculateur hypothécaire"'),
     ('<h3>The home and the loan</h3>', '<h3>La propriété et le prêt</h3>'),
     ('<small>For a new home bought from a builder, enter the price before GST and QST.</small>', '<small>Pour une propriété neuve achetée d\'un constructeur, entrez le prix avant la TPS et la TVQ.</small>'),
@@ -239,9 +238,8 @@ P['mortgage-calculator.html'] = MORT_RENT_COMMON + [
 ]
 
 P['rental-calculator.html'] = MORT_RENT_COMMON + [
-    ('<div class="eyebrow">Calculator 2 of 2</div>\n  <h1>Rental property calculator for Quebec</h1>', '<div class="eyebrow">Calculateur 2 de 2</div>\n  <h1>Calculateur pour immeuble locatif au Québec</h1>'),
-    ("<p>See whether a duplex, triplex or other rental property could generate or cost money each month, after vacancies, operating expenses and the mortgage. Every result is an estimate to help you learn. The starting values are only an example, so replace them with the real numbers of the property you're looking at.</p>",
-     "<p>Déterminez si un duplex, un triplex ou un autre immeuble locatif pourrait générer ou coûter de l'argent chaque mois, après les inoccupations, les dépenses d'exploitation et le prêt hypothécaire. Chaque résultat est une estimation à des fins d'apprentissage. Les valeurs de départ ne sont qu'un exemple; remplacez-les par les chiffres réels de l'immeuble qui vous intéresse.</p>"),
+    ('<h1>Rental property calculator for Quebec</h1>', '<h1>Calculateur pour immeuble locatif au Québec</h1>'),
+    ('<p>What a duplex, triplex or other rental would really leave you each month.</p>', "<p>Ce qu'un duplex, un triplex ou un autre immeuble locatif vous laisserait vraiment chaque mois.</p>"),
     ('aria-label="Rental calculator"', 'aria-label="Calculateur pour immeuble locatif"'),
     ('<h3>The property and the loan</h3>', '<h3>L\'immeuble et le prêt</h3>'),
     ('<label class="f">Number of units<span', '<label class="f">Nombre de logements<span'),

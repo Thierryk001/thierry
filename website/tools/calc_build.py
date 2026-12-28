@@ -19,10 +19,17 @@ def tr(L, en, fr):
     return fr if L == 'fr' else en
 
 
+# what a visitor needs first comes first in its section; anything not named here follows
+FIRST = ['ready', 'afford', 'incomeneed', 'rentbuy', 'partners', 'downplan', 'welcome', 'cmhcins', 'newbuild', 'ftb', 'shelter', 'listing', 'offer', 'condocheck', 'divided',
+         'rates', 'renew', 'quarter', 'nextrate', 'per100k', 'homevalue', 'netsheet', 'reno', 'buysell', 'holdsell', 'rent', 'leasedates', 'str', 'plexscore', 'househack', 'flip', 'mli', 'commercial', 'land',
+         'gain', 'homeexempt', 'rentyear', 'repair', 'rentaltax', 'taxrate', 'split', 'corp', 'smith']
+RANK = lambda i: FIRST.index(i) if i in FIRST else 99
+
+
 def items_of(g, L):
     """[(short name, address from the language root, one line)] for a group, existing pages first."""
     out = [(e[L][0], e['page'], e[L][1]) for e in EXISTING.values() if e['grp'] == g]
-    out += [(t[L]['short'], DIR[L] + t[L]['slug'] + '.html', t[L]['line']) for t in T.values() if t['grp'] == g]
+    out += [(t[L]['short'], DIR[L] + t[L]['slug'] + '.html', t[L]['line']) for _, t in sorted(T.items(), key=lambda x: RANK(x[0])) if t['grp'] == g]
     return out
 
 
