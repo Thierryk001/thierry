@@ -179,7 +179,7 @@ T['smith'] = dict(grp='taxes', js=['taxlib.js', 'smith.js'], main=['bal', 'sal',
        ('La manœuvre Smith est-elle légale?', 'Oui, si l’argent emprunté sert vraiment à gagner un revenu et que vous pouvez le prouver. Gardez un compte séparé et tous les relevés.'),
        ('Quel est le plus grand risque?', 'Une baisse du marché. L’emprunt reste le même pendant que les placements baissent.')]))
 
-T['shelter'] = dict(grp='buying', js=['taxlib.js', 'shelter.js'], main=['sal', 'yrs', 'room', 'hbp', 'two'],
+T['shelter'] = dict(grp='cash', js=['taxlib.js', 'shelter.js'], main=['sal', 'yrs', 'room', 'hbp', 'two'],
  en=dict(slug='fhsa-and-home-buyers-plan-tax-refund-calculator', short='FHSA and RRSP refunds', line='The tax refunds you get for saving toward a first home.',
   h1='FHSA and Home Buyers’ Plan tax refund calculator', title='FHSA and RRSP Home Buyers’ Plan: Tax Refund Calculator for Quebec',
   desc='See how much the FHSA and the RRSP Home Buyers’ Plan can add to your down payment in Quebec, with your tax refunds, alone or as a couple.',

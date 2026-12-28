@@ -5,31 +5,34 @@ HUB = {
  'en': dict(name='Know your numbers', h1='Know your numbers: Quebec real estate calculators',
    title='Quebec Real Estate Calculators: Buying, Selling, Renting, Investing | Thierry Knafo',
    desc='Free calculators for Quebec real estate: welcome tax, mortgage, down payment, rent increase, plex cash flow, capital gains and more. In plain words, with an example already filled in.',
-   lede='Pick what you’re trying to do. Each page has one clear answer, an example already filled in, and the rules explained in plain words.'),
+   lede='Pick what you’re trying to do.'),
  'fr': dict(name='Vos chiffres en clair', h1='Vos chiffres en clair : calculateurs immobiliers pour le Québec',
    title='Calculateurs immobiliers au Québec : acheter, vendre, louer, investir | Thierry Knafo',
    desc='Calculateurs gratuits pour l’immobilier au Québec : taxe de bienvenue, hypothèque, mise de fonds, augmentation de loyer, rentabilité d’un plex, gain en capital et plus. En mots simples, avec un exemple déjà rempli.',
-   lede='Choisissez ce que vous voulez faire. Chaque page donne une réponse claire, avec un exemple déjà rempli et les règles expliquées en mots simples.')}
+   lede='Choisissez ce que vous voulez faire.')}
 ALL = {
  'en': dict(slug='all-tools.html', name='All tools', h1='All tools', title='All Quebec Real Estate Tools and Calculators | Thierry Knafo',
-   desc='Every calculator on this site on one page, by section: buying, your mortgage, selling, renting, investing, taxes and bigger projects in Quebec.',
+   desc='Every calculator on this site on one page, by section: buying, your mortgage, selling, renting, investing, taxes and the market in Quebec.',
    lede='Everything in one place, by section.', find='Find a calculator', ph='Type a word, like rent or tax', none='Nothing matches that word. Try a shorter one.'),
  'fr': dict(slug='tous-les-outils.html', name='Tous les outils', h1='Tous les outils', title='Tous les outils et calculateurs immobiliers pour le Québec | Thierry Knafo',
-   desc='Tous les calculateurs du site sur une seule page, par section : acheter, votre hypothèque, vendre, louer, investir, impôt et grands projets au Québec.',
+   desc='Tous les calculateurs du site sur une seule page, par section : acheter, votre hypothèque, vendre, louer, investir, impôt et marché au Québec.',
    lede='Tout au même endroit, par section.', find='Trouver un calculateur', ph='Tapez un mot, comme loyer ou taxe', none='Aucun résultat pour ce mot. Essayez un mot plus court.')}
 DIR = {'en': 'quebec-real-estate/', 'fr': 'immobilier-quebec/'}
 
 # key, English and French: (friendly name, plain subject, address, search heading, title, description, one line)
 GROUPS = [
  ('buying', dict(
-   en=('Before you buy', 'Buying a home', 'buying-a-home-in-quebec', 'Buying a home in Quebec: calculators', 'Buying a Home in Quebec: Welcome Tax, Down Payment and Budget Calculators', 'Work out what you can afford in Quebec, the down payment, the welcome tax and the cash you need at the notary, before you visit a home.', 'What you can afford, the cash you need and the help you can get.'),
-   fr=('Avant d’acheter', 'Acheter une propriété', 'acheter-une-maison-au-quebec', 'Acheter une maison au Québec : calculateurs', 'Acheter une maison au Québec : calculs de budget, mise de fonds et taxe de bienvenue', 'Calculez ce que vous pouvez payer au Québec, la mise de fonds, la taxe de bienvenue et l’argent à prévoir chez le notaire, avant de visiter.', 'Ce que vous pouvez payer, l’argent à prévoir et l’aide offerte.'))),
+   en=('Can I buy?', 'Buying a home', 'buying-a-home-in-quebec', 'Buying a home in Quebec: can I afford it?', 'Buying a Home in Quebec: What You Can Afford and the Income You Need', 'Find out if you’re ready to buy in Quebec, what you can afford, the income the bank wants, and whether renting or buying is better for you.', 'What you can afford, the income you need, and rent or buy.'),
+   fr=('Puis-je acheter?', 'Acheter une propriété', 'acheter-une-maison-au-quebec', 'Acheter une maison au Québec : en ai-je les moyens?', 'Acheter une maison au Québec : capacité d’achat et revenu nécessaire', 'Voyez si vous êtes prêt à acheter au Québec, ce que vous pouvez payer, le revenu demandé par la banque, et s’il vaut mieux louer ou acheter.', 'Ce que vous pouvez payer, le revenu requis, et louer ou acheter.'))),
+ ('cash', dict(
+   en=('The cash you need', 'Down payment and costs', 'down-payment-and-closing-costs-quebec', 'Down payment and closing costs in Quebec', 'Down Payment and Closing Costs in Quebec: Welcome Tax, CMHC, FHSA and Rebates', 'Plan the cash to buy a home in Quebec: the down payment, the welcome tax, CMHC insurance, GST and QST on a new home, and the money first-time buyers get back.', 'The down payment, the welcome tax, and the money you get back.'),
+   fr=('L’argent à prévoir', 'Mise de fonds et frais', 'mise-de-fonds-et-frais-d-achat-quebec', 'Mise de fonds et frais d’achat au Québec', 'Mise de fonds et frais d’achat au Québec : taxe de bienvenue, SCHL et CELIAPP', 'Planifiez l’argent pour acheter au Québec : mise de fonds, taxe de bienvenue, assurance SCHL, TPS et TVQ sur le neuf, et l’argent remis aux premiers acheteurs.', 'La mise de fonds, la taxe de bienvenue et l’argent récupéré.'))),
  ('choosing', dict(
    en=('Choosing the right home', 'Choosing a home', 'choosing-a-home-in-quebec', 'Choosing a home in Quebec: checks before you offer', 'Choosing a Home in Quebec: Listing Red Flags, Condo Check and Offer Planner', 'Before you make an offer in Quebec: read a listing properly, check a condo’s papers, compare divided and undivided, and plan your price.', 'Read the listing, check the building, plan your offer.'),
    fr=('Choisir la bonne propriété', 'Choisir une propriété', 'choisir-une-propriete-au-quebec', 'Choisir une propriété au Québec : vérifier avant d’offrir', 'Choisir une propriété au Québec : annonce, condo et plan d’offre', 'Avant de faire une offre au Québec : lisez bien une annonce, vérifiez les documents d’un condo, comparez divise et indivise, et planifiez votre prix.', 'Lire l’annonce, vérifier l’immeuble, planifier l’offre.'))),
  ('mortgage', dict(
-   en=('Your mortgage', 'Mortgages', 'quebec-mortgage-calculators', 'Quebec mortgage calculators', 'Quebec Mortgage Calculators: Payment, Renewal and Penalty', 'Calculate a mortgage payment in Quebec, compare renewal offers, and see what breaking your mortgage would cost.', 'The payment, the renewal and the cost of changing your mind.'),
-   fr=('Votre hypothèque', 'Hypothèque', 'calculateurs-hypothecaires-quebec', 'Calculateurs hypothécaires pour le Québec', 'Calculateurs hypothécaires au Québec : versement, renouvellement et pénalité', 'Calculez un versement hypothécaire au Québec, comparez vos offres de renouvellement et voyez ce que coûterait briser votre hypothèque.', 'Le versement, le renouvellement et le coût pour changer d’idée.'))),
+   en=('Your mortgage', 'Mortgages', 'quebec-mortgage-calculators', 'Quebec mortgage calculators', 'Quebec Mortgage Calculators: Rates, Payment, Renewal and Penalty', 'Compare mortgage rates in Quebec, calculate your payment, see what a rate change costs, and check a renewal offer or a penalty.', 'Rates, the payment, the renewal and the penalty.'),
+   fr=('Votre hypothèque', 'Hypothèque', 'calculateurs-hypothecaires-quebec', 'Calculateurs hypothécaires pour le Québec', 'Calculateurs hypothécaires au Québec : taux, versement et renouvellement', 'Comparez les taux hypothécaires au Québec, calculez votre versement, voyez l’effet d’un changement de taux et vérifiez une offre de renouvellement ou une pénalité.', 'Les taux, le versement, le renouvellement et la pénalité.'))),
  ('selling', dict(
    en=('When you sell', 'Selling', 'selling-a-property-in-quebec', 'Selling a property in Quebec: calculators', 'Selling a Property in Quebec: What You Keep, Home Value and Renovations', 'See what a sale in Quebec leaves you after the broker fee, the mortgage, the penalty and the tax, and what your home is worth and which renovations pay back.', 'What your home is worth, and what a sale really leaves you.'),
    fr=('Au moment de vendre', 'Vendre', 'vendre-une-propriete-au-quebec', 'Vendre une propriété au Québec : calculateurs', 'Vendre une propriété au Québec : ce qu’il vous reste après les frais et l’impôt', 'Voyez ce qu’une vente au Québec vous laisse après la rétribution du courtier, l’hypothèque, la pénalité et l’impôt, ce que vaut votre propriété et quelles rénovations rapportent.', 'Ce que vaut votre propriété, et ce qu’une vente vous laisse vraiment.'))),
@@ -37,14 +40,14 @@ GROUPS = [
    en=('Landlords and tenants', 'Renting', 'renting-in-quebec', 'Renting in Quebec: calculators for landlords and tenants', 'Renting in Quebec: Rent Increase and Short-Term Rental Calculators', 'Calculate a fair rent increase with the 2026 Quebec method, and check if a short-term rental is allowed and worth it in Montreal.', 'Fair rent increases and short-term rentals.'),
    fr=('Propriétaires et locataires', 'Louer', 'louer-au-quebec', 'Louer au Québec : calculateurs pour propriétaires et locataires', 'Louer au Québec : calcul d’augmentation de loyer et location à court terme', 'Calculez une augmentation de loyer juste avec la méthode 2026 du Québec, et vérifiez si une location à court terme est permise et rentable à Montréal.', 'Des augmentations de loyer justes et la location à court terme.'))),
  ('investing', dict(
-   en=('Is it a good deal?', 'Investing', 'investing-in-a-plex-quebec', 'Investing in a plex in Quebec: calculators', 'Investing in a Plex in Quebec: Cash Flow and Return Calculators', 'Check if a duplex, triplex or small building in Quebec pays for itself: cash flow, return, financing and the price that would make it work.', 'See if a plex pays for itself before you make an offer.'),
-   fr=('Est-ce une bonne affaire?', 'Investir', 'investir-dans-un-plex-quebec', 'Investir dans un plex au Québec : calculateurs', 'Investir dans un plex au Québec : calculs de rentabilité et de rendement', 'Vérifiez si un duplex, un triplex ou un petit immeuble au Québec s’autofinance : flux de trésorerie, rendement, financement et prix qui fonctionnerait.', 'Voyez si un plex s’autofinance avant de faire une offre.'))),
+   en=('Is it a good deal?', 'Investing', 'investing-in-a-plex-quebec', 'Investing in real estate in Quebec: calculators', 'Investing in Real Estate in Quebec: Plex, Flip, Commercial and Land Calculators', 'Check if a plex, a flip, a commercial building or a piece of land in Quebec makes sense: cash flow, return, CMHC MLI Select financing and value.', 'Plexes, flips, bigger buildings and land.'),
+   fr=('Est-ce une bonne affaire?', 'Investir', 'investir-dans-un-plex-quebec', 'Investir en immobilier au Québec : calculateurs', 'Investir en immobilier au Québec : calculs pour plex, flip, commercial et terrain', 'Vérifiez si un plex, un flip, un immeuble commercial ou un terrain au Québec a du sens : flux de trésorerie, rendement, financement APH Select et valeur.', 'Plex, flips, grands immeubles et terrains.'))),
  ('taxes', dict(
    en=('Taxes in plain words', 'Taxes', 'real-estate-taxes-quebec', 'Real estate taxes in Quebec: calculators', 'Real Estate Taxes in Quebec: Rental Income, Depreciation and Capital Gains', 'Understand real estate tax in Quebec: rental income, repairs, depreciation, capital gains, the home exemption and companies, with 2027 brackets.', 'What the government takes, and when.'),
    fr=('L’impôt en mots simples', 'Impôt', 'impot-immobilier-quebec', 'L’impôt immobilier au Québec : calculateurs', 'Impôt immobilier au Québec : revenus de location, amortissement et gain en capital', 'Comprenez l’impôt immobilier au Québec : loyers, réparations, amortissement, gain en capital, exemption pour résidence et sociétés, avec les tranches 2027.', 'Ce que l’État prend, et quand.'))),
- ('projects', dict(
-   en=('Bigger buildings', 'Bigger projects', 'commercial-and-multi-unit-quebec', 'Commercial and multi-unit buildings in Quebec: calculators', 'Commercial, Land and 5+ Unit Buildings in Quebec: Calculators', 'Value a commercial building, plan CMHC MLI Select financing for 5 units or more, and see what a piece of land is worth to a project in Quebec.', 'Five units and more, commercial space and land.'),
-   fr=('Grands immeubles', 'Grands projets', 'immeubles-commerciaux-et-multilogements-quebec', 'Immeubles commerciaux et multilogements au Québec : calculateurs', 'Commercial, terrain et immeubles de 5 logements et plus au Québec : calculateurs', 'Évaluez un immeuble commercial, planifiez un financement APH Select de la SCHL pour 5 logements et plus, et voyez ce que vaut un terrain pour un projet au Québec.', 'Cinq logements et plus, espaces commerciaux et terrains.'))),
+ ('market', dict(
+   en=('What the market is doing', 'The market', 'montreal-real-estate-market-numbers', 'The Montreal real estate market in numbers', 'Montreal Real Estate Market 2027: Rents, Vacancy, Construction and Jobs', 'The numbers behind the Montreal real estate market, from official sources: rents, vacancy, inflation, new construction, jobs and the 2027 dates to know.', 'Rents, prices, new homes, jobs and the dates to know.'),
+   fr=('Le marché en chiffres', 'Le marché', 'marche-immobilier-montreal-chiffres', 'Le marché immobilier de Montréal en chiffres', 'Marché immobilier de Montréal 2027 : loyers, inoccupation, construction, emploi', 'Les chiffres du marché immobilier de Montréal, de sources officielles : loyers, logements vides, inflation, construction neuve, emploi et dates à retenir en 2027.', 'Loyers, prix, logements neufs, emploi et dates à retenir.'))),
 ]
 
 # pages that were already on the site
@@ -55,7 +58,7 @@ EXISTING = {
 
 T = {}
 
-T['welcome'] = dict(grp='buying', main=['price', 'city', 'year', 'first'],
+T['welcome'] = dict(grp='cash', main=['price', 'city', 'year', 'first'],
  en=dict(slug='montreal-welcome-tax-calculator', short='Welcome tax', line='What the town charges when you buy, and what Quebec gives back.',
   h1='Montreal and Quebec welcome tax calculator', title='Welcome Tax Calculator 2027: Montreal and Quebec Land Transfer Tax',
   desc='Calculate the welcome tax (land transfer duties) in Montreal, Québec City or any Quebec town for 2026 and 2027, with the refund for first-time buyers.',
@@ -101,7 +104,7 @@ T['afford'] = dict(grp='buying', main=['price', 'down', 'income', 'cash', 'debts
        ('Combien garder en épargne après l’achat?', 'Un repère courant est de garder trois mois de toutes vos dépenses. Cette page l’utilise comme règle de confort. Ce n’est pas une règle de banque.'),
        ('Quels frais oublie-t-on souvent?', 'La taxe de bienvenue, le notaire, l’inspection, le déménagement, la taxe du Québec sur l’assurance prêt et les réparations. Une règle courante est de mettre de côté 1 % du prix chaque année pour l’entretien.')]))
 
-T['downplan'] = dict(grp='buying', main=['price', 'inc1', 'saved', 'monthly', 'buyers', 'inc2'],
+T['downplan'] = dict(grp='cash', main=['price', 'inc1', 'saved', 'monthly', 'buyers', 'inc2'],
  en=dict(slug='down-payment-calculator-quebec-fhsa', short='Down payment plan', line='The month you’ll be ready, with the FHSA and your RRSP.',
   h1='Down payment calculator for Quebec, with the FHSA and RRSP', title='Down Payment Calculator Quebec: FHSA, RRSP and When You Can Buy',
   desc='See the month you’ll have enough to buy a home in Quebec. Counts your savings, the FHSA and its tax refunds, the RRSP Home Buyers’ Plan and rising prices.',
@@ -123,7 +126,7 @@ T['downplan'] = dict(grp='buying', main=['price', 'inc1', 'saved', 'monthly', 'b
        ('Combien peut-on verser dans un CELIAPP?', '8 000 $ par année, jusqu’à 40 000 $ au total. Si vous n’avez pas tout utilisé l’an dernier, vous pouvez reporter jusqu’à 8 000 $.'),
        ('Peut-on utiliser le CELIAPP et le REER ensemble?', 'Oui. Vous pouvez utiliser les deux pour la même propriété. Le RAP permet à chaque acheteur de retirer jusqu’à 60 000 $.')]))
 
-T['newbuild'] = dict(grp='buying', main=['price', 'mode', 'city', 'pr', 'first'],
+T['newbuild'] = dict(grp='cash', main=['price', 'mode', 'city', 'pr', 'first'],
  en=dict(slug='gst-qst-new-home-rebate-calculator-quebec', short='GST and QST on a new home', line='The taxes on a new build, and the rebates you get back.',
   h1='GST and QST rebate calculator for a new home in Quebec', title='GST and QST New Home Rebate Calculator, Quebec 2027',
   desc='Calculate the GST and QST on a new house or condo in Quebec, the regular rebates and the first-time home buyers’ GST rebate of up to $50,000.',
@@ -293,7 +296,7 @@ T['rentaltax'] = dict(grp='taxes', main=['price', 'net', 'income', 'years', 'sal
        ('Qu’est-ce que la récupération?', 'C’est l’amortissement réclamé, ajouté à votre revenu l’année de la vente, si le bâtiment a gardé sa valeur. Elle est imposée en entier, pas seulement à moitié.'),
        ('Faut-il réclamer la DPA si j’habite une partie de l’immeuble?', 'Soyez prudent. La réclamer sur la partie que vous habitez peut vous faire perdre la vente libre d’impôt de votre résidence. Consultez d’abord un comptable.')]))
 
-T['mli'] = dict(grp='projects', main=['kind', 'price', 'noi', 'aff', 'energy', 'access'],
+T['mli'] = dict(grp='investing', main=['kind', 'price', 'noi', 'aff', 'energy', 'access'],
  en=dict(slug='cmhc-mli-select-calculator', short='CMHC MLI Select', line='Your points, the loan they open and the cash you’d need.',
   h1='CMHC MLI Select calculator', title='CMHC MLI Select Calculator: Points, Loan and Down Payment (5+ Units)',
   desc='Add up your CMHC MLI Select points for a building of 5 units or more, and see the maximum loan, the amortization and the cash you need compared with a regular loan.',
@@ -313,7 +316,7 @@ T['mli'] = dict(grp='projects', main=['kind', 'price', 'noi', 'aff', 'energy', '
   faq=[('Combien de points faut-il?', 'Au moins 50. À 70 points, un immeuble existant peut obtenir jusqu’à 95 % de sa valeur sur 45 ans. À 100 points, jusqu’à 50 ans.'),
        ('Peut-on utiliser APH Select pour un triplex?', 'Non. Le programme commence à cinq logements.')]))
 
-T['commercial'] = dict(grp='projects', main=['ask', 'gla', 'cap', 'tax', 'opex', 'rate'],
+T['commercial'] = dict(grp='investing', main=['ask', 'gla', 'cap', 'tax', 'opex', 'rate'],
  en=dict(slug='commercial-property-value-calculator-cap-rate', short='Commercial building value', line='From the leases to a value, and the loan it can carry.',
   h1='Commercial property value calculator', title='Commercial Property Value Calculator: Cap Rate, NOI and Loan',
   desc='Turn a rent roll into a value: recoveries, net operating income, cap rate, lease rollover risk, loan size and the occupancy needed to break even.',
@@ -333,7 +336,7 @@ T['commercial'] = dict(grp='projects', main=['ask', 'gla', 'cap', 'tax', 'opex',
   faq=[('Où trouver le bon taux de capitalisation?', 'Regardez les ventes récentes du même type d’immeuble dans le même secteur, ou demandez à un évaluateur commercial. Les moyennes nationales ne sont qu’un repère.'),
        ('Qu’est-ce qu’une liste des baux?', 'C’est la liste des locataires, avec la superficie, le loyer et la fin de chaque bail. Demandez-la au vendeur, avec les baux.')]))
 
-T['land'] = dict(grp='projects', main=['units', 'sale', 'gfa', 'hard', 'months', 'profit'],
+T['land'] = dict(grp='investing', main=['units', 'sale', 'gfa', 'hard', 'months', 'profit'],
  en=dict(slug='land-value-calculator-montreal-development', short='What is the land worth?', line='Work back from the finished units to a price for the land.',
   h1='Land value calculator for a building project in Montreal', title='Land Value Calculator for a Development Project in Montreal and Quebec',
   desc='Find the most you can pay for land: start with what the finished units sell for, then take off construction, parks fee, welcome tax, interest and profit.',

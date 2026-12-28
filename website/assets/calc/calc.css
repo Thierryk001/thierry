@@ -114,3 +114,18 @@
 }
 @media(max-width:430px){.kfields{gap:0 14px}.kbig{gap:0 20px}}
 @media(max-width:360px){.kfields,.kbig{grid-template-columns:1fr}}
+
+/* market pages: one line chart, and a list of dates */
+.kfig{margin:22px 0 6px}
+.kfig figcaption{font-weight:500;font-size:17px;margin-bottom:6px}
+.kfig svg{display:block;width:100%;height:auto}
+.kfig text{font:400 15px var(--sans);fill:var(--mute);font-variant-numeric:lining-nums tabular-nums}
+.kfig .g{stroke:var(--line);stroke-width:1}
+.kfig path{fill:none;stroke:var(--accent);stroke-width:2.5;stroke-linejoin:round}
+.kfig path.s1{stroke:#8f9bbd;stroke-width:2}
+.kleg{display:flex;flex-wrap:wrap;gap:4px 22px;margin:0 0 6px;font-size:16px;color:var(--mute)}
+.kleg span::before{content:"";display:inline-block;width:20px;height:3px;background:var(--accent);vertical-align:middle;margin-right:8px}
+.kleg .s1::before{background:#8f9bbd}
+.kdates>div{display:grid;grid-template-columns:170px minmax(0,1fr);gap:4px 18px;padding:11px 0;border-bottom:1px solid var(--line);line-height:1.4}
+.kdates b{font-weight:500;color:var(--accent)}
+@media(max-width:700px){.kfig text{font-size:20px}.kdates>div{grid-template-columns:1fr}}

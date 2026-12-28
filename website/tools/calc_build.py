@@ -4,7 +4,7 @@
 import html, json, os, re, subprocess
 import seo_build
 from calc_content import HUB, ALL, DIR, GROUPS, EXISTING, T
-import calc_content2, calc_content3, calc_content4  # more pages, added to T
+import calc_content2, calc_content3, calc_content4, calc_content5  # more pages, added to T
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 E = lambda s: html.escape(s, quote=True)
