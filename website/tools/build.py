@@ -55,9 +55,9 @@ SEO = {
    "Articles sur le marché immobilier québécois, notamment la garantie légale, Déclarations du vendeur, évaluation municipale, certificat de localisation, valeur des propriétés et stratégies d'investissement.")),
  'about.html': (
   ('About Thierry Knafo, Residential Real Estate Student',
-   'Thierry Knafo is a residential real estate brokerage student in Quebec who shares official data on home values in a clear and accessible form, free of charge.'),
+   'Thierry Knafo is a residential real estate student in Quebec who shares clear, free information on property values, municipal assessments and how real estate works, and answers every question personally.'),
   ('À propos de Thierry Knafo, étudiant en courtage immobilier résidentiel',
-   "Thierry Knafo est étudiant en courtage immobilier résidentiel au Québec. Il présente gratuitement, sous une forme claire et accessible, les données officielles sur la valeur des propriétés.")),
+   "Thierry Knafo est étudiant en courtage immobilier résidentiel au Québec. Il partage gratuitement une information claire sur la valeur des propriétés, les évaluations municipales et le fonctionnement de l'immobilier, et répond personnellement à chaque question.")),
  'ask.html': (
   ('Ask a Real Estate Question | Thierry Knafo',
    'Submit a question about buying, selling or the value of a property in Quebec. Each question receives a personal answer in clear language.'),
