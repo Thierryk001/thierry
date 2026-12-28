@@ -4,6 +4,7 @@
 # Figures on the location pages are computed exactly as on the interactive page (quebec-home-values.html).
 
 import html, json, re, unicodedata
+import videos
 from seo_content import PAGE_FAQ, SYNONYMS, STOP
 
 E = lambda t: html.escape(str(t), quote=True)
@@ -100,6 +101,7 @@ def person_ld(L, url):
             'knowsAbout': T(L, ['Montreal real estate', 'Quebec real estate', 'Municipal assessment', 'Mortgage', 'Rental property'],
                             ['Immobilier à Montréal', 'Immobilier au Québec', 'Évaluation municipale', 'Prêt hypothécaire', 'Immeuble locatif']),
             'homeLocation': {'@type': 'City', 'name': T(L, 'Montreal', 'Montréal'), 'sameAs': 'https://en.wikipedia.org/wiki/Montreal'},
+            'sameAs': [videos.PROFILE],
             'address': {'@type': 'PostalAddress', 'addressLocality': T(L, 'Montreal', 'Montréal'), 'addressRegion': 'QC', 'addressCountry': 'CA'}}
 
 

@@ -8,8 +8,7 @@ window.SITE = {
   privacyUrl: 'privacy.html',         // the privacy policy page (Quebec Law 25). Keep it true: update tools/legal_content.py if what you collect changes.
   dataProviders: 'Brevo (Sendinblue SAS, France; data stored in the European Union)',
   dataProvidersFr: 'Brevo (Sendinblue SAS, France; données conservées dans l\'Union européenne)',                // the services that store or send what visitors submit, e.g. 'Mailchimp (Intuit, United States)'. Shown in the privacy policy.
-  instagramHandle: '',                // e.g. 'yourhandle' (without the @)
-  instagramPosts: [],                 // links to reels to show on the Videos page, e.g. 'https://www.instagram.com/reel/XXXX/'
+  instagramHandle: 'thierryknafo',    // without the @. Shown in the menu and at the bottom of every page. The Videos page list is in tools/videos.py.
   nudgeAfterSeconds: 0,               // 0 = no slide-up sign-up card (the sign-up forms on the pages stay)
   askConsent: false                   // false = small notice with an OK button (the site sets no cookies). Set to true only if you add
                                       // analytics or ad tracking: the notice then shows Accept / Decline, and that code must wait for
@@ -31,13 +30,15 @@ function siteInit(){
 
   /* background colour for frosted glass (not on pages that have their own hero) */
 
+  const igUrl = 'https://www.instagram.com/' + encodeURIComponent(S.instagramHandle || '') + '/';
+
   /* navigation */
   const links = FR ? [['quebec-home-values','Votre quartier'],['mortgage-calculator','Calculateur hypothécaire'],['rental-calculator','Calculateur locatif'],['articles','Blogue'],['videos','Vidéos'],['about','À propos'],['ask','Questions']]
     : [['quebec-home-values','Your neighbourhood'],['mortgage-calculator','Mortgage payment calculator'],['rental-calculator','Rental property calculator'],['articles','Blog'],['videos','Videos'],['about','About me'],['ask','Ask me']];
   const nav = document.createElement('nav'); nav.className = 'nav frost'; nav.setAttribute('aria-label', T('Main', 'Menu principal'));
   const cur = inPlaces ? 'quebec-home-values' : inArticles ? 'articles' : here;
   nav.innerHTML = `<a class="brand" href="${root}index.html"><b>${esc(S.name)}</b><small>${T('Residential Real Estate Student', 'Étudiant en courtage immobilier résidentiel')}</small></a>
-    <div class="links" id="navlinks">${links.map(([h,t]) => `<a href="${root}${h}.html"${h===cur?' aria-current="page"':''}>${t}</a>`).join('')}${langSwitch('lsin')}</div>
+    <div class="links" id="navlinks">${links.map(([h,t]) => `<a href="${root}${h}.html"${h===cur?' aria-current="page"':''}>${t}</a>`).join('')}${S.instagramHandle?`<a href="${igUrl}" rel="me noopener">Instagram</a>`:''}${langSwitch('lsin')}</div>
     <div class="tools">${langSwitch()}<button class="menu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="navlinks"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div>`;
   document.body.prepend(nav);
   const mb = $('.menu', nav); mb.addEventListener('click', () => { const o = nav.classList.toggle('open'); mb.setAttribute('aria-expanded', o) });
@@ -45,8 +46,8 @@ function siteInit(){
 
   /* footer */
   const foot = document.createElement('footer'); foot.className = 'foot frost';
-  foot.innerHTML = `${S.instagramHandle||S.privacyUrl?`<div class="links">${S.instagramHandle?`<a href="https://www.instagram.com/${encodeURIComponent(S.instagramHandle)}/" rel="noopener">Instagram</a>`:''}${S.privacyUrl?`<a href="${esc(S.privacyUrl)}">${T('Privacy','Confidentialité')}</a>`:''}</div>`:''}
-    <p class="disc">${FR ? `${esc(S.name)}, l'auteur de ce site, est étudiant en courtage immobilier résidentiel à Montréal, et non courtier immobilier titulaire d'un permis. Rien sur ce site n'est un service de courtage, une évaluation ou un conseil d'achat ou de vente. Les valeurs proviennent des rôles d'évaluation foncière municipaux (valeurs uniformisées publiées par le ministère des Affaires municipales et de l'Habitation) et ne sont pas des prix de vente.` : `${esc(S.name)}, the author of this site, is a residential real estate student in Montreal, not a licensed real estate broker. Nothing on this site is a brokerage service, an appraisal or advice to buy or sell. Home values come from Quebec's municipal assessment rolls (uniformized values published by the Ministère des Affaires municipales et de l'Habitation) and are not sale prices.`}</p>`;
+  foot.innerHTML = `${S.instagramHandle||S.privacyUrl?`<div class="links">${S.instagramHandle?`<a href="${igUrl}" rel="me noopener">Instagram</a>`:''}${S.privacyUrl?`<a href="${esc(S.privacyUrl)}">${T('Privacy','Confidentialité')}</a>`:''}</div>`:''}
+    <p class="disc">${FR ? `L'auteur de ce site est étudiant en courtage immobilier résidentiel à Montréal, et non courtier immobilier titulaire d'un permis. Rien sur ce site n'est un service de courtage, une évaluation ou un conseil d'achat ou de vente. Les valeurs proviennent des rôles d'évaluation foncière municipaux (valeurs uniformisées publiées par le ministère des Affaires municipales et de l'Habitation) et ne sont pas des prix de vente.` : `The author of this site is a residential real estate student in Montreal, not a licensed real estate broker. Nothing on this site is a brokerage service, an appraisal or advice to buy or sell. Home values come from Quebec's municipal assessment rolls (uniformized values published by the Ministère des Affaires municipales et de l'Habitation) and are not sale prices.`}</p>`;
   document.body.append(foot);
 
   /* cookie notice at the bottom of the page: shown until the visitor presses OK (or Accept / Decline when askConsent is on) */

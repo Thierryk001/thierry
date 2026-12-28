@@ -9,11 +9,12 @@ import html, json, os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
-import articles_en, articles_fr, fr_pages, seo_build, seo_content, legal_content
+import articles_en, articles_fr, fr_pages, seo_build, seo_content, legal_content, videos
 
 # The live address of the site, without a trailing slash. Change this one line once the domain is known.
 BASE = 'https://thierryknafo.com'
 PUBLISHED = '2026-12-11'
+UPDATED = '2026-12-28'   # last change to the pages, for the sitemap
 AUTHOR = 'Thierry Knafo'
 
 PAGES = ['index.html', 'quebec-home-values.html', 'calculators.html', 'mortgage-calculator.html',
@@ -52,9 +53,9 @@ SEO = {
    "Articles sur le marché immobilier québécois par Thierry Knafo, étudiant en courtage immobilier résidentiel à Montréal, notamment la garantie légale, Déclarations du vendeur, évaluation municipale, certificat de localisation, valeur des propriétés et stratégies d'investissement.")),
  'videos.html': (
   ('Quebec Real Estate Videos | Thierry Knafo, Montreal',
-   'Short videos on home values in Quebec municipalities and neighbourhoods, presented by Thierry Knafo, a residential real estate student in Montreal.'),
+   'Short videos on buying, renting and home values in Montréal and across Quebec, presented by a residential real estate student in Montreal.'),
   ('Vidéos sur l\'immobilier au Québec | Thierry Knafo, Montréal',
-   "Courtes vidéos sur la valeur des propriétés dans les municipalités et les quartiers du Québec, présentées par Thierry Knafo, étudiant en courtage immobilier résidentiel à Montréal.")),
+   "Courtes vidéos sur l'achat, la location et la valeur des propriétés à Montréal et partout au Québec, présentées par un étudiant en courtage immobilier résidentiel à Montréal.")),
  'about.html': (
   ('About Thierry Knafo, Residential Real Estate Student in Montreal',
    'Thierry Knafo is a residential real estate brokerage student in Montreal, Quebec, who shares official data on home values in a clear and accessible form, free of charge.'),
@@ -390,7 +391,7 @@ def main():
                '{const P=(document.documentElement.lang||"").startsWith("fr")&&S.dataProvidersFr||S.dataProviders;if(P)document.querySelectorAll("[data-providers]").forEach(x=>x.textContent=P)}})</script>')
     for L in 'en', 'fr':
         P = legal_content.PRIVACY[L]
-        date = '11 décembre 2026' if L == 'fr' else 'December 11, 2026'
+        date = '28 décembre 2026' if L == 'fr' else 'December 28, 2026'   # last change to the policy itself
         assert PUBLISHED == '2026-12-11', 'update the date written in the privacy policy'
         home_l, lab = ('Accueil', 'Confidentialité') if L == 'fr' else ('Home', 'Privacy')
         here = ('fr/' if L == 'fr' else '') + 'privacy.html'
@@ -409,6 +410,7 @@ def main():
         c_en, m_en, ld_en = page_extras('en', name, regs, reg_slug)
         c_fr, m_fr, ld_fr = page_extras('fr', name, regs, reg_slug)
         src, fr_src = fill(fill(src, 'crumbs', c_en), 'more', m_en), fill(fill(fr_src, 'crumbs', c_fr), 'more', m_fr)
+        src, fr_src = fill(src, 'vids', videos.grid('en', fr_typo)), fill(fr_src, 'vids', videos.grid('fr', fr_typo))
         en = inject(src, head_block('en', name, name, t_en, d_en, ld_en, name))
         fr = inject(fr_src, head_block('fr', name, name, t_fr, d_fr, ld_fr, 'fr/' + name))
         page_html[name] = {'en': en, 'fr': fr}
@@ -448,7 +450,7 @@ def main():
         for L, p in (('en', pe), ('fr', pf)):
             rows.append(f'''  <url>
     <loc>{url(L, p)}</loc>
-    <lastmod>{PUBLISHED}</lastmod>
+    <lastmod>{UPDATED}</lastmod>
     <xhtml:link rel="alternate" hreflang="en-CA" href="{url('en', pe)}"/>
     <xhtml:link rel="alternate" hreflang="fr-CA" href="{url('fr', pf)}"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="{url('en', pe)}"/>
