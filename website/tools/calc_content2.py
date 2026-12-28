@@ -76,7 +76,7 @@ T['homeexempt'] = dict(grp='taxes', js=['taxlib.js', 'homeexempt.js'], main=['ab
   lede='Each year, only one home per couple can be tax-free. See how to split the years so you pay the least.',
   steps=['Type the years you bought and sold each home.', 'Type the profit on each one.', 'Read how many years to give to each home.'],
   about=['The principal residence exemption makes the profit on your home tax-free. When you own two at the same time, like a house and a cottage, you choose which one gets each year.',
-         'You make that choice when you sell. Most people give every year to the first home they sell, and lose money. What counts is the profit per year: the home that gained the most per year should usually get the years.'],
+         'You make that choice when you sell. What counts is the profit per year: the home that gained the most per year should usually get the years.'],
   faq=[('Can a cottage be a principal residence?', 'Yes. You, your spouse or your child must live in it at some point in the year, even for a short time, and it can’t be mainly there to earn rent.'),
        ('Do I need to tell the government when I sell?', 'Yes. You report the sale and the years you chose on your federal and Quebec returns, even with no tax to pay.'),
        ('Can my spouse claim one home and I claim the other?', 'No. A couple gets one home per year between them.')]),
@@ -86,7 +86,7 @@ T['homeexempt'] = dict(grp='taxes', js=['taxlib.js', 'homeexempt.js'], main=['ab
   lede='Chaque année, une seule propriété par couple peut être exemptée. Voyez comment partager les années pour payer le moins possible.',
   steps=['Entrez les années d’achat et de vente de chaque propriété.', 'Entrez le profit sur chacune.', 'Lisez combien d’années donner à chaque propriété.'],
   about=['L’exemption pour résidence principale rend le profit sur votre maison libre d’impôt. Quand vous en avez deux en même temps, comme une maison et un chalet, vous choisissez laquelle reçoit chaque année.',
-         'Ce choix se fait à la vente. Beaucoup de gens donnent toutes les années à la première propriété vendue, et perdent de l’argent. Ce qui compte, c’est le profit par année : la propriété qui a le plus gagné par année devrait habituellement recevoir les années.'],
+         'Ce choix se fait à la vente. Ce qui compte, c’est le profit par année : la propriété qui a le plus gagné par année devrait habituellement recevoir les années.'],
   faq=[('Un chalet peut-il être une résidence principale?', 'Oui. Vous, votre conjoint ou votre enfant devez y habiter à un moment de l’année, même peu de temps, et il ne doit pas servir surtout à gagner des loyers.'),
        ('Faut-il l’indiquer au gouvernement à la vente?', 'Oui. Vous déclarez la vente et les années choisies dans vos déclarations fédérale et québécoise, même sans impôt à payer.'),
        ('Mon conjoint peut-il exempter une propriété et moi l’autre?', 'Non. Un couple a droit à une seule propriété par année.')]))
@@ -143,7 +143,7 @@ T['corp'] = dict(grp='taxes', js=['taxlib.js', 'corp.js'], main=['net', 'sal', '
   steps=['Type the rental profit for the year.', 'Type your other income.', 'Add what a company would cost you each year.'],
   about=['The low tax rate you hear about is for active businesses. Rent is passive income, and a company pays about 50% on it in Quebec. Part of that comes back when the company pays you a dividend, and then you pay your own tax on it.',
          'A company can still make sense for legal protection, for several partners or for a large portfolio. Those reasons are worth a talk with a lawyer and an accountant.'],
-  faq=[('Is it better to buy a rental property through a corporation in Quebec?', 'For tax alone, usually not. Most people keep more in their own name, unless they are already in the highest brackets and leave the money inside.'),
+  faq=[('Is it better to buy a rental property through a corporation in Quebec?', 'For tax alone, usually not. Try it with your own income: the page shows what you’d keep each way.'),
        ('What tax does a company pay on rent?', '50.17% in Quebec. About 30.67 points of it can be refunded when dividends are paid.'),
        ('Can I move my building into a company later?', 'Yes, but it is a sale for tax purposes unless special forms are filed, and welcome tax can apply. Plan it with a professional.')]),
  fr=dict(slug='immeuble-locatif-societe-ou-nom-personnel-quebec', short='Votre nom ou une société?', line='Ce qu’il vous reste de chaque façon, après tous les impôts.',
@@ -153,7 +153,7 @@ T['corp'] = dict(grp='taxes', js=['taxlib.js', 'corp.js'], main=['net', 'sal', '
   steps=['Entrez le profit locatif de l’année.', 'Entrez vos autres revenus.', 'Ajoutez ce qu’une société vous coûterait par année.'],
   about=['Le taux réduit dont on parle vise les entreprises actives. Le loyer est un revenu passif : une société paie environ 50 % au Québec. Une partie revient quand elle vous verse un dividende, et vous payez alors votre propre impôt dessus.',
          'Une société peut quand même avoir du sens pour la protection juridique, pour plusieurs associés ou pour un grand parc immobilier. Ces raisons méritent une discussion avec un avocat et un comptable.'],
-  faq=[('Est-il préférable d’acheter un immeuble locatif par une société au Québec?', 'Pour l’impôt seulement, habituellement non. La plupart des gens gardent plus à leur nom, sauf s’ils sont déjà dans les tranches les plus élevées et laissent l’argent dans la société.'),
+  faq=[('Est-il préférable d’acheter un immeuble locatif par une société au Québec?', 'Pour l’impôt seulement, habituellement non. Essayez avec votre propre revenu : la page montre ce que vous garderiez dans chaque cas.'),
        ('Quel impôt une société paie-t-elle sur les loyers?', '50,17 % au Québec. Environ 30,67 points peuvent être remboursés quand des dividendes sont versés.'),
        ('Puis-je transférer mon immeuble à une société plus tard?', 'Oui, mais c’est une vente aux yeux de l’impôt, sauf avec des formulaires spéciaux, et les droits de mutation peuvent s’appliquer. Planifiez-le avec un professionnel.')]))
 
@@ -187,7 +187,7 @@ T['shelter'] = dict(grp='cash', js=['taxlib.js', 'shelter.js'], main=['sal', 'yr
   steps=['Type your income.', 'Say how many years you have before buying.', 'Add your RRSP room, and your partner if you have one.'],
   about=['The FHSA works like an RRSP on the way in and a TFSA on the way out: you deduct the deposit, and you take it out tax-free for a first home. You never pay it back.',
          'The Home Buyers’ Plan lets you take up to $60,000 out of your RRSP for a home. You get the RRSP refund, and you pay the money back to yourself over 15 years. You can use both for the same home.'],
-  faq=[('FHSA or RRSP first?', 'Usually the FHSA. You get the same refund, and there is nothing to pay back.'),
+  faq=[('FHSA or RRSP first?', 'The FHSA has one clear advantage: you get the same refund, and there is nothing to pay back.'),
        ('When should I open an FHSA?', 'As soon as you think you might buy. Your room starts to build only when the account is open.'),
        ('What happens if I never buy?', 'You can move the FHSA to your RRSP without tax, and without using your RRSP room.')]),
  fr=dict(slug='calcul-remboursement-impot-celiapp-et-rap', short='Remboursements CELIAPP et REER', line='Les remboursements d’impôt quand vous épargnez pour une première propriété.',
@@ -197,6 +197,6 @@ T['shelter'] = dict(grp='cash', js=['taxlib.js', 'shelter.js'], main=['sal', 'yr
   steps=['Entrez votre revenu.', 'Indiquez combien d’années il vous reste avant d’acheter.', 'Ajoutez vos droits REER, et votre conjoint s’il y a lieu.'],
   about=['Le CELIAPP fonctionne comme un REER à l’entrée et un CELI à la sortie : vous déduisez le dépôt, et vous le retirez sans impôt pour une première propriété. Vous ne le remboursez jamais.',
          'Le RAP vous permet de retirer jusqu’à 60 000 $ de votre REER pour une propriété. Vous recevez le remboursement du REER, et vous remettez l’argent dans votre REER sur 15 ans. Vous pouvez utiliser les deux pour la même propriété.'],
-  faq=[('Le CELIAPP ou le REER en premier?', 'Habituellement le CELIAPP. Le remboursement est le même, et il n’y a rien à remettre.'),
+  faq=[('Le CELIAPP ou le REER en premier?', 'Le CELIAPP a un avantage clair : le remboursement est le même, et il n’y a rien à remettre.'),
        ('Quand ouvrir un CELIAPP?', 'Dès que vous pensez acheter un jour. Vos droits commencent à s’accumuler seulement à l’ouverture du compte.'),
        ('Que se passe-t-il si je n’achète jamais?', 'Vous pouvez transférer le CELIAPP dans votre REER sans impôt, et sans utiliser vos droits REER.')]))

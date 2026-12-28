@@ -33,7 +33,7 @@ RT.add({
       { id: 'schoolTax', t: 'n', d: 0, st: 10, p: 'schoolTax', l: ['School tax per year ($)', 'Taxe scolaire par année ($)'], h: ['Leave 0 to estimate it at the 2026-2027 rate.', 'Laissez 0 pour l’estimer au taux 2026-2027.'] },
       { id: 'insurance', t: 'n', d: 1400, st: 50, p: 'insurance', l: ['Home insurance per year ($)', 'Assurance habitation par année ($)'] },
       { id: 'heat', t: 'n', d: 150, st: 10, l: ['Heating and electricity per month ($)', 'Chauffage et électricité par mois ($)'] },
-      { id: 'maint', t: 'n', d: 1, st: .25, l: ['Upkeep and repairs (% of price per year)', 'Entretien et réparations (% du prix par année)'], h: ['1% is a common rule of thumb. Older homes need more.', '1 % est une règle courante. Une maison âgée demande plus.'] },
+      { id: 'maint', t: 'n', d: 1, st: .25, l: ['Upkeep and repairs (% of price per year)', 'Entretien et réparations (% du prix par année)'], h: ['An example, not a rule. Use your own number.', 'Un exemple, pas une règle. Mettez votre propre chiffre.'] },
       { id: 'growth', t: 'n', d: 3, st: .5, l: ['Yearly rise in taxes, insurance and upkeep (%)', 'Hausse annuelle des taxes, assurances et entretien (%)'] }
     ] },
     { t: ['One-time costs (estimates)', 'Frais ponctuels (estimations)'], f: [
@@ -92,8 +92,8 @@ RT.add({
     if (r.L.insured && v.amort > 30) warn.push(tr('Insured mortgages are capped at 30 years.', 'Les prêts assurés sont limités à 30 ans.'));
     else if (r.L.insured && v.amort > 25 && !v.first) warn.push(tr('Insured mortgages over 25 years are only for first-time buyers or new builds.', 'Les prêts assurés de plus de 25 ans sont réservés aux premiers acheteurs ou aux constructions neuves.'));
     if (r.L.insured) warn.push(tr(`Mortgage insurance of ${$$m(r.L.prem)} is added to the loan. The ${$$p(premTax(yr), yr >= 2027 ? 3 : 0)} Quebec tax on it, ${$$m(r.L.qst)}, is paid in cash at the notary.`, `L’assurance prêt de ${$$m(r.L.prem)} s’ajoute au prêt. La taxe du Québec de ${$$p(premTax(yr), yr >= 2027 ? 3 : 0)} sur cette prime, ${$$m(r.L.qst)}, se paie comptant chez le notaire.`));
-    if (v.city === 'other' && !v.extra) warn.push(tr('Many towns charge more than 1.5% above $500,000. Check your town’s rate.', 'Plusieurs villes demandent plus de 1,5 % au-delà de 500 000 $. Vérifiez le taux de votre ville.'));
-    if (!r.L.insured && r.down >= v.price * .2) warn.push(tr('With 20% or more down, the lender sets its own limits. Many still use 39% and 44% with the stress test rate.', 'Avec 20 % ou plus de mise de fonds, le prêteur fixe ses limites. Plusieurs utilisent encore 39 % et 44 % au taux du test.'));
+    if (v.city === 'other' && !v.extra) warn.push(tr('A town can charge up to 3% above $500,000. Check your town’s rate.', 'Une ville peut demander jusqu’à 3 % au-delà de 500 000 $. Vérifiez le taux de votre ville.'));
+    if (!r.L.insured && r.down >= v.price * .2) warn.push(tr('With 20% or more down, each lender sets its own limits. This page still uses 39% and 44% as a guide.', 'Avec 20 % ou plus de mise de fonds, chaque prêteur fixe ses limites. Cette page garde 39 % et 44 % comme repère.'));
     // 5-year table
     const tmo = Math.min(v.term, v.amort, 10) * 12, run = yearsRun(r.L.loan, v.rate, v.amort, tmo);
     let sumI = 0, sumP = 0, sumOther = 0;
@@ -114,7 +114,7 @@ RT.add({
           [tr('Quebec tax on mortgage insurance', 'Taxe du Québec sur l’assurance prêt'), $$m(r.L.qst)], [tr('Notary', 'Notaire'), $$m(v.notary)], [tr('Inspection', 'Inspection'), $$m(v.inspect)],
           [tr('Moving', 'Déménagement'), $$m(v.moving)], [tr('Adjustments and first repairs', 'Ajustements et premières réparations'), $$m(v.other)], [tr('Total', 'Total'), $$m(r.close), 'tot'],
           ...(qcCr > 0 ? [[tr('Quebec gives back later (refundable credit)', 'Le Québec rembourse plus tard (crédit remboursable)'), '−' + $$m(qcCr)]] : [])
-        ], note: tr('The town sends the welcome tax bill a few weeks after the sale. First-time buyers can also claim up to $1,400 federal and $1,400 Quebec in non-refundable credits, shared between buyers, on their tax return.', 'La ville envoie le compte de taxe de bienvenue quelques semaines après la vente. Les premiers acheteurs peuvent aussi réclamer jusqu’à 1 400 $ au fédéral et 1 400 $ au Québec en crédits non remboursables, à partager entre acheteurs, dans leur déclaration.') },
+        ], note: tr('The town sends the welcome tax bill after the sale. First-time buyers can also claim about $1,169 federal, after the Quebec abatement, and $1,400 from Quebec in non-refundable credits, shared between buyers, on their tax return.', 'La ville envoie le compte de taxe de bienvenue après la vente. Les premiers acheteurs peuvent aussi réclamer environ 1 169 $ au fédéral, après l’abattement du Québec, et 1 400 $ au Québec en crédits non remboursables, à partager entre acheteurs, dans leur déclaration.') },
         { h: tr('Stress test', 'Test de résistance'), rows: [
           [tr('Loan with insurance', 'Prêt avec assurance'), $$m(r.L.loan)], [tr('Down payment share', 'Part de mise de fonds'), $$p(r.down / v.price)],
           [tr('Qualifying rate', 'Taux admissible'), $$p(r.st / 100, 2)], [tr('Payment at that rate', 'Paiement à ce taux'), $$m(r.qp)],

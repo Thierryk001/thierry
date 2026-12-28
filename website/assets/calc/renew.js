@@ -17,7 +17,7 @@ RT.add({
     { t: ['Offers on the table', 'Offres reçues'], f: [
       { id: 'renewRate', t: 'n', d: 4.29, st: .01, l: ['Your lender’s renewal rate (%)', 'Taux de renouvellement de votre prêteur (%)'] },
       { id: 'switchRate', t: 'n', d: 3.99, st: .01, l: ['Other lender’s rate at renewal (%)', 'Taux d’un autre prêteur au renouvellement (%)'] },
-      { id: 'switchCost', t: 'n', d: 0, st: 100, l: ['Switch costs ($)', 'Frais de transfert ($)'], h: ['Notary, appraisal, discharge. Many lenders pay them.', 'Notaire, évaluation, quittance. Plusieurs prêteurs les paient.'] },
+      { id: 'switchCost', t: 'n', d: 0, st: 100, l: ['Switch costs ($)', 'Frais de transfert ($)'], h: ['Notary, appraisal, discharge. Ask the new lender what it covers.', 'Notaire, évaluation, quittance. Demandez au nouveau prêteur ce qu’il couvre.'] },
       { id: 'nowRate', t: 'n', d: 3.89, st: .01, l: ['Rate if you break and sign now (%)', 'Taux si vous rompez et signez maintenant (%)'] },
       { id: 'breakCost', t: 'n', d: 1500, st: 100, l: ['Notary and fees to break now ($)', 'Notaire et frais pour rompre maintenant ($)'] },
       { id: 'cash', t: 'n', d: 0, st: 1000, l: ['Extra cash to take out ($)', 'Argent à retirer ($)'], h: ['Refinance only. Max 80% of the value.', 'Refinancement seulement. Max 80 % de la valeur.'] },
@@ -46,7 +46,7 @@ RT.add({
     const win = names.find(n => n[0] === best);
     say.push(tr(`Over the same ${H} months, ${win[1]} costs the least: ${$$m(best)} of interest and fees.`, `Sur les mêmes ${H} mois, ${win[1]} coûte le moins : ${$$m(best)} d’intérêts et de frais.`));
     say.push(tr(`Breaking now costs a penalty of about ${$$m(pen)}. It pays off only if the new rate is under about ${$$p(be / 100, 2)}.`, `Rompre maintenant coûte une pénalité d’environ ${$$m(pen)}. Ça vaut la peine seulement si le nouveau taux est sous environ ${$$p(be / 100, 2)}.`));
-    if (optB < optA) say.push(tr(`Switching saves about ${$$m(optA - optB)} versus your lender’s offer. Show the other offer to your lender: many will match.`, `Changer de prêteur fait économiser environ ${$$m(optA - optB)} par rapport à l’offre de votre prêteur. Montrez l’autre offre à votre prêteur : plusieurs l’égalent.`));
+    if (optB < optA) say.push(tr(`Switching saves about ${$$m(optA - optB)} versus your lender’s offer. Show the other offer to your lender and ask for a better rate.`, `Changer de prêteur fait économiser environ ${$$m(optA - optB)} par rapport à l’offre de votre prêteur. Montrez l’autre offre à votre prêteur et demandez un meilleur taux.`));
     const warn = [];
     if (v.cash > 0 && ltv > 0.8) warn.push(tr(`Taking ${$$m(v.cash)} brings the loan to ${$$p(ltv)} of the value. A refinance is capped at 80%.`, `Retirer ${$$m(v.cash)} porte le prêt à ${$$p(ltv)} de la valeur. Un refinancement est plafonné à 80 %.`));
     if (v.cash > 0) warn.push(tr(`A refinance with more money is a new loan: you qualify again at the stress test rate, ${$$p(mqr / 100, 2)}.`, `Un refinancement avec plus d’argent est un nouveau prêt : il faut se qualifier au taux du test de résistance, ${$$p(mqr / 100, 2)}.`));
@@ -76,7 +76,7 @@ RT.add({
     ['Penalty: open mortgage none; variable 3 months of interest = balance × rate ÷ 4; fixed the higher of 3 months of interest or balance × (posted rate when signed − posted rate today) × years left.', 'Pénalité : prêt ouvert aucune; variable 3 mois d’intérêts = solde × taux ÷ 4; fixe le plus élevé entre 3 mois d’intérêts et solde × (taux affiché à la signature − taux affiché aujourd’hui) × années restantes.'],
     ['Rates are compounded twice a year, as Canadian fixed mortgages are. The break-even rate is the new rate where breaking now costs the same as the best wait option.', 'Les taux sont composés deux fois par année, comme les prêts fixes canadiens. Le taux d’équilibre est le nouveau taux où rompre coûte autant que la meilleure option d’attente.']
   ],
-  src: [
+  src: [[['Government of Canada: renewing your mortgage', 'Gouvernement du Canada : renouveler son hypothèque (en anglais)'], 'https://www.canada.ca/en/financial-consumer-agency/services/mortgages/renew-mortgage.html'], [['Government of Canada: borrowing against your home', 'Gouvernement du Canada : emprunter sur sa propriété (en anglais)'], 'https://www.canada.ca/en/financial-consumer-agency/services/mortgages/borrow-home-equity.html'], [['Government of Canada: how penalties are calculated', 'Gouvernement du Canada : le calcul des pénalités (en anglais)'], 'https://www.canada.ca/en/financial-consumer-agency/services/mortgages/reduce-prepayment-penalties.html'], 
     [['OSFI: straight switches exempt from the qualifying rate', 'BSIF : transferts exemptés du taux minimal'], 'https://www.osfi-bsif.gc.ca/index%2Ephp/en/guidance/guidance-library/osfi-exempts-uninsured-mortgage-straight-switches-prescribed-mqr-implements-portfolio-lti-limits'],
     [['OSFI: minimum qualifying rate', 'BSIF : taux admissible minimal'], 'https://osfi-bsif.gc.ca/en/news/backgrounder-minimum-qualifying-rate-mqr']
   ]

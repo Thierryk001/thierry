@@ -120,7 +120,7 @@ RT.add({
           [tr('Net income in year 2', 'Revenu net l’an 2'), $$m(R.rows[1].noi)], [tr(`Value at a ${$$p(v.cap / 100, 2)} cap rate`, `Valeur à un taux de ${$$p(v.cap / 100, 2)}`), $$m(arv)],
           [tr('Value created after price and work', 'Valeur créée après prix et travaux'), $$m(created), created < 0 ? 'bad' : 'good'],
           [tr('Rent added by major work (TAL 5%)', 'Loyer ajouté par travaux majeurs (TAL 5 %)'), $$m(v.capex * .05 / 12) + tr('/month', '/mois')]
-        ], note: tr('Small plexes often sell on comparable sales more than on cap rates. Check with the home value estimator.', 'Les petits plex se vendent souvent selon les ventes comparables plus que le taux de capitalisation. Vérifiez avec l’estimateur de valeur.') },
+        ], note: tr('A cap rate is only one way to look at a price. Compare with recent sales on the home value page too.', 'Le taux de capitalisation n’est qu’une façon de voir un prix. Comparez aussi avec des ventes récentes, sur la page de la valeur.') },
         { h: tr('Ten years', 'Dix ans'), table: { head: [tr('Year', 'Année'), tr('Rents', 'Loyers'), tr('Net income', 'Revenu net'), tr('Cash flow', 'Flux'), tr('Mortgage left', 'Solde'), tr('Value', 'Valeur')], rows: R.rows.slice(0, 10).map(r => [String(r.y), $$m(r.gpr), $$m(r.noi), $$m(r.cf), $$m(r.bal), $$m(R.val(r))]) } },
         { h: tr('Where the wealth comes from', 'D’où vient l’enrichissement'), bars: [
           [tr('Cash flow, 10 years', 'Flux, 10 ans'), R.sumCF, $$m(R.sumCF), R.sumCF < 0 ? 'b' : 'g'], [tr('Mortgage paid down', 'Hypothèque remboursée'), paid, $$m(paid), 'g'],

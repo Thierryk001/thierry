@@ -9,7 +9,7 @@ import calc_content2, calc_content3, calc_content4, calc_content5  # more pages,
 HERE = os.path.dirname(os.path.abspath(__file__))
 E = lambda s: html.escape(s, quote=True)
 CHECKED = {'en': 'December 28, 2026', 'fr': '28 décembre 2026'}
-VER='4'   # raise it when the scripts or styles in assets/calc change, so browsers fetch the new ones
+VER='5'   # raise it when the scripts or styles in assets/calc change, so browsers fetch the new ones
 
 GKEY = {k: v for k, v in GROUPS}
 GW = lambda g, L: dict(zip(('friendly', 'plain', 'slug', 'h1', 'title', 'desc', 'line'), GKEY[g][L]))
@@ -93,7 +93,7 @@ def build(ctx):
                      + ''.join(f'<li data-k="{E((n + " " + l + " " + (kw(h, L))).lower())}"><a href="{E(h)}">{E(n)}</a></li>' for n, h, l in items_of(g, L)) + '</ul></section>')
         body += f'</div>\n<p class="knone" id="knone" hidden>{E(al["none"])}</p>\n{student(L)}\n' + FIND_JS
         allitems = [(n, url(L, h)) for g, _ in GROUPS for n, h, _ in items_of(g, L)]
-        out(L, ALL['en']['slug'], ALL['fr']['slug'], al['title'], al['desc'], [cl, itemlist(L, al['name'], allitems)], body, 'corner')
+        out(L, ALL['en']['slug'], ALL['fr']['slug'], al['title'], al['desc'], [cl, itemlist(L, al['name'], allitems)], body, 'street')
         search[L].append((al['name'], al['slug'], al['desc'], al['lede']))
 
         # 3. one page per group
@@ -105,7 +105,7 @@ def build(ctx):
             others = ''.join(f'<li><a href="../{group_path(o, L)}">{E(GW(o, L)["friendly"])}</a></li>' for o, _ in GROUPS if o != g)
             body = ch + (f'<header class="page-head khead"><div class="eyebrow">{E(w["friendly"])}</div><h1>{E(w["h1"])}</h1><p>{E(w["line"])}</p></header>\n' + cards(L, its, '../')
                          + f'\n<nav class="kothers" aria-label="{E(tr(L, "Other sections", "Autres sections"))}"><h2>{E(tr(L, "Other sections", "Autres sections"))}</h2><ul>{others}<li><a href="../{al["slug"]}">{E(al["name"])}</a></li></ul></nav>\n{student(L)}')
-            out(L, pe, pf, w['title'], w['desc'], [cl, itemlist(L, w['plain'], [(a, url(L, b)) for a, b, _ in its])], body, ('facade', 'stone', 'corner', 'chateau')[n % 4])
+            out(L, pe, pf, w['title'], w['desc'], [cl, itemlist(L, w['plain'], [(a, url(L, b)) for a, b, _ in its])], body, ('facade', 'stone', 'street', 'clock', 'skyline')[n % 5])
             search[L].append((w['friendly'] + ': ' + w['plain'], me, w['desc'], w['line']))
 
         # 4. one page per calculator
@@ -142,7 +142,7 @@ def build(ctx):
                        'operatingSystem': 'Any', 'inLanguage': tr(L, 'en-CA', 'fr-CA'), 'isAccessibleForFree': True, 'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'CAD'},
                        'author': {'@type': 'Person', 'name': 'Thierry Knafo', 'url': url(L, 'about.html')}},
                   seo_build.faq_ld(L, fq, lambda x: x)]
-            out(L, pe, pf, c['title'], c['desc'], ld, body, ('stone', 'facade', 'corner', 'chateau')[order.index(i) % 4])
+            out(L, pe, pf, c['title'], c['desc'], ld, body, ('stone', 'facade', 'street', 'clock', 'skyline')[order.index(i) % 5])
             search[L].append((c['h1'], me, c['desc'], ' '.join([c['short'], c['lede']] + c['about'] + [q + ' ' + a for q, a in c['faq']])))
 
     pairs += [(ALL['en']['slug'], ALL['fr']['slug'])]

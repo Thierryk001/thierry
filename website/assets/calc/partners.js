@@ -45,7 +45,7 @@ RT.add({
           tr('Write each person’s share in the deed of sale. Without it, Quebec law presumes equal shares.', 'Inscrivez la part de chacun dans l’acte de vente. Sinon, la loi présume des parts égales.'),
           tr('Sign an undivided co-ownership agreement at the notary: who pays what, what happens if someone leaves, how to value a buyout. It can keep the property from being split or sold for up to 30 years, renewable (Civil Code, art. 1013).', 'Signez une convention d’indivision chez le notaire : qui paie quoi, que se passe-t-il si quelqu’un part, comment évaluer un rachat. Elle peut empêcher le partage ou la vente jusqu’à 30 ans, renouvelable (Code civil, art. 1013).'),
           tr('Without that agreement, any co-owner can ask for the property to be divided or sold (art. 1030). If one sells their share to an outsider, the others have 60 days to buy it back (art. 1022).', 'Sans convention, tout copropriétaire peut demander le partage ou la vente (art. 1030). Si l’un vend sa part à un tiers, les autres ont 60 jours pour la racheter (art. 1022).'),
-          tr('The lender usually makes every borrower responsible for the whole mortgage, not just their share.', 'Le prêteur rend en général chaque emprunteur responsable de toute l’hypothèque, pas seulement de sa part.')
+          tr('Read your mortgage contract. It can make each borrower responsible for the whole mortgage, not just their share.', 'Lisez votre contrat d’hypothèque. Il peut rendre chaque emprunteur responsable de toute l’hypothèque, pas seulement de sa part.')
         ] }]
     };
   },

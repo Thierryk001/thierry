@@ -13,7 +13,7 @@ RT.add({
     ] },
     { t: ['Costs', 'Coûts'], f: [
       { id: 'gfa', t: 'n', d: 14400, st: 100, l: ['Gross floor area (sq ft)', 'Superficie brute (pi²)'] },
-      { id: 'hard', t: 'n', d: 250, st: 5, l: ['Hard cost ($/sq ft)', 'Coût de construction ($/pi²)'], h: ['Get a contractor’s estimate. Montreal costs rose about 4% in 2025.', 'Obtenez une estimation d’entrepreneur. Les coûts à Montréal ont monté d’environ 4 % en 2025.'] },
+      { id: 'hard', t: 'n', d: 250, st: 5, l: ['Hard cost ($/sq ft)', 'Coût de construction ($/pi²)'], h: ['An example. Get a contractor’s estimate.', 'Un exemple. Obtenez une estimation d’entrepreneur.'] },
       { id: 'soft', t: 'n', d: 15, st: 1, l: ['Soft costs (% of hard)', 'Coûts indirects (% des coûts de construction)'], h: ['Architects, engineers, permits, studies, legal.', 'Architectes, ingénieurs, permis, études, juridique.'] },
       { id: 'cont', t: 'n', d: 7, st: 1, l: ['Contingency (% of hard)', 'Imprévus (% des coûts de construction)'] },
       { id: 'park', t: 'n', d: 10, st: 1, l: ['Parks fee (% of land value)', 'Frais de parcs (% de la valeur du terrain)'], h: ['Montreal: up to 10%, scaled to the units that count.', 'Montréal : jusqu’à 10 %, selon les unités qui comptent.'] },
@@ -49,7 +49,7 @@ RT.add({
     const warn = [];
     if (m2 > 18000) warn.push(tr(`At about ${$$n(m2)} m² of floor area, the Montreal by-law for a mixed metropolis applies: an agreement on social, affordable and family housing (over 18,000 m² since April 1, 2026).`, `Avec environ ${$$n(m2)} m² de plancher, le Règlement pour une métropole mixte s’applique : une entente sur le logement social, abordable et familial (plus de 18 000 m² depuis le 1er avril 2026).`));
     else say.push(tr(`About ${$$n(m2)} m² of floor area: under the 18,000 m² threshold of Montreal’s mixed metropolis by-law since April 1, 2026.`, `Environ ${$$n(m2)} m² de plancher : sous le seuil de 18 000 m² du Règlement pour une métropole mixte depuis le 1er avril 2026.`));
-    warn.push(tr('Sale prices here are before GST and QST. On new homes the builder collects the taxes and often credits the buyer’s rebates, so check how your prices are quoted.', 'Les prix de vente sont avant TPS et TVQ. Sur le neuf, le constructeur perçoit les taxes et crédite souvent les remboursements de l’acheteur : vérifiez comment vos prix sont affichés.'));
+    warn.push(tr('Sale prices here are before GST and QST. On new homes the builder collects the taxes, so check how your prices are quoted.', 'Les prix de vente sont avant TPS et TVQ. Sur le neuf, le constructeur perçoit les taxes : vérifiez comment vos prix sont affichés.'));
     warn.push(tr('Zoning, density, height and heritage rules decide how much you can build. Confirm the buildable area with the borough before you rely on this.', 'Le zonage, la densité, la hauteur et le patrimoine déterminent ce que vous pouvez bâtir. Confirmez la superficie constructible avec l’arrondissement avant de vous y fier.'));
     return {
       big: [[tr('Max land price', 'Prix maximal du terrain'), $$m(land), tr('residual value', 'valeur résiduelle'), land > 0 ? 'good' : 'bad'], [tr('Sales', 'Ventes'), $$m(rev), v.units + tr(' units', ' unités')],
