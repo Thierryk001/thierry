@@ -56,13 +56,14 @@ const RT = (() => {
     catch (e) { return { big: [], say: [tr('One of the numbers can’t be used. Check the boxes.', 'Un des chiffres ne peut pas être utilisé. Vérifiez les cases.')], err: String(e) }; }
   }
   function resultHtml(r, open) {
-    const [lead, ...say] = r.say || [];
+    /* the answer, three numbers and one line; the rest is one tap away */
+    const [lead, next, ...say] = r.say || [], more = say.length || (r.parts || []).length;
     return `<p class="ksay">${esc(lead || '')}</p>`
-      + ((r.big || []).length ? `<div class="kbig">${r.big.map(([a, b, c, cls]) => `<div><span>${esc(a)}</span><b class="${cls || ''}">${esc(b)}</b>${c ? `<small>${esc(c)}</small>` : ''}</div>`).join('')}</div>` : '')
+      + ((r.big || []).length ? `<div class="kbig">${r.big.slice(0, 4).map(([a, b, c, cls]) => `<div><span>${esc(a)}</span><b class="${cls || ''}">${esc(b)}</b>${c ? `<small>${esc(c)}</small>` : ''}</div>`).join('')}</div>` : '')
+      + (next ? `<p class="knext">${esc(next)}</p>` : '')
       + (r.html || '')
-      + (say.length ? `<ul class="kpoints">${say.map(s => `<li>${esc(s)}</li>`).join('')}</ul>` : '')
-      + ((r.parts || []).length ? `<details class="kmore kdeep"${open ? ' open' : ''}><summary>${esc(tr('See the full breakdown', 'Voir le calcul complet'))}</summary>${r.parts.map(part).join('')}</details>` : '')
-      + ((r.warn || []).length ? `<details class="kmore kwarn" open><summary>${esc(tr('Good to know', 'Bon à savoir'))}</summary><ul>${r.warn.map(s => `<li>${esc(s)}</li>`).join('')}</ul></details>` : '');
+      + (more ? `<details class="kmore kdeep"${open ? ' open' : ''}><summary>${esc(tr('See the full breakdown', 'Voir le calcul complet'))}</summary>${say.length ? `<ul class="kpoints">${say.map(s => `<li>${esc(s)}</li>`).join('')}</ul>` : ''}${(r.parts || []).map(part).join('')}</details>` : '')
+      + ((r.warn || []).length ? `<details class="kmore kwarn"><summary>${esc(tr('Good to know', 'Bon à savoir'))}</summary><ul>${r.warn.map(s => `<li>${esc(s)}</li>`).join('')}</ul></details>` : '');
   }
 
   /* ---- in the browser ---- */
@@ -80,10 +81,10 @@ const RT = (() => {
   function draw() {
     const t = cur, v = read(t);
     for (const f of fields(t)) { const w = $('w-' + f.id); if (w && f.sh) w.hidden = !f.sh(v); }
-    const box = $('kres'), was = [...box.querySelectorAll('details')].map(d => [d.className, d.open]);
+    const box = $('kres'), ds = () => [...box.querySelectorAll('details')], was = ds().map((d, i, a) => [d.className, d.open, a.slice(0, i).filter(x => x.className === d.className).length]);
     const pos = [...box.querySelectorAll('.kscroll')].map(s => s.scrollLeft);
     box.innerHTML = resultHtml(run(t, v));
-    was.forEach(([c, o]) => { const d = [...box.querySelectorAll('details')].find(x => x.className === c); if (d) d.open = o; });
+    was.forEach(([c, o, k]) => { const d = ds().filter(x => x.className === c)[k]; if (d) d.open = o; });
     [...box.querySelectorAll('.kscroll')].forEach((s, i) => { if (pos[i]) s.scrollLeft = pos[i]; });
     if (t.after) t.after(v, box);
   }
@@ -96,7 +97,7 @@ const RT = (() => {
     $('kreset').addEventListener('click', () => { f.reset(); draw(); });
     $('kcopy').addEventListener('click', async () => {
       const c = $('kres').cloneNode(true), out = [];
-      c.querySelectorAll('.ksay,.kbig>div,.kpoints li,.krow').forEach(e => out.push([...e.childNodes].map(n => n.textContent.trim()).filter(Boolean).join(e.className === 'ksay' ? '' : ' · ')));
+      c.querySelectorAll('.ksay,.kbig>div,.knext,.kpoints li,.krow').forEach(e => out.push([...e.childNodes].map(n => n.textContent.trim()).filter(Boolean).join(/^k(say|next)$/.test(e.className) ? '' : ' · ')));
       let ok = true; try { await navigator.clipboard.writeText(document.querySelector('h1').textContent + '\n\n' + out.join('\n')); } catch (e) { ok = false; }
       $('kcopied').textContent = ok ? tr('Copied.', 'Copié.') : tr('Copying didn’t work here.', 'La copie n’a pas fonctionné ici.');
     });

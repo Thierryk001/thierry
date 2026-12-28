@@ -4,11 +4,12 @@
 import html, json, os, re, subprocess
 import seo_build
 from calc_content import HUB, ALL, DIR, GROUPS, EXISTING, T
+import calc_content2, calc_content3, calc_content4  # more pages, added to T
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 E = lambda s: html.escape(s, quote=True)
 CHECKED = {'en': 'December 28, 2026', 'fr': '28 décembre 2026'}
-VER = '1'   # raise it when the scripts or styles in assets/calc change, so browsers fetch the new ones
+VER='2'   # raise it when the scripts or styles in assets/calc change, so browsers fetch the new ones
 
 GKEY = {k: v for k, v in GROUPS}
 GW = lambda g, L: dict(zip(('friendly', 'plain', 'slug', 'h1', 'title', 'desc', 'line'), GKEY[g][L]))
@@ -69,8 +70,7 @@ def build(ctx):
         for g, _ in GROUPS:
             w, its = GW(g, L), items_of(g, L)
             body += (f'<section id="{g}"><h2><a href="{group_path(g, L)}">{E(w["friendly"])}</a></h2><p>{E(w["line"])}</p>'
-                     f'<ul>{"".join(f"<li><a href={chr(34)}{E(h)}{chr(34)}>{E(n)}</a></li>" for n, h, _ in its[:3])}</ul>'
-                     f'<a class="kall" href="{group_path(g, L)}">{E(tr(L, "See all " + str(len(its)), "Voir les " + str(len(its)))) if len(its) > 3 else E(tr(L, "Open this section", "Ouvrir la section"))}</a></section>')
+                     f'<a class="kall" href="{group_path(g, L)}">{E(tr(L, "See all " + str(len(its)), "Voir les " + str(len(its))))}</a></section>')
         body += f'</div>\n<p class="kfoot"><a class="gbtn" href="{al["slug"]}">{E(tr(L, "See everything on one page", "Tout voir sur une page"))}</a></p>\n{student(L)}'
         ld = [cl, itemlist(L, hub['name'], [(GW(g, L)['plain'], url(L, group_path(g, L))) for g, _ in GROUPS])]
         out(L, 'calculators.html', 'calculators.html', hub['title'], hub['desc'], ld, body, 'stone')
@@ -116,15 +116,16 @@ def build(ctx):
             js = ''.join(f'<script src="{up}assets/calc/{f}?v={VER}"></script>' for f in ['engine.js', 'lib.js'] + t.get('js', [i + '.js']))
             body = ch + f'''
 <header class="page-head khead"><h1>{E(c["h1"])}</h1><p>{E(c["lede"])}</p></header>
-<section class="khow" aria-labelledby="kh"><h2 id="kh">{E(tr(L, "How to use it", "Mode d’emploi"))}</h2><ol>{"".join(f"<li>{E(s)}</li>" for s in c["steps"])}</ol></section>
 <div class="ktool">
-<form id="kform" autocomplete="off"><h2>{E(tr(L, "Your numbers", "Vos chiffres"))}</h2><p class="knote">{E(tr(L, "This is an example. Change any box and the answer updates.", "Voici un exemple. Changez une case et la réponse suit."))}</p>
+<form id="kform" autocomplete="off"><h2>{E(tr(L, "Your numbers", "Vos chiffres"))}</h2><p class="knote">{E(tr(L, "An example. Change any box.", "Un exemple. Changez n’importe quelle case."))}</p>
 {d[L]["form"]}</form>
 <section class="kresult" aria-labelledby="kr"><h2 id="kr">{E(tr(L, "The answer", "La réponse"))}</h2><div id="kres" aria-live="polite">{d[L]["result"]}</div>
 <div class="kbtns"><button type="button" class="gbtn" id="kcopy">{E(tr(L, "Copy the answer", "Copier la réponse"))}</button><button type="button" class="gbtn" id="kreset">{E(tr(L, "Back to the example", "Revenir à l’exemple"))}</button><span id="kcopied" role="status"></span></div></section>
 </div>
-<div class="prose ktext"><h2>{E(tr(L, "In plain words", "En mots simples"))}</h2>{"".join(f"<p>{E(p)}</p>" for p in c["about"])}
-<section class="faq"><h2>{E(tr(L, "Common questions", "Questions fréquentes"))}</h2>{"".join(f"<h3>{E(q)}</h3><p>{E(a)}</p>" for q, a in c["faq"])}</section>
+<div class="kinfo">
+<details class="kmore"><summary>{E(tr(L, "How to use it", "Mode d’emploi"))}</summary><ol>{"".join(f"<li>{E(x)}</li>" for x in c["steps"])}</ol></details>
+<details class="kmore"><summary>{E(tr(L, "What it means, in plain words", "Ce que ça veut dire, en mots simples"))}</summary>{"".join(f"<p>{E(p)}</p>" for p in c["about"])}</details>
+{"".join(f"<details class='kmore'><summary>{E(q)}</summary><p>{E(a)}</p></details>" for q, a in c["faq"])}
 <details class="kmore ksrc"><summary>{E(tr(L, "How it’s calculated, and the sources", "Le calcul et les sources"))}</summary><ul>{how}</ul><p>{E(tr(L, "Rules checked on ", "Règles vérifiées le "))}{CHECKED[L]}{E(tr(L, ":", " :"))}</p><ul>{src}</ul></details></div>
 {student(L)}
 {rel}
