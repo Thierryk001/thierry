@@ -24,7 +24,7 @@
 <link rel="stylesheet" href="assets/site.css">
 <link rel="stylesheet" href="assets/chrome.css">
 <style>
-/* home: one screen, like the reference picture. The blue ink skyline of Montreal fills the whole screen,
+/* home: one screen, like the reference picture. The blue ink drawing of Quebec City and the Château Frontenac fills the whole screen,
    the headline, the search and the tools sit small in its open sky. Nothing to scroll to. */
 html:has(body.home),body.home{height:100%;overflow:hidden}
 body.home .foot{display:none}
@@ -59,7 +59,7 @@ body.home .foot{display:none}
 .groups a{color:var(--ink);font-size:16px;text-decoration:none;padding:10px 0;display:inline-block}
 .groups a:hover{color:var(--accent);text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
 /* phones held upright: the city fills the lower part of the screen and its sky fades into the paper */
-@media (max-aspect-ratio:1/1){.skyline img{height:60svh;object-position:42% 100%}
+@media (max-aspect-ratio:1/1){.skyline img{height:60svh;object-position:58% 100%}
   .skyline{-webkit-mask-image:linear-gradient(to bottom,transparent 40svh,#000 56svh);mask-image:linear-gradient(to bottom,transparent 40svh,#000 56svh)}}
 @media (max-width:520px){.hero{padding:calc(env(safe-area-inset-top,0px) + 96px) 18px 0}.hero h1{font-size:27px}}
 @media (max-height:520px){.hero{padding-top:72px}.groups{display:none}}
@@ -68,7 +68,7 @@ body.home .foot{display:none}
 <body class="home">
 <a class="skip" href="#hq">Skip to search</a>
 <main class="page home-main" id="main">
-<div class="skyline" aria-hidden="true"><picture><source media="(max-width:760px) and (max-aspect-ratio:1/1)" srcset="assets/ink/skyline-760.webp"><img src="assets/ink/skyline-full-1344.webp" srcset="assets/ink/skyline-full-1344.webp 1344w, assets/ink/skyline-full-1920.webp 1920w" sizes="100vw" alt="" width="1344" height="756" decoding="async"></picture></div>
+<div class="skyline" aria-hidden="true"><picture><source media="(max-width:760px) and (max-aspect-ratio:1/1)" srcset="assets/ink/chateau-760.webp"><img src="assets/ink/chateau-full-1344.webp" srcset="assets/ink/chateau-full-1344.webp 1344w, assets/ink/chateau-full-1920.webp 1920w, assets/ink/chateau-full-2560.webp 2560w" sizes="100vw" alt="" width="1344" height="756" decoding="async"></picture></div>
 <header class="hero" id="hero">
   <h1>See how much home values rose in your town</h1>
   <div class="sbox" id="sbox">
