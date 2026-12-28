@@ -79,8 +79,9 @@ RT.add({
       beo: tr('You need the building almost full to break even. One empty unit puts you in the red.', 'Il faut l’immeuble presque plein pour couvrir les frais. Un logement vide vous met dans le rouge.')
     };
     const occUnit = v.rents / units * 12 * (1 - v.vacancy / 100);
-    const say = [tr(`Grade ${grade}: ${score} out of 100 with ${LL(FIN[kind])}.`, `Note ${grade} : ${score} sur 100 avec ${LL(FIN[kind])}.`)];
-    say.push(R.cf1 >= 0 ? tr(`It pays you ${$$m(R.cf1 / 12)} a month in year 1 after the mortgage.`, `Il vous rapporte ${$$m(R.cf1 / 12)} par mois l’an 1 après l’hypothèque.`) : tr(`It costs you ${$$m(-R.cf1 / 12)} a month in year 1 after the mortgage.`, `Il vous coûte ${$$m(-R.cf1 / 12)} par mois l’an 1 après l’hypothèque.`));
+    const say = [R.cf1 >= 0 ? tr(`This plex pays you ${$$m(R.cf1 / 12)} a month in the first year, after the mortgage. It scores ${score} out of 100.`, `Ce plex vous rapporte ${$$m(R.cf1 / 12)} par mois la première année, après l’hypothèque. Il obtient ${score} sur 100.`)
+      : tr(`This plex costs you ${$$m(-R.cf1 / 12)} a month in the first year, after the rents and the mortgage. It scores ${score} out of 100.`, `Ce plex vous coûte ${$$m(-R.cf1 / 12)} par mois la première année, après les loyers et l’hypothèque. Il obtient ${score} sur 100.`)];
+    say.push(tr(`Financing used: ${LL(FIN[kind]).toLowerCase()}. You can change it in the details.`, `Financement utilisé : ${LL(FIN[kind]).toLowerCase()}. Vous pouvez le changer dans les détails.`));
     if (kind === 'occ') say.push(tr(`Living in one unit, the plex costs you about ${$$m((occUnit - R.cf1) / 12)} a month for your own home.`, `En habitant un logement, le plex vous coûte environ ${$$m((occUnit - R.cf1) / 12)} par mois pour vous loger.`));
     say.push(tr(`After 10 years you would have about ${$$m(R.wealth)} from ${$$m(R.invested)} put in${Number.isFinite(R.irr) ? `, a yearly return of ${$$p(R.irr)} before tax` : ''}.`, `Après 10 ans, vous auriez environ ${$$m(R.wealth)} pour ${$$m(R.invested)} investis${Number.isFinite(R.irr) ? `, un rendement annuel de ${$$p(R.irr)} avant impôt` : ''}.`));
     say.push(tips[weakest[4]]);

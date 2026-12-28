@@ -36,7 +36,9 @@ const RT = (() => {
     const rest = t.g.map(g => ({ t: g.t, f: g.f.filter(f => !main.includes(f.id)) })).filter(g => g.f.length);
     const hid = f => f.sh && !f.sh(v), H = f => { const h = fieldHtml(f, v[f.id]); return hid(f) ? h.replace(/ id="w-/, ' hidden id="w-') : h; };
     const n = rest.reduce((a, g) => a + g.f.length, 0);
-    return `<div class="kfields">${M.map(H).join('')}</div>` + (n ? `<details class="kmore"><summary>${esc(tr('More details, to be more exact', 'Plus de détails, pour être plus précis'))}</summary>${rest.map(g => `<fieldset><legend>${esc(L(g.t))}</legend><div class="kfields">${g.f.map(H).join('')}</div></fieldset>`).join('')}</details>` : '');
+    /* boxes to fill go in two columns; boxes to tick go one per line under them */
+    const lay = fs => { let o = '', run = null; for (const f of fs) { const k = f.t === 'c' ? 'kchks' : 'kfields'; if (k !== run) o += (run ? '</div>' : '') + `<div class="${k}">`; run = k; o += H(f); } return o + (run ? '</div>' : ''); };
+    return lay(M) + (n ? `<details class="kmore"><summary>${esc(tr('More details, to be more exact', 'Plus de détails, pour être plus précis'))}</summary>${rest.map(g => `<fieldset><legend>${esc(L(g.t))}</legend>${lay(g.f)}</fieldset>`).join('')}</details>` : '');
   }
 
   function part(p) {

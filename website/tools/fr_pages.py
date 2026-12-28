@@ -13,9 +13,10 @@ P['index.html'] = [
     ('placeholder="Enter your town"', 'placeholder="Entrez votre ville"'),
     ('aria-label="Search a city, neighbourhood or real estate topic in Quebec"', 'aria-label="Rechercher une ville, un quartier ou un sujet immobilier au Québec"'),
     ('<button class="sgo" id="sgo" type="submit">Search</button>', '<button class="sgo" id="sgo" type="submit">Rechercher</button>'),
-    ('<dl class="groups" aria-label="Tools">\n    <dt>Tools</dt>', '<dl class="groups" aria-label="Outils">\n    <dt>Outils</dt>'),
-    ('#buying">Buying</a>', '#buying">Acheter</a>'), ('#selling">Selling</a>', '#selling">Vendre</a>'),
-    ('#renting">Renting</a>', '#renting">Louer</a>'), ('#investing">Investing</a>', '#investing">Investir</a>'),
+    ('<dl class="groups" aria-label="Know your numbers">\n    <dt>Know your numbers</dt>', '<dl class="groups" aria-label="Vos chiffres en clair">\n    <dt>Vos chiffres en clair</dt>'),
+    ('quebec-real-estate/buying-a-home-in-quebec.html">Buying</a>', 'immobilier-quebec/acheter-une-maison-au-quebec.html">Acheter</a>'), ('quebec-real-estate/selling-a-property-in-quebec.html">Selling</a>', 'immobilier-quebec/vendre-une-propriete-au-quebec.html">Vendre</a>'),
+    ('quebec-real-estate/renting-in-quebec.html">Renting</a>', 'immobilier-quebec/louer-au-quebec.html">Louer</a>'), ('quebec-real-estate/investing-in-a-plex-quebec.html">Investing</a>', 'immobilier-quebec/investir-dans-un-plex-quebec.html">Investir</a>'),
+    ('all-tools.html">See all</a>', 'tous-les-outils.html">Tout voir</a>'),
 ]
 
 P['articles.html'] = [
