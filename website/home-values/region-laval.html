@@ -38,6 +38,19 @@
 .loc .note{font-size:15px;color:var(--mute)}
 .loc h2{font-size:28px;margin:56px 0 12px}
 .loc .gbtn{margin-top:8px}
+.loc .kfig{margin-bottom:20px}
+.loc .quiet{font-size:15px;color:var(--mute);margin:0 0 26px}
+.loc .hcap{margin:6px 0 8px;font-size:15px;color:var(--mute)}
+.loc .hbars{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px;height:150px;align-items:end;margin:0 0 24px;max-width:560px}
+.loc .hb{display:flex;flex-direction:column;justify-content:flex-end;height:100%;text-align:center}
+.loc .hb i{display:block;background:#9aaad8;border-radius:2px 2px 0 0;min-height:2px}
+.loc .hb.e i{background:var(--accent)}
+.loc .hv{font-size:13px;color:var(--ink);white-space:nowrap;margin-bottom:4px}
+.loc .hb:first-child .hv{align-self:flex-start}.loc .hb:last-child .hv{align-self:flex-end}
+.loc .hy{font-size:13px;color:var(--mute);margin-top:6px}
+.loc .folds{margin-top:56px;border-top:1px solid var(--line-2)}
+.loc .fold h2{font-size:21px;margin:0}
+.loc .fold-in .lead{margin-top:0}
 @media(max-width:640px){.loc .kfig{grid-template-columns:1fr 1fr}.loc .hide-s{display:none}.loc th,.loc td{padding:8px 5px;font-size:15px}}
 </style>
 </head>
@@ -49,26 +62,22 @@
 <div class="kfig">
  <div><b>$627,297</b><span>Average house, 2024</span></div>
  <div><b>+85.8%</b><span>Since 2017 ($337,588 in 2017)</span></div>
- <div><b>90,283</b><span>Single-family houses, 2024</span></div>
- <div><b>1</b><span>Municipalities</span></div>
 </div>
-<h2>Every municipality in Laval</h2>
-<p class="note">Sorted by number of single-family houses. Select a municipality for its figures.</p>
-<div class="scroll"><table><thead><tr><th class="l">Municipality</th><th class="hide-s">Houses</th><th>2017</th><th>2024</th><th>Change</th></tr></thead><tbody><tr><td class="l"><a href="laval.html">Laval</a><small>City</small></td><td class="hide-s">90,283</td><td>$337,588</td><td>$627,297</td><td>+85.8%</td></tr></tbody></table></div>
-<p class="note">Assessed values, not sale prices. Municipalities with fewer than 100 houses or a large provincial adjustment can swing sharply. Source: author's calculations from the open assessment-roll data of the Ministère des Affaires municipales et de l'Habitation (CC BY 4.0), 2017 to 2024.</p>
-<section class="faq page-faq">
-<h2>Frequently asked questions</h2>
-<h3>What is the average house value in Laval?</h3>
+<p class="hcap">Average house value by year</p><div class="hbars" role="img" aria-label="Average house value by year, 2017–2024"><div class="hb e"><span class="hv">$338K</span><i style="height:53.8%"></i><span class="hy">2017</span></div><div class="hb"><span class="hv"></span><i style="height:55.1%"></i><span class="hy">’18</span></div><div class="hb"><span class="hv"></span><i style="height:57.1%"></i><span class="hy">’19</span></div><div class="hb"><span class="hv"></span><i style="height:58.4%"></i><span class="hy">’20</span></div><div class="hb"><span class="hv"></span><i style="height:62.0%"></i><span class="hy">’21</span></div><div class="hb"><span class="hv"></span><i style="height:70.3%"></i><span class="hy">’22</span></div><div class="hb"><span class="hv"></span><i style="height:83.4%"></i><span class="hy">’23</span></div><div class="hb e"><span class="hv">$627K</span><i style="height:100.0%"></i><span class="hy">2024</span></div></div>
+<p class="quiet">90,283 single-family houses in 1 municipalities. Assessed values from the municipal assessment rolls (MAMH), not sale prices.</p>
+<div class="folds">
+<details class="fold"><summary><h2>Every municipality in Laval</h2></summary><div class="fold-in"><p class="note">Sorted by number of single-family houses. Select a municipality for its figures.</p><div class="scroll"><table><thead><tr><th class="l">Municipality</th><th class="hide-s">Houses</th><th>2017</th><th>2024</th><th>Change</th></tr></thead><tbody><tr><td class="l"><a href="laval.html">Laval</a><small>City</small></td><td class="hide-s">90,283</td><td>$337,588</td><td>$627,297</td><td>+85.8%</td></tr></tbody></table></div></div></details>
+<details class="fold faq"><summary><h2>Frequently asked questions</h2></summary><div class="fold-in"><h3>What is the average house value in Laval?</h3>
 <p>In 2024 the average single-family house in Laval was assessed at $627,297, counting all 90,283 houses of the region. This is an assessed value, not a sale price.</p>
 <h3>How much have home values changed in Laval since 2017?</h3>
 <p>The regional average went from $337,588 in 2017 to $627,297 in 2024, a change of +85.8%, against +74.5% for Quebec as a whole.</p>
 <h3>Which municipality in Laval grew the fastest?</h3>
 <p>Among municipalities with at least 1,000 single-family houses, Laval grew the most, +85.8% from 2017 to 2024.</p>
-</section>
-<h2>Other regions</h2>
-<ul class="reglist"><li><a href="region-abitibi-temiscamingue.html">Abitibi-Témiscamingue</a></li><li><a href="region-bas-saint-laurent.html">Bas-Saint-Laurent</a></li><li><a href="region-capitale-nationale.html">Capitale-Nationale</a></li><li><a href="region-centre-du-quebec.html">Centre-du-Québec</a></li><li><a href="region-chaudiere-appalaches.html">Chaudière-Appalaches</a></li><li><a href="region-cote-nord.html">Côte-Nord</a></li><li><a href="region-estrie.html">Estrie</a></li><li><a href="region-gaspesie-iles-de-la-madeleine.html">Gaspésie–Îles-de-la-Madeleine</a></li><li><a href="region-lanaudiere.html">Lanaudière</a></li><li><a href="region-laurentides.html">Laurentides</a></li><li><a href="region-mauricie.html">Mauricie</a></li><li><a href="region-monteregie.html">Montérégie</a></li><li><a href="region-montreal.html">Montréal</a></li><li><a href="region-nord-du-quebec.html">Nord-du-Québec</a></li><li><a href="region-outaouais.html">Outaouais</a></li><li><a href="region-saguenay-lac-saint-jean.html">Saguenay–Lac-Saint-Jean</a></li></ul>
+</div></details>
+<details class="fold"><summary><h2>Other regions</h2></summary><div class="fold-in"><ul class="reglist"><li><a href="region-abitibi-temiscamingue.html">Abitibi-Témiscamingue</a></li><li><a href="region-bas-saint-laurent.html">Bas-Saint-Laurent</a></li><li><a href="region-capitale-nationale.html">Capitale-Nationale</a></li><li><a href="region-centre-du-quebec.html">Centre-du-Québec</a></li><li><a href="region-chaudiere-appalaches.html">Chaudière-Appalaches</a></li><li><a href="region-cote-nord.html">Côte-Nord</a></li><li><a href="region-estrie.html">Estrie</a></li><li><a href="region-gaspesie-iles-de-la-madeleine.html">Gaspésie–Îles-de-la-Madeleine</a></li><li><a href="region-lanaudiere.html">Lanaudière</a></li><li><a href="region-laurentides.html">Laurentides</a></li><li><a href="region-mauricie.html">Mauricie</a></li><li><a href="region-monteregie.html">Montérégie</a></li><li><a href="region-montreal.html">Montréal</a></li><li><a href="region-nord-du-quebec.html">Nord-du-Québec</a></li><li><a href="region-outaouais.html">Outaouais</a></li><li><a href="region-saguenay-lac-saint-jean.html">Saguenay–Lac-Saint-Jean</a></li></ul></div></details>
+<details class="fold"><summary><h2>About these figures</h2></summary><div class="fold-in"><p class="note">Assessed values, not sale prices. Municipalities with fewer than 100 houses or a large provincial adjustment can swing sharply. Source: author's calculations from the open assessment-roll data of the Ministère des Affaires municipales et de l'Habitation (CC BY 4.0), 2017 to 2024.</p></div></details>
+</div>
 </article>
-<section class="cta" aria-label="Next steps"><h2>Keep going</h2><div class="cta-row"><a class="gbtn solid" href="../quebec-home-values.html">Check your town</a><a class="gbtn" href="../mortgage-calculator.html">Estimate a mortgage payment</a><a class="gbtn" href="../ask.html">Ask a real estate question</a></div></section>
 </main>
 <script src="../assets/site.js"></script>
 </body>

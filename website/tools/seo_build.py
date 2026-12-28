@@ -1,3 +1,4 @@
+import re
 # Search-engine additions used by tools/build.py:
 #   breadcrumbs, FAQ blocks, author box, calls to action, structured data (schema.org),
 #   location pages for each region and the larger municipalities, and the site search index.
@@ -180,6 +181,28 @@ def town_slugs(rows):
     return out
 
 
+
+def fold(title, inner, extra=''):
+    """A closed section under its own heading: the page opens on the key figures, the rest is a tap away."""
+    return f'<details class="fold{(" " + extra) if extra else ""}"><summary><h2>{title}</h2></summary><div class="fold-in">{inner}</div></details>'
+
+
+def fold_faq(L, pairs):
+    html = faq_html(L, pairs, lambda x: x)
+    return re.sub(r'<section class="faq page-faq">\n<h2>(.*?)</h2>\n(.*)</section>', lambda m: fold(m.group(1), m.group(2), 'faq'), html, flags=re.S)
+
+
+def year_bars(L, years, vals, label):
+    """One plain chart: the average for each year, the first and last years marked and labelled."""
+    mx = max(v for v in vals if v) or 1
+    cols = []
+    for i, (y, v) in enumerate(zip(years, vals)):
+        end = i in (0, len(years) - 1)
+        cols.append(f'<div class="hb{" e" if end else ""}"><span class="hv">{(f"{round(v / 1000)} k$" if L == "fr" else f"${round(v / 1000)}K") if end and v else ""}</span>'
+                    f'<i style="height:{(v / mx * 100) if v else 0:.1f}%"></i><span class="hy">{y if end else "’" + str(y)[2:]}</span></div>')
+    return f'<p class="hcap">{label}</p><div class="hbars" role="img" aria-label="{E(label)}, {years[0]}–{years[-1]}">{"".join(cols)}</div>'
+
+
 LOC_CSS = '''<style>
 .loc .kfig{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin:28px 0 8px;padding-top:20px;border-top:1px solid var(--ink)}
 .loc .kfig b{display:block;font:600 clamp(26px,3vw,32px)/1.15 var(--serif);white-space:nowrap}
@@ -194,6 +217,19 @@ LOC_CSS = '''<style>
 .loc .note{font-size:15px;color:var(--mute)}
 .loc h2{font-size:28px;margin:56px 0 12px}
 .loc .gbtn{margin-top:8px}
+.loc .kfig{margin-bottom:20px}
+.loc .quiet{font-size:15px;color:var(--mute);margin:0 0 26px}
+.loc .hcap{margin:6px 0 8px;font-size:15px;color:var(--mute)}
+.loc .hbars{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px;height:150px;align-items:end;margin:0 0 24px;max-width:560px}
+.loc .hb{display:flex;flex-direction:column;justify-content:flex-end;height:100%;text-align:center}
+.loc .hb i{display:block;background:#9aaad8;border-radius:2px 2px 0 0;min-height:2px}
+.loc .hb.e i{background:var(--accent)}
+.loc .hv{font-size:13px;color:var(--ink);white-space:nowrap;margin-bottom:4px}
+.loc .hb:first-child .hv{align-self:flex-start}.loc .hb:last-child .hv{align-self:flex-end}
+.loc .hy{font-size:13px;color:var(--mute);margin-top:6px}
+.loc .folds{margin-top:56px;border-top:1px solid var(--line-2)}
+.loc .fold h2{font-size:21px;margin:0}
+.loc .fold-in .lead{margin-top:0}
 @media(max-width:640px){.loc .kfig{grid-template-columns:1fr 1fr}.loc .hide-s{display:none}.loc th,.loc td{padding:8px 5px;font-size:15px}}
 </style>'''
 
@@ -288,19 +324,18 @@ def build_locations(D, MTL, ctx):
 <div class="kfig">
  <div><b>{fmt(L, r["a24"])}</b><span>{T(L, "Average house, 2024", "Maison moyenne, 2024")}</span></div>
  <div><b>{pc(L, r["pct"])}</b><span>{T(L, "Since 2017", "Depuis 2017")} ({fmt(L, r["a15"])} {T(L, "in 2017", "en 2017")})</span></div>
- <div><b>{fmt(L, reg["a24"])}</b><span>{T(L, f"{E(RL)} average, 2024", f"Moyenne régionale ({E(RL)}), 2024")}</span></div>
- <div><b>{ordn(L, r["rank"]) if r.get("rank") else "–"}</b><span>{E(rank_txt)}</span></div>
 </div>
-<p class="lead">{E(ty(say))}</p>
+{year_bars(L, YRS, [P["h"][i][1] if P["h"][i] else 0 for i in range(len(YRS))], T(L, "Average house value by year", "Valeur moyenne des maisons par année"))}
+<p class="quiet">{T(L, "Assessed values from the municipal assessment rolls (MAMH), not sale prices.", "Valeurs tirées des rôles d'évaluation municipaux (MAMH), et non des prix de vente.")}</p>
 <p><a class="gbtn solid" href="{up}quebec-home-values.html#m-{code}">{T(L, f"See the full profile of {E(name)}", f"Voir le profil complet de {E(name)}")}</a></p>
-<h2>{T(L, f"Average house value in {E(name)} by year", f"Valeur moyenne des maisons à {E(name)} par année")}</h2>
-{ytable}
-{"".join(f'<p class="note">{E(n)}</p>' for n in notes)}
-<p class="note">{T(L, "Assessed values of single-family houses (detached, semi-detached and row houses, excluding condos), uniformized by the province. Assessments trail the market and do not value any one home. Source: author's calculations from the open assessment-roll data of the Ministère des Affaires municipales et de l'Habitation (CC BY 4.0), 2017 to 2024.", "Valeurs d'évaluation des maisons unifamiliales (isolées, jumelées et en rangée, excluant les copropriétés), uniformisées par la province. Les évaluations accusent un retard sur le marché et n'établissent pas la valeur d'une maison en particulier. Source : calculs de l'auteur à partir des données ouvertes des rôles d'évaluation du ministère des Affaires municipales et de l'Habitation (CC BY 4.0), 2017 à 2024.")}</p>
-{faq_html(L, faq, lambda x: x)}
+<div class="folds">
+{fold(T(L, "How it compares", "Comparaison"), f'<p class="lead">{E(ty(say))}</p><div class="kfig"><div><b>{fmt(L, reg["a24"])}</b><span>{T(L, f"{E(RL)} average, 2024", f"Moyenne régionale ({E(RL)}), 2024")}</span></div><div><b>{ordn(L, r["rank"]) if r.get("rank") else "–"}</b><span>{E(rank_txt)}</span></div></div>')}
+{fold(T(L, f"Average house value in {E(name)} by year", f"Valeur moyenne des maisons à {E(name)} par année"), ytable)}
+{fold_faq(L, faq)}
+{fold(T(L, "About these figures", "À propos de ces données"), "".join(f'<p class="note">{E(n)}</p>' for n in notes) + '<p class="note">' + T(L, "Assessed values of single-family houses (detached, semi-detached and row houses, excluding condos), uniformized by the province. Assessments trail the market and do not value any one home. Source: author's calculations from the open assessment-roll data of the Ministère des Affaires municipales et de l'Habitation (CC BY 4.0), 2017 to 2024.", "Valeurs d'évaluation des maisons unifamiliales (isolées, jumelées et en rangée, excluant les copropriétés), uniformisées par la province. Les évaluations accusent un retard sur le marché et n'établissent pas la valeur d'une maison en particulier. Source : calculs de l'auteur à partir des données ouvertes des rôles d'évaluation du ministère des Affaires municipales et de l'Habitation (CC BY 4.0), 2017 à 2024.") + '</p>')}
+</div>
 </article>
-{related_html(L, rel_items)}
-{cta_html(L, up, name)}'''
+{related_html(L, rel_items)}'''
             ld = [crumbs_ld(crumbs_abs), faq_ld(L, faq, lambda x: x),
                   {'@context': 'https://schema.org', '@type': 'Place', 'name': name,
                    'address': {'@type': 'PostalAddress', 'addressLocality': name, 'addressRegion': 'QC', 'addressCountry': 'CA'},
@@ -347,18 +382,16 @@ def build_locations(D, MTL, ctx):
 <div class="kfig">
  <div><b>{fmt(L, rg["a24"])}</b><span>{T(L, "Average house, 2024", "Maison moyenne, 2024")}</span></div>
  <div><b>{pc(L, rg["pct"])}</b><span>{T(L, "Since 2017", "Depuis 2017")} ({fmt(L, rg["a15"])} {T(L, "in 2017", "en 2017")})</span></div>
- <div><b>{num(L, rg["n24"])}</b><span>{T(L, "Single-family houses, 2024", "Maisons unifamiliales, 2024")}</span></div>
- <div><b>{num(L, len(towns))}</b><span>{T(L, "Municipalities", "Municipalités")}</span></div>
 </div>
-<h2>{T(L, f"Every municipality in {E(g)}", f"Toutes les municipalités de la région administrative {E(g)}")}</h2>
-<p class="note">{T(L, "Sorted by number of single-family houses. Select a municipality for its figures.", "Triées selon le nombre de maisons unifamiliales. Sélectionnez une municipalité pour voir ses données.")}</p>
-<div class="scroll"><table><thead><tr><th class="l">{T(L, "Municipality", "Municipalité")}</th><th class="hide-s">{T(L, "Houses", "Maisons")}</th><th>2017</th><th>2024</th><th>{T(L, "Change", "Variation")}</th></tr></thead><tbody>{trs}</tbody></table></div>
-<p class="note">{T(L, "Assessed values, not sale prices. Municipalities with fewer than 100 houses or a large provincial adjustment can swing sharply. Source: author's calculations from the open assessment-roll data of the Ministère des Affaires municipales et de l'Habitation (CC BY 4.0), 2017 to 2024.", "Valeurs d'évaluation, et non prix de vente. Les municipalités de moins de 100 maisons ou dont l'ajustement provincial est important peuvent connaître de fortes variations. Source : calculs de l'auteur à partir des données ouvertes des rôles d'évaluation du ministère des Affaires municipales et de l'Habitation (CC BY 4.0), 2017 à 2024.")}</p>
-{faq_html(L, faq, lambda x: x)}
-<h2>{T(L, "Other regions", "Autres régions")}</h2>
-<ul class="reglist">{others}</ul>
-</article>
-{cta_html(L, up)}'''
+{year_bars(L, YRS, RS[g], T(L, "Average house value by year", "Valeur moyenne des maisons par année"))}
+<p class="quiet">{T(L, f"{num(L, rg['n24'])} single-family houses in {num(L, len(towns))} municipalities. Assessed values from the municipal assessment rolls (MAMH), not sale prices.", f"{num(L, rg['n24'])} maisons unifamiliales dans {num(L, len(towns))} municipalités. Valeurs tirées des rôles d'évaluation municipaux (MAMH), et non des prix de vente.")}</p>
+<div class="folds">
+{fold(T(L, f"Every municipality in {E(g)}", f"Toutes les municipalités de la région administrative {E(g)}"), '<p class="note">' + T(L, "Sorted by number of single-family houses. Select a municipality for its figures.", "Triées selon le nombre de maisons unifamiliales. Sélectionnez une municipalité pour voir ses données.") + '</p><div class="scroll"><table><thead><tr><th class="l">' + T(L, "Municipality", "Municipalité") + '</th><th class="hide-s">' + T(L, "Houses", "Maisons") + '</th><th>2017</th><th>2024</th><th>' + T(L, "Change", "Variation") + '</th></tr></thead><tbody>' + trs + '</tbody></table></div>')}
+{fold_faq(L, faq)}
+{fold(T(L, "Other regions", "Autres régions"), f'<ul class="reglist">{others}</ul>')}
+{fold(T(L, "About these figures", "À propos de ces données"), '<p class="note">' + T(L, "Assessed values, not sale prices. Municipalities with fewer than 100 houses or a large provincial adjustment can swing sharply. Source: author's calculations from the open assessment-roll data of the Ministère des Affaires municipales et de l'Habitation (CC BY 4.0), 2017 to 2024.", "Valeurs d'évaluation, et non prix de vente. Les municipalités de moins de 100 maisons ou dont l'ajustement provincial est important peuvent connaître de fortes variations. Source : calculs de l'auteur à partir des données ouvertes des rôles d'évaluation du ministère des Affaires municipales et de l'Habitation (CC BY 4.0), 2017 à 2024.") + '</p>')}
+</div>
+</article>'''
             ld = [crumbs_ld(crumbs_abs), faq_ld(L, faq, lambda x: x),
                   {'@context': 'https://schema.org', '@type': 'AdministrativeArea', 'name': g, 'containedInPlace': {'@type': 'State', 'name': 'Québec'}}]
             out = shell(L, here, title, desc, ld, body, en_path, fr_path)
