@@ -20,12 +20,10 @@ P['index.html'] = [
 ]
 
 P['articles.html'] = [
-    ('<div class="eyebrow">Blog</div><h1>Understanding the Quebec real estate market</h1><p>Clear articles based on official data and sources, updated as the rules and figures change.</p>',
-     '<div class="eyebrow">Blogue</div><h1>Comprendre le marché immobilier québécois</h1><p>Des articles clairs fondés sur des données et des sources officielles, mis à jour à mesure que les règles et les chiffres évoluent.</p>'),
-    ("n.textContent=m.length?`Articles about \"${q}\"`:`Nothing about \"${q}\" yet. Here is everything so far.`;",
-     "n.textContent=m.length?`Articles portant sur « ${q} »`:`Aucun article ne porte encore sur « ${q} ». Voici l'ensemble des articles publiés.`;"),
-    ("toLocaleDateString('en-CA',{year:'numeric',month:'long',day:'numeric'})", "toLocaleDateString('fr-CA',{year:'numeric',month:'long',day:'numeric'})"),
-    ("'<div class=\"empty frost\"><h2>First article coming soon</h2></div>'", "'<div class=\"empty frost\"><h2>Premier article à venir</h2></div>'"),
+    ('<h1>Quebec real estate articles</h1><p>Choose a topic. Each article starts with the answer, and the details open when you want them.</p>',
+     "<h1>Articles sur l'immobilier au Québec</h1><p>Choisissez un sujet. Chaque article commence par la réponse, et les détails s'ouvrent quand vous le voulez.</p>"),
+    ("`Articles about \"${q}\"`:`Nothing about \"${q}\" yet. Here are all the articles.`",
+     "`Articles sur « ${q} »`:`Rien encore sur « ${q} ». Voici tous les articles.`"),
 ]
 
 P['about.html'] = [

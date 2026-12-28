@@ -107,7 +107,7 @@ def person_ld(L, url):
 def author_box(L, root):
     return (f'<aside class="author" aria-label="{T(L, "About the author", "À propos de l\'auteur")}">'
             f'<h2>{T(L, "About the author", "À propos de l\'auteur")}</h2>'
-            f'<p>{T(L, "Written by a residential real estate brokerage student in Quebec who explains official data and rules in plain language. This content is for information only. The author is not a licensed real estate broker and does not offer brokerage services.", "Rédigé par un étudiant en courtage immobilier résidentiel au Québec qui explique les données et les règles officielles en termes clairs. Ce contenu est fourni à titre informatif seulement. L\'auteur n\'est pas courtier immobilier titulaire d\'un permis et n\'offre aucun service de courtage.")}'
+            f'<p>{T(L, "Written by a residential real estate student in Quebec who explains official data and rules in plain language. This content is for information only. The author is not a licensed real estate broker and does not offer brokerage services.", "Rédigé par un étudiant en courtage immobilier résidentiel au Québec qui explique les données et les règles officielles en termes clairs. Ce contenu est fourni à titre informatif seulement. L\'auteur n\'est pas courtier immobilier titulaire d\'un permis et n\'offre aucun service de courtage.")}'
             f' <a href="{root}about.html">{T(L, "More about me", "En savoir plus")}</a></p></aside>')
 
 

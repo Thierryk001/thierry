@@ -321,7 +321,7 @@ body='''
 <tr><td>$2,136,500 to $3,113,000</td><td>3.5%</td></tr>
 <tr><td>Over $3,113,000</td><td>4%</td></tr>
 </tbody></table></div>
-<p>Applied to a $700,000 tax base, these brackets result in duties of $9,349. Other municipalities set their own brackets, which should be checked locally.</p>
+<p>Applied to a $700,000 tax base, these brackets result in duties of $9,349. For 2027, the comparative factor is 1.04 and the first two thresholds rise to $64,400 and $322,600, which brings the duties on $700,000 to $9,304. Other municipalities set their own brackets, which should be checked locally.</p>
 <p><strong>What generally does not rely on it:</strong> mortgage lenders. Lenders generally rely on the purchase price and, where required, an appraisal commissioned for that purpose. A chartered appraiser's report is a detailed opinion of value at a specific date, which is a different tool from a municipality-wide roll.</p>
 
 <h2>Advantages and limitations of the assessment</h2>
