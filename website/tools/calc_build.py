@@ -26,6 +26,15 @@ FIRST = ['ready', 'afford', 'incomeneed', 'rentbuy', 'partners', 'downplan', 'we
 RANK = lambda i: FIRST.index(i) if i in FIRST else 99
 
 
+def source(L, n, u):
+    """Address and label of a source; French pages say when the page behind it is in English."""
+    if L != 'fr':
+        return u, n[0]
+    u = u.replace('www150.statcan.gc.ca/t1/tbl1/en/', 'www150.statcan.gc.ca/t1/tbl1/fr/')
+    english = re.search(r'/en/|/en$', u) and 'en anglais' not in n[1]
+    return u, n[1] + (' (en anglais)' if english else '')
+
+
 def items_of(g, L):
     """[(short name, address from the language root, one line)] for a group, existing pages first."""
     out = [(e[L][0], e['page'], e[L][1]) for e in EXISTING.values() if e['grp'] == g]
@@ -116,7 +125,7 @@ def build(ctx):
             me = pf if L == 'fr' else pe
             up = '../../' if L == 'fr' else '../'
             ch, cl = crumb(L, [(home, '../index.html', url(L, 'index.html')), (w['plain'], '../' + group_path(g, L), url(L, group_path(g, L))), (c['short'], None, url(L, me))])
-            src = ''.join(f'<li><a href="{E(u)}" rel="noopener">{E(n[1 if L == "fr" else 0])}</a></li>' for n, u in d['src'])
+            src = ''.join('<li><a href="%s" rel="noopener">%s</a></li>' % tuple(map(E, source(L, n, u))) for n, u in d['src'])
             how = ''.join(f'<li>{E(h)}</li>' for h in d[L]['how'])
             nxt = [T[x] for x in d['next'] if x in T][:3]
             rel = seo_build.related_html(L, [(x[L]['short'], '../' + DIR[L] + x[L]['slug'] + '.html', x[L]['line']) for x in nxt])
