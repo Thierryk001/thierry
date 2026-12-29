@@ -14,7 +14,7 @@ import articles_en, articles_fr, fr_pages, seo_build, seo_content, legal_content
 # The live address of the site, without a trailing slash. Change this one line once the domain is known.
 BASE = 'https://thierryknafo.com'
 PUBLISHED = '2026-12-11'
-UPDATED = '2026-12-28'   # last change to the pages, for the sitemap
+UPDATED = '2026-12-29'   # last change to the pages, for the sitemap
 AUTHOR = 'Thierry Knafo'
 
 PAGES = ['index.html', 'quebec-home-values.html', 'mortgage-calculator.html',
@@ -145,7 +145,7 @@ import articles_more_en, articles_more_fr, article_charts, article_groups   # th
 
 DATA = {'en': {**articles_en.A, **articles_more_en.A}, 'fr': {**articles_fr.A, **articles_more_fr.A}}
 NEW = list(articles_more_en.A)                # written December 28, 2026; the others are from December 11
-NEW_LIVE = None   # BEFORE PUBLISHING: the real day the seven new articles go live, as 'YYYY-MM-DD'. Until then no publish date is written.
+NEW_LIVE = '2026-12-29'   # the real day the seven new articles went live
 EDITED = {k: '2026-12-28' for k in article_groups.LIST}   # real last change to each article's text, Toronto time; move one only when its text changes
 MONTHS = ('January February March April May June July August September October November December'.split(),
           'janvier février mars avril mai juin juillet août septembre octobre novembre décembre'.split())
@@ -262,7 +262,7 @@ def render_article(L, k):
     ld = [{
         '@context': 'https://schema.org', '@type': 'Article',
         'headline': strip_tags(a['title'])[:110], 'description': a['desc'],
-        'inLanguage': ui['lang'], **({'datePublished': live} if live else {}), 'dateModified': EDITED[k], 'articleSection': group[1][fi],
+        'inLanguage': ui['lang'], **({'datePublished': live} if live else {}), 'dateModified': max(EDITED[k], live or EDITED[k]), 'articleSection': group[1][fi],
         'author': {'@type': 'Person', 'name': AUTHOR, 'url': url(L, 'about.html'),
                    'jobTitle': 'Étudiant en courtage immobilier résidentiel' if L == 'fr' else 'Residential real estate student'},
         'mainEntityOfPage': {'@type': 'WebPage', '@id': me},
