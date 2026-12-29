@@ -432,9 +432,9 @@ function start(DATA){
   if(asked||store.get('qhv-signed')||store.get('qhv-no-thanks')||!(await canCollect())){openProfile(code);return}
   pending=code; const r=byCode[code];
   $('gtitle').textContent=`Want real estate updates?`;
-  $('gtext').textContent=`Residential real estate education, neighbourhood insights and tips from ${SENDER}, by email. Signing up is optional. The full profile of ${r.name} opens either way.`;
+  $('gtext').textContent=`Residential real estate explained clearly, neighbourhood data and practical guidance from ${SENDER}, by email. Signing up is optional. The full profile of ${r.name} opens either way.`;
   $('gconsent').textContent=`I agree that ${window.siteAsker||SENDER} may email me residential real estate education, neighbourhood insights and tips. I can unsubscribe at any time.`;
-  $('gfine').innerHTML=`Used only to send you this and never sold. Brevo, the service that sends the emails, stores your email in the European Union. You will receive an email to confirm your subscription.${PRIV?` <a href="${esc(PRIV)}" target="_blank" rel="noopener">Privacy policy</a>.`:''}`;
+  $('gfine').innerHTML=`Used only to send you this and never sold. Brevo, the service that sends the emails, stores your email in the European Union. You will receive an email to confirm your subscription.${PRIV?` <a href="${esc(PRIV)}" target="_blank" rel="noopener">Privacy policy</a>.`:''}${window.siteFrom||''}`;
   $('gerr').textContent=''; $('gok').checked=false;
   gate.showModal();
  }

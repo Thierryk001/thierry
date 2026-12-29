@@ -5,7 +5,7 @@ window.SITE = {
   signupEndpoint: 'https://80a2a42c.sibforms.com/serve/MUIFAD_eJt4lBv3LZJQq1QQtmCTJv_p8_h9rjgdcW9vw6cfzrqH-W6x_OxrQYxKqqbXicZpF-67OtXEJozmWY3LdzslIeHo1Z2ql7DczBSZq7YSJx6ur9U3JQS0rc-yEflL8jDl2bdw9g5skk6oNJC-_TEEuUVWB9Kim4KXcn2G_YFYwgZ9uLbcGD1G5DEHCHG7WAaiMrdCf9pEDsw==', // Brevo sign-up form (double opt-in). Empty = sign-ups are not saved yet.
   questionEndpoint: '',               // where questions from the Ask me page are sent (same kind of form address). Empty = uses contactEmail instead.
   contactEmail: 'contact@thierryknafo.com',                 // your email; if questionEndpoint is empty, the Ask me form opens the visitor's email app addressed to you. Also shown in the privacy policy as the contact.
-  mailingAddress: '',                 // Canada's anti-spam rules: a mailing address where readers can reach you (a P.O. box is fine). Shown in the sign-up consent once filled in; put the same one in the footer of every email.
+  mailingAddress: '94-3 Elgin Crescent, Beaconsfield, QC H9W 5Z7',                 // Canada's anti-spam rules: a mailing address where readers can reach you (a P.O. box is fine). Shown at the bottom of the small print of every sign-up, and nowhere else; put the same one in the footer of every email.
   privacyUrl: 'privacy.html',         // the privacy policy page (Quebec Law 25). Keep it true: update tools/legal_content.py if what you collect changes.
   dataProviders: 'Brevo (Brevo SAS, France; data stored in the European Union)',
   dataProvidersFr: 'Brevo (Brevo SAS, France; données conservées dans l\'Union européenne)',                // the services that store or send what visitors submit, e.g. 'Mailchimp (Intuit, United States)'. Shown in the privacy policy.
@@ -14,8 +14,11 @@ window.SITE = {
 };
 /* ============================================================== */
 /* who asks for consent and how to reach them, as the anti-spam rules require (Electronic Commerce Protection Regulations, s. 4) */
-window.siteAsker = [SITE.contactEmail, SITE.mailingAddress].filter(Boolean).join(', ').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+window.siteAsker = [SITE.contactEmail].filter(Boolean).join(', ').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 window.siteAsker = SITE.name + (window.siteAsker ? ' (' + window.siteAsker + ')' : '');
+
+/* last line of the small print of every sign-up: where to reach the sender (kept out of search result previews) */
+window.siteFrom = window.SITE.mailingAddress ? '<span class="su-from" data-nosnippet style="display:block;margin-top:6px;font-size:11px;line-height:1.5;color:var(--mute)">thierryknafo.com · ' + window.SITE.mailingAddress.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])) + '</span>' : '';
 
 function siteInit(){
   const S = window.SITE, $ = (s, r=document) => r.querySelector(s);
@@ -80,14 +83,14 @@ function siteInit(){
     const t = townNow(), town = t && t.n ? t.n : '';
     const wrap = document.createElement('div'); wrap.className = 'signup';
     const id = 'su-' + source;
-    wrap.innerHTML = `<div class="su-head"><h2>${T('Stay informed about Quebec real estate', "Suivez l'immobilier au Québec")}</h2>
-      <p>${FR ? `Contenu éducatif sur l'immobilier résidentiel, information sur les quartiers et trucs pratiques de ${esc(S.name)}, par courriel.` : `Residential real estate education, neighbourhood insights and tips from ${esc(S.name)}, by email.`}</p></div>
+    wrap.innerHTML = `<div class="su-head"><h2>${T('Stay informed about Quebec real estate', "Suivez l'évolution de l'immobilier au Québec")}</h2>
+      <p>${FR ? `L'immobilier résidentiel expliqué clairement, des données sur les quartiers et des conseils pratiques de ${esc(S.name)}, par courriel.` : `Residential real estate explained clearly, neighbourhood data and practical guidance from ${esc(S.name)}, by email.`}</p></div>
       <form novalidate>
         <label class="su-l" for="${id}">${T('Email address','Adresse courriel')}</label>
         <div class="su-row"><input type="email" id="${id}" name="email" placeholder="${T('name@example.com','nom@exemple.com')}" autocomplete="email" required><button class="gbtn solid" type="submit">${T('Subscribe',"S'abonner")}</button></div>
         <label class="c"><input type="checkbox" name="ok" required><span>${FR ? `J'accepte que ${asker} m'envoie par courriel du contenu éducatif sur l'immobilier résidentiel, de l'information sur les quartiers et des trucs pratiques. Je peux me désabonner en tout temps.` : `I agree that ${asker} may email me residential real estate education, neighbourhood insights and tips. I can unsubscribe at any time.`}${S.privacyUrl?` <a href="${esc(S.privacyUrl)}">${T('Privacy policy','Politique de confidentialité')}</a>.`:''}</span></label>
         <p class="su-msg" role="status" aria-live="polite"></p>
-        <p class="su-fine">${T('Used only to send you this and never sold. Brevo, the service that sends the emails, stores your email in the European Union.','Utilisé uniquement pour vous envoyer ces contenus et jamais vendu. Brevo, le service qui les envoie, conserve votre courriel dans l\'Union européenne.')}</p>
+        <p class="su-fine">${T('Used only to send you this and never sold. Brevo, the service that sends the emails, stores your email in the European Union.','Utilisé uniquement pour vous envoyer ces contenus et jamais vendu. Brevo, le service qui les envoie, conserve votre courriel dans l\'Union européenne.')}${window.siteFrom}</p>
       </form>`;
     const f = $('form', wrap), msg = $('.su-msg', wrap);
     f.addEventListener('submit', async e => {
