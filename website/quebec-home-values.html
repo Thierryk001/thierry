@@ -150,7 +150,7 @@ summary{cursor:pointer;font-weight:600;padding:6px 0}
 .gate h2{font-size:28px}
 .gate p{margin:.4em 0 1em;color:var(--mute)}
 .gate .row2{display:grid;gap:12px;margin-bottom:6px}
-.gate #gsend{width:100%;margin-top:6px}
+.gate #gsend,.gate #gskip{width:100%;margin-top:6px}
 .err{color:#111;font-weight:600;font-size:14px;min-height:1.4em;margin:4px 0}
 .fine{font-size:12.5px;color:var(--mute);margin-top:12px;text-align:center}
 @media(max-width:760px){.tools{grid-template-columns:1fr 1fr}.tools .s{grid-column:1/-1}.pk{grid-template-columns:1fr 1fr}}
@@ -226,7 +226,7 @@ summary{cursor:pointer;font-weight:600;padding:6px 0}
 
 <dialog id="prof" aria-labelledby="pname"><div class="dbar"><div><h2 id="pname"></h2><div class="pmeta" id="pmeta"></div></div><button class="x" id="pclose" type="button" aria-label="Close">×</button></div><div class="dbody" id="pbody"></div></dialog>
 
-<dialog id="gate" class="gate" aria-labelledby="gtitle"><div class="dbar"><h2 id="gtitle"></h2><button class="x" id="gclose" type="button" aria-label="Close">×</button></div>
+<dialog id="gate" class="gate" aria-labelledby="gtitle"><div class="dbar"><h2 id="gtitle" tabindex="-1" autofocus style="outline:none"></h2><button class="x" id="gclose" type="button" aria-label="Close">×</button></div>
 <form class="dbody" id="gform" novalidate>
 <p id="gtext"></p>
 <div class="row2">
@@ -234,7 +234,8 @@ summary{cursor:pointer;font-weight:600;padding:6px 0}
 </div>
 <label class="check"><input type="checkbox" id="gok"><span id="gconsent"></span></label>
 <div class="err" id="gerr" role="alert"></div>
-<button class="btn pri" id="gsend" type="submit">See the full profile</button>
+<button class="btn pri" id="gsend" type="submit">Sign up and see the profile</button>
+<button class="btn pri" id="gskip" type="button">No thanks, see the profile</button>
 <p class="fine" id="gfine"></p>
 </form></dialog>
 
@@ -374,36 +375,40 @@ function start(DATA){
  $('big').innerHTML=mini([...rows].sort(S.n24).slice(0,10));
  document.querySelector('#mtl tbody').innerHTML=MTL.map(([n,a,b,g,t],i)=>`<tr><td>${i+1}</td><td class="l"><b>${esc(n)}</b><small>${t==='B'?'Borough':'City'}</small></td><td>${fmt(a)}</td><td>${fmt(b)}</td><td class="g">+${g.toFixed(1)}%</td></tr>`).join('');
 
- /* clicks: any municipality row or link opens it (through the sign-up step) */
+ /* clicks: any municipality row or link opens it (with an optional sign-up first) */
  document.addEventListener('click',e=>{
   const a=e.target.closest('[data-code]'); if(!a||!byCode[a.dataset.code])return;
   e.preventDefault(); request(a.dataset.code);
  });
 
- /* ---- sign-up gate ---- */
- const gate=$('gate'); let pending=null;
+ /* ---- optional sign-up: however it is closed (No thanks, X, Escape, a tap outside, or a sign-up), the profile opens ----
+    A no is only kept in memory until the page is reloaded; nothing is stored on the device. */
+ const gate=$('gate'); let pending=null, asked=false;
  async function request(code){
-  if(store.get('qhv-signed')||!(await canCollect())){openProfile(code);return}
+  if(asked||store.get('qhv-signed')||!(await canCollect())){openProfile(code);return}
   pending=code; const r=byCode[code];
-  $('gtitle').textContent=`Get the full profile of ${r.name}`;
-  $('gtext').textContent=`Yearly home values since 2017, condos and plexes, and how ${r.name} compares with its region. Enter your email to open it, and I'll send you occasional updates about Quebec real estate.`;
+  $('gtitle').textContent=`Want real estate updates?`;
+  $('gtext').textContent=`Signing up is optional. Leave your email if you'd like occasional updates about Quebec real estate. The full profile of ${r.name} opens either way.`;
   $('gconsent').textContent=`I agree that ${SENDER} may email me updates about Quebec real estate. I can unsubscribe at any time.`;
   $('gfine').innerHTML=`Used only for these updates and never sold. You will receive an email to confirm your subscription.${PRIV?` <a href="${esc(PRIV)}" target="_blank" rel="noopener">Privacy policy</a>.`:''}`;
   $('gerr').textContent=''; $('gok').checked=false;
-  gate.showModal(); setTimeout(()=>$('gemail').focus(),50);
+  gate.showModal();
  }
  $('gclose').addEventListener('click',()=>gate.close());
+ $('gskip').addEventListener('click',()=>gate.close());
+ gate.addEventListener('click',e=>{if(e.target!==gate)return;const b=gate.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)gate.close()});
+ gate.addEventListener('close',()=>{asked=true;const c=pending;pending=null;if(c)openProfile(c)});
  $('gform').addEventListener('submit',async e=>{
   e.preventDefault();
   const email=$('gemail').value.trim();
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){$('gerr').textContent='Please enter a valid email address.';return}
-  if(!$('gok').checked){$('gerr').textContent='Please tick the box to agree to the email updates.';return}
+  if(!$('gok').checked){$('gerr').textContent='To sign up, please tick the box. Or press No thanks.';return}
   const r=byCode[pending]; const btn=$('gsend'); btn.disabled=true; btn.textContent='Saving…';
   try{
    await saveSignup({email,municipality:r.name,municipalityCode:r.code,region:r.region,consent:true,consentText:$('gconsent').textContent,signedUpAt:new Date().toISOString(),page:location.href.split('#')[0]});
-   store.set('qhv-signed','1'); try{localStorage.setItem('qhv-subscribed',JSON.stringify({at:Date.now(),town:r.name}))}catch(e){} gate.close(); openProfile(pending);
+   store.set('qhv-signed','1'); try{localStorage.setItem('qhv-subscribed',JSON.stringify({at:Date.now(),town:r.name}))}catch(e){} if(gate.open)gate.close();
   }catch(err){$('gerr').textContent='Something went wrong. Please try again in a moment.'}
-  finally{btn.disabled=false;btn.textContent='See the full profile'}
+  finally{btn.disabled=false;btn.textContent='Sign up and see the profile'}
  });
 
  /* ---- profile ---- */
