@@ -83,9 +83,9 @@ def steps(L):
               ('Send a formal demand letter', 'It is required before going to court.'),
               ('Settle or go to court', 'Within three years of finding the defect.')],
              [('Gardez des preuves', 'Prenez des photos et des vidéos, et notez les dates.'),
-              ('Écrivez au vendeur', 'Faites-le vite. Un délai de six mois est généralement jugé raisonnable.'),
+              ('Écrivez au vendeur', 'Faites-le rapidement. Un délai de six mois est généralement jugé raisonnable.'),
               ('Laissez-le voir le problème', 'Donnez au vendeur la chance de venir constater.'),
-              ('Consultez un expert', "Demandez la cause et si le problème existait avant la vente."),
+              ('Consultez un expert', "Demandez-lui quelle est la cause et si le problème existait avant la vente."),
               ('Envoyez une mise en demeure', "Elle est obligatoire avant d'aller devant le tribunal."),
               ('Entendez-vous ou allez devant le tribunal', 'Dans les trois ans suivant la découverte.')])
     return '<ol class="steps">' + ''.join(f'<li><b>{E(a)}</b><span>{E(b)}</span></li>' for a, b in s) + '</ol>'
@@ -107,13 +107,15 @@ def networth(L):
     xs = ''.join(f'<text x="{X(y):.1f}" y="{H - 7}" class="m" text-anchor="{a}">{T(L, "Year ", "Année ")}{y}</text>' for y, a in ((1, 'start'), (10, 'middle'), (20, 'middle'), (30, 'end')))
     lab = T(L, ('Owner: $2.13 million', 'Renter: $1.83 million'), ('Propriétaire : 2,13 millions $', 'Locataire : 1,83 million $'))
     alt = T(L, 'Line chart over 30 years. The renter is ahead for the first six years. The owner pulls ahead from year seven and finishes at about $2.13 million, against $1.83 million for the renter.',
-            "Graphique sur 30 ans. Le locataire est en avance les six premières années. Le propriétaire passe devant à la septième année et finit à environ 2,13 millions de dollars, contre 1,83 million pour le locataire.")
+            "Graphique sur 30 ans. Le locataire est en avance pendant les six premières années. Le propriétaire prend l'avance la septième année et termine à environ 2,13 millions de dollars, contre 1,83 million pour le locataire.")
     svg = (f'<svg viewBox="0 0 {W} {H}" role="img" aria-label="{E(alt)}">{grid}<line x1="{l}" x2="{W - r}" y1="{Y(0):.1f}" y2="{Y(0):.1f}" class="ax"/>'
            f'<path d="{path(RENTER)}" class="lb"/><path d="{path(OWNER)}" class="la"/>'
            f'<circle cx="{X(30):.1f}" cy="{Y(OWNER[30]):.1f}" r="4.5" class="da"/><circle cx="{X(30):.1f}" cy="{Y(RENTER[30]):.1f}" r="4.5" class="db"/>'
            f'{xs}</svg>')
     return figure(T(L, 'What each person has, selling costs included', 'Ce que possède chaque personne, frais de vente compris'),
-                  key([('a', lab[0]), ('b', lab[1])]) + svg)
+                  key([('a', lab[0]), ('b', lab[1])]) + svg,
+                  T(L, 'Assumes home prices and rents rise 3% a year, investments earn 6% and the mortgage rate stays at 4.75%.',
+                    'Hypothèses : prix et loyers en hausse de 3 % par année, placements à 6 %, taux hypothécaire de 4,75 % pendant 30 ans.'))
 
 
 CHARTS = dict(refund=refund, closing=closing, stress=stress, interest=interest, scale=scale, steps=steps, networth=networth)

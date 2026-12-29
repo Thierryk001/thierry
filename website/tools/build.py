@@ -242,9 +242,9 @@ def render_article(L, k):
     body = lay_out(L, k)
     group = GROUP_OF[k]
     date = NEW_DATE if k in NEW else PUBLISHED
-    day = {'2026-12-28': ('December 28, 2026', '28 décembre 2026'), '2026-12-11': ('December 11, 2026', '11 décembre 2026')}[date][fi]
+    day = ('December 28, 2026', '28 décembre 2026')[fi]   # last full check of all 13 articles
     checked = (('By Thierry Knafo, residential real estate student', 'Par Thierry Knafo, étudiant en courtage immobilier résidentiel')[fi] + '<br>'
-               + (('Figures checked on ', 'Chiffres vérifiés le ') if k in NEW else ('Figures as of ', 'Chiffres en date du '))[fi] + day)
+               + ('Checked against the sources below on ', 'Vérifié à partir des sources ci-dessous le ')[fi] + day)
     rel = ''.join(f'<li><a href="{DATA[L][r]["slug"]}.html">{html.escape(article_groups.LIST[r][fi][0])}<small>{html.escape(article_groups.LIST[r][fi][1])}</small></a></li>' for r in a['related'])
     path = ('fr/' if L == 'fr' else '') + 'articles/' + a['slug'] + '.html'
     en_path = 'articles/' + DATA['en'][k]['slug'] + '.html'
