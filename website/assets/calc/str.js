@@ -1,6 +1,6 @@
 RT.add({
   id: 'str', sec: ['Rentals and landlords', 'Location et propriétaires'],
-  name: ['Short-term rental check', 'Vérif location courte durée'],
+  name: ['Short-term rental check', 'Vérification : location à court terme'],
   sub: ['Is an Airbnb-style rental legal here, and what does it really earn after fees, the permit and the summer-only season?', 'Une location de type Airbnb est-elle permise ici, et que rapporte-t-elle vraiment après les frais, le permis et la saison limitée à l’été?'],
   next: ['rent', 'rentaltax', 'partners'],
   g: [
@@ -14,7 +14,7 @@ RT.add({
       { id: 'okCondo', t: 'c', d: false, l: ['The declaration of co-ownership allows it', 'La déclaration de copropriété le permet'], sh: v => v.condo },
       { id: 'maxN', t: 'n', d: 92, st: 1, l: ['Nights allowed per year', 'Nuits permises par année'], h: ['Montreal: June 10 to September 10 only, 92 nights at most. Elsewhere, check your town.', 'Montréal : du 10 juin au 10 septembre seulement, 92 nuits au plus. Ailleurs, vérifiez auprès de votre ville.'] }
     ] },
-    { t: ['Short-term numbers', 'Chiffres en courte durée'], f: [
+    { t: ['Short-term numbers', 'Chiffres à court terme'], f: [
       { id: 'nights', t: 'n', d: 30, st: 1, l: ['Nights you plan to rent', 'Nuits que vous prévoyez louer'] },
       { id: 'rate', t: 'n', d: 210, st: 5, l: ['Price per night ($)', 'Prix par nuit ($)'] },
       { id: 'stay', t: 'n', d: 4, st: 1, l: ['Average stay (nights)', 'Séjour moyen (nuits)'] },
@@ -31,11 +31,11 @@ RT.add({
     const mtl = v.city === 'mtl', warn = [], say = [];
     let legal = true; const why = [];
     if (mtl) {
-      if (!v.pr) { legal = false; why.push(tr('Montreal allows short-term rental of a principal residence only. A home you do not live in needs a tourist zoning that few streets have.', 'Montréal permet la location courte durée de la résidence principale seulement. Un logement où vous n’habitez pas exige un zonage touristique que peu de rues ont.')); }
+      if (!v.pr) { legal = false; why.push(tr('Montreal allows short-term rental of a principal residence only. A home you do not live in needs a tourist zoning that few streets have.', 'Montréal permet la location à court terme de la résidence principale seulement. Un logement où vous n’habitez pas exige un zonage touristique que peu de rues ont.')); }
       if (v.boro === 'no') { legal = false; why.push(tr('Lachine, Saint-Laurent and Saint-Léonard are not part of the program.', 'Lachine, Saint-Laurent et Saint-Léonard ne font pas partie du programme.')); }
     } else if (!v.pr) why.push(tr('Outside Montreal, a home that is not your principal residence needs zoning that allows tourist lodging. Check with the town before anything else.', 'Hors Montréal, un logement qui n’est pas votre résidence principale doit être dans un zonage qui permet l’hébergement touristique. Vérifiez auprès de la ville avant tout.'));
     if (v.tenant && !v.okLease) { legal = false; why.push(tr('A tenant needs the lease or the landlord’s written permission, and the OK of any co-tenant.', 'Un locataire a besoin du bail ou de la permission écrite du propriétaire, et de l’accord des colocataires au bail.')); }
-    if (v.condo && !v.okCondo) { legal = false; why.push(tr('A condo declaration can ban short-term rental. Read yours, or ask the syndicate for written permission.', 'Une déclaration de copropriété peut interdire la location courte durée. Lisez la vôtre ou demandez une autorisation écrite au syndicat.')); }
+    if (v.condo && !v.okCondo) { legal = false; why.push(tr('A condo declaration can ban short-term rental. Read yours, or ask the syndicate for written permission.', 'Une déclaration de copropriété peut interdire la location à court terme. Lisez la vôtre ou demandez une autorisation écrite au syndicat.')); }
     const nights = Math.min(v.nights, Math.max(0, v.maxN));
     if (v.nights > v.maxN) warn.push(tr(`You planned ${v.nights} nights but only ${v.maxN} are allowed, so the numbers use ${v.maxN}.`, `Vous prévoyez ${v.nights} nuits mais seulement ${v.maxN} sont permises : les calculs en utilisent ${v.maxN}.`));
     const gross = nights * v.rate, stays = nights > 0 ? Math.ceil(nights / Math.max(1, v.stay)) : 0;
@@ -49,14 +49,14 @@ RT.add({
     if (!legal) say.push(tr('Not allowed as entered. Fix the points below first.', 'Pas permis tel qu’inscrit. Réglez d’abord les points ci-dessous.'));
     else say.push(tr(`Allowed as entered. ${nights} nights bring about ${$$m(net)} after fees and costs, ${$$m(after)} after tax.`, `Permis tel qu’inscrit. ${nights} nuits rapportent environ ${$$m(net)} après frais et coûts, ${$$m(after)} après impôt.`));
     if (!v.pr && v.ltr > 0) say.push(tr(`A 12-month tenant pays ${$$m(lt)} a year. To beat that in ${nights} nights you would need about ${$$m(be)} a night.`, `Un locataire de 12 mois paie ${$$m(lt)} par année. Pour faire mieux en ${nights} nuits, il faudrait environ ${$$m(be)} la nuit.`));
-    if (gross > 30000) warn.push(tr('More than $30,000 of short-term rentals in four quarters means registering for GST and QST, since stays under a month are taxable.', 'Plus de 30 000 $ de location courte durée sur quatre trimestres oblige à s’inscrire à la TPS et à la TVQ, car les séjours de moins d’un mois sont taxables.'));
+    if (gross > 30000) warn.push(tr('More than $30,000 of short-term rentals in four quarters means registering for GST and QST, since stays under a month are taxable.', 'Plus de 30 000 $ de location à court terme sur quatre trimestres oblige à s’inscrire à la TPS et à la TVQ, car les séjours de moins d’un mois sont taxables.'));
     warn.push(...why);
     if (mtl) warn.push(tr('Fines in Montreal: $1,000 for a first offence and $2,000 after, double for a company.', 'Amendes à Montréal : 1 000 $ pour une première infraction et 2 000 $ ensuite, le double pour une entreprise.'));
     return {
       big: [[tr('Legal here?', 'Permis ici?'), legal ? tr('Yes, with permit', 'Oui, avec permis') : tr('No', 'Non'), mtl ? tr('June 10 to Sept 10', '10 juin au 10 sept.') : '', legal ? 'good' : 'bad'],
         [tr('Net per year', 'Net par année'), $$m(net), tr('before tax', 'avant impôt'), net >= 0 ? '' : 'bad']],
       say, warn,
-      parts: [{ h: tr('Short-term rental for the year', 'Location courte durée pour l’année'), rows: [
+      parts: [{ h: tr('Short-term rental for the year', 'Location à court terme pour l’année'), rows: [
         [tr(`${nights} nights × ${$$m(v.rate)}`, `${nights} nuits × ${$$m(v.rate)}`), $$m(gross)],
         [tr('Platform fee', 'Frais de plateforme'), '−' + $$m(fees)],
         [tr(`Cleaning, ${stays} stays`, `Ménage, ${stays} séjours`), '−' + $$m(cleaning)],

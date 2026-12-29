@@ -8,7 +8,7 @@ RT.add({
       { id: 'price', t: 'n', d: 500000, st: 5000, p: 'price', l: ['Price today ($)', 'Prix aujourd’hui ($)'] },
       { id: 'pg', t: 'n', d: 3, st: .5, l: ['Price rise per year (%)', 'Hausse des prix par année (%)'] },
       { id: 'city', t: 's', d: 'mtl', p: 'city', l: ['Town for the welcome tax', 'Ville pour la taxe de bienvenue'], o: CITY3 },
-      { id: 'dp', t: 's', d: '10', l: ['Down payment goal', 'Objectif de mise de fonds'], o: [['min', 'Legal minimum', 'Minimum légal'], ['10', '10%', '10 %'], ['20', '20% (no mortgage insurance)', '20 % (sans assurance prêt)']] },
+      { id: 'dp', t: 's', d: '10', l: ['Down payment goal', 'Objectif de mise de fonds'], o: [['min', 'Legal minimum', 'Minimum légal'], ['10', '10%', '10 %'], ['20', '20% (no mortgage insurance)', '20 % (sans assurance prêt hypothécaire)']] },
       { id: 'costs', t: 'n', d: 6000, st: 500, l: ['Other closing costs ($)', 'Autres frais d’achat ($)'], h: ['Notary, inspection, moving, adjustments.', 'Notaire, inspection, déménagement, ajustements.'] }
     ] },
     { t: ['You', 'Vous'], f: [
@@ -83,7 +83,7 @@ RT.add({
         [tr('Tax refunds from the FHSA', 'Remboursements d’impôt du CELIAPP'), $$m(A.refunds), tr('reinvested', 'réinvestis')], [tr('Without FHSA and HBP', 'Sans CELIAPP ni RAP'), C.ok ? when(C.m) : tr('Not in 30 years', 'Pas en 30 ans'), C.ok && A.ok ? tr(`${C.m - A.m} months later`, `${C.m - A.m} mois plus tard`) : '']],
       say, warn,
       parts: [
-        { h: tr('The goal on that date', 'L’objectif à cette date'), rows: [[tr('Down payment', 'Mise de fonds'), $$m(t.d)], [tr('Welcome tax (2027 rates)', 'Taxe de bienvenue (taux 2027)'), $$m(t.wt)], [tr('Tax on mortgage insurance', 'Taxe sur l’assurance prêt'), $$m(t.qst)], [tr('Other closing costs', 'Autres frais'), $$m(v.costs)], [tr('Total', 'Total'), $$m(t.tot), 'tot']] },
+        { h: tr('The goal on that date', 'L’objectif à cette date'), rows: [[tr('Down payment', 'Mise de fonds'), $$m(t.d)], [tr('Welcome tax (2027 rates)', 'Taxe de bienvenue (taux 2027)'), $$m(t.wt)], [tr('Tax on mortgage insurance', 'Taxe sur l’assurance prêt hypothécaire'), $$m(t.qst)], [tr('Other closing costs', 'Autres frais'), $$m(v.costs)], [tr('Total', 'Total'), $$m(t.tot), 'tot']] },
         { h: tr('Where the money comes from', 'D’où vient l’argent'), bars: [[tr('FHSA', 'CELIAPP'), A.fh, $$m(A.fh)], [tr('Savings', 'Épargne'), A.cash, $$m(A.cash)], [tr('Home Buyers’ Plan', 'RAP'), A.hbp, $$m(A.hbp)]] },
         { h: tr('Each program’s effect', 'L’effet de chaque programme'), table: { head: [tr('Plan', 'Plan'), tr('Ready', 'Prêt'), tr('Months', 'Mois')], rows: [
           [tr('Savings only', 'Épargne seulement'), C.ok ? when(C.m) : '—', C.ok ? String(C.m) : '—'],

@@ -1,6 +1,6 @@
 {
 const C = [
-  ['2027-01-01', 'b', 'Montreal’s new welcome tax brackets start', 'Nouvelles tranches de la taxe de bienvenue à Montréal'], ['2027-01-01', 'b', 'Quebec’s tax on mortgage insurance goes from 9% to 9.975%', 'La taxe du Québec sur l’assurance prêt passe de 9 % à 9,975 %'],
+  ['2027-01-01', 'b', 'Montreal’s new welcome tax brackets start', 'Nouvelles tranches de la taxe de bienvenue à Montréal'], ['2027-01-01', 'b', 'Quebec’s tax on mortgage insurance goes from 9% to 9.975%', 'La taxe du Québec sur l’assurance prêt hypothécaire passe de 9 % à 9,975 %'],
   ['2027-01-01', 'lt', 'Rent notices can start for 12-month leases that end June 30', 'Début des avis de loyer pour les baux de 12 mois qui finissent le 30 juin'],
   ...MD.schedule.map(d => [d, 'bo', 'Bank of Canada rate decision', 'Décision de la Banque du Canada sur les taux']),
   ['2027-03-01', 'bo', 'Last day for RRSP money that counts for 2026', 'Dernier jour pour un REER qui compte pour 2026'], ['2027-03-31', 'lt', 'Last day for rent notices, 12-month leases that end June 30', 'Dernier jour des avis de loyer, baux de 12 mois qui finissent le 30 juin'],

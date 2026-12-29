@@ -9,7 +9,7 @@ import calc_content2, calc_content3, calc_content4, calc_content5  # more pages,
 HERE = os.path.dirname(os.path.abspath(__file__))
 E = lambda s: html.escape(s, quote=True)
 CHECKED = {'en': 'December 28, 2026', 'fr': '28 décembre 2026'}
-VER='5'   # raise it when the scripts or styles in assets/calc change, so browsers fetch the new ones
+VER='6'   # raise it when the scripts or styles in assets/calc change, so browsers fetch the new ones
 
 GKEY = {k: v for k, v in GROUPS}
 GW = lambda g, L: dict(zip(('friendly', 'plain', 'slug', 'h1', 'title', 'desc', 'line'), GKEY[g][L]))

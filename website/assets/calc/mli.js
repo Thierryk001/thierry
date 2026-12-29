@@ -1,6 +1,6 @@
 RT.add({
   id: 'mli', sec: ['Plexes and investing', 'Plex et investissement'],
-  name: ['MLI Select planner (5+ units)', 'Planificateur MLI Select (5 logements et +)'],
+  name: ['MLI Select planner (5+ units)', 'Planificateur APH Select (5 logements et +)'],
   sub: ['Score the CMHC points, see the loan, amortization and down payment they unlock, and which limit binds: value or coverage.', 'Calculez les points de la SCHL, le prêt, l’amortissement et la mise de fonds qu’ils permettent, et la limite qui bloque : valeur ou couverture.'],
   next: ['commercial', 'rent', 'land'],
   g: [
@@ -21,7 +21,7 @@ RT.add({
       { id: 'convLtv', t: 'n', d: 75, st: 1, l: ['Regular loan, max of value (%)', 'Prêt ordinaire, max de la valeur (%)'] },
       { id: 'convAm', t: 'n', d: 25, st: 1, l: ['Regular loan amortization (years)', 'Amortissement prêt ordinaire (années)'] },
       { id: 'convDcr', t: 'n', d: 1.2, st: .05, l: ['Regular loan coverage ratio', 'Ratio de couverture prêt ordinaire'] },
-      { id: 'prem', t: 'n', d: 0, st: .25, l: ['CMHC premium (% of loan)', 'Prime de la SCHL (% du prêt)'], h: ['Ask your lender. MLI Select premiums are reduced.', 'Demandez à votre prêteur. Les primes MLI Select sont réduites.'] }
+      { id: 'prem', t: 'n', d: 0, st: .25, l: ['CMHC premium (% of loan)', 'Prime de la SCHL (% du prêt)'], h: ['Ask your lender. MLI Select premiums are reduced.', 'Demandez à votre prêteur. Les primes APH Select sont réduites.'] }
     ] }
   ],
   calc(v, tr) {
@@ -46,10 +46,10 @@ RT.add({
     const mDown = v.price - M.loan, cDown = v.price - C.loan;
     const mCF = v.noi - mPmt * 12, cCF = v.noi - cPmt * 12;
     const say = [tr(`${pts} points: up to ${$$p(ltv, 0)} of the ${ex ? 'value' : 'cost'} over ${am} years, with a 1.10 coverage ratio.`, `${pts} points : jusqu’à ${$$p(ltv, 0)} ${ex ? 'de la valeur' : 'du coût'} sur ${am} ans, avec un ratio de couverture de 1,10.`)];
-    if (pts < 50) say[0] = tr(`${pts} points is under the 50 needed for MLI Select. Standard CMHC rental insurance allows up to 85% and 40 years for an existing building.`, `${pts} points, c’est sous les 50 requis pour MLI Select. L’assurance locative standard de la SCHL permet jusqu’à 85 % et 40 ans pour un immeuble existant.`);
+    if (pts < 50) say[0] = tr(`${pts} points is under the 50 needed for MLI Select. Standard CMHC rental insurance allows up to 85% and 40 years for an existing building.`, `${pts} points, c’est sous les 50 requis pour APH Select. L’assurance locative standard de la SCHL permet jusqu’à 85 % et 40 ans pour un immeuble existant.`);
     say.push(tr(`The loan is limited by ${M.bind === 'dcr' ? 'the income (coverage ratio)' : 'the value'}: ${$$m(M.loan)}, so the cash needed is about ${$$m(mDown)} versus ${$$m(cDown)} with a regular loan.`, `Le prêt est limité par ${M.bind === 'dcr' ? 'les revenus (ratio de couverture)' : 'la valeur'} : ${$$m(M.loan)}, donc la mise de fonds est d’environ ${$$m(mDown)} contre ${$$m(cDown)} avec un prêt ordinaire.`));
     const warn = [];
-    if (v.units < 5) warn.push(tr('MLI Select needs at least 5 units.', 'MLI Select exige au moins 5 logements.'));
+    if (v.units < 5) warn.push(tr('MLI Select needs at least 5 units.', 'APH Select exige au moins 5 logements.'));
     if (affPts > 0) warn.push(tr(`Affordability points mean keeping those rents low for ${v.aff20 ? 20 : 10} years. Count that lost rent before you commit.`, `Les points d’abordabilité obligent à garder ces loyers bas pendant ${v.aff20 ? 20 : 10} ans. Comptez ce manque à gagner avant de vous engager.`));
     if (enPts > 0) warn.push(tr('Energy points need an energy model and a signed attestation within 60 days of the final advance.', 'Les points d’énergie exigent une modélisation énergétique et une attestation signée dans les 60 jours suivant le dernier déboursé.'));
     if (M.bind === 'dcr') warn.push(tr('The income, not the value, limits this loan. Raising the NOI by $1,000 a year adds about ' + $$m(1000 / dcr / 12 * (1 - Math.pow(1 + monthlyRate(v.rate), -am * 12)) / monthlyRate(v.rate)) + ' of loan.', 'Les revenus, pas la valeur, limitent ce prêt. Hausser le RNE de 1 000 $ par année ajoute environ ' + $$m(1000 / dcr / 12 * (1 - Math.pow(1 + monthlyRate(v.rate), -am * 12)) / monthlyRate(v.rate)) + ' de prêt.'));
@@ -58,7 +58,7 @@ RT.add({
         [tr('Cash needed', 'Mise de fonds'), $$m(mDown), tr('before closing costs', 'avant les frais')], [tr('Cash flow per year', 'Flux de trésorerie par année'), $$m(mCF), tr('after the mortgage', 'après l’hypothèque'), mCF >= 0 ? 'good' : 'bad']],
       say, warn,
       parts: [{ h: tr('Your points', 'Vos points'), bars: [[tr('Affordability', 'Abordabilité'), affPts + bonus, String(affPts + bonus)], [tr('Energy', 'Énergie'), enPts, String(enPts)], [tr('Accessibility', 'Accessibilité'), acPts, String(acPts)]] },
-        { h: tr('MLI Select versus a regular loan', 'MLI Select contre un prêt ordinaire'), table: { head: ['', 'MLI Select', tr('Regular', 'Ordinaire')], rows: [
+        { h: tr('MLI Select versus a regular loan', 'APH Select contre un prêt ordinaire'), table: { head: ['', 'APH Select', tr('Regular', 'Ordinaire')], rows: [
           [tr('Loan', 'Prêt'), $$m(M.loan), $$m(C.loan)], [tr('Premium added', 'Prime ajoutée'), $$m(premium), $$m(0)], [tr('Amortization', 'Amortissement'), am + tr(' yrs', ' ans'), v.convAm + tr(' yrs', ' ans')],
           [tr('Payment per month', 'Paiement par mois'), $$m(mPmt), $$m(cPmt)], [tr('Cash needed', 'Mise de fonds'), $$m(mDown), $$m(cDown)], [tr('Cash flow per year', 'Flux par année'), $$m(mCF), $$m(cCF)],
           [tr('Coverage ratio', 'Ratio de couverture'), $$n(mPmt > 0 ? v.noi / (mPmt * 12) : 0, 2), $$n(cPmt > 0 ? v.noi / (cPmt * 12) : 0, 2)],
@@ -73,7 +73,7 @@ RT.add({
     ['Max loan = the lower of value × LTV and the loan whose payments equal NOI ÷ coverage ratio. The regular loan terms are your assumptions.', 'Prêt maximal = le plus bas entre valeur × ratio prêt-valeur et le prêt dont les paiements égalent RNE ÷ ratio de couverture. Les conditions du prêt ordinaire sont vos hypothèses.']
   ],
   src: [
-    [['CMHC: MLI Select', 'SCHL : MLI Select'], 'https://www.cmhc-schl.gc.ca/professionals/project-funding-and-mortgage-financing/mortgage-loan-insurance/multi-unit-insurance/mliselect'],
+    [['CMHC: MLI Select', 'SCHL : APH Select'], 'https://www.cmhc-schl.gc.ca/professionals/project-funding-and-mortgage-financing/mortgage-loan-insurance/multi-unit-insurance/mliselect'],
     [['CMHC: standard rental housing', 'SCHL : logements locatifs standard'], 'https://www.cmhc-schl.gc.ca/en/Finance-and-Investing/Mortgage-Loan-Insurance/Rental-Housing-Solutions/Standard-Rental-Housing']
   ]
 });

@@ -46,7 +46,7 @@ T['buysell'] = dict(grp='selling', main=['price', 'down', 'years', 'growth', 'co
        ('Les premiers acheteurs du Québec ont-ils de l’aide?', 'Oui. Depuis 2026, un crédit d’impôt rend la plus grande partie de la taxe de bienvenue pour les propriétés de moins de 1 000 000 $. Il est compté quand vous cochez la case.')]))
 
 T['reno'] = dict(grp='selling', main=['value', 'level', 'kitchen', 'bath', 'refresh', 'flatroof'],
- en=dict(slug='renovation-cost-and-value-calculator-quebec', short='Is the renovation worth it?', line='The full budget, the grants, and what comes back in the price.',
+ en=dict(slug='renovation-cost-and-value-calculator-quebec', short='Is the renovation worth it?', line='The full budget, the permits and the grants.',
   h1='Renovation cost and value calculator for Quebec', title='Renovation Cost Calculator Quebec 2026: Budget, Grants and Value Added',
   desc='Estimate a renovation budget in Quebec: kitchen, bathroom, windows, roof, basement or heat pump, with taxes, Montreal permits, grants and what could come back in the price.',
   lede='Tick the work you’re thinking of. You get the full budget, what to do first, and the permits to ask about.',
@@ -56,13 +56,13 @@ T['reno'] = dict(grp='selling', main=['value', 'level', 'kitchen', 'bath', 'refr
   faq=[('Which renovations add the most value to a home?', 'The Appraisal Institute of Canada puts kitchens, bathrooms, paint and floors at the top. It gives no exact percentages, so be careful with anyone who promises one.'),
        ('Do I need a permit to renovate in Montreal?', 'For paint, floors, cabinets or a new sink, no. For work on walls or foundations, or that changes the size, layout or use of a room, yes. Ask your borough about the rest.'),
        ('How much should I keep for surprises?', 'The price guides listed on this page suggest 10% to 15% of the work.')]),
- fr=dict(slug='calcul-cout-et-valeur-renovation-quebec', short='La rénovation en vaut-elle la peine?', line='Le budget complet, les subventions, et ce qui revient dans le prix.',
+ fr=dict(slug='calcul-cout-et-valeur-renovation-quebec', short='La rénovation en vaut-elle la peine?', line='Le budget complet, les permis et les subventions.',
   h1='Calcul du coût et de la valeur d’une rénovation au Québec', title='Calcul du coût d’une rénovation au Québec 2026 : budget, subventions et valeur',
-  desc='Estimez un budget de rénovation au Québec : cuisine, salle de bain, fenêtres, toit, sous-sol ou thermopompe, avec taxes, permis à Montréal, subventions et valeur ajoutée.',
+  desc='Estimez un budget de rénovation au Québec : cuisine, salle de bain, fenêtres, toit, sous-sol ou thermopompe, avec taxes, permis à Montréal, et subventions.',
   lede='Cochez les travaux envisagés. Vous obtenez le budget complet, l’ordre des travaux et les permis à demander.',
   steps=['Entrez la valeur actuelle de votre propriété.', 'Cochez les travaux et choisissez une finition.', 'Ouvrez Plus de détails pour changer la taille de chaque travail.'],
   about=['Une soumission n’est pas toujours le coût complet. Les taxes ajoutent presque 15 %, et les travaux peuvent réserver des surprises. Cette page ajoute les deux, plus le permis de Montréal quand il en faut un.',
-         'Tous les travaux ne vous remboursent pas pareil. L’Institut canadien des évaluateurs place les cuisines, les salles de bain, la peinture et les planchers en tête. Un toit, lui, protège surtout le bâtiment.'],
+         'Tous les travaux n’ont pas le même effet sur le prix. L’Institut canadien des évaluateurs place les cuisines, les salles de bain, la peinture et les planchers en tête. Un toit, lui, protège surtout le bâtiment.'],
   faq=[('Quelles rénovations ajoutent le plus de valeur?', 'L’Institut canadien des évaluateurs place les cuisines, les salles de bain, la peinture et les planchers en tête. Il ne donne aucun pourcentage exact; méfiez-vous de ceux qui en promettent un.'),
        ('Faut-il un permis pour rénover à Montréal?', 'Pour la peinture, les planchers, les armoires ou un nouvel évier, non. Pour des travaux sur les murs ou les fondations, ou qui changent la taille, la division ou l’usage d’une pièce, oui. Demandez à votre arrondissement pour le reste.'),
        ('Combien garder pour les imprévus?', 'Les guides de prix cités sur cette page suggèrent 10 % à 15 % des travaux.')]))

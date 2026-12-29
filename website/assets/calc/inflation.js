@@ -10,7 +10,7 @@ RT.add({
       big: [[tr('Change', 'Variation'), MKT.sp(g), tr(`since ${m(v.yr + mo)}`, `depuis ${m(v.yr + mo)}`)], [tr('Per year', 'Par année'), MKT.sp(Math.pow(1 + g, 1 / n) - 1), tr('on average', 'en moyenne')]],
       html: MKT.chart(tr('Change over 12 months', 'Variation sur 12 mois'), [{ n: L[v.what], p: yo(a) }, ...(same ? [] : [{ n: L.all, p: yo(C.all) }])], y => RT.pct(y / 100, 0), { zero: true }),
       parts: [{ h: tr('Last 12 months', 'Les 12 derniers mois'), bars: Object.keys(L).map(q => [L[q], MKT.yoy(C[q]), MKT.sp(MKT.yoy(C[q])), q === v.what ? '' : 'b']), note: tr(`To ${m(k)}.`, `Jusqu’en ${m(k)}.`) }],
-      warn: [tr('This is the average for the whole city. Your own rent may have moved more or less.', 'C’est la moyenne pour toute la région. Votre propre loyer a pu bouger plus ou moins.')] };
+      warn: [tr('This is the average for the whole city. Your own rent may have moved more or less.', 'C’est la moyenne pour toute la région. Votre propre loyer a pu augmenter plus ou moins que cela.')] };
   },
   how: [['The amount is multiplied by the change in the Consumer Price Index between the two Novembers.', 'Le montant est multiplié par la variation de l’Indice des prix à la consommation entre les deux mois de novembre.'], ['“Rent” is Statistics Canada’s “rented accommodation” for Montreal. Mortgage interest is only published for all of Canada.', '« Loyer » est le « logement en location » de Statistique Canada pour Montréal. Les intérêts hypothécaires sont publiés seulement pour tout le Canada.'], MKT.sc, MKT.dated],
   src: [MKT.S.cpi]

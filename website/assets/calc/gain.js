@@ -10,7 +10,7 @@ RT.add({
     { t: ['Other details', 'Autres détails'], f: [
     { id: 'recap', t: 'n', d: 0, l: ['Depreciation you claimed over the years ($)', 'Amortissement demandé au fil des ans ($)'], h: ['It comes back as income, taxed in full in the year of the sale.', 'Il revient comme revenu, imposé en entier l’année de la vente.'] },
     { id: 'loss', t: 'n', d: 0, l: ['Capital losses you can use ($)', 'Pertes en capital à utiliser ($)'], h: ['From other sales, this year or earlier.', 'D’autres ventes, cette année ou avant.'] },
-    { id: 'flip', t: 'c', d: false, l: ['I owned it less than 365 days', 'Je l’ai eu moins de 365 jours'] }] }],
+    { id: 'flip', t: 'c', d: false, l: ['I owned it less than 365 days', 'J’en ai été propriétaire moins de 365 jours'] }] }],
   calc(v, tr) {
     const G0 = Math.max(0, v.price - v.sell - v.acb), raw = v.price - v.sell - v.acb, a = TX.basic(v.sal);
     if (v.flip) {

@@ -61,7 +61,7 @@ RT.add({
       parts: [{ h: tr('Income and expenses', 'Revenus et dépenses'), rows: [
         [tr('Rent from tenants', 'Loyers des locataires'), $$m(gpr)], [tr('Vacancy allowance', 'Provision pour inoccupation'), '−' + $$m(gpr * v.vac / 100)], [tr('Recoveries from net leases', 'Récupérations des baux nets'), $$m(recoveries)],
         [tr('Effective income', 'Revenu effectif'), $$m(egi), 'tot'], [tr('Taxes, insurance, upkeep', 'Taxes, assurance, entretien'), '−' + $$m(recov)], [tr('Management', 'Gestion'), '−' + $$m(mg)], [tr('Reserve', 'Réserve'), '−' + $$m(reserve)],
-        [tr('Net operating income', 'Revenu net d’exploitation'), $$m(noi), 'tot'], [tr('Mortgage payments', 'Paiements hypothécaires'), '−' + $$m(ds)], [tr('Cash flow', 'Flux de trésorerie'), $$m(cf), 'tot'],
+        [tr('Net operating income', 'Revenu net d’exploitation'), $$m(noi), 'tot'], [tr('Mortgage payments', 'Versements hypothécaires'), '−' + $$m(ds)], [tr('Cash flow', 'Flux de trésorerie'), $$m(cf), 'tot'],
         [tr('Break-even occupancy', 'Seuil d’occupation'), $$p(beo)], [tr('Debt coverage', 'Couverture de la dette'), $$n(ds > 0 ? noi / ds : 0, 2)]
       ] }, { h: tr('Lease rollover', 'Échéance des baux'), bars: T.map(t => [tr(`Tenant ${t.i}`, `Locataire ${t.i}`), t.y, tr(`${$$n(t.y, 1)} yrs · ${$$p(gpr > 0 ? t.sf * t.r / gpr : 0, 0)} of rent`, `${$$n(t.y, 1)} ans · ${$$p(gpr > 0 ? t.sf * t.r / gpr : 0, 0)} du loyer`), t.y <= 2 ? 'b' : ''])
       }, { h: tr('Value at other cap rates', 'Valeur selon d’autres taux'), table: { head: [tr('Cap rate', 'Taux'), tr('Value', 'Valeur'), tr('Per sq ft', 'Le pi²')], rows: capRows, me: 2 } }],

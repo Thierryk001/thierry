@@ -32,8 +32,8 @@ RT.add({
       { id: 'downPct', t: 'n', d: 20, st: 1, l: ['Down payment, regular rental loan (%)', 'Mise de fonds, prêt locatif ordinaire (%)'], h: ['At least 20% when you don’t live there.', 'Au moins 20 % si vous n’y habitez pas.'] },
       { id: 'rate', t: 'n', d: 4.29, st: .01, p: 'rate', l: ['Interest rate (%)', 'Taux d’intérêt (%)'] },
       { id: 'amort', t: 'n', d: 30, st: 1, l: ['Amortization, regular rental loan (years)', 'Amortissement, prêt locatif ordinaire (années)'] },
-      { id: 'mliRate', t: 'n', d: 3.89, st: .01, l: ['MLI Select rate (%)', 'Taux MLI Select (%)'] },
-      { id: 'mliPrem', t: 'n', d: 0, st: .25, l: ['MLI Select premium (% of loan)', 'Prime MLI Select (% du prêt)'], h: ['Ask your lender. Not included when 0.', 'Demandez à votre prêteur. Exclue si 0.'] },
+      { id: 'mliRate', t: 'n', d: 3.89, st: .01, l: ['MLI Select rate (%)', 'Taux APH Select (%)'] },
+      { id: 'mliPrem', t: 'n', d: 0, st: .25, l: ['MLI Select premium (% of loan)', 'Prime APH Select (% du prêt)'], h: ['Ask your lender. Not included when 0.', 'Demandez à votre prêteur. Exclue si 0.'] },
       { id: 'closing', t: 'n', d: 3500, st: 100, l: ['Notary, inspection, appraisal ($)', 'Notaire, inspection, évaluation ($)'] }
     ] },
     { t: ['Your plan', 'Votre plan'], f: [
@@ -50,7 +50,7 @@ RT.add({
     const units = Math.max(1, Math.round(v.units)), warn = [];
     let kind = v.fin;
     if (units >= 5 && (kind === 'occ' || kind === 'conv')) { kind = 'conv5'; warn.push(tr('With 5 or more units, home loans don’t apply. Scored with a regular commercial loan.', 'À 5 logements et plus, les prêts résidentiels ne s’appliquent pas. Évalué avec un prêt commercial ordinaire.')); }
-    if (units <= 4 && kind !== 'occ' && kind !== 'conv') { kind = 'conv'; warn.push(tr('MLI Select and commercial loans are for 5 units or more. Scored with a regular rental loan.', 'MLI Select et les prêts commerciaux visent 5 logements et plus. Évalué avec un prêt locatif ordinaire.')); }
+    if (units <= 4 && kind !== 'occ' && kind !== 'conv') { kind = 'conv'; warn.push(tr('MLI Select and commercial loans are for 5 units or more. Scored with a regular rental loan.', 'APH Select et les prêts commerciaux visent 5 logements et plus. Évalué avec un prêt locatif ordinaire.')); }
     const R = plexRun(v, v.price, kind);
     // Score
     const cfu = R.cf1 / 12 / units, up = v.rents > 0 ? v.market / v.rents - 1 : 0, spread = R.cap1 * 100 - R.rate;
@@ -87,9 +87,9 @@ RT.add({
     say.push(tips[weakest[4]]);
     if (v.tal > 3.1 + 1e-9) warn.push(tr('The TAL base for 2026 leases is 3.1%. A higher increase needs the tax, insurance or major-work parts of the TAL calculation, or the tenant’s agreement.', 'La base du TAL pour les baux 2026 est de 3,1 %. Une hausse plus forte demande les volets taxes, assurances ou travaux majeurs du calcul du TAL, ou l’accord du locataire.'));
     if (v.turnover > 0) warn.push(tr('A new tenant can ask the TAL to set the rent if it is higher than the lowest rent of the past 12 months shown in section G of the lease.', 'Un nouveau locataire peut demander au TAL de fixer le loyer s’il dépasse le loyer le plus bas des 12 derniers mois inscrit à la section G du bail.'));
-    if (kind === 'occ') warn.push(tr('To qualify, CMHC lets lenders add up to 100% of a duplex’s rents to your income, or up to 50% for 3 or 4 units.', 'Pour vous qualifier, la SCHL permet d’ajouter jusqu’à 100 % des loyers d’un duplex à votre revenu, ou jusqu’à 50 % pour 3 ou 4 logements.'));
-    if (kind.startsWith('mli') && !v.mliPrem) warn.push(tr('MLI Select has a CMHC premium. Enter it to see its effect.', 'MLI Select comporte une prime de la SCHL. Entrez-la pour voir son effet.'));
-    if (kind.startsWith('mli')) warn.push(tr('Points come from affordability, energy and accessibility commitments. Check them in the MLI Select planner.', 'Les points viennent des engagements d’abordabilité, d’énergie et d’accessibilité. Vérifiez-les dans le planificateur MLI Select.'));
+    if (kind === 'occ') warn.push(tr('To qualify, CMHC lets lenders add up to 100% of a duplex’s rents to your income, or up to 50% for 3 or 4 units.', 'Pour évaluer votre dossier, la SCHL permet au prêteur d’ajouter jusqu’à 100 % des loyers d’un duplex à votre revenu, ou jusqu’à 50 % pour 3 ou 4 logements.'));
+    if (kind.startsWith('mli') && !v.mliPrem) warn.push(tr('MLI Select has a CMHC premium. Enter it to see its effect.', 'APH Select comporte une prime de la SCHL. Entrez-la pour voir son effet.'));
+    if (kind.startsWith('mli')) warn.push(tr('Points come from affordability, energy and accessibility commitments. Check them in the MLI Select planner.', 'Les points viennent des engagements d’abordabilité, d’énergie et d’accessibilité. Vérifiez-les dans le planificateur APH Select.'));
     const kinds = units <= 4 ? ['occ', 'conv'] : ['conv5', 'mli50', 'mli70', 'mli100'];
     const comp = kinds.map(k => { const x = plexRun(v, v.price, k); return [LL(FIN[k]), $$m(x.invested), $$m(x.loan), String(x.am), $$m(x.pmt), $$m(x.cf1 / 12), $$n(x.dscr, 2), Number.isFinite(x.irr) ? $$p(x.irr) : '—']; });
     const r3 = R.rows[2], arv = R.rows[1].valC, created = arv - v.price - v.capex - v.reno;
@@ -105,17 +105,17 @@ RT.add({
           note: tr('My own scoring rules for learning, not an industry standard. A: 80+, B: 65+, C: 50+, D: 35+.', 'Mes propres règles de pointage pour apprendre, pas une norme de l’industrie. A : 80+, B : 65+, C : 50+, D : 35+.') },
         { h: tr('Year 1 numbers', 'Chiffres de l’an 1'), rows: [
           [tr('Rents for the year', 'Loyers de l’année'), $$m(R.gpr1)], [tr('Minus vacancy', 'Moins inoccupation'), '−' + $$m(R.gpr1 - R.egi1)], [tr('Expenses', 'Dépenses'), '−' + $$m(R.opex1)],
-          [tr('Net operating income', 'Revenu net d’exploitation'), $$m(R.noi1), 'tot'], [tr('Mortgage payments', 'Paiements hypothécaires'), '−' + $$m(R.ds)], [tr('Cash flow', 'Flux de trésorerie'), $$m(R.cf1), 'tot'],
+          [tr('Net operating income', 'Revenu net d’exploitation'), $$m(R.noi1), 'tot'], [tr('Mortgage payments', 'Versements hypothécaires'), '−' + $$m(R.ds)], [tr('Cash flow', 'Flux de trésorerie'), $$m(R.cf1), 'tot'],
           [tr('Cap rate', 'Taux de capitalisation'), $$p(R.cap1, 2)], [tr('Gross rent multiplier', 'Multiplicateur du revenu brut'), $$n(v.price / Math.max(R.gpr1, 1), 1)],
           [tr('Cash-on-cash return', 'Rendement sur mise de fonds'), $$p(R.coc)], [tr('Expense ratio', 'Ratio des dépenses'), $$p(R.opex1 / Math.max(R.egi1, 1))],
           [tr('School tax used', 'Taxe scolaire utilisée'), $$m(R.school)]
         ] },
         { h: tr('Cash to buy', 'Argent pour acheter'), rows: [
-          [tr('Down payment', 'Mise de fonds'), $$m(R.down)], [tr('Welcome tax', 'Taxe de bienvenue'), $$m(R.wt)], [tr('Tax on mortgage insurance', 'Taxe sur l’assurance prêt'), $$m(R.qst)],
+          [tr('Down payment', 'Mise de fonds'), $$m(R.down)], [tr('Welcome tax', 'Taxe de bienvenue'), $$m(R.wt)], [tr('Tax on mortgage insurance', 'Taxe sur l’assurance prêt hypothécaire'), $$m(R.qst)],
           [tr('Notary, inspection, appraisal', 'Notaire, inspection, évaluation'), $$m(v.closing)], [tr('Planned work', 'Travaux prévus'), $$m(v.capex + v.reno)], [tr('Total', 'Total'), $$m(R.invested), 'tot']
         ] },
         { h: tr('Every financing option', 'Toutes les options de financement'), table: { head: [tr('Option', 'Option'), tr('Cash in', 'Investi'), tr('Loan', 'Prêt'), tr('Years', 'Ans'), tr('Payment', 'Paiement'), tr('Cash flow/mo', 'Flux/mois'), tr('Coverage', 'Couverture'), tr('IRR', 'TRI')], rows: comp, me: kinds.indexOf(kind) },
-          note: units <= 4 ? tr('Insured owner-occupied: minimum down, 25 years. Regular rental: your down payment, at least 20%.', 'Assuré, propriétaire occupant : mise minimale, 25 ans. Locatif ordinaire : votre mise de fonds, au moins 20 %.') : tr('Regular commercial: 75% of value, 25 years, coverage 1.20 (typical lender terms, not official). MLI Select: limited by value and a 1.10 coverage.', 'Commercial ordinaire : 75 % de la valeur, 25 ans, couverture 1,20 (conditions courantes, non officielles). MLI Select : limité par la valeur et une couverture de 1,10.') },
+          note: units <= 4 ? tr('Insured owner-occupied: minimum down, 25 years. Regular rental: your down payment, at least 20%.', 'Assuré, propriétaire occupant : mise minimale, 25 ans. Locatif ordinaire : votre mise de fonds, au moins 20 %.') : tr('Regular commercial: 75% of value, 25 years, coverage 1.20 (typical lender terms, not official). MLI Select: limited by value and a 1.10 coverage.', 'Commercial ordinaire : 75 % de la valeur, 25 ans, couverture 1,20 (conditions courantes, non officielles). APH Select : limité par la valeur et une couverture de 1,10.') },
         { h: tr('Value after the work', 'Valeur après travaux'), rows: [
           [tr('Net income in year 2', 'Revenu net l’an 2'), $$m(R.rows[1].noi)], [tr(`Value at a ${$$p(v.cap / 100, 2)} cap rate`, `Valeur à un taux de ${$$p(v.cap / 100, 2)}`), $$m(arv)],
           [tr('Value created after price and work', 'Valeur créée après prix et travaux'), $$m(created), created < 0 ? 'bad' : 'good'],
@@ -140,14 +140,14 @@ RT.add({
   },
   how: [
     ['Rents: current tenants rise by your TAL percentage each year. Each year the share of units that turn over closes that part of the gap to market rent. Major work adds 5% of its cost to yearly rents from year 2, as the TAL 2026 method allows. A renovated empty unit adds its extra rent from year 2.', 'Loyers : les locataires actuels montent de votre pourcentage du TAL chaque année. La part des logements qui changent de locataire ferme cette part de l’écart avec le marché. Les travaux majeurs ajoutent 5 % de leur coût aux loyers annuels dès l’an 2, comme le permet la méthode du TAL 2026. Un logement libéré rénové ajoute son loyer de plus dès l’an 2.'],
-    ['Net income = rents − vacancy − taxes, insurance, utilities, other, upkeep (% of rents) and management (% of collected rent). Cash flow = net income − mortgage payments.', 'Revenu net = loyers − inoccupation − taxes, assurance, services, autres, entretien (% des loyers) et gestion (% des loyers perçus). Flux = revenu net − paiements hypothécaires.'],
+    ['Net income = rents − vacancy − taxes, insurance, utilities, other, upkeep (% of rents) and management (% of collected rent). Cash flow = net income − mortgage payments.', 'Revenu net = loyers − inoccupation − taxes, assurance, services, autres, entretien (% des loyers) et gestion (% des loyers perçus). Flux = revenu net − versements hypothécaires.'],
     ['10-year return (IRR): the cash you put in, then each year’s cash flow, then the sale after selling costs and the mortgage payoff. Before income tax.', 'Rendement sur 10 ans (TRI) : l’argent investi, puis le flux de chaque année, puis la vente après frais et remboursement du prêt. Avant impôt.'],
     ['Financing: insured owner-occupied uses CMHC minimum down and premiums. Commercial and MLI loans take the lower of the value limit and the amount the net income covers at the coverage ratio.', 'Financement : le prêt assuré propriétaire occupant suit la mise minimale et les primes de la SCHL. Les prêts commerciaux et MLI prennent le plus bas entre la limite de valeur et le montant que le revenu net couvre au ratio de couverture.']
   ],
   src: [
     [['Québec: 2026 rent increase percentages', 'Québec : pourcentages 2026 des hausses de loyer'], 'https://www.quebec.ca/nouvelles/actualites/details/pourcentages-applicables-2026-quelques-precisions-importantes-68210'],
-    [['CMHC: using rental income to qualify', 'SCHL : revenu locatif pour se qualifier'], 'https://www.cmhc-schl.gc.ca/professionals/project-funding-and-mortgage-financing/mortgage-loan-insurance/mortgage-loan-insurance-homeownership-programs/rental-income'],
-    [['CMHC: MLI Select', 'SCHL : MLI Select'], 'https://www.cmhc-schl.gc.ca/professionals/project-funding-and-mortgage-financing/mortgage-loan-insurance/multi-unit-insurance/mliselect'],
+    [['CMHC: using rental income to qualify', 'SCHL : revenu locatif dans l’évaluation du dossier'], 'https://www.cmhc-schl.gc.ca/professionals/project-funding-and-mortgage-financing/mortgage-loan-insurance/mortgage-loan-insurance-homeownership-programs/rental-income'],
+    [['CMHC: MLI Select', 'SCHL : APH Select'], 'https://www.cmhc-schl.gc.ca/professionals/project-funding-and-mortgage-financing/mortgage-loan-insurance/multi-unit-insurance/mliselect'],
     [['Québec: property transfer duties', 'Québec : droits sur les mutations immobilières'], 'https://www.quebec.ca/gouvernement/gestion-municipale/finances-fiscalite-municipales/fiscalite/droits-mutations-immobilieres']
   ]
 });

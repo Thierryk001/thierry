@@ -37,11 +37,11 @@ T['offer'] = dict(grp='choosing', main=['list', 'value', 'budget', 'dom', 'marke
  fr=dict(slug='combien-offrir-pour-une-maison-quebec', short='Planifier votre offre', line='Où commencer, où arrêter, et vos dates.',
   h1='Combien offrir pour une maison au Québec?', title='Combien offrir pour une maison au Québec? Plan d’offre et délais',
   desc='Planifiez une offre d’achat pour une maison, un condo ou un plex au Québec : un premier prix, une limite, le coût mensuel de chaque étape et les dates de vos conditions.',
-  lede='Décidez de votre limite avant de tomber en amour avec la place. Ensuite, planifiez chaque étape.',
+  lede='Décidez de votre limite avant d’avoir le coup de cœur. Ensuite, planifiez chaque étape.',
   steps=['Entrez le prix demandé et la valeur selon vous.', 'Ajoutez votre maximum et le temps en vente.', 'Lisez votre premier prix et votre limite.'],
   about=['Une bonne offre part de ce que vaut la propriété, pas du prix demandé. Ensuite, le marché, le temps en vente et la situation du vendeur vous disent combien de marge vous avez.',
          'Le prix n’est que la moitié. Au Québec, les conditions vous protègent : l’inspection, le financement et les documents ont chacun un délai. Si vous en manquez un, vous pouvez perdre votre porte de sortie.'],
-  faq=[('Combien sous le prix demandé peut-on offrir au Québec?', 'Il n’y a pas de règle. Cela dépend de la vitesse des ventes dans le secteur et du temps que celle-ci attend. Les ventes récentes à côté sont votre meilleur argument.'),
+  faq=[('Combien sous le prix demandé peut-on offrir au Québec?', 'Il n’y a pas de règle. Cela dépend de la vitesse des ventes dans le secteur et du temps depuis lequel celle-ci est en vente. Les ventes récentes à côté sont votre meilleur argument.'),
        ('Peut-on annuler une offre acceptée?', 'Seulement par vos conditions, comme l’inspection ou le financement, et dans leurs délais. En dehors, vous êtes lié.'),
        ('Faut-il un acompte?', 'Non, c’est facultatif. Si vous en donnez un, il va dans le compte en fidéicommis d’un courtier, jamais au vendeur.')]))
 
@@ -128,7 +128,7 @@ T['househack'] = dict(grp='investing', js=['plexengine.js', 'househack.js'], mai
   lede='Vos locataires aident à payer l’hypothèque, mais le toit est aussi à vous. Voyez dix ans des deux vies, côte à côte.',
   steps=['Choisissez l’immeuble et entrez le prix.', 'Ajoutez les loyers des autres logements, et celui que vous paieriez sinon.', 'Changez la croissance pour voir un marché plus lent.'],
   about=['Vivre dans son plex a de vrais avantages au Québec : une mise de fonds plus petite qu’un investisseur, des loyers qui aident à la banque, et un gain exempté d’impôt sur votre propre logement.',
-         'La vraie question n’est pas « plex ou rien ». C’est « plex, ou louer et investir le même argent ». Cette page joue les deux pendant dix ans, mois par mois, avec un renouvellement, une grosse réparation et les frais de vente.'],
+         'La vraie question n’est pas « plex ou rien ». C’est « plex, ou louer et investir le même argent ». Cette page simule les deux pendant dix ans, mois par mois, avec un renouvellement, une grosse réparation et les frais de vente.'],
   faq=[('Quelle mise de fonds pour un triplex que j’habite?', '10 % pour trois ou quatre logements, et 5 % à 10 % pour un duplex, sous 1 500 000 $. Si vous n’y habitez pas, 20 %.'),
        ('Les loyers comptent-ils comme revenu pour la banque?', 'Oui, en partie. Avec l’assurance de la SCHL, un prêteur peut ajouter jusqu’à la moitié des loyers d’un triplex ou quadruplex, et jusqu’à la totalité pour un duplex.'),
        ('Puis-je augmenter les loyers après l’achat?', 'Seulement comme tout autre propriétaire. Les baux continuent, et un locataire peut refuser une hausse.')]))

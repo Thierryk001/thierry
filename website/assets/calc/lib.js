@@ -127,7 +127,7 @@ const FIN = {
   occ: ['Live in one unit, insured (2 to 4 units)', 'Habiter un logement, prêt assuré (2 à 4 logements)'],
   conv: ['Rental, regular loan (2 to 4 units)', 'Locatif, prêt ordinaire (2 à 4 logements)'],
   conv5: ['Regular commercial loan (5+ units)', 'Prêt commercial ordinaire (5 logements et +)'],
-  mli50: ['MLI Select 50 points', 'MLI Select 50 points'], mli70: ['MLI Select 70 points', 'MLI Select 70 points'], mli100: ['MLI Select 100 points', 'MLI Select 100 points']
+  mli50: ['MLI Select 50 points', 'APH Select 50 points'], mli70: ['MLI Select 70 points', 'APH Select 70 points'], mli100: ['MLI Select 100 points', 'APH Select 100 points']
 };
 const LL = x => x[RT.lang === "fr" ? 1 : 0];
 function pvPay(pmt, rate, years) { const j = monthlyRate(rate), n = years * 12; return j > 0 ? pmt * (1 - Math.pow(1 + j, -n)) / j : pmt * n; }

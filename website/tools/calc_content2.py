@@ -64,7 +64,7 @@ T['taxrate'] = dict(grp='taxes', js=['taxlib.js', 'taxrate.js'], main=['sal'],
   lede='Un seul chiffre décide si un locatif, une vente ou un dépôt REER en vaut la peine : votre taux d’impôt sur le prochain dollar.',
   steps=['Entrez votre revenu imposable de l’année.', 'Lisez ce que coûtent les prochains 100 $.', 'Ouvrez le calcul complet pour comparer loyers, gains et dividendes.'],
   about=['Au Québec, vous payez deux impôts sur le revenu, un fédéral et un provincial. Les deux fonctionnent par paliers : chaque partie du revenu a son taux. Votre taux marginal est le taux sur le prochain dollar gagné.',
-         'C’est important en immobilier, car les revenus ne sont pas tous imposés pareil. Le loyer est imposé comme un salaire. Seule la moitié d’un gain en capital l’est. Garder un immeuble puis le vendre est donc imposé moins fortement que gagner des loyers.'],
+         'C’est important en immobilier, car les revenus ne sont pas tous imposés de la même façon. Le loyer est imposé comme un salaire. Seule la moitié d’un gain en capital l’est. Garder un immeuble puis le vendre est donc imposé moins fortement que gagner des loyers.'],
   faq=[('Quelle est la différence entre le taux marginal et le taux moyen?', 'Le taux marginal s’applique à votre prochain dollar. Le taux moyen est votre impôt total divisé par votre revenu total; il est toujours plus bas ou égal.'),
        ('Une augmentation de salaire peut-elle me faire perdre de l’argent?', 'Pas à cause des tranches. Seule la partie au-dessus de la ligne est imposée davantage. Certaines prestations familiales baissent toutefois quand le revenu monte.'),
        ('Quel est le taux d’impôt le plus élevé au Québec en 2027?', 'Environ 53,31 % sur le revenu au-dessus de 265 203 $, fédéral et Québec ensemble.')]))
@@ -109,7 +109,7 @@ T['repair'] = dict(grp='taxes', js=['taxlib.js', 'repair.js'], main=['cost', 'q2
   steps=['Entrez le coût des travaux.', 'Répondez aux questions par oui ou non.', 'Lisez la réponse, et ce qu’elle vous fait économiser cette année.'],
   about=['Réparer ce qui était là est une dépense courante. Rendre l’immeuble meilleur ou plus durable est une amélioration, ou dépense en capital. La différence peut valoir des milliers de dollars la première année.',
          'Une amélioration n’est pas perdue. Elle s’ajoute au bâtiment, se déduit un peu chaque année, et réduit le gain à la vente.'],
-  faq=[('Un nouveau toit est-il une réparation ou une amélioration?', 'Cela dépend. Remplacer des bardeaux usés par des semblables est habituellement une réparation. Passer à un toit meilleur et plus durable pointe vers une amélioration.'),
+  faq=[('Un nouveau toit est-il une réparation ou une amélioration?', 'Cela dépend. Remplacer des bardeaux usés par des semblables est habituellement une réparation. Passer à un toit meilleur et plus durable indique plutôt une amélioration.'),
        ('Peut-on déduire les travaux faits juste avant de louer un immeuble acheté?', 'Habituellement pas tout de suite. Les travaux requis pour rendre louable un immeuble usagé s’ajoutent à son coût.'),
        ('Puis-je déduire mon propre temps?', 'Non. Vous pouvez déduire les matériaux et ce que vous payez à d’autres, jamais la valeur de votre travail.')]))
 

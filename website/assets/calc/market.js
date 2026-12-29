@@ -38,7 +38,7 @@ var MKT = (() => {
     decision: [['Bank of Canada: December 9, 2026 decision', 'Banque du Canada : décision du 9 décembre 2026'], 'https://www.bankofcanada.ca/2026/12/fad-press-release-2026-12-09/'],
     bonds: [['Bank of Canada: bond yields', 'Banque du Canada : rendements des obligations'], 'https://www.bankofcanada.ca/rates/interest-rates/canadian-bonds/'],
     sched: [['Bank of Canada: 2027 decision dates', 'Banque du Canada : dates des décisions de 2027'], 'https://www.bankofcanada.ca/2026/07/bank-canada-publishes-2027-schedule-policy-interest-rate-announcements-other-major-publications/'],
-    prem: [['CMHC: mortgage insurance cost', 'SCHL : coût de l’assurance prêt'], 'https://cmhc-schl.gc.ca/en/consumers/home-buying/mortgage-loan-insurance-for-consumers/cmhc-mortgage-loan-insurance-cost'],
+    prem: [['CMHC: mortgage insurance cost', 'SCHL : coût de l’assurance prêt hypothécaire'], 'https://cmhc-schl.gc.ca/en/consumers/home-buying/mortgage-loan-insurance-for-consumers/cmhc-mortgage-loan-insurance-cost'],
     ptax: [['Revenu Québec: tax on insurance premiums', 'Revenu Québec : taxe sur les primes d’assurance'], 'https://www.revenuquebec.ca/en/businesses/consumption-taxes/tax-on-insurance-premiums/'],
     ratios: [['CMHC: how the bank’s ratios work', 'SCHL : calcul des ratios de la banque'], 'https://www.cmhc-schl.gc.ca/en/professionals/project-funding-and-mortgage-financing/mortgage-loan-insurance/calculating-gds-tds'],
     rmr: [['CMHC, Rental Market Report, October 2026', 'SCHL, Rapport sur le marché locatif, octobre 2026'], 'https://www.cmhc-schl.gc.ca/professionals/housing-markets-data-and-research/market-reports/rental-market-reports-major-centres?selected=montrealDiv'],
