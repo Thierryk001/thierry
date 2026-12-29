@@ -13,7 +13,7 @@ summary="Ce que signifient les mentions « vente sans garantie légale » et « 
 tags=['garantie légale', 'legal warranty', 'vices cachés', 'risques et périls', 'achat', 'vente', 'inspection', 'Code civil'],
 related=['ds', 'certificate', 'assessment'],
 body='''
-<p class="lead">De nombreuses inscriptions résidentielles au Québec comportent la mention « vente sans garantie légale » ou « aux risques et périls de l'acheteur ». Cet article explique ce que signifie cette clause selon le Code civil du Québec, pourquoi elle est devenue plus courante et quelles sont ses conséquences pour l'acheteur et le vendeur.</p>
+<p class="lead">Au Québec, à Montréal comme ailleurs, de nombreuses inscriptions résidentielles comportent la mention « vente sans garantie légale » ou « aux risques et périls de l'acheteur ». Cet article explique ce que signifie cette clause selon le Code civil du Québec, pourquoi elle est devenue plus courante et quelles sont ses conséquences pour l'acheteur et le vendeur.</p>
 <div class="keys"><h2>Points clés</h2><ul>
 <li>Toute vente résidentielle au Québec comporte, par défaut, une garantie légale. Le vendeur garantit le droit de propriété et l'absence de vices cachés graves.</li>
 <li>Un vendeur qui n'est pas un vendeur professionnel (comme un constructeur ou un promoteur) peut limiter ou exclure cette garantie dans le contrat.</li>
@@ -132,7 +132,7 @@ summary="L'un des documents les plus importants que reçoit l'acheteur lors d'un
 tags=['DV', 'DS', 'Déclarations du vendeur', 'Declarations by the seller', 'OACIQ', 'achat', 'vente', 'inspection'],
 related=['warranty', 'certificate', 'brrrr'],
 body='''
-<p class="lead">Lors d'une vente résidentielle avec courtier au Québec, l'un des documents les plus importants que reçoit l'acheteur est le formulaire Déclarations du vendeur, appelé « DV » en français et « DS » (Declarations by the seller) en anglais. Cet article explique ce que contient le formulaire, quand il est obligatoire, pourquoi il est important et quelles sont ses limites.</p>
+<p class="lead">Lors d'une vente résidentielle avec courtier à Montréal ou ailleurs au Québec, l'un des documents les plus importants que reçoit l'acheteur est le formulaire Déclarations du vendeur, appelé « DV » en français et « DS » (Declarations by the seller) en anglais. Cet article explique ce que contient le formulaire, quand il est obligatoire, pourquoi il est important et quelles sont ses limites.</p>
 <div class="keys"><h2>Points clés</h2><ul>
 <li>La DV est un formulaire obligatoire de l'OACIQ dans lequel le vendeur déclare ce qu'il sait de l'immeuble, notamment les dégâts d'eau, les problèmes de fondation, la toiture, la moisissure, les rénovations et plus encore.</li>
 <li>Elle est exigée lorsqu'un courtier représente une personne physique qui vend un immeuble résidentiel de moins de cinq logements. Les copropriétés divises utilisent un formulaire distinct, la DVD.</li>
@@ -258,7 +258,7 @@ summary="Une propriété peut être inscrite à 599 000 $ alors que son évaluat
 tags=['évaluation foncière', 'assessment', 'rôle d\'évaluation', 'prix demandé', 'droits de mutation', 'taxe de bienvenue', 'Montréal', 'taxes foncières'],
 related=['values', 'brrrr', 'certificate'],
 body='''
-<p class="lead">Au Québec, le prix demandé pour une propriété peut être très différent de son évaluation municipale. Une maison peut être inscrite à 599 000 $ alors que son évaluation indique 480 000 $. Cela ne signifie pas nécessairement que la propriété est surévaluée. Les deux chiffres mesurent des choses différentes, à des moments différents et à des fins différentes. Cet article explique pourquoi.</p>
+<p class="lead">À Montréal comme dans le reste du Québec, le prix demandé pour une propriété peut être très différent de son évaluation municipale. Une maison peut être inscrite à 599 000 $ alors que son évaluation indique 480 000 $. Cela ne signifie pas nécessairement que la propriété est surévaluée. Les deux chiffres mesurent des choses différentes, à des moments différents et à des fins différentes. Cet article explique pourquoi.</p>
 <div class="keys"><h2>Points clés</h2><ul>
 <li>L'évaluation municipale est la valeur qu'une municipalité utilise pour calculer les taxes foncières. Ce n'est pas un prix de vente.</li>
 <li>Au Québec, elle reflète les conditions du marché environ <strong>18 mois avant</strong> l'entrée en vigueur du rôle d'évaluation, et le rôle demeure ensuite généralement en vigueur pendant <strong>trois ans</strong>.</li>
@@ -373,7 +373,7 @@ summary="Il peut révéler qu'un cabanon empiète sur le terrain voisin, qu'une 
 tags=['certificat de localisation', 'certificate of location', 'arpenteur-géomètre', 'land surveyor', 'notaire', 'achat', 'vente'],
 related=['warranty', 'ds', 'assessment'],
 body='''
-<p class="lead">Le certificat de localisation est l'un des documents les plus techniques d'une transaction immobilière au Québec, et l'un des plus importants. Il peut révéler qu'un cabanon empiète sur le terrain voisin, qu'une propriété se trouve en zone inondable ou qu'une terrasse n'est pas conforme à la réglementation municipale. Cet article explique ce qu'est le certificat, ce qu'il couvre et pourquoi il est important tant pour l'acheteur que pour le vendeur.</p>
+<p class="lead">Le certificat de localisation est l'un des documents les plus techniques d'une transaction immobilière à Montréal et dans le reste du Québec, et l'un des plus importants. Il peut révéler qu'un cabanon empiète sur le terrain voisin, qu'une propriété se trouve en zone inondable ou qu'une terrasse n'est pas conforme à la réglementation municipale. Cet article explique ce qu'est le certificat, ce qu'il couvre et pourquoi il est important tant pour l'acheteur que pour le vendeur.</p>
 <div class="keys"><h2>Points clés</h2><ul>
 <li>Le certificat de localisation est un rapport accompagné d'un plan, préparé par un <strong>arpenteur-géomètre</strong>.</li>
 <li>Il exprime l'opinion de l'arpenteur-géomètre sur la <strong>situation actuelle</strong> de la propriété, y compris ses limites, ses bâtiments, ses servitudes et sa conformité aux règles applicables.</li>
