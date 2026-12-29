@@ -48,8 +48,8 @@ function siteInit(){
   if (!document.body.classList.contains('home') && ink !== 'none') {
     const fig = document.createElement('div'); fig.className = 'inkband'; fig.setAttribute('aria-hidden', 'true');
     const src = aroot + 'assets/ink/' + ink;
-    fig.innerHTML = `<img src="${src}-760.webp" srcset="${src}-760.webp 760w, ${src}-1344.webp 1344w" sizes="(max-width:760px) 100vw, 1344px" alt="" loading="lazy" decoding="async" width="760" height="428">`;
-    if (innerWidth > 760) fig.querySelector('img').setAttribute('height', '560'), fig.querySelector('img').setAttribute('width', '1344');
+    /* phones get the 16:9 drawing, computers the wider band; each in two sizes so high-density screens stay sharp */
+    fig.innerHTML = `<picture><source media="(max-width:760px)" srcset="${src}-760.webp 760w, ${src}-1200.webp 1200w" sizes="calc(100vw - 32px)"><img src="${src}-1344.webp" srcset="${src}-1344.webp 1344w, ${src}-2560.webp 2560w" sizes="min(calc(100vw - 48px), 1280px)" alt="" loading="lazy" decoding="async" width="1344" height="560"></picture>`;
     document.body.append(fig);
   }
 
