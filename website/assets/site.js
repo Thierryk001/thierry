@@ -108,8 +108,9 @@ function siteInit(){
 
   /* slide-up card after N seconds on the site (counted across pages), shown once */
   let nudge = null;
-  const t0 = (() => { try { let v = +sessionStorage.getItem('qhv-t0'); if (!v) { v = Date.now(); sessionStorage.setItem('qhv-t0', v) } return v } catch(e) { return Date.now() } })();
   if (S.nudgeAfterSeconds > 0 && !store.get('qhv-subscribed') && !store.get('qhv-nudge-closed')) {
+    /* saved only while this card is switched on; if it is turned on, say so in the privacy policy */
+    const t0 = (() => { try { let v = +sessionStorage.getItem('qhv-t0'); if (!v) { v = Date.now(); sessionStorage.setItem('qhv-t0', v) } return v } catch(e) { return Date.now() } })();
     const wait = Math.max(1500, S.nudgeAfterSeconds * 1000 - (Date.now() - t0));
     setTimeout(() => {
       if (document.querySelector('dialog[open]')) return;
