@@ -30,12 +30,14 @@ def km(geo, a, b):
 
 
 def nearby(r, rows, geo, count=5):
-    """The closest municipalities of the same MRC, or of the same region where there is no MRC."""
-    same = 'mrc' if r['mrc'] != 'Hors MRC' else 'region'
-    near = [(km(geo, r['code'], x['code']), x) for x in rows
-            if x['code'] != r['code'] and not x['flag'] and x['code'] in geo and x['region'] == r['region'] and x[same] == r[same]]
-    near = sorted(((d, x) for d, x in near if d <= NEAR_KM), key=lambda t: t[0])[:count]
-    return [x for _, x in near] if len(near) >= 3 else []
+    """The closest municipalities of the same MRC, or of the same region where the MRC has too few or there is none."""
+    for same in (['mrc'] if r['mrc'] != 'Hors MRC' else []) + ['region']:
+        near = [(km(geo, r['code'], x['code']), x) for x in rows
+                if x['code'] != r['code'] and not x['flag'] and x['code'] in geo and x['region'] == r['region'] and x[same] == r[same]]
+        near = sorted(((d, x) for d, x in near if d <= NEAR_KM), key=lambda t: t[0])[:count]
+        if len(near) >= 3:
+            return [x for _, x in near]
+    return []
 
 
 def value_rank(r, ranked):
@@ -129,7 +131,7 @@ def near_table(L, r, near, link, F, E, kind):
         name = f'<b>{E(x["name"])}</b>' if x is r else f'<a href="{link(x)}">{E(x["name"])}</a>'
         lines += f'<tr><td class="l">{name}<small>{E(kind(x))}</small></td><td>{fmt(L, x["a24"])}</td><td>{pc(L, x["pct"])}</td></tr>'
     head = ('Municipalité', 'Moyenne, 2024', 'Depuis 2017') if fr else ('Municipality', 'Average, 2024', 'Since 2017')
-    if r['mrc'] != 'Hors MRC':
+    if r['mrc'] != 'Hors MRC' and all(x['mrc'] == r['mrc'] for x in near):
         note = f'Les municipalités les plus proches dans la même MRC ({r["mrc"]}).' if fr else f'The closest municipalities in the same MRC ({r["mrc"]}).'
     else:
         note = f'Les municipalités les plus proches dans la région administrative {r["region"]}.' if fr else f'The closest municipalities in the {r["region"]} region.'
