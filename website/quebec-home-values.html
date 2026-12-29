@@ -275,7 +275,7 @@ async function saveSignup(rec){
  throw new Error('none');
 }
 const PRIV=PRIVACY_URL||'';
-$('privacy').innerHTML=`Updates are sent by ${esc(SENDER)}. Your email is used only to send you updates about the area you chose, and you can unsubscribe at any time.${PRIV?` <a href="${esc(PRIV)}">Privacy policy</a>.`:''}`;
+$('privacy').innerHTML=`Updates are sent by ${esc(SENDER)}. Your email is used only to send you what you signed up for, and you can unsubscribe at any time.${PRIV?` <a href="${esc(PRIV)}">Privacy policy</a>.`:''}`;
 
 fetch(DATA_URL).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(start).catch(()=>{$('loading').textContent='The data could not be loaded. Please refresh the page.'});
 
@@ -388,9 +388,9 @@ function start(DATA){
   if(asked||store.get('qhv-signed')||store.get('qhv-no-thanks')||!(await canCollect())){openProfile(code);return}
   pending=code; const r=byCode[code];
   $('gtitle').textContent=`Want real estate updates?`;
-  $('gtext').textContent=`Signing up is optional. Leave your email if you'd like occasional updates about Quebec real estate. The full profile of ${r.name} opens either way.`;
-  $('gconsent').textContent=`I agree that ${SENDER} may email me updates about Quebec real estate. I can unsubscribe at any time.`;
-  $('gfine').innerHTML=`Used only for these updates and never sold. You will receive an email to confirm your subscription.${PRIV?` <a href="${esc(PRIV)}" target="_blank" rel="noopener">Privacy policy</a>.`:''}`;
+  $('gtext').textContent=`Curious about real estate, your neighbourhood, or just have questions? Sign up for residential real estate education, neighbourhood insights and tips from ${SENDER}. Signing up is optional. The full profile of ${r.name} opens either way.`;
+  $('gconsent').textContent=`I agree that ${SENDER} may email me residential real estate education, neighbourhood insights and tips. I can unsubscribe at any time.`;
+  $('gfine').innerHTML=`Used only to send you this and never sold. You will receive an email to confirm your subscription.${PRIV?` <a href="${esc(PRIV)}" target="_blank" rel="noopener">Privacy policy</a>.`:''}`;
   $('gerr').textContent=''; $('gok').checked=false;
   gate.showModal();
  }

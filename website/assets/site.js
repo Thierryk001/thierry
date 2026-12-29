@@ -89,14 +89,14 @@ function siteInit(){
     const wrap = document.createElement('div'); wrap.className = 'signup';
     const head = T('Stay informed about Quebec', "Suivez l'évolution de l'immobilier au Québec");
     wrap.innerHTML = `<h3>${head}</h3>
-      <p>${FR ? `Je suis les chiffres de près. Lorsqu'un changement survient au Québec, je vous transmets une mise à jour brève et claire.` : `I follow the figures closely. When something changes in Quebec, I will send you a brief, clear update.`}</p>
+      <p>${FR ? `Vous aimeriez en savoir plus sur l'immobilier ou votre quartier, ou vous avez simplement des questions? Inscrivez-vous pour recevoir du contenu éducatif sur l'immobilier résidentiel, de l'information sur les quartiers et des trucs pratiques de la part de ${esc(S.name)}.` : `Curious about real estate, your neighbourhood, or just have questions? Sign up for residential real estate education, neighbourhood insights and tips from ${esc(S.name)}.`}</p>
       <form novalidate>
         <div class="su-row"><input type="email" name="email" placeholder="${T('Your email','Votre courriel')}" autocomplete="email" required aria-label="${T('Your email','Votre courriel')}">
         ${town?'':`<input type="text" name="town" placeholder="${T('Your city or neighbourhood','Votre ville ou quartier')}" autocomplete="address-level2" aria-label="${T('Your city or neighbourhood','Votre ville ou quartier')}">`}</div>
-        <label class="c"><input type="checkbox" name="ok" required><span>${FR ? `J'accepte que ${esc(S.name)} m'envoie par courriel des mises à jour sur l'immobilier au Québec. Je peux me désabonner en tout temps.` : `I agree that ${esc(S.name)} may email me updates about Quebec real estate. I can unsubscribe at any time.`}${S.privacyUrl?` <a href="${esc(S.privacyUrl)}">${T('Privacy policy','Politique de confidentialité')}</a>.`:''}</span></label>
+        <label class="c"><input type="checkbox" name="ok" required><span>${FR ? `J'accepte que ${esc(S.name)} m'envoie par courriel du contenu éducatif sur l'immobilier résidentiel, de l'information sur les quartiers et des trucs pratiques. Je peux me désabonner en tout temps.` : `I agree that ${esc(S.name)} may email me residential real estate education, neighbourhood insights and tips. I can unsubscribe at any time.`}${S.privacyUrl?` <a href="${esc(S.privacyUrl)}">${T('Privacy policy','Politique de confidentialité')}</a>.`:''}</span></label>
         <button class="gbtn solid" type="submit">${T('Subscribe to updates','Recevoir les mises à jour')}</button>
         <p class="su-msg" role="status" aria-live="polite"></p>
-        <p class="su-fine">${T('Used only for these updates and never sold.','Utilisé uniquement pour ces mises à jour et jamais vendu.')}</p>
+        <p class="su-fine">${T('Used only to send you this and never sold.','Utilisé uniquement pour vous envoyer ces contenus et jamais vendu.')}</p>
       </form>`;
     const f = $('form', wrap), msg = $('.su-msg', wrap);
     f.addEventListener('submit', async e => {
