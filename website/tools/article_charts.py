@@ -113,7 +113,9 @@ def networth(L):
            f'<circle cx="{X(30):.1f}" cy="{Y(OWNER[30]):.1f}" r="4.5" class="da"/><circle cx="{X(30):.1f}" cy="{Y(RENTER[30]):.1f}" r="4.5" class="db"/>'
            f'{xs}</svg>')
     return figure(T(L, 'What each person has, selling costs included', 'Ce que possède chaque personne, frais de vente compris'),
-                  key([('a', lab[0]), ('b', lab[1])]) + svg)
+                  key([('a', lab[0]), ('b', lab[1])]) + svg,
+                  T(L, 'Assumes home prices and rents rise 3% a year, investments earn 6% and the mortgage rate stays at 4.75%.',
+                    'Hypothèses : prix et loyers en hausse de 3 % par année, placements à 6 %, taux hypothécaire de 4,75 % tout le long.'))
 
 
 CHARTS = dict(refund=refund, closing=closing, stress=stress, interest=interest, scale=scale, steps=steps, networth=networth)

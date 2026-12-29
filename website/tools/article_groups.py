@@ -9,7 +9,7 @@ GROUPS = [
 ]
 
 LIST = {
- 'rentbuy': (('Rent or buy in Montreal', 'Who has more after 30 years, with the same budget.'), ('Louer ou acheter à Montréal', 'Qui a le plus après 30 ans, avec le même budget.')),
+ 'rentbuy': (('Rent or buy in Montreal', 'An example over 30 years, with the same budget.'), ('Louer ou acheter à Montréal', 'Un exemple sur 30 ans, avec le même budget.')),
  'firstbuyer': (('First-time home buyer', 'The FHSA, your RRSP, tax credits and the welcome tax refund.'), ('Premier acheteur', "Le CELIAPP, le RAP, les crédits d'impôt et la taxe de bienvenue.")),
  'closing': (('Closing costs', 'What you pay on top of the price.'), ('Frais de clôture', "Ce que l'acheteur paie en plus du prix.")),
  'stress': (('The mortgage stress test', 'Why the bank lends less than you expect.'), ('Le test de résistance hypothécaire', 'Pourquoi la banque prête moins que prévu.')),
