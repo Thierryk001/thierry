@@ -55,7 +55,7 @@
     <div class="eyebrow">Ask me</div>
     <h1>Ask a real estate question</h1>
     <p>As a residential real estate student, I enjoy explaining how the real estate process works. Send me your question and I will answer you personally, in plain language.</p>
-    <p class="small">As a student I can explain how things work and point you to the right resources, but I can't act as your broker or give advice on a specific purchase or sale.</p>
+    <p class="small">As a student I can explain how things work and point you to the right resources, but I can't act as your broker, and I can't give legal, tax or mortgage advice, or advice on a specific purchase or sale.</p>
   </section>
   <form class="qform frost" id="qform" novalidate>
     <div class="two">
@@ -65,6 +65,7 @@
     <label>Your city or neighbourhood <span class="opt">(optional)</span><input name="town" autocomplete="address-level2"></label>
     <label>Your question<textarea name="q" required></textarea></label>
     <label class="c"><input type="checkbox" name="updates"><span id="uptext"></span></label>
+    <p class="opt" style="margin:0">What you write comes to me by email and is used only to answer you. You can ask me at any time to see it, correct it or delete it. <a href="privacy.html">Privacy policy</a></p>
     <button class="gbtn solid" type="submit">Send my question</button>
     <p class="msg" role="status" aria-live="polite"></p>
   </form>
@@ -75,7 +76,7 @@
 <script>
 (function(){
  const S=window.SITE,f=document.getElementById('qform'),msg=f.querySelector('.msg');
- document.getElementById('uptext').textContent=`Also send me updates about Quebec real estate. I agree that ${S.name} may email me, and I can unsubscribe at any time.`;
+ document.getElementById('uptext').innerHTML=`Also send me updates about Quebec real estate. I agree that ${window.siteAsker||S.name} may email me, and I can unsubscribe at any time.`;
  try{const t=JSON.parse(localStorage.getItem('qhv-town'));if(t&&t.n)f.town.value=t.n}catch(e){}
  f.addEventListener('submit',async e=>{
   e.preventDefault();

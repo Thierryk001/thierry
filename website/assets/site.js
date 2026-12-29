@@ -5,13 +5,17 @@ window.SITE = {
   signupEndpoint: 'https://80a2a42c.sibforms.com/serve/MUIFAD_eJt4lBv3LZJQq1QQtmCTJv_p8_h9rjgdcW9vw6cfzrqH-W6x_OxrQYxKqqbXicZpF-67OtXEJozmWY3LdzslIeHo1Z2ql7DczBSZq7YSJx6ur9U3JQS0rc-yEflL8jDl2bdw9g5skk6oNJC-_TEEuUVWB9Kim4KXcn2G_YFYwgZ9uLbcGD1G5DEHCHG7WAaiMrdCf9pEDsw==', // Brevo sign-up form (double opt-in). Empty = sign-ups are not saved yet.
   questionEndpoint: '',               // where questions from the Ask me page are sent (same kind of form address). Empty = uses contactEmail instead.
   contactEmail: 'contact@thierryknafo.com',                 // your email; if questionEndpoint is empty, the Ask me form opens the visitor's email app addressed to you. Also shown in the privacy policy as the contact.
+  mailingAddress: '',                 // Canada's anti-spam rules: a mailing address where readers can reach you (a P.O. box is fine). Shown in the sign-up consent once filled in; put the same one in the footer of every email.
   privacyUrl: 'privacy.html',         // the privacy policy page (Quebec Law 25). Keep it true: update tools/legal_content.py if what you collect changes.
-  dataProviders: 'Brevo (Sendinblue SAS, France; data stored in the European Union)',
-  dataProvidersFr: 'Brevo (Sendinblue SAS, France; données conservées dans l\'Union européenne)',                // the services that store or send what visitors submit, e.g. 'Mailchimp (Intuit, United States)'. Shown in the privacy policy.
+  dataProviders: 'Brevo (Brevo SAS, France; data stored in the European Union)',
+  dataProvidersFr: 'Brevo (Brevo SAS, France; données conservées dans l\'Union européenne)',                // the services that store or send what visitors submit, e.g. 'Mailchimp (Intuit, United States)'. Shown in the privacy policy.
   instagramHandle: 'thierryknafo',    // without the @. Shown in the menu and at the bottom of every page.
   nudgeAfterSeconds: 0                // 0 = no slide-up sign-up card (the sign-up forms on the pages stay)
 };
 /* ============================================================== */
+/* who asks for consent and how to reach them, as the anti-spam rules require (Electronic Commerce Protection Regulations, s. 4) */
+window.siteAsker = [SITE.contactEmail, SITE.mailingAddress].filter(Boolean).join(', ').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+window.siteAsker = SITE.name + (window.siteAsker ? ' (' + window.siteAsker + ')' : '');
 
 function siteInit(){
   const S = window.SITE, $ = (s, r=document) => r.querySelector(s);
@@ -64,13 +68,14 @@ function siteInit(){
   /* Brevo form: only the email address is sent; Brevo emails a confirmation link (double opt-in) */
   async function send(rec){
     if (!S.signupEndpoint) throw new Error('not-connected');
-    const body = new URLSearchParams({EMAIL: rec.email, email_address_check: '', locale: 'en'});
+    const body = new URLSearchParams({EMAIL: rec.email, email_address_check: '', locale: FR ? 'fr' : 'en'});
     const r = await fetch(S.signupEndpoint + (S.signupEndpoint.includes('?') ? '&' : '?') + 'isAjax=1', {method:'POST', body});
     if (!r.ok) throw new Error('send');
     let j = null; try { j = await r.json() } catch (e) {}
     if (j && j.success === false) throw new Error('send');
   }
   window.siteSignup = send;
+  const asker = window.siteAsker;
   function signupForm(source){
     const t = townNow(), town = t && t.n ? t.n : '';
     const wrap = document.createElement('div'); wrap.className = 'signup';
@@ -78,12 +83,11 @@ function siteInit(){
     wrap.innerHTML = `<h3>${head}</h3>
       <p>${FR ? `Je suis les chiffres de près. Lorsqu'un changement survient au Québec, je vous transmets une mise à jour brève et claire.` : `I follow the figures closely. When something changes in Quebec, I will send you a brief, clear update.`}</p>
       <form novalidate>
-        <div class="su-row"><input type="email" name="email" placeholder="${T('Your email','Votre courriel')}" autocomplete="email" required aria-label="${T('Your email','Votre courriel')}">
-        ${town?'':`<input type="text" name="town" placeholder="${T('Your city or neighbourhood','Votre ville ou quartier')}" autocomplete="address-level2" aria-label="${T('Your city or neighbourhood','Votre ville ou quartier')}">`}</div>
-        <label class="c"><input type="checkbox" name="ok" required><span>${FR ? `J'accepte que ${esc(S.name)} m'envoie par courriel des mises à jour sur l'immobilier au Québec. Je peux me désabonner en tout temps.` : `I agree that ${esc(S.name)} may email me updates about Quebec real estate. I can unsubscribe at any time.`}${S.privacyUrl?` <a href="${esc(S.privacyUrl)}">${T('Privacy policy','Politique de confidentialité')}</a>.`:''}</span></label>
+        <div class="su-row"><input type="email" name="email" placeholder="${T('Your email','Votre courriel')}" autocomplete="email" required aria-label="${T('Your email','Votre courriel')}"></div>
+        <label class="c"><input type="checkbox" name="ok" required><span>${FR ? `J'accepte que ${asker} m'envoie par courriel des mises à jour sur l'immobilier au Québec. Je peux me désabonner en tout temps.` : `I agree that ${asker} may email me updates about Quebec real estate. I can unsubscribe at any time.`}${S.privacyUrl?` <a href="${esc(S.privacyUrl)}">${T('Privacy policy','Politique de confidentialité')}</a>.`:''}</span></label>
         <button class="gbtn solid" type="submit">${T('Subscribe to updates','Recevoir les mises à jour')}</button>
         <p class="su-msg" role="status" aria-live="polite"></p>
-        <p class="su-fine">${T('Used only for these updates and never sold.','Utilisé uniquement pour ces mises à jour et jamais vendu.')}</p>
+        <p class="su-fine">${T('Used only for these updates and never sold. Brevo, the service that sends them, stores your email in the European Union.','Utilisé uniquement pour ces mises à jour et jamais vendu. Brevo, le service qui les envoie, conserve votre courriel dans l\'Union européenne.')}</p>
       </form>`;
     const f = $('form', wrap), msg = $('.su-msg', wrap);
     f.addEventListener('submit', async e => {
@@ -91,10 +95,9 @@ function siteInit(){
       const email = f.email.value.trim();
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { msg.textContent = T('Please enter a valid email.', 'Veuillez entrer un courriel valide.'); f.email.focus(); return }
       if (!f.ok.checked) { msg.textContent = T('Please tick the box so I can email you.', 'Veuillez cocher la case pour que je puisse vous écrire.'); return }
-      const tw = town || (f.town ? f.town.value.trim() : '');
-      const rec = {email, town: tw, code: t && t.c || '', source, consent: $('label.c span', wrap).textContent, page: location.pathname, at: new Date().toISOString()};
+      const rec = {email, town, code: t && t.c || '', source, consent: $('label.c span', wrap).textContent, page: location.pathname, at: new Date().toISOString()};
       const b = $('button[type=submit]', f); b.disabled = true; msg.textContent = T('Sending…', 'Envoi…');
-      try { await send(rec); store.set('qhv-subscribed', {at: rec.at, town: tw}); msg.textContent = FR ? `Merci. Consultez votre boîte de réception pour confirmer votre inscription.` : `Thank you. Check your inbox to confirm your subscription.`; f.querySelectorAll('input').forEach(i => i.disabled = true); b.textContent = T('Subscribed', 'Inscription confirmée');
+      try { await send(rec); store.set('qhv-subscribed', {at: rec.at, town}); msg.textContent = FR ? `Merci. Consultez votre boîte de réception pour confirmer votre inscription.` : `Thank you. Check your inbox to confirm your subscription.`; f.querySelectorAll('input').forEach(i => i.disabled = true); b.textContent = T('Check your inbox', 'Vérifiez vos courriels');
         setTimeout(() => nudge && nudge.classList.remove('show'), 2600) }
       catch (err) { b.disabled = false; msg.textContent = err.message === 'not-connected' ? T('Sign-ups are not connected yet.', 'Les inscriptions ne sont pas encore branchées.') : T('That did not go through. Please try again.', 'L\'envoi n\'a pas fonctionné. Veuillez réessayer.') }
     });
