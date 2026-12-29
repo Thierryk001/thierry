@@ -43,11 +43,12 @@
 .loc .hcap{margin:6px 0 8px;font-size:15px;color:var(--mute)}
 .loc .hbars{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px;height:150px;align-items:end;margin:0 0 24px;max-width:560px}
 .loc .hb{display:flex;flex-direction:column;justify-content:flex-end;height:100%;text-align:center}
-.loc .hb i{display:block;background:#9aaad8;border-radius:2px 2px 0 0;min-height:2px}
+/* the bar's share is taken from what is left once the two lines of text are set aside, so a label never squeezes its bar */
+.loc .hb i{display:block;flex:none;height:calc((100% - 46px)*var(--h,0));background:#9aaad8;border-radius:2px 2px 0 0;min-height:2px}
 .loc .hb.e i{background:var(--accent)}
-.loc .hv{font-size:13px;color:var(--ink);white-space:nowrap;margin-bottom:4px}
+.loc .hv{flex:none;font-size:13px;line-height:18px;color:var(--ink);white-space:nowrap;margin-bottom:4px}
 .loc .hb:first-child .hv{align-self:flex-start}.loc .hb:last-child .hv{align-self:flex-end}
-.loc .hy{font-size:13px;color:var(--mute);margin-top:6px}
+.loc .hy{flex:none;font-size:13px;line-height:18px;color:var(--mute);margin-top:6px}
 .loc .fold h2{font-size:21px;margin:0}
 .loc .fold-in .lead{margin-top:0}
 .loc .lead.local{margin:0 0 26px}
@@ -70,7 +71,7 @@
 <p class="lead local">À Rivière-du-Loup, la valeur moyenne des maisons occupe le 6e rang parmi les 104 municipalités classées dans la région administrative Bas-Saint-Laurent. À proximité, elle va de 241 440 $ à Saint-Modeste à 468 615 $ à Notre-Dame-du-Portage. Le rôle compte aussi 845 immeubles de 2 à 5 logements, soit 18 pour 100 maisons.</p>
 <p><a class="gbtn solid" href="../quebec-home-values.html#m-12072">Voir le profil complet de Rivière-du-Loup</a></p>
 </div><div>
-<p class="hcap">Valeur moyenne des maisons par année</p><div class="hbars" role="img" aria-label="Valeur moyenne des maisons par année, 2017–2024"><div class="hb e"><span class="hv">199 k$</span><i style="height:69.5%"></i><span class="hy">2017</span></div><div class="hb"><span class="hv"></span><i style="height:69.2%"></i><span class="hy">’18</span></div><div class="hb"><span class="hv"></span><i style="height:70.9%"></i><span class="hy">’19</span></div><div class="hb"><span class="hv"></span><i style="height:71.7%"></i><span class="hy">’20</span></div><div class="hb"><span class="hv"></span><i style="height:73.9%"></i><span class="hy">’21</span></div><div class="hb"><span class="hv"></span><i style="height:77.6%"></i><span class="hy">’22</span></div><div class="hb"><span class="hv"></span><i style="height:86.2%"></i><span class="hy">’23</span></div><div class="hb e"><span class="hv">287 k$</span><i style="height:100.0%"></i><span class="hy">2024</span></div></div>
+<p class="hcap">Valeur moyenne des maisons par année</p><div class="hbars" role="img" aria-label="Valeur moyenne des maisons par année, 2017–2024"><div class="hb e"><span class="hv">199 k$</span><i style="--h:0.695"></i><span class="hy">2017</span></div><div class="hb"><span class="hv"></span><i style="--h:0.692"></i><span class="hy">’18</span></div><div class="hb"><span class="hv"></span><i style="--h:0.709"></i><span class="hy">’19</span></div><div class="hb"><span class="hv"></span><i style="--h:0.717"></i><span class="hy">’20</span></div><div class="hb"><span class="hv"></span><i style="--h:0.739"></i><span class="hy">’21</span></div><div class="hb"><span class="hv"></span><i style="--h:0.776"></i><span class="hy">’22</span></div><div class="hb"><span class="hv"></span><i style="--h:0.862"></i><span class="hy">’23</span></div><div class="hb e"><span class="hv">287 k$</span><i style="--h:1.000"></i><span class="hy">2024</span></div></div>
 <p class="quiet">Valeurs tirées des rôles d'évaluation municipaux (MAMH), et non des prix de vente.</p>
 </div></div>
 <div class="folds">

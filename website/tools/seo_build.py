@@ -200,7 +200,7 @@ def year_bars(L, years, vals, label):
     for i, (y, v) in enumerate(zip(years, vals)):
         end = i in (0, len(years) - 1)
         cols.append(f'<div class="hb{" e" if end else ""}"><span class="hv">{(f"{round(v / 1000)} k$" if L == "fr" else f"${round(v / 1000)}K") if end and v else ""}</span>'
-                    f'<i style="height:{(v / mx * 100) if v else 0:.1f}%"></i><span class="hy">{y if end else "’" + str(y)[2:]}</span></div>')
+                    f'<i style="--h:{(v / mx) if v else 0:.3f}"></i><span class="hy">{y if end else "’" + str(y)[2:]}</span></div>')
     return f'<p class="hcap">{label}</p><div class="hbars" role="img" aria-label="{E(label)}, {years[0]}–{years[-1]}">{"".join(cols)}</div>'
 
 
@@ -223,11 +223,12 @@ LOC_CSS = '''<style>
 .loc .hcap{margin:6px 0 8px;font-size:15px;color:var(--mute)}
 .loc .hbars{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px;height:150px;align-items:end;margin:0 0 24px;max-width:560px}
 .loc .hb{display:flex;flex-direction:column;justify-content:flex-end;height:100%;text-align:center}
-.loc .hb i{display:block;background:#9aaad8;border-radius:2px 2px 0 0;min-height:2px}
+/* the bar's share is taken from what is left once the two lines of text are set aside, so a label never squeezes its bar */
+.loc .hb i{display:block;flex:none;height:calc((100% - 46px)*var(--h,0));background:#9aaad8;border-radius:2px 2px 0 0;min-height:2px}
 .loc .hb.e i{background:var(--accent)}
-.loc .hv{font-size:13px;color:var(--ink);white-space:nowrap;margin-bottom:4px}
+.loc .hv{flex:none;font-size:13px;line-height:18px;color:var(--ink);white-space:nowrap;margin-bottom:4px}
 .loc .hb:first-child .hv{align-self:flex-start}.loc .hb:last-child .hv{align-self:flex-end}
-.loc .hy{font-size:13px;color:var(--mute);margin-top:6px}
+.loc .hy{flex:none;font-size:13px;line-height:18px;color:var(--mute);margin-top:6px}
 .loc .fold h2{font-size:21px;margin:0}
 .loc .fold-in .lead{margin-top:0}
 .loc .lead.local{margin:0 0 26px}

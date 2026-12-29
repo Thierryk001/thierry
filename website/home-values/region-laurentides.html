@@ -43,11 +43,12 @@
 .loc .hcap{margin:6px 0 8px;font-size:15px;color:var(--mute)}
 .loc .hbars{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px;height:150px;align-items:end;margin:0 0 24px;max-width:560px}
 .loc .hb{display:flex;flex-direction:column;justify-content:flex-end;height:100%;text-align:center}
-.loc .hb i{display:block;background:#9aaad8;border-radius:2px 2px 0 0;min-height:2px}
+/* the bar's share is taken from what is left once the two lines of text are set aside, so a label never squeezes its bar */
+.loc .hb i{display:block;flex:none;height:calc((100% - 46px)*var(--h,0));background:#9aaad8;border-radius:2px 2px 0 0;min-height:2px}
 .loc .hb.e i{background:var(--accent)}
-.loc .hv{font-size:13px;color:var(--ink);white-space:nowrap;margin-bottom:4px}
+.loc .hv{flex:none;font-size:13px;line-height:18px;color:var(--ink);white-space:nowrap;margin-bottom:4px}
 .loc .hb:first-child .hv{align-self:flex-start}.loc .hb:last-child .hv{align-self:flex-end}
-.loc .hy{font-size:13px;color:var(--mute);margin-top:6px}
+.loc .hy{flex:none;font-size:13px;line-height:18px;color:var(--mute);margin-top:6px}
 .loc .fold h2{font-size:21px;margin:0}
 .loc .fold-in .lead{margin-top:0}
 .loc .lead.local{margin:0 0 26px}
@@ -68,7 +69,7 @@
 </div>
 <p class="quiet">174,671 single-family houses in 76 municipalities. Assessed values from the municipal assessment rolls (MAMH), not sale prices.</p>
 </div><div>
-<p class="hcap">Average house value by year</p><div class="hbars" role="img" aria-label="Average house value by year, 2017–2024"><div class="hb e"><span class="hv">$266K</span><i style="height:51.8%"></i><span class="hy">2017</span></div><div class="hb"><span class="hv"></span><i style="height:52.7%"></i><span class="hy">’18</span></div><div class="hb"><span class="hv"></span><i style="height:53.4%"></i><span class="hy">’19</span></div><div class="hb"><span class="hv"></span><i style="height:54.9%"></i><span class="hy">’20</span></div><div class="hb"><span class="hv"></span><i style="height:56.9%"></i><span class="hy">’21</span></div><div class="hb"><span class="hv"></span><i style="height:63.6%"></i><span class="hy">’22</span></div><div class="hb"><span class="hv"></span><i style="height:81.3%"></i><span class="hy">’23</span></div><div class="hb e"><span class="hv">$513K</span><i style="height:100.0%"></i><span class="hy">2024</span></div></div>
+<p class="hcap">Average house value by year</p><div class="hbars" role="img" aria-label="Average house value by year, 2017–2024"><div class="hb e"><span class="hv">$266K</span><i style="--h:0.518"></i><span class="hy">2017</span></div><div class="hb"><span class="hv"></span><i style="--h:0.527"></i><span class="hy">’18</span></div><div class="hb"><span class="hv"></span><i style="--h:0.534"></i><span class="hy">’19</span></div><div class="hb"><span class="hv"></span><i style="--h:0.549"></i><span class="hy">’20</span></div><div class="hb"><span class="hv"></span><i style="--h:0.569"></i><span class="hy">’21</span></div><div class="hb"><span class="hv"></span><i style="--h:0.636"></i><span class="hy">’22</span></div><div class="hb"><span class="hv"></span><i style="--h:0.813"></i><span class="hy">’23</span></div><div class="hb e"><span class="hv">$513K</span><i style="--h:1.000"></i><span class="hy">2024</span></div></div>
 </div></div>
 <div class="folds">
 <h2 class="fhead">More detail</h2>

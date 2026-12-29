@@ -173,11 +173,12 @@ summary{cursor:pointer;font-weight:600;padding:6px 0}
 .hcap{margin:6px 0 8px;font-size:15px;color:var(--mute)}
 .hbars{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px;height:150px;align-items:end;margin:0 0 22px}
 .hb{display:flex;flex-direction:column;justify-content:flex-end;height:100%;text-align:center}
-.hb i{display:block;background:#9aaad8;border-radius:2px 2px 0 0;min-height:2px}
+/* the bar's share is taken from what is left once the two lines of text are set aside, so a label never squeezes its bar */
+.hb i{display:block;flex:none;height:calc((100% - 46px)*var(--h,0));background:#9aaad8;border-radius:2px 2px 0 0;min-height:2px}
 .hb.e i{background:var(--accent)}
-.hv{font-size:13px;color:var(--ink);white-space:nowrap;margin-bottom:4px}
+.hv{flex:none;font-size:13px;line-height:18px;color:var(--ink);white-space:nowrap;margin-bottom:4px}
 .hb:first-child .hv{align-self:flex-start}.hb:last-child .hv{align-self:flex-end}
-.hy{font-size:13px;color:var(--mute);margin-top:6px}
+.hy{flex:none;font-size:13px;line-height:18px;color:var(--mute);margin-top:6px}
 .fold{margin:0;border-bottom:1px solid var(--rule)}
 .fold>summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 0;cursor:pointer;font-weight:400}
 .fold>summary::-webkit-details-marker{display:none}
@@ -554,7 +555,7 @@ function start(DATA){
   hq.value=r.name; sugg.hidden=true; hq.blur();
   hcard.innerHTML=`<h2>${esc(r.name)}</h2><div class="m">${esc(DES[r.des]||r.des)} · ${esc(r.mrc)} · ${esc(r.region)}</div>
   <div class="hfig"><div><b>${k(r.a24)}</b><span>Moyenne 2024</span></div><div><b>${sp(r.pct)}</b><span>Depuis 2017</span></div><div><b>${r.rank?ord(r.rank):'–'}</b><span>${r.rank?'sur '+num(ranked.length)+' au Québec':'Non classée'}</span></div></div>
-  ${(()=>{const P=DATA.p[code],h=(P&&P.h)||[],mx=Math.max(...h.map(x=>x?x[1]:0));return mx?`<p class="hcap">Valeur moyenne des maisons par année</p><div class="hbars" role="img" aria-label="Valeur moyenne des maisons par année, ${YRS[0]} to ${YRS[YRS.length-1]}">${YRS.map((y,i)=>{const a=h[i]&&h[i][1],end=i===0||i===YRS.length-1;return `<div class="hb${end?' e':''}"><span class="hv">${a&&end?k(a):''}</span><i style="height:${a?(a/mx*100).toFixed(1):0}%"></i><span class="hy">${end?y:"’"+String(y).slice(2)}</span></div>`}).join('')}</div>`:''})()}
+  ${(()=>{const P=DATA.p[code],h=(P&&P.h)||[],mx=Math.max(...h.map(x=>x?x[1]:0));return mx?`<p class="hcap">Valeur moyenne des maisons par année</p><div class="hbars" role="img" aria-label="Valeur moyenne des maisons par année, ${YRS[0]} to ${YRS[YRS.length-1]}">${YRS.map((y,i)=>{const a=h[i]&&h[i][1],end=i===0||i===YRS.length-1;return `<div class="hb${end?' e':''}"><span class="hv">${a&&end?k(a):''}</span><i style="--h:${a?(a/mx).toFixed(3):0}"></i><span class="hy">${end?y:"’"+String(y).slice(2)}</span></div>`}).join('')}</div>`:''})()}
   <div class="hact"><button class="btn pri" type="button" data-code="${esc(r.code)}">Voir le profil complet</button><button class="btn" type="button" id="hback">Nouvelle recherche</button></div>
   ${SUCC[code]?`<p class="m" style="margin:12px 0 0">Fait maintenant partie de ${esc(SUCC[code][1])}.</p>`:''}`;
   hcard.hidden=false; $('hback').addEventListener('click',reset);
