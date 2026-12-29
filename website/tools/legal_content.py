@@ -13,7 +13,7 @@ PRIVACY = {
 <p>This policy explains how this website handles personal information, in accordance with Quebec's Act respecting the protection of personal information in the private sector (as amended by Law 25) and Canada's anti-spam legislation. It describes what the site actually does.</p>
 
 <h2>Person in charge</h2>
-<p>The person in charge of the protection of personal information is Thierry Knafo, the author of this site. For any question, request or complaint about your personal information, write to <span data-contact>the contact address published on this page</span>.</p>
+<p>The person in charge of the protection of personal information is Thierry Knafo, the author of this site. For any question, request or complaint about your personal information, write to <span data-contact><a href="mailto:contact@thierryknafo.com">contact@thierryknafo.com</a></span>.</p>
 
 <h2>What is collected, and only if you choose to send it</h2>
 <ul>
@@ -21,18 +21,18 @@ PRIVACY = {
 <li><strong>Email activity:</strong> the emails I send through Brevo can show whether an email was opened and which links were clicked. Brevo records this with a small invisible image and with links that pass through its servers.</li>
 <li><strong>Ask me:</strong> the form opens your own email app with your question ready to send. What you send reaches me by email: your email address, your name if you give it, your municipality if you give it, and your question.</li>
 </ul>
-<p>Personal information is collected only from you, through these forms, and only with your consent. Nothing else is collected about you. This site does not set cookies and uses no advertising or analytics trackers.</p>
+<p>Personal information is collected only from you, through these forms, and only with your consent. I do not collect anything else about you. This site does not set cookies and uses no advertising or analytics trackers.</p>
 
 <h2>Why it is used</h2>
 <p>Your email address is used only to send you the updates you asked for. Email activity is used only to see, overall, which topics interest readers, so that future updates are more useful. Questions are used only to answer you.</p>
 <p>Your information is never sold, rented or traded. It is not used to build a profile of you, to make automated decisions about you, or to offer you real estate brokerage services.</p>
 
 <h2>Who receives it</h2>
-<p>Your information is stored and sent through the following service providers, which act on my behalf and only according to my instructions: <span data-providers>none at this time</span>. Questions sent by email are kept in my email account. The company that hosts this website may keep technical logs, such as IP addresses and the pages requested, to keep the site secure and working. These logs may be kept outside Quebec, including in the United States.</p>
+<p>Your information is stored and sent through the following service providers, which act on my behalf and only according to my instructions: <span data-providers>Brevo (Brevo SAS, France; data stored in the European Union)</span>. Questions sent by email are kept in my email account, which Google provides (Google Workspace). This website is hosted by GitHub, in the United States, which records each visitor's IP address for security, as <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages">its documentation explains</a>. I do not use those records.</p>
 <p>Your information is not disclosed to anyone else, except where the law requires it.</p>
 
 <h2>Information kept outside Quebec</h2>
-<p>Brevo stores information in the European Union. Before using a provider that keeps information outside Quebec, I assess whether the information will receive adequate protection, as the law requires, and the provider is bound by a written agreement that protects it.</p>
+<p>Your information may be kept outside Quebec. Brevo stores it in the European Union, under a data protection agreement that is part of its terms. Its own policy says that some personal data may be sent to other countries, including the United States and India. Google and GitHub may also keep information outside Quebec, including in the United States.</p>
 
 <h2>How long it is kept</h2>
 <p>Your email address and your email activity are kept until you unsubscribe or ask me to delete them. After you unsubscribe, your address may be kept on a list of unsubscribed addresses, only to make sure you are not emailed again. Questions and their answers are deleted within 12 months after the answer.</p>
@@ -43,7 +43,7 @@ PRIVACY = {
 <h2>Your browser</h2>
 <p>This site does not set cookies. To save you from typing it again, it keeps in your browser's local storage the last municipality you looked at, whether you already signed up, and whether you closed the sign-up reminder. During a visit, it also keeps the time the visit started, so the reminder does not appear right away. This information stays on your device and is not sent to me. You can clear it at any time in your browser settings.</p>
 <p>The fonts and pictures of this site are served from the site itself, so your browser does not connect to Google or any other font service. The Instagram links take you to Instagram, and nothing from Instagram loads on this site. Once you are there, Instagram may set cookies and collect information under its own policy.</p>
-<p>You can stop email activity from being recorded by turning off images in your email app.</p>
+<p>If you turn off images in your email app, opening an email is no longer recorded. Clicks are recorded when you follow a link in an email.</p>
 
 <h2>Children</h2>
 <p>This site is not intended for children. A person under 14 should not send personal information without the consent of a parent or guardian.</p>
@@ -64,7 +64,7 @@ PRIVACY = {
 <p>Cette politique explique la façon dont ce site traite les renseignements personnels, conformément à la Loi sur la protection des renseignements personnels dans le secteur privé du Québec (modifiée par la Loi 25) et à la Loi canadienne anti-pourriel. Elle décrit ce que le site fait réellement.</p>
 
 <h2>Personne responsable</h2>
-<p>La personne responsable de la protection des renseignements personnels est Thierry Knafo, l'auteur de ce site. Pour toute question, demande ou plainte au sujet de vos renseignements personnels, écrivez à <span data-contact>l'adresse publiée sur cette page</span>.</p>
+<p>La personne responsable de la protection des renseignements personnels est Thierry Knafo, l'auteur de ce site. Pour toute question, demande ou plainte au sujet de vos renseignements personnels, écrivez à <span data-contact><a href="mailto:contact@thierryknafo.com">contact@thierryknafo.com</a></span>.</p>
 
 <h2>Ce qui est recueilli, seulement si vous choisissez de l'envoyer</h2>
 <ul>
@@ -72,18 +72,18 @@ PRIVACY = {
 <li><strong>Activité liée aux courriels :</strong> les courriels que j'envoie au moyen de Brevo peuvent indiquer si un courriel a été ouvert et quels liens ont été cliqués. Brevo enregistre ces données au moyen d'une petite image invisible et de liens qui passent par ses serveurs.</li>
 <li><strong>Questions :</strong> le formulaire ouvre votre propre application de courriel avec votre question prête à être envoyée. Ce que vous envoyez me parvient par courriel : votre adresse courriel, votre nom si vous le donnez, votre municipalité si vous la donnez, et votre question.</li>
 </ul>
-<p>Les renseignements personnels sont recueillis uniquement auprès de vous, au moyen de ces formulaires, et seulement avec votre consentement. Aucun autre renseignement n'est recueilli à votre sujet. Ce site ne dépose aucun témoin (cookie) et n'utilise aucun traceur publicitaire ou analytique.</p>
+<p>Les renseignements personnels sont recueillis uniquement auprès de vous, au moyen de ces formulaires, et seulement avec votre consentement. Je ne recueille aucun autre renseignement à votre sujet. Ce site ne dépose aucun témoin (cookie) et n'utilise aucun traceur publicitaire ou analytique.</p>
 
 <h2>À quoi ils servent</h2>
 <p>Votre adresse courriel sert uniquement à vous envoyer les mises à jour demandées. L'activité liée aux courriels sert uniquement à voir, de façon globale, quels sujets intéressent les lecteurs, afin que les prochaines mises à jour soient plus utiles. Les questions servent uniquement à vous répondre.</p>
 <p>Vos renseignements ne sont jamais vendus, loués ni échangés. Ils ne servent pas à établir votre profil, à prendre des décisions automatisées à votre sujet ni à vous offrir des services de courtage immobilier.</p>
 
 <h2>Qui les reçoit</h2>
-<p>Vos renseignements sont conservés et transmis au moyen des fournisseurs de services suivants, qui agissent pour mon compte et uniquement selon mes instructions : <span data-providers>aucun pour le moment</span>. Les questions envoyées par courriel sont conservées dans mon compte de courriel. L'entreprise qui héberge ce site peut conserver des journaux techniques, comme les adresses IP et les pages demandées, afin d'assurer la sécurité et le bon fonctionnement du site. Ces journaux peuvent être conservés à l'extérieur du Québec, notamment aux États-Unis.</p>
+<p>Vos renseignements sont conservés et transmis au moyen des fournisseurs de services suivants, qui agissent pour mon compte et uniquement selon mes instructions : <span data-providers>Brevo (Brevo SAS, France; données conservées dans l'Union européenne)</span>. Les questions envoyées par courriel sont conservées dans mon compte de courriel, fourni par Google (Google Workspace). Ce site est hébergé par GitHub, aux États-Unis, qui enregistre l'adresse IP de chaque visiteur pour des raisons de sécurité, comme l'explique <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages">sa documentation (en anglais)</a>. Je n'utilise pas ces données.</p>
 <p>Vos renseignements ne sont communiqués à personne d'autre, sauf si la loi l'exige.</p>
 
 <h2>Renseignements conservés à l'extérieur du Québec</h2>
-<p>Brevo conserve les renseignements dans l'Union européenne. Avant de recourir à un fournisseur qui conserve des renseignements à l'extérieur du Québec, j'évalue si ces renseignements bénéficieront d'une protection adéquate, comme l'exige la loi, et le fournisseur est lié par une entente écrite qui les protège.</p>
+<p>Vos renseignements peuvent être conservés à l'extérieur du Québec. Brevo les conserve dans l'Union européenne, en vertu d'une entente de protection des données qui fait partie de ses conditions. Selon sa propre politique, certaines données personnelles peuvent être transmises vers d'autres pays, dont les États-Unis et l'Inde. Google et GitHub peuvent aussi conserver des renseignements à l'extérieur du Québec, notamment aux États-Unis.</p>
 
 <h2>Durée de conservation</h2>
 <p>Votre adresse courriel et l'activité liée à vos courriels sont conservées jusqu'à ce que vous vous désabonniez ou que vous en demandiez la suppression. Après votre désabonnement, votre adresse peut être conservée dans une liste d'adresses désabonnées, uniquement pour éviter de vous écrire de nouveau. Les questions et leurs réponses sont supprimées dans les 12 mois suivant la réponse.</p>
@@ -94,7 +94,7 @@ PRIVACY = {
 <h2>Votre navigateur</h2>
 <p>Ce site ne dépose aucun témoin. Pour vous éviter de la saisir de nouveau, il garde dans le stockage local de votre navigateur la dernière municipalité consultée, l'indication que vous êtes déjà inscrit et le fait que vous avez fermé le rappel d'inscription. Pendant une visite, il garde aussi l'heure du début de la visite, afin que le rappel ne s'affiche pas tout de suite. Ces données restent sur votre appareil et ne me sont pas transmises. Vous pouvez les effacer en tout temps dans les réglages de votre navigateur.</p>
 <p>Les polices et les images de ce site sont servies par le site lui-même; votre navigateur ne se connecte donc ni à Google ni à un autre service de polices. Les liens Instagram vous mènent vers Instagram, et rien d'Instagram ne se charge sur ce site. Une fois sur place, Instagram peut déposer des témoins et recueillir des renseignements selon sa propre politique.</p>
-<p>Vous pouvez empêcher l'enregistrement de l'activité liée aux courriels en désactivant les images dans votre application de courriel.</p>
+<p>Si vous désactivez les images dans votre application de courriel, l'ouverture d'un courriel n'est plus enregistrée. Les clics sont enregistrés lorsque vous suivez un lien dans un courriel.</p>
 
 <h2>Enfants</h2>
 <p>Ce site ne s'adresse pas aux enfants. Une personne de moins de 14 ans ne devrait pas transmettre de renseignements personnels sans le consentement d'un parent ou d'un tuteur.</p>

@@ -55,7 +55,7 @@
     <div class="eyebrow">Questions</div>
     <h1>Posez une question sur l'immobilier</h1>
     <p>À titre d'étudiant en courtage immobilier résidentiel, j'aime expliquer le fonctionnement du processus immobilier. Transmettez-moi votre question et je vous répondrai personnellement, en termes clairs.</p>
-    <p class="small">À titre d'étudiant, je peux expliquer le fonctionnement des choses et vous diriger vers les bonnes ressources, mais je ne peux pas agir comme votre courtier ni donner de conseils sur un achat ou une vente en particulier.</p>
+    <p class="small">À titre d'étudiant, je peux expliquer le fonctionnement des choses et vous diriger vers les bonnes ressources, mais je ne peux pas agir comme votre courtier ni donner de conseils juridiques, fiscaux ou hypothécaires, ni de conseils sur un achat ou une vente en particulier.</p>
   </section>
   <form class="qform frost" id="qform" novalidate>
     <div class="two">
@@ -65,6 +65,7 @@
     <label>Votre ville ou quartier <span class="opt">(facultatif)</span><input name="town" autocomplete="address-level2"></label>
     <label>Votre question<textarea name="q" required></textarea></label>
     <label class="c"><input type="checkbox" name="updates"><span id="uptext"></span></label>
+    <p class="opt" style="margin:0">Ce que vous écrivez me parvient par courriel et sert uniquement à vous répondre. Vous pouvez me demander en tout temps de le consulter, de le corriger ou de le supprimer. <a href="privacy.html">Politique de confidentialité</a></p>
     <button class="gbtn solid" type="submit">Envoyer ma question</button>
     <p class="msg" role="status" aria-live="polite"></p>
   </form>
@@ -75,7 +76,7 @@
 <script>
 (function(){
  const S=window.SITE,f=document.getElementById('qform'),msg=f.querySelector('.msg');
- document.getElementById('uptext').textContent=`Envoyez-moi aussi des mises à jour sur l'immobilier au Québec. J'accepte que ${S.name} m'écrive par courriel et je peux me désabonner en tout temps.`;
+ document.getElementById('uptext').innerHTML=`Envoyez-moi aussi des mises à jour sur l'immobilier au Québec. J'accepte que ${window.siteAsker||S.name} m'écrive par courriel et je peux me désabonner en tout temps.`;
  try{const t=JSON.parse(localStorage.getItem('qhv-town'));if(t&&t.n)f.town.value=t.n}catch(e){}
  f.addEventListener('submit',async e=>{
   e.preventDefault();

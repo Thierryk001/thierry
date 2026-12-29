@@ -460,7 +460,7 @@ def main():
                '{const P=(document.documentElement.lang||"").startsWith("fr")&&S.dataProvidersFr||S.dataProviders;if(P)document.querySelectorAll("[data-providers]").forEach(x=>x.textContent=P)}})</script>')
     for L in 'en', 'fr':
         P = legal_content.PRIVACY[L]
-        date = '28 décembre 2026' if L == 'fr' else 'December 28, 2026'   # last change to the policy itself
+        date = '29 décembre 2026' if L == 'fr' else 'December 29, 2026'   # last change to the policy itself
         assert PUBLISHED == '2026-12-11', 'update the date written in the privacy policy'
         home_l, lab = ('Accueil', 'Confidentialité') if L == 'fr' else ('Home', 'Privacy')
         here = ('fr/' if L == 'fr' else '') + 'privacy.html'
