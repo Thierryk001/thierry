@@ -48,7 +48,7 @@ function siteInit(){
   document.addEventListener('click', e => { if (nav.classList.contains('open') && !nav.contains(e.target)) { nav.classList.remove('open'); mb.setAttribute('aria-expanded', false) } });
 
   /* a blue ink drawing of Montréal or Québec at the foot of the page, chosen by <body data-ink="..."> (the home page has its own) */
-  const ink = document.body.dataset.ink || 'street';
+  const ink = document.body.dataset.ink || 'chateau';
   if (!document.body.classList.contains('home') && ink !== 'none') {
     const fig = document.createElement('div'); fig.className = 'inkband'; fig.setAttribute('aria-hidden', 'true');
     const src = aroot + 'assets/ink/' + ink;
@@ -79,13 +79,13 @@ function siteInit(){
   function signupForm(source){
     const t = townNow(), town = t && t.n ? t.n : '';
     const wrap = document.createElement('div'); wrap.className = 'signup';
-    const head = T('Stay informed about Quebec', "Suivez l'évolution de l'immobilier au Québec");
-    wrap.innerHTML = `<h3>${head}</h3>
-      <p>${FR ? `Vous aimeriez en savoir plus sur l'immobilier ou votre quartier, ou vous avez simplement des questions? Inscrivez-vous pour recevoir du contenu éducatif sur l'immobilier résidentiel, de l'information sur les quartiers et des trucs pratiques de la part de ${esc(S.name)}.` : `Curious about real estate, your neighbourhood, or just have questions? Sign up for residential real estate education, neighbourhood insights and tips from ${esc(S.name)}.`}</p>
+    const id = 'su-' + source;
+    wrap.innerHTML = `<div class="su-head"><h2>${T('Stay informed about Quebec real estate', "Suivez l'immobilier au Québec")}</h2>
+      <p>${FR ? `Contenu éducatif sur l'immobilier résidentiel, information sur les quartiers et trucs pratiques de ${esc(S.name)}, par courriel.` : `Residential real estate education, neighbourhood insights and tips from ${esc(S.name)}, by email.`}</p></div>
       <form novalidate>
-        <div class="su-row"><input type="email" name="email" placeholder="${T('Your email','Votre courriel')}" autocomplete="email" required aria-label="${T('Your email','Votre courriel')}"></div>
+        <label class="su-l" for="${id}">${T('Email address','Adresse courriel')}</label>
+        <div class="su-row"><input type="email" id="${id}" name="email" placeholder="${T('name@example.com','nom@exemple.com')}" autocomplete="email" required><button class="gbtn solid" type="submit">${T('Subscribe',"S'abonner")}</button></div>
         <label class="c"><input type="checkbox" name="ok" required><span>${FR ? `J'accepte que ${asker} m'envoie par courriel du contenu éducatif sur l'immobilier résidentiel, de l'information sur les quartiers et des trucs pratiques. Je peux me désabonner en tout temps.` : `I agree that ${asker} may email me residential real estate education, neighbourhood insights and tips. I can unsubscribe at any time.`}${S.privacyUrl?` <a href="${esc(S.privacyUrl)}">${T('Privacy policy','Politique de confidentialité')}</a>.`:''}</span></label>
-        <button class="gbtn solid" type="submit">${T('Subscribe to updates','Recevoir les mises à jour')}</button>
         <p class="su-msg" role="status" aria-live="polite"></p>
         <p class="su-fine">${T('Used only to send you this and never sold. Brevo, the service that sends the emails, stores your email in the European Union.','Utilisé uniquement pour vous envoyer ces contenus et jamais vendu. Brevo, le service qui les envoie, conserve votre courriel dans l\'Union européenne.')}</p>
       </form>`;

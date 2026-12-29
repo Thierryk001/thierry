@@ -431,7 +431,7 @@ function start(DATA){
   if(asked||store.get('qhv-signed')||store.get('qhv-no-thanks')||!(await canCollect())){openProfile(code);return}
   pending=code; const r=byCode[code];
   $('gtitle').textContent=`Recevoir des mises à jour?`;
-  $('gtext').textContent=`Vous aimeriez en savoir plus sur l'immobilier ou votre quartier, ou vous avez simplement des questions? Inscrivez-vous pour recevoir du contenu éducatif sur l'immobilier résidentiel, de l'information sur les quartiers et des trucs pratiques de la part de ${SENDER}. L'inscription est facultative. Le profil complet s'ouvrira dans tous les cas.`;
+  $('gtext').textContent=`Contenu éducatif sur l'immobilier résidentiel, information sur les quartiers et trucs pratiques de ${SENDER}, par courriel. L'inscription est facultative. Le profil complet s'ouvrira dans tous les cas.`;
   $('gconsent').textContent=`J'accepte que ${window.siteAsker||SENDER} m'envoie par courriel du contenu éducatif sur l'immobilier résidentiel, de l'information sur les quartiers et des trucs pratiques. Je peux me désabonner en tout temps.`;
   $('gfine').innerHTML=`Utilisé uniquement pour vous envoyer ces contenus et jamais vendu. Brevo, le service qui les envoie, conserve votre courriel dans l'Union européenne. Vous recevrez un courriel pour confirmer votre inscription.${PRIV?` <a href="${esc(PRIV)}" target="_blank" rel="noopener">Politique de confidentialité</a>.`:''}`;
   $('gerr').textContent=''; $('gok').checked=false;

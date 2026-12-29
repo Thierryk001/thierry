@@ -50,19 +50,24 @@
 }
 @media (max-width:360px){.nav .brand b{font-size:17px}.nav .brand small{font-size:12px}}
 
-/* sign-up */
-.signup{padding:0}
-.signup h3{font:400 30px/1.15 var(--serif);color:var(--accent);margin:0;letter-spacing:-.015em}
-.signup p{margin:8px 0 18px;color:var(--mute)}
-.signup form{display:grid;gap:12px}
-.signup .su-row{display:flex;gap:10px;flex-wrap:wrap}
-.signup input[type=email],.signup input[type=text]{flex:1 1 220px;min-height:50px;padding:0 14px;border:1px solid #c9cbd6;border-radius:3px;font:18px var(--sans);color:var(--ink);background:#fffbf3}
+/* sign-up: one quiet panel, the same on every page: what you get, your email and the button on one line, then what you agree to */
+[data-signup]{border-top:0!important;padding-top:0!important}
+.signup{padding:clamp(24px,3.4vw,40px);background:#fffbf3;border:1px solid var(--line);border-top:2px solid var(--accent)}
+.signup h2{font:500 clamp(25px,2.4vw,30px)/1.15 var(--serif);color:var(--accent);margin:0;letter-spacing:-.015em;text-wrap:balance}
+.signup .su-head p{margin:10px 0 0;color:var(--mute);font-size:17px;line-height:1.55;max-width:52ch}
+.signup form{display:grid;gap:0;margin:24px 0 0}
+.signup .su-l{font:500 15px var(--sans);color:var(--ink);margin:0 0 6px}
+.signup .su-row{display:flex}
+.signup input[type=email]{flex:1 1 auto;width:100%;min-height:50px;padding:0 14px;border:1px solid #aeb4c8;border-right:0;border-radius:3px 0 0 3px;font:18px var(--sans);color:var(--ink);background:#fff}
+.signup input[type=email]::placeholder{color:#7a829a;opacity:1}
 .signup input:focus{outline:2px solid var(--accent);outline-offset:-1px;border-color:var(--accent)}
-.signup label.c{display:flex;gap:10px;align-items:flex-start;font-size:15px;color:var(--mute);line-height:1.5}
+.signup .su-row .gbtn{flex:none;min-height:50px;padding:0 26px;border-radius:0 3px 3px 0}
+.signup label.c{display:flex;gap:10px;align-items:flex-start;font-size:15px;color:var(--ink);line-height:1.5;margin:16px 0 0;cursor:pointer}
 .signup label.c input{margin-top:2px;width:18px;height:18px;accent-color:var(--accent);flex:none}
-.signup .gbtn{justify-self:start}
-.signup .su-fine{font-size:15.5px;color:var(--mute);margin:0}
-.signup .su-msg{font-size:15.5px;color:var(--ink);margin:0;min-height:1em}
+.signup .su-msg{font-size:15.5px;font-weight:500;color:var(--ink);margin:12px 0 0}
+.signup .su-msg:empty{display:none}
+.signup .su-fine{font-size:14.5px;line-height:1.5;color:var(--mute);margin:14px 0 0;padding-top:12px;border-top:1px solid var(--line)}
+@media (max-width:420px){.signup{padding:22px 18px}.signup .su-row{display:grid;gap:10px}.signup input[type=email]{border-right:1px solid #aeb4c8;border-radius:3px}.signup .su-row .gbtn{border-radius:3px}}
 .nudge{display:none}
 
 /* footer */
@@ -98,7 +103,7 @@
 .inkband img{display:block;width:100%;height:auto;max-height:420px;object-fit:cover;object-position:50% 45%;border-radius:14px;
   box-shadow:0 1px 2px rgba(30,43,77,.08),0 22px 40px -26px rgba(30,43,77,.45)}
 /* the clock tower reaches the top edge of its drawing, so that one is held at its top */
-.inkband img[src*="/clock-"]{object-position:50% 0}
+.inkband img[src*="/clock-"],.inkband img[src*="/chateau-"]{object-position:50% 0}
 @media (max-width:760px){.inkband{width:calc(100% - 32px);margin-top:32px}.inkband img{border-radius:10px}}
 
 /* closed sections: a heading you tap to open, so a page shows the key facts first */
@@ -131,7 +136,7 @@
 .wide .fold>summary h2{color:#1e2b4d}
 .wide .fold>summary:hover h2{color:#2445a6}
 @media (min-width:1000px){
-  .topic,.wide .related,.wide .kothers,.wide .cta,.wide .signup{display:grid;grid-template-columns:270px minmax(0,1fr);column-gap:64px;align-items:start}
+  .topic,.wide .related,.wide .kothers,.wide .cta{display:grid;grid-template-columns:270px minmax(0,1fr);column-gap:64px;align-items:start}
   .topic ul,.wide .related ul,.wide .kothers ul,.wide .cta .cta-row{margin-top:0}
   .topic ul{display:grid;grid-template-columns:1fr 1fr;gap:0 48px}
   .topic li:nth-child(-n+2) a{padding-top:4px}
@@ -139,7 +144,6 @@
   .wide .related li:nth-child(-n+2) a{padding-top:4px}
   .wide .folds{position:relative;padding:14px 0 0 334px}
   .wide .fhead{position:absolute;left:0;top:22px;width:270px}
-  .wide .signup{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
-  .wide .signup h3,.wide .signup>p{grid-column:1}
-  .wide .signup form{grid-column:2;grid-row:1/span 2}
+  .wide .signup{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);column-gap:64px}
+  .wide .signup form{margin:0}
 }
