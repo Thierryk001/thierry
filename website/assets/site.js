@@ -31,15 +31,9 @@ function siteInit(){
   const igUrl = 'https://www.instagram.com/' + encodeURIComponent(S.instagramHandle || '') + '/';
 
   /* navigation */
-<<<<<<< HEAD
   const links = FR ? [['quebec-home-values','Votre quartier'],['calculators','Vos chiffres'],['articles','Blogue'],['about','À propos'],['ask','Questions']]
     : [['quebec-home-values','Your neighbourhood'],['calculators','Know your numbers'],['articles','Blog'],['about','About me'],['ask','Ask me']];
-=======
-  const links = FR ? [['quebec-home-values','Votre quartier'],['mortgage-calculator','Calculateur hypothécaire'],['rental-calculator','Calculateur locatif'],['articles','Blogue'],['about','À propos'],['ask','Questions']]
-    : [['quebec-home-values','Your neighbourhood'],['mortgage-calculator','Mortgage payment calculator'],['rental-calculator','Rental property calculator'],['articles','Blog'],['about','About me'],['ask','Ask me']];
-  /* the front page leaves out the two calculators: they are under Tools there */
-  const navLinks = document.body.classList.contains('home') ? links.filter(([h]) => !/calculator$/.test(h)) : links;
->>>>>>> origin/claude/blue-ink-redesign
+  const navLinks = links;
   const nav = document.createElement('nav'); nav.className = 'nav frost'; nav.setAttribute('aria-label', T('Main', 'Menu principal'));
   const cur = inPlaces ? 'quebec-home-values' : inNumbers ? 'calculators' : inArticles ? 'articles' : here;
   nav.innerHTML = `<a class="brand" href="${root}index.html"><b>${esc(S.name)}</b><small>${T('Residential real estate student', 'Étudiant en courtage immobilier résidentiel')}</small></a>
