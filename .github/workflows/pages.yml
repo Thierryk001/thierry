@@ -33,6 +33,8 @@ jobs:
           cp -R website/. _site/
           rm -rf _site/tools _site/.gitignore
           touch _site/.nojekyll
+      - name: Check that every page gives Google its right address
+        run: python3 website/tools/check_addresses.py _site
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
