@@ -48,16 +48,17 @@
 .loc .hv{font-size:13px;color:var(--ink);white-space:nowrap;margin-bottom:4px}
 .loc .hb:first-child .hv{align-self:flex-start}.loc .hb:last-child .hv{align-self:flex-end}
 .loc .hy{font-size:13px;color:var(--mute);margin-top:6px}
-.loc .folds{margin-top:56px;border-top:1px solid var(--line-2)}
 .loc .fold h2{font-size:21px;margin:0}
 .loc .fold-in .lead{margin-top:0}
-.loc .lead.local{max-width:640px;margin:0 0 26px}
+.loc .lead.local{margin:0 0 26px}
+.lcols>div{min-width:0}
+@media(min-width:1000px){.lcols{display:grid;grid-template-columns:1fr 1fr;gap:0 72px;align-items:end;margin-top:8px}.loc .hbars{height:230px;max-width:none}.loc .quiet{margin-bottom:8px}}
 @media(max-width:640px){.loc .kfig{grid-template-columns:1fr 1fr}.loc .hide-s{display:none}.loc th,.loc td{padding:8px 5px;font-size:15px}}
 </style>
-<link rel="stylesheet" href="../../assets/calc/calc.css?v=6">
+<link rel="stylesheet" href="../../assets/calc/calc.css?v=7">
 </head>
-<body data-ink="clock">
-<main class="page kwide" id="main">
+<body data-ink="stone">
+<main class="page wide kwide" id="main">
 <nav class="crumbs" aria-label="Fil d'Ariane"><a href="../index.html">Accueil</a><span aria-hidden="true"> / </span><a href="../immobilier-quebec/mise-de-fonds-et-frais-d-achat-quebec.html">Mise de fonds et frais</a><span aria-hidden="true"> / </span><span aria-current="page">Remboursements CELIAPP et REER</span></nav>
 <header class="page-head khead"><h1>Calcul du remboursement d’impôt : CELIAPP et RAP</h1><p>Deux comptes vous récompensent quand vous épargnez pour une première propriété. Voyez combien vous recevriez.</p></header>
 <div class="ktool">
@@ -73,7 +74,7 @@
 <details class="kmore ksrc"><summary>Le calcul et les sources</summary><ul><li>CELIAPP : 8 000 $ par année et 40 000 $ au total par personne. RAP : jusqu’à 60 000 $ chacun, remboursé sur 15 ans.</li><li>Le rendement de l’argent n’est pas compté : le vrai montant pourrait être plus haut ou plus bas.</li><li>Utilise les tranches fédérales et québécoises de 2027 pour un résident du Québec, l’abattement du Québec de 16,5 %, les montants personnels de base et le Fonds des services de santé. Les autres crédits sont exclus.</li></ul><p>Règles vérifiées le 28 décembre 2026 :</p><ul><li><a href="https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/first-home-savings-account/contributing-your-fhsa.html" rel="noopener">ARC : cotiser à un CELIAPP (en anglais)</a></li><li><a href="https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/rrsps-related-plans/what-home-buyers-plan/repay-funds-withdrawn-rrsp-s-under-home-buyers-plan.html" rel="noopener">ARC : rembourser le régime d’accession à la propriété (en anglais)</a></li><li><a href="https://www.taxtips.ca/taxrates/qc.htm" rel="noopener">TaxTips : taux d’impôt du Québec 2027 (en anglais)</a></li></ul></details></div>
 <p class="kstudent">Information générale pour apprendre, et non des conseils. Je suis étudiant en courtage immobilier résidentiel, pas courtier titulaire d’un permis. Ce que vous tapez reste sur votre appareil et n’est pas enregistré.</p>
 <aside class="related" aria-labelledby="rel2"><h2 id="rel2">À lire aussi</h2><ul><li><a href="../immobilier-quebec/calcul-mise-de-fonds-quebec-celiapp.html">Plan de mise de fonds<small>Le mois où vous serez prêt, avec le CELIAPP et votre REER.</small></a></li><li><a href="../immobilier-quebec/combien-puis-je-payer-pour-une-maison-quebec.html">Combien puis-je payer?<small>Un oui, un « serré » ou un non clair pour une propriété en vue.</small></a></li><li><a href="../immobilier-quebec/calcul-taux-marginal-impot-quebec-2027.html">Votre taux d’impôt<small>Ce que vos prochains 100 $ de loyer, de salaire ou de profit vous coûtent vraiment.</small></a></li></ul></aside>
-<script src="../../assets/calc/engine.js?v=6"></script><script src="../../assets/calc/lib.js?v=6"></script><script src="../../assets/calc/taxlib.js?v=6"></script><script src="../../assets/calc/shelter.js?v=6"></script><script>RT.mount("shelter")</script>
+<script src="../../assets/calc/engine.js?v=7"></script><script src="../../assets/calc/lib.js?v=7"></script><script src="../../assets/calc/taxlib.js?v=7"></script><script src="../../assets/calc/shelter.js?v=7"></script><script>RT.mount("shelter")</script>
 </main>
 <script src="../../assets/site.js"></script>
 </body>

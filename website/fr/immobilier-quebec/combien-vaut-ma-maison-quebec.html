@@ -48,16 +48,17 @@
 .loc .hv{font-size:13px;color:var(--ink);white-space:nowrap;margin-bottom:4px}
 .loc .hb:first-child .hv{align-self:flex-start}.loc .hb:last-child .hv{align-self:flex-end}
 .loc .hy{font-size:13px;color:var(--mute);margin-top:6px}
-.loc .folds{margin-top:56px;border-top:1px solid var(--line-2)}
 .loc .fold h2{font-size:21px;margin:0}
 .loc .fold-in .lead{margin-top:0}
-.loc .lead.local{max-width:640px;margin:0 0 26px}
+.loc .lead.local{margin:0 0 26px}
+.lcols>div{min-width:0}
+@media(min-width:1000px){.lcols{display:grid;grid-template-columns:1fr 1fr;gap:0 72px;align-items:end;margin-top:8px}.loc .hbars{height:230px;max-width:none}.loc .quiet{margin-bottom:8px}}
 @media(max-width:640px){.loc .kfig{grid-template-columns:1fr 1fr}.loc .hide-s{display:none}.loc th,.loc td{padding:8px 5px;font-size:15px}}
 </style>
-<link rel="stylesheet" href="../../assets/calc/calc.css?v=6">
+<link rel="stylesheet" href="../../assets/calc/calc.css?v=7">
 </head>
-<body data-ink="skyline">
-<main class="page kwide" id="main">
+<body data-ink="stone">
+<main class="page wide kwide" id="main">
 <nav class="crumbs" aria-label="Fil d'Ariane"><a href="../index.html">Accueil</a><span aria-hidden="true"> / </span><a href="../immobilier-quebec/vendre-une-propriete-au-quebec.html">Vendre</a><span aria-hidden="true"> / </span><span aria-current="page">Combien vaut ma propriété?</span></nav>
 <header class="page-head khead"><h1>Combien vaut ma maison au Québec?</h1><p>Aucun site ne peut connaître la valeur exacte de votre propriété. Mais vous pouvez la calculer à partir du prix de propriétés semblables vendues près de chez vous.</p></header>
 <div class="ktool">
@@ -73,7 +74,7 @@
 <details class="kmore ksrc"><summary>Le calcul et les sources</summary><ul><li>Si une vente est meilleure que votre propriété, son prix est baissé. Si elle est moins bien, son prix est monté. On obtient le prix auquel elle se serait vendue si elle avait été comme la vôtre.</li><li>Chaque vente compte pour 1 ÷ le total de ses ajustements. La page signale une vente au-delà de 15 % net ou 25 % au total. Cela vient d’un ancien repère de prêteurs américains, pas d’une règle du Québec.</li><li>Les ventes déjà remplies sont inventées. Remplacez-les par de vraies : un courtier peut vous donner des ventes récentes, et le Registre foncier du Québec montre les prix de vente pour un petit montant.</li></ul><p>Règles vérifiées le 28 décembre 2026 :</p><ul><li><a href="https://assets.cmhc-schl.gc.ca/sites/place-to-call-home/fthbi/fthbi-appraisal-document-en.pdf" rel="noopener">SCHL : exigences d’évaluation (en anglais)</a></li><li><a href="https://www.gov.mb.ca/mao/public/fact_sheets/approaches_to_value_fr.pdf" rel="noopener">Manitoba : les trois méthodes d’évaluation</a></li><li><a href="https://selling-guide.fanniemae.com/sel/b4-1.3-09/adjustments-comparable-sales" rel="noopener">Fannie Mae : ajuster des ventes comparables (en anglais)</a></li></ul></details></div>
 <p class="kstudent">Information générale pour apprendre, et non des conseils. Je suis étudiant en courtage immobilier résidentiel, pas courtier titulaire d’un permis. Ce que vous tapez reste sur votre appareil et n’est pas enregistré.</p>
 <aside class="related" aria-labelledby="rel2"><h2 id="rel2">À lire aussi</h2><ul><li><a href="../immobilier-quebec/calcul-cout-et-valeur-renovation-quebec.html">La rénovation en vaut-elle la peine?<small>Le budget complet, les permis et les subventions.</small></a></li><li><a href="../immobilier-quebec/calcul-montant-net-vendeur-quebec.html">Ce qu’il vous reste à la vente<small>Le prix moins le courtier, l’hypothèque, la pénalité et l’impôt.</small></a></li><li><a href="../immobilier-quebec/combien-offrir-pour-une-maison-quebec.html">Planifier votre offre<small>Où commencer, où arrêter, et vos dates.</small></a></li></ul></aside>
-<script src="../../assets/calc/engine.js?v=6"></script><script src="../../assets/calc/lib.js?v=6"></script><script src="../../assets/calc/homevalue.js?v=6"></script><script>RT.mount("homevalue")</script>
+<script src="../../assets/calc/engine.js?v=7"></script><script src="../../assets/calc/lib.js?v=7"></script><script src="../../assets/calc/homevalue.js?v=7"></script><script>RT.mount("homevalue")</script>
 </main>
 <script src="../../assets/site.js"></script>
 </body>

@@ -9,7 +9,7 @@ import calc_content2, calc_content3, calc_content4, calc_content5  # more pages,
 HERE = os.path.dirname(os.path.abspath(__file__))
 E = lambda s: html.escape(s, quote=True)
 CHECKED = {'en': 'December 28, 2026', 'fr': '28 décembre 2026'}
-VER='6'   # raise it when the scripts or styles in assets/calc change, so browsers fetch the new ones
+VER='7'   # raise it when the scripts or styles in assets/calc change, so browsers fetch the new ones
 
 GKEY = {k: v for k, v in GROUPS}
 GW = lambda g, L: dict(zip(('friendly', 'plain', 'slug', 'h1', 'title', 'desc', 'line'), GKEY[g][L]))
@@ -50,6 +50,11 @@ def cards(L, items, root):
     return '<ul class="kcards">' + ''.join(f'<li><a href="{root}{E(h)}"><b>{E(n)}</b><span>{E(l)}</span></a></li>' for n, h, l in items) + '</ul>'
 
 
+# the Know your numbers page: the groups under four plain titles
+SETS = [('Buying', 'Acheter', ('buying', 'cash', 'choosing', 'mortgage')), ('Selling and renting', 'Vendre et louer', ('selling', 'renting')),
+        ('Investing and taxes', 'Investir et impôts', ('investing', 'taxes')), ('The market', 'Le marché', ('market',))]
+
+
 def build(ctx):
     url, write, page_shell, fr_typo = ctx['url'], ctx['write'], ctx['page_shell'], ctx['fr_typo']
     built, pairs, search = [], [], {'en': [], 'fr': []}
@@ -68,7 +73,7 @@ def build(ctx):
         pg = page_shell(L, here, t(title), t(desc), ld, t(body), path_en, path_fr)
         pg = re.sub(r'<body[^>]*>', f'<body data-ink="{ink}">', pg)
         if wide:
-            pg = pg.replace('<main class="page" id="main">', '<main class="page kwide" id="main">')
+            pg = pg.replace('<main class="page" id="main">', '<main class="page wide kwide" id="main">')
         pg = pg.replace('</head>', css(up) + '\n</head>')
         write(here, pg)
         built.append(here)
@@ -82,12 +87,11 @@ def build(ctx):
 
         # 1. the way in: a few groups, side by side
         ch, cl = crumb(L, [(home, 'index.html', url(L, 'index.html')), (hub['name'], None, url(L, 'calculators.html'))])
-        body = ch + f'<header class="page-head khead"><h1>{E(hub["h1"])}</h1><p>{E(hub["lede"])}</p></header>\n<div class="kgroups">'
-        for g, _ in GROUPS:
-            w, its = GW(g, L), items_of(g, L)
-            body += (f'<section id="{g}"><h2><a href="{group_path(g, L)}">{E(w["friendly"])}</a></h2><p>{E(w["line"])}</p>'
-                     f'<a class="kall" href="{group_path(g, L)}">{E(tr(L, "See all " + str(len(its)), "Voir les " + str(len(its))))}</a></section>')
-        body += f'</div>\n<p class="kfoot"><a class="gbtn" href="{al["slug"]}">{E(tr(L, "See everything on one page", "Tout voir sur une page"))}</a></p>\n{student(L)}'
+        body = ch + f'<header class="page-head khead"><h1>{E(hub["h1"])}</h1><p>{E(hub["lede"])}</p></header>\n'
+        for name_en, name_fr, keys in SETS:
+            li = ''.join(f'<li id="{g}"><a href="{group_path(g, L)}"><b>{E(GW(g, L)["friendly"])}</b>{E(GW(g, L)["line"])}</a></li>' for g in keys)
+            body += f'<section class="topic"><div><h2>{E(tr(L, name_en, name_fr))}</h2></div>\n<ul>{li}</ul></section>\n'
+        body += f'<p class="kfoot"><a class="gbtn" href="{al["slug"]}">{E(tr(L, "See everything on one page", "Tout voir sur une page"))}</a></p>\n{student(L)}'
         ld = [cl, itemlist(L, hub['name'], [(GW(g, L)['plain'], url(L, group_path(g, L))) for g, _ in GROUPS])]
         out(L, 'calculators.html', 'calculators.html', hub['title'], hub['desc'], ld, body, 'stone')
         search[L].append((hub['name'], 'calculators.html', hub['desc'], hub['lede']))
@@ -114,7 +118,7 @@ def build(ctx):
             others = ''.join(f'<li><a href="../{group_path(o, L)}">{E(GW(o, L)["friendly"])}</a></li>' for o, _ in GROUPS if o != g)
             body = ch + (f'<header class="page-head khead"><div class="eyebrow">{E(w["friendly"])}</div><h1>{E(w["h1"])}</h1><p>{E(w["line"])}</p></header>\n' + cards(L, its, '../')
                          + f'\n<nav class="kothers" aria-label="{E(tr(L, "Other sections", "Autres sections"))}"><h2>{E(tr(L, "Other sections", "Autres sections"))}</h2><ul>{others}<li><a href="../{al["slug"]}">{E(al["name"])}</a></li></ul></nav>\n{student(L)}')
-            out(L, pe, pf, w['title'], w['desc'], [cl, itemlist(L, w['plain'], [(a, url(L, b)) for a, b, _ in its])], body, ('facade', 'stone', 'street', 'clock', 'skyline')[n % 5])
+            out(L, pe, pf, w['title'], w['desc'], [cl, itemlist(L, w['plain'], [(a, url(L, b)) for a, b, _ in its])], body, ('facade', 'stone', 'street', 'clock')[n % 4])
             search[L].append((w['friendly'] + ': ' + w['plain'], me, w['desc'], w['line']))
 
         # 4. one page per calculator
@@ -151,7 +155,7 @@ def build(ctx):
                        'operatingSystem': 'Any', 'inLanguage': tr(L, 'en-CA', 'fr-CA'), 'isAccessibleForFree': True, 'offers': {'@type': 'Offer', 'price': '0', 'priceCurrency': 'CAD'},
                        'author': {'@type': 'Person', 'name': 'Thierry Knafo', 'url': url(L, 'about.html')}},
                   seo_build.faq_ld(L, fq, lambda x: x)]
-            out(L, pe, pf, c['title'], c['desc'], ld, body, ('stone', 'facade', 'street', 'clock', 'skyline')[order.index(i) % 5])
+            out(L, pe, pf, c['title'], c['desc'], ld, body, ('stone', 'facade', 'street', 'clock')[order.index(i) % 4])
             search[L].append((c['h1'], me, c['desc'], ' '.join([c['short'], c['lede']] + c['about'] + [q + ' ' + a for q, a in c['faq']])))
 
     pairs += [(ALL['en']['slug'], ALL['fr']['slug'])]

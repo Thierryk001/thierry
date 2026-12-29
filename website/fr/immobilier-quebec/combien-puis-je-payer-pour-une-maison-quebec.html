@@ -48,16 +48,17 @@
 .loc .hv{font-size:13px;color:var(--ink);white-space:nowrap;margin-bottom:4px}
 .loc .hb:first-child .hv{align-self:flex-start}.loc .hb:last-child .hv{align-self:flex-end}
 .loc .hy{font-size:13px;color:var(--mute);margin-top:6px}
-.loc .folds{margin-top:56px;border-top:1px solid var(--line-2)}
 .loc .fold h2{font-size:21px;margin:0}
 .loc .fold-in .lead{margin-top:0}
-.loc .lead.local{max-width:640px;margin:0 0 26px}
+.loc .lead.local{margin:0 0 26px}
+.lcols>div{min-width:0}
+@media(min-width:1000px){.lcols{display:grid;grid-template-columns:1fr 1fr;gap:0 72px;align-items:end;margin-top:8px}.loc .hbars{height:230px;max-width:none}.loc .quiet{margin-bottom:8px}}
 @media(max-width:640px){.loc .kfig{grid-template-columns:1fr 1fr}.loc .hide-s{display:none}.loc th,.loc td{padding:8px 5px;font-size:15px}}
 </style>
-<link rel="stylesheet" href="../../assets/calc/calc.css?v=6">
+<link rel="stylesheet" href="../../assets/calc/calc.css?v=7">
 </head>
 <body data-ink="stone">
-<main class="page kwide" id="main">
+<main class="page wide kwide" id="main">
 <nav class="crumbs" aria-label="Fil d'Ariane"><a href="../index.html">Accueil</a><span aria-hidden="true"> / </span><a href="../immobilier-quebec/acheter-une-maison-au-quebec.html">Acheter une propriété</a><span aria-hidden="true"> / </span><span aria-current="page">Combien puis-je payer?</span></nav>
 <header class="page-head khead"><h1>Combien puis-je payer pour une maison au Québec?</h1><p>Entrez une propriété que vous avez en vue. Vous obtenez une réponse claire : confortable, serré ou à éviter, et le prix qui vous conviendrait.</p></header>
 <div class="ktool">
@@ -73,7 +74,7 @@
 <details class="kmore ksrc"><summary>Le calcul et les sources</summary><ul><li>Taxe de bienvenue : Montréal utilise ses tranches 2026 et 2027. Ville de Québec : 0,5 %, 1 %, 1,5 %, 2,5 % au-delà de 500 000 $ et 3 % au-delà de 750 000 $. Ailleurs : les tranches provinciales, avec le taux de votre ville au-delà de 500 000 $ si vous l’entrez.</li><li>Test de résistance : paiement au plus élevé de 5,25 % ou votre taux + 2 %. Ratio de logement = ce paiement + taxes municipale et scolaire + chauffage + la moitié des frais de condo, divisé par le revenu brut. Le ratio total ajoute vos autres dettes.</li><li>Taxe scolaire estimée : 0,07899 % de la valeur au-delà de 25 000 $ (taux 2026-2027). Le prix remplace la valeur uniformisée.</li><li>Les paiements utilisent la capitalisation semestrielle des prêts fixes canadiens. Le paiement au renouvellement garde l’amortissement restant.</li></ul><p>Règles vérifiées le 28 décembre 2026 :</p><ul><li><a href="https://www.cmhc-schl.gc.ca/en/professionals/project-funding-and-mortgage-financing/mortgage-loan-insurance/calculating-gds-tds" rel="noopener">SCHL : calcul de l’ABD et de l’ATD (en anglais)</a></li><li><a href="https://www.quebec.ca/gouvernement/gestion-municipale/finances-fiscalite-municipales/fiscalite/droits-mutations-immobilieres" rel="noopener">Québec : droits sur les mutations immobilières</a></li><li><a href="https://www.ville.quebec.qc.ca/citoyens/taxes_evaluation/droits_mutation_immobiliere.aspx" rel="noopener">Ville de Québec : droits de mutation</a></li><li><a href="https://montreal.ca/en/articles/how-property-transfer-duties-are-calculated-9279" rel="noopener">Montréal : calcul des droits de mutation (en anglais)</a></li><li><a href="https://www.cssdhr.gouv.qc.ca/wp-content/uploads/2026/07/2026-07-02_Comm_Pres_Taxe_Scol.pdf" rel="noopener">Taux de taxe scolaire 2026-2027 (CSS des Hautes-Rivières)</a></li><li><a href="https://www.revenuquebec.ca/fr/salle-de-presse/nouvelles-fiscales/details/2026-04-21/instauration-dun-credit-dimpot-remboursable-pour-acces-a-la-propriete/" rel="noopener">Revenu Québec : crédit pour accès à la propriété</a></li><li><a href="https://www.revenuquebec.ca/fr/citoyens/credits-dimpot/credit-dimpot-pour-achat-dune-habitation/" rel="noopener">Revenu Québec : crédit pour achat d’une habitation (1 400 $)</a></li></ul></details></div>
 <p class="kstudent">Information générale pour apprendre, et non des conseils. Je suis étudiant en courtage immobilier résidentiel, pas courtier titulaire d’un permis. Ce que vous tapez reste sur votre appareil et n’est pas enregistré.</p>
 <aside class="related" aria-labelledby="rel2"><h2 id="rel2">À lire aussi</h2><ul><li><a href="../immobilier-quebec/calcul-mise-de-fonds-quebec-celiapp.html">Plan de mise de fonds<small>Le mois où vous serez prêt, avec le CELIAPP et votre REER.</small></a></li><li><a href="../immobilier-quebec/remboursement-tps-tvq-maison-neuve.html">TPS et TVQ sur le neuf<small>Les taxes sur une propriété neuve et ce que vous récupérez.</small></a></li><li><a href="../immobilier-quebec/renouvellement-hypotheque-calcul-penalite.html">Renouvellement et pénalité<small>Renouveler, changer de prêteur ou briser : ce qui coûte le moins.</small></a></li></ul></aside>
-<script src="../../assets/calc/engine.js?v=6"></script><script src="../../assets/calc/lib.js?v=6"></script><script src="../../assets/calc/afford.js?v=6"></script><script>RT.mount("afford")</script>
+<script src="../../assets/calc/engine.js?v=7"></script><script src="../../assets/calc/lib.js?v=7"></script><script src="../../assets/calc/afford.js?v=7"></script><script>RT.mount("afford")</script>
 </main>
 <script src="../../assets/site.js"></script>
 </body>

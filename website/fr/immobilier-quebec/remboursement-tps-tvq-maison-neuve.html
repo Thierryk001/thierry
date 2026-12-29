@@ -48,16 +48,17 @@
 .loc .hv{font-size:13px;color:var(--ink);white-space:nowrap;margin-bottom:4px}
 .loc .hb:first-child .hv{align-self:flex-start}.loc .hb:last-child .hv{align-self:flex-end}
 .loc .hy{font-size:13px;color:var(--mute);margin-top:6px}
-.loc .folds{margin-top:56px;border-top:1px solid var(--line-2)}
 .loc .fold h2{font-size:21px;margin:0}
 .loc .fold-in .lead{margin-top:0}
-.loc .lead.local{max-width:640px;margin:0 0 26px}
+.loc .lead.local{margin:0 0 26px}
+.lcols>div{min-width:0}
+@media(min-width:1000px){.lcols{display:grid;grid-template-columns:1fr 1fr;gap:0 72px;align-items:end;margin-top:8px}.loc .hbars{height:230px;max-width:none}.loc .quiet{margin-bottom:8px}}
 @media(max-width:640px){.loc .kfig{grid-template-columns:1fr 1fr}.loc .hide-s{display:none}.loc th,.loc td{padding:8px 5px;font-size:15px}}
 </style>
-<link rel="stylesheet" href="../../assets/calc/calc.css?v=6">
+<link rel="stylesheet" href="../../assets/calc/calc.css?v=7">
 </head>
-<body data-ink="street">
-<main class="page kwide" id="main">
+<body data-ink="clock">
+<main class="page wide kwide" id="main">
 <nav class="crumbs" aria-label="Fil d'Ariane"><a href="../index.html">Accueil</a><span aria-hidden="true"> / </span><a href="../immobilier-quebec/mise-de-fonds-et-frais-d-achat-quebec.html">Mise de fonds et frais</a><span aria-hidden="true"> / </span><span aria-current="page">TPS et TVQ sur le neuf</span></nav>
 <header class="page-head khead"><h1>Calcul du remboursement TPS et TVQ pour une maison neuve</h1><p>Une propriété neuve comporte deux taxes qu’une propriété existante n’a pas. Voyez le prix complet et ce que vous pouvez récupérer.</p></header>
 <div class="ktool">
@@ -73,7 +74,7 @@
 <details class="kmore ksrc"><summary>Le calcul et les sources</summary><ul><li>Remboursement de TPS habituel : 36 % de la TPS, jusqu’à 6 300 $, réduit de 350 000 $ jusqu’à zéro à 450 000 $. Remboursement de TVQ : 50 % de la TVQ, jusqu’à 9 975 $, réduit de 200 000 $ jusqu’à zéro à 300 000 $.</li><li>Remboursement de TPS pour premier acheteur : toute la TPS jusqu’à 50 000 $ à 1 000 000 $ ou moins, puis en ligne droite jusqu’à zéro à 1 500 000 $. Il inclut le remboursement habituel. La construction doit débuter après le 19 mars 2025 et avant 2031 et finir avant 2036.</li><li>Taxe de bienvenue sur le prix avant taxes, avec les tranches 2027 de Montréal ou les tranches standard du Québec. Crédit remboursable du Québec (achats après le 31 décembre 2025) : 100 % des premiers 5 000 $ de droits plus 25 % des 3 500 $ suivants, réduit de 2,35 % de la valeur au-delà de 750 000 $.</li></ul><p>Règles vérifiées le 28 décembre 2026 :</p><ul><li><a href="https://www.quebec.ca/premier-ministre/actualites/detail/discours-inaugural-du-premier-ministre-du-quebec-paul-st-pierre-plamondon-73316" rel="noopener">Premier ministre du Québec : discours inaugural du 2 décembre 2026</a></li><li><a href="https://www.revenuquebec.ca/en/citizens/consumption-taxes/consumption-tax-rebates/owners-of-new-or-substantially-renovated-housing/" rel="noopener">Revenu Québec : remboursements de TPS et TVQ pour habitation neuve (en anglais)</a></li><li><a href="https://www.revenuquebec.ca/en/citizens/consumption-taxes/consumption-tax-rebates/owners-of-new-or-substantially-renovated-housing/first-time-home-buyers-gst-rebate/" rel="noopener">Revenu Québec : remboursement de TPS premier acheteur (en anglais)</a></li><li><a href="https://www.revenuquebec.ca/en/press-room/tax-news/details/2026-03-16/first-time-home-buyers-gst-rebate-on-new-or-substantially-renovated-homes/" rel="noopener">Nouvelle de Revenu Québec, 16 mars 2026 (en anglais)</a></li><li><a href="https://www.mnp.ca/en/insights/directory/quebec-introduces-a-new-refundable-tax-credit-for-access-to-homeownership" rel="noopener">MNP : crédit remboursable du Québec pour l’accès à la propriété (en anglais)</a></li></ul></details></div>
 <p class="kstudent">Information générale pour apprendre, et non des conseils. Je suis étudiant en courtage immobilier résidentiel, pas courtier titulaire d’un permis. Ce que vous tapez reste sur votre appareil et n’est pas enregistré.</p>
 <aside class="related" aria-labelledby="rel2"><h2 id="rel2">À lire aussi</h2><ul><li><a href="../immobilier-quebec/valeur-terrain-projet-immobilier-montreal.html">Que vaut le terrain?<small>Partez des logements finis pour trouver le prix du terrain.</small></a></li><li><a href="../immobilier-quebec/acheter-une-maison-a-deux-calcul-des-parts.html">Acheter à plusieurs<small>Des parts justes quand deux à quatre personnes achètent ensemble.</small></a></li><li><a href="../immobilier-quebec/renouvellement-hypotheque-calcul-penalite.html">Renouvellement et pénalité<small>Renouveler, changer de prêteur ou briser : ce qui coûte le moins.</small></a></li></ul></aside>
-<script src="../../assets/calc/engine.js?v=6"></script><script src="../../assets/calc/lib.js?v=6"></script><script src="../../assets/calc/newbuild.js?v=6"></script><script>RT.mount("newbuild")</script>
+<script src="../../assets/calc/engine.js?v=7"></script><script src="../../assets/calc/lib.js?v=7"></script><script src="../../assets/calc/newbuild.js?v=7"></script><script>RT.mount("newbuild")</script>
 </main>
 <script src="../../assets/site.js"></script>
 </body>

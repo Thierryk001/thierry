@@ -48,16 +48,17 @@
 .loc .hv{font-size:13px;color:var(--ink);white-space:nowrap;margin-bottom:4px}
 .loc .hb:first-child .hv{align-self:flex-start}.loc .hb:last-child .hv{align-self:flex-end}
 .loc .hy{font-size:13px;color:var(--mute);margin-top:6px}
-.loc .folds{margin-top:56px;border-top:1px solid var(--line-2)}
 .loc .fold h2{font-size:21px;margin:0}
 .loc .fold-in .lead{margin-top:0}
-.loc .lead.local{max-width:640px;margin:0 0 26px}
+.loc .lead.local{margin:0 0 26px}
+.lcols>div{min-width:0}
+@media(min-width:1000px){.lcols{display:grid;grid-template-columns:1fr 1fr;gap:0 72px;align-items:end;margin-top:8px}.loc .hbars{height:230px;max-width:none}.loc .quiet{margin-bottom:8px}}
 @media(max-width:640px){.loc .kfig{grid-template-columns:1fr 1fr}.loc .hide-s{display:none}.loc th,.loc td{padding:8px 5px;font-size:15px}}
 </style>
-<link rel="stylesheet" href="../assets/calc/calc.css?v=6">
+<link rel="stylesheet" href="../assets/calc/calc.css?v=7">
 </head>
-<body data-ink="skyline">
-<main class="page kwide" id="main">
+<body data-ink="facade">
+<main class="page wide kwide" id="main">
 <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a><span aria-hidden="true"> / </span><a href="../quebec-real-estate/down-payment-and-closing-costs-quebec.html">Down payment and costs</a><span aria-hidden="true"> / </span><span aria-current="page">CMHC insurance</span></nav>
 <header class="page-head khead"><h1>CMHC mortgage insurance calculator for Quebec</h1><p>Under 20% down, you pay for insurance that protects the bank. Here is the bill.</p></header>
 <div class="ktool">
@@ -73,7 +74,7 @@
 <details class="kmore ksrc"><summary>How it’s calculated, and the sources</summary><ul><li>Insurance rates by share borrowed: 2.80% up to 85%, 3.10% up to 90% and 4.00% up to 95%.</li><li>Minimum down payment: 5% of the first $500,000 and 10% of the rest, under $1,500,000. For three or four units, 10%.</li><li>The Quebec tax on insurance premiums is 9.975% since January 1, 2027. It was 9%.</li></ul><p>Rules checked on December 28, 2026:</p><ul><li><a href="https://www.cmhc-schl.gc.ca/professionals/project-funding-and-mortgage-financing/mortgage-loan-insurance/mortgage-loan-insurance-homeownership-programs/home-start" rel="noopener">CMHC Home Start: rates for 30 years</a></li><li><a href="https://cmhc-schl.gc.ca/en/consumers/home-buying/mortgage-loan-insurance-for-consumers/cmhc-mortgage-loan-insurance-cost" rel="noopener">CMHC: mortgage insurance cost</a></li><li><a href="https://www.revenuquebec.ca/en/businesses/consumption-taxes/tax-on-insurance-premiums/" rel="noopener">Revenu Québec: tax on insurance premiums</a></li></ul></details></div>
 <p class="kstudent">General information to help you learn, not advice. I’m a residential real estate student, not a licensed broker. What you type stays on your device and isn’t saved.</p>
 <aside class="related" aria-labelledby="rel2"><h2 id="rel2">Related</h2><ul><li><a href="../quebec-real-estate/down-payment-calculator-quebec-fhsa.html">Down payment plan<small>The month you’ll be ready, with the FHSA and your RRSP.</small></a></li><li><a href="../quebec-real-estate/salary-needed-to-buy-a-house-quebec.html">Income you need<small>The salary the bank wants for a home at that price.</small></a></li><li><a href="../quebec-real-estate/montreal-welcome-tax-calculator.html">Welcome tax<small>What the town charges when you buy, and what Quebec gives back.</small></a></li></ul></aside>
-<script src="../assets/calc/engine.js?v=6"></script><script src="../assets/calc/lib.js?v=6"></script><script src="../assets/calc/market.js?v=6"></script><script src="../assets/calc/cmhcins.js?v=6"></script><script>RT.mount("cmhcins")</script>
+<script src="../assets/calc/engine.js?v=7"></script><script src="../assets/calc/lib.js?v=7"></script><script src="../assets/calc/market.js?v=7"></script><script src="../assets/calc/cmhcins.js?v=7"></script><script>RT.mount("cmhcins")</script>
 </main>
 <script src="../assets/site.js"></script>
 </body>

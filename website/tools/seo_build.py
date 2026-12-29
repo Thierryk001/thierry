@@ -228,10 +228,11 @@ LOC_CSS = '''<style>
 .loc .hv{font-size:13px;color:var(--ink);white-space:nowrap;margin-bottom:4px}
 .loc .hb:first-child .hv{align-self:flex-start}.loc .hb:last-child .hv{align-self:flex-end}
 .loc .hy{font-size:13px;color:var(--mute);margin-top:6px}
-.loc .folds{margin-top:56px;border-top:1px solid var(--line-2)}
 .loc .fold h2{font-size:21px;margin:0}
 .loc .fold-in .lead{margin-top:0}
-.loc .lead.local{max-width:640px;margin:0 0 26px}
+.loc .lead.local{margin:0 0 26px}
+.lcols>div{min-width:0}
+@media(min-width:1000px){.lcols{display:grid;grid-template-columns:1fr 1fr;gap:0 72px;align-items:end;margin-top:8px}.loc .hbars{height:230px;max-width:none}.loc .quiet{margin-bottom:8px}}
 @media(max-width:640px){.loc .kfig{grid-template-columns:1fr 1fr}.loc .hide-s{display:none}.loc th,.loc td{padding:8px 5px;font-size:15px}}
 </style>'''
 
@@ -330,15 +331,19 @@ def build_locations(D, MTL, ctx):
 <article class="loc">
 <h1>{T(L, f"Home values in {E(name)}", f"Valeur des maisons {E(à)}")}</h1>
 <p class="note">{E(meta)}</p>
+<div class="lcols"><div>
 <div class="kfig">
  <div><b>{fmt(L, r["a24"])}</b><span>{T(L, "Average house, 2024", "Maison moyenne, 2024")}</span></div>
  <div><b>{pc(L, r["pct"])}</b><span>{T(L, "Since 2017", "Depuis 2017")} ({fmt(L, r["a15"])} {T(L, "in 2017", "en 2017")})</span></div>
 </div>
-{year_bars(L, YRS, [P["h"][i][1] if P["h"][i] else 0 for i in range(len(YRS))], T(L, "Average house value by year", "Valeur moyenne des maisons par année"))}
-<p class="quiet">{T(L, "Assessed values from the municipal assessment rolls (MAMH), not sale prices.", "Valeurs tirées des rôles d'évaluation municipaux (MAMH), et non des prix de vente.")}</p>
 <p class="lead local">{E(ty(town_facts.local_lines(L, r, P, YRS, ranked, near, F)))}</p>
 <p><a class="gbtn solid" href="{up}quebec-home-values.html#m-{code}">{T(L, f"See the full profile of {E(name)}", f"Voir le profil complet {E(town_facts.of(name))}")}</a></p>
+</div><div>
+{year_bars(L, YRS, [P["h"][i][1] if P["h"][i] else 0 for i in range(len(YRS))], T(L, "Average house value by year", "Valeur moyenne des maisons par année"))}
+<p class="quiet">{T(L, "Assessed values from the municipal assessment rolls (MAMH), not sale prices.", "Valeurs tirées des rôles d'évaluation municipaux (MAMH), et non des prix de vente.")}</p>
+</div></div>
 <div class="folds">
+<h2 class="fhead">{T(L, "More detail", "Plus de détails")}</h2>
 {fold(T(L, "How it compares", "Comparaison"), f'<p class="lead">{E(ty(say))}</p><div class="kfig"><div><b>{fmt(L, reg["a24"])}</b><span>{T(L, f"{E(RL)} average, 2024", f"Moyenne régionale ({E(RL)}), 2024")}</span></div><div><b>{ordn(L, r["rank"]) if r.get("rank") else "–"}</b><span>{E(rank_txt)}</span></div></div>')}
 {fold(T(L, f"Houses, condos and plexes in {E(name)}", f"Maisons, condos et plex {E(à)}"), town_facts.kinds_table(L, r, P, F))}
 {boroughs}{nearfold}{fold(T(L, f"Average house value in {E(name)} by year", f"Valeur moyenne des maisons {E(à)} par année"), ytable + '<p class="note">' + T(L, 'A jump between two years often marks the year a new assessment roll took effect.', 'Un saut entre deux années marque souvent l\'entrée en vigueur d\'un nouveau rôle d\'évaluation.') + '</p>')}
@@ -390,13 +395,17 @@ def build_locations(D, MTL, ctx):
             body = f'''{crumbs_html(L, crumbs)}
 <article class="loc">
 <h1>{T(L, f"Home values in {E(g)}", f"{E(g)} : valeur des maisons")}</h1>
+<div class="lcols"><div>
 <div class="kfig">
  <div><b>{fmt(L, rg["a24"])}</b><span>{T(L, "Average house, 2024", "Maison moyenne, 2024")}</span></div>
  <div><b>{pc(L, rg["pct"])}</b><span>{T(L, "Since 2017", "Depuis 2017")} ({fmt(L, rg["a15"])} {T(L, "in 2017", "en 2017")})</span></div>
 </div>
-{year_bars(L, YRS, RS[g], T(L, "Average house value by year", "Valeur moyenne des maisons par année"))}
 <p class="quiet">{T(L, f"{num(L, rg['n24'])} single-family houses in {num(L, len(towns))} municipalities. Assessed values from the municipal assessment rolls (MAMH), not sale prices.", f"{num(L, rg['n24'])} maisons unifamiliales dans {num(L, len(towns))} municipalités. Valeurs tirées des rôles d'évaluation municipaux (MAMH), et non des prix de vente.")}</p>
+</div><div>
+{year_bars(L, YRS, RS[g], T(L, "Average house value by year", "Valeur moyenne des maisons par année"))}
+</div></div>
 <div class="folds">
+<h2 class="fhead">{T(L, "More detail", "Plus de détails")}</h2>
 {fold(T(L, f"Every municipality in {E(g)}", f"Toutes les municipalités de la région administrative {E(g)}"), '<p class="note">' + T(L, "Sorted by number of single-family houses. Select a municipality for its figures.", "Triées selon le nombre de maisons unifamiliales. Sélectionnez une municipalité pour voir ses données.") + '</p><div class="scroll"><table><thead><tr><th class="l">' + T(L, "Municipality", "Municipalité") + '</th><th class="hide-s">' + T(L, "Houses", "Maisons") + '</th><th>2017</th><th>2024</th><th>' + T(L, "Change", "Variation") + '</th></tr></thead><tbody>' + trs + '</tbody></table></div>')}
 {fold_faq(L, faq)}
 {fold(T(L, "Other regions", "Autres régions"), f'<ul class="reglist">{others}</ul>')}

@@ -48,16 +48,17 @@
 .loc .hv{font-size:13px;color:var(--ink);white-space:nowrap;margin-bottom:4px}
 .loc .hb:first-child .hv{align-self:flex-start}.loc .hb:last-child .hv{align-self:flex-end}
 .loc .hy{font-size:13px;color:var(--mute);margin-top:6px}
-.loc .folds{margin-top:56px;border-top:1px solid var(--line-2)}
 .loc .fold h2{font-size:21px;margin:0}
 .loc .fold-in .lead{margin-top:0}
-.loc .lead.local{max-width:640px;margin:0 0 26px}
+.loc .lead.local{margin:0 0 26px}
+.lcols>div{min-width:0}
+@media(min-width:1000px){.lcols{display:grid;grid-template-columns:1fr 1fr;gap:0 72px;align-items:end;margin-top:8px}.loc .hbars{height:230px;max-width:none}.loc .quiet{margin-bottom:8px}}
 @media(max-width:640px){.loc .kfig{grid-template-columns:1fr 1fr}.loc .hide-s{display:none}.loc th,.loc td{padding:8px 5px;font-size:15px}}
 </style>
-<link rel="stylesheet" href="../../assets/calc/calc.css?v=6">
+<link rel="stylesheet" href="../../assets/calc/calc.css?v=7">
 </head>
 <body data-ink="clock">
-<main class="page kwide" id="main">
+<main class="page wide kwide" id="main">
 <nav class="crumbs" aria-label="Fil d'Ariane"><a href="../index.html">Accueil</a><span aria-hidden="true"> / </span><a href="../immobilier-quebec/acheter-une-maison-au-quebec.html">Acheter une propriété</a><span aria-hidden="true"> / </span><span aria-current="page">Le revenu requis</span></nav>
 <header class="page-head khead"><h1>Quel salaire faut-il pour acheter une maison au Québec?</h1><p>Entrez un prix. Voyez le revenu que la banque demandera.</p></header>
 <div class="ktool">
@@ -73,7 +74,7 @@
 <details class="kmore ksrc"><summary>Le calcul et les sources</summary><ul><li>Le test de la banque utilise le plus élevé de 5,25 % ou votre taux plus 2 points. Le logement peut prendre 39 % de votre revenu avant impôt, et le logement plus les dettes 44 %.</li><li>L’hypothèque comprend la prime d’assurance quand la mise de fonds est sous 20 %.</li></ul><p>Règles vérifiées le 28 décembre 2026 :</p><ul><li><a href="https://www.cmhc-schl.gc.ca/en/professionals/project-funding-and-mortgage-financing/mortgage-loan-insurance/calculating-gds-tds" rel="noopener">SCHL : calcul des ratios de la banque (en anglais)</a></li><li><a href="https://cmhc-schl.gc.ca/en/consumers/home-buying/mortgage-loan-insurance-for-consumers/cmhc-mortgage-loan-insurance-cost" rel="noopener">SCHL : coût de l’assurance prêt hypothécaire (en anglais)</a></li><li><a href="https://www.bankofcanada.ca/valet/groups/A4_RATES_MORTGAGES" rel="noopener">Banque du Canada : taux des nouveaux prêts hypothécaires</a></li></ul></details></div>
 <p class="kstudent">Information générale pour apprendre, et non des conseils. Je suis étudiant en courtage immobilier résidentiel, pas courtier titulaire d’un permis. Ce que vous tapez reste sur votre appareil et n’est pas enregistré.</p>
 <aside class="related" aria-labelledby="rel2"><h2 id="rel2">À lire aussi</h2><ul><li><a href="../immobilier-quebec/combien-puis-je-payer-pour-une-maison-quebec.html">Combien puis-je payer?<small>Un oui, un « serré » ou un non clair pour une propriété en vue.</small></a></li><li><a href="../immobilier-quebec/calcul-assurance-schl-quebec.html">Assurance SCHL<small>Ce qu’elle coûte avec moins de 20 % de mise de fonds.</small></a></li><li><a href="../immobilier-quebec/suis-je-pret-a-acheter-une-maison-quebec.html">Suis-je prêt à acheter?<small>Une réponse honnête, et vos prochaines étapes dans l’ordre.</small></a></li></ul></aside>
-<script src="../../assets/calc/engine.js?v=6"></script><script src="../../assets/calc/lib.js?v=6"></script><script src="../../assets/calc/market.js?v=6"></script><script src="../../assets/calc/incomeneed.js?v=6"></script><script>RT.mount("incomeneed")</script>
+<script src="../../assets/calc/engine.js?v=7"></script><script src="../../assets/calc/lib.js?v=7"></script><script src="../../assets/calc/market.js?v=7"></script><script src="../../assets/calc/incomeneed.js?v=7"></script><script>RT.mount("incomeneed")</script>
 </main>
 <script src="../../assets/site.js"></script>
 </body>

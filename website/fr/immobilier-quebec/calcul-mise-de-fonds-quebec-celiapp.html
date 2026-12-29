@@ -48,16 +48,17 @@
 .loc .hv{font-size:13px;color:var(--ink);white-space:nowrap;margin-bottom:4px}
 .loc .hb:first-child .hv{align-self:flex-start}.loc .hb:last-child .hv{align-self:flex-end}
 .loc .hy{font-size:13px;color:var(--mute);margin-top:6px}
-.loc .folds{margin-top:56px;border-top:1px solid var(--line-2)}
 .loc .fold h2{font-size:21px;margin:0}
 .loc .fold-in .lead{margin-top:0}
-.loc .lead.local{max-width:640px;margin:0 0 26px}
+.loc .lead.local{margin:0 0 26px}
+.lcols>div{min-width:0}
+@media(min-width:1000px){.lcols{display:grid;grid-template-columns:1fr 1fr;gap:0 72px;align-items:end;margin-top:8px}.loc .hbars{height:230px;max-width:none}.loc .quiet{margin-bottom:8px}}
 @media(max-width:640px){.loc .kfig{grid-template-columns:1fr 1fr}.loc .hide-s{display:none}.loc th,.loc td{padding:8px 5px;font-size:15px}}
 </style>
-<link rel="stylesheet" href="../../assets/calc/calc.css?v=6">
+<link rel="stylesheet" href="../../assets/calc/calc.css?v=7">
 </head>
-<body data-ink="facade">
-<main class="page kwide" id="main">
+<body data-ink="street">
+<main class="page wide kwide" id="main">
 <nav class="crumbs" aria-label="Fil d'Ariane"><a href="../index.html">Accueil</a><span aria-hidden="true"> / </span><a href="../immobilier-quebec/mise-de-fonds-et-frais-d-achat-quebec.html">Mise de fonds et frais</a><span aria-hidden="true"> / </span><span aria-current="page">Plan de mise de fonds</span></nav>
 <header class="page-head khead"><h1>Calcul de mise de fonds au Québec, avec le CELIAPP et le REER</h1><p>Voyez le mois où vous serez prêt à acheter, et combien de temps le CELIAPP et votre REER vous font gagner.</p></header>
 <div class="ktool">
@@ -73,7 +74,7 @@
 <details class="kmore ksrc"><summary>Le calcul et les sources</summary><ul><li>Chaque mois, l’épargne va d’abord dans le CELIAPP de chaque acheteur, jusqu’aux droits restants, puis dans l’épargne ordinaire. Les deux croissent à votre rendement.</li><li>CELIAPP : 8 000 $ de nouveaux droits par année, jusqu’à 8 000 $ reportés, 40 000 $ à vie. Les dépôts sont déduits du revenu, au fédéral et au Québec. Le remboursement arrive en mai de l’année suivante et il est épargné.</li><li>Les remboursements utilisent les tranches 2027 fédérales et du Québec avec les crédits de base seulement. Votre vrai remboursement dépend de toute votre déclaration.</li><li>RAP : jusqu’à 60 000 $ par acheteur des REER. Pour un premier retrait de 2022 à 2028, le remboursement commence la cinquième année suivante; sinon la deuxième. La croissance du REER n’est pas ajoutée.</li><li>Le prix monte chaque mois, l’objectif aussi. Mise de fonds minimale : 5 % jusqu’à 500 000 $, 10 % au-delà, 20 % dès 1 500 000 $.</li></ul><p>Règles vérifiées le 28 décembre 2026 :</p><ul><li><a href="https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/first-home-savings-account/contributing-your-fhsa.html" rel="noopener">ARC : cotiser à votre CELIAPP (en anglais)</a></li><li><a href="https://www.canada.ca/en/department-finance/news/2022/08/design-of-the-tax-free-first-home-savings-account.html" rel="noopener">Finances Canada : conception du CELIAPP (15 ans, avec le RAP) (en anglais)</a></li><li><a href="https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/rrsps-related-plans/what-home-buyers-plan/repay-funds-withdrawn-rrsp-s-under-home-buyers-plan.html" rel="noopener">ARC : rembourser le RAP (en anglais)</a></li><li><a href="https://www.quebec.ca/gouvernement/gestion-municipale/finances-fiscalite-municipales/fiscalite/droits-mutations-immobilieres" rel="noopener">Québec : droits sur les mutations immobilières</a></li></ul></details></div>
 <p class="kstudent">Information générale pour apprendre, et non des conseils. Je suis étudiant en courtage immobilier résidentiel, pas courtier titulaire d’un permis. Ce que vous tapez reste sur votre appareil et n’est pas enregistré.</p>
 <aside class="related" aria-labelledby="rel2"><h2 id="rel2">À lire aussi</h2><ul><li><a href="../immobilier-quebec/combien-puis-je-payer-pour-une-maison-quebec.html">Combien puis-je payer?<small>Un oui, un « serré » ou un non clair pour une propriété en vue.</small></a></li><li><a href="../immobilier-quebec/acheter-une-maison-a-deux-calcul-des-parts.html">Acheter à plusieurs<small>Des parts justes quand deux à quatre personnes achètent ensemble.</small></a></li><li><a href="../immobilier-quebec/remboursement-tps-tvq-maison-neuve.html">TPS et TVQ sur le neuf<small>Les taxes sur une propriété neuve et ce que vous récupérez.</small></a></li></ul></aside>
-<script src="../../assets/calc/engine.js?v=6"></script><script src="../../assets/calc/lib.js?v=6"></script><script src="../../assets/calc/downplan.js?v=6"></script><script>RT.mount("downplan")</script>
+<script src="../../assets/calc/engine.js?v=7"></script><script src="../../assets/calc/lib.js?v=7"></script><script src="../../assets/calc/downplan.js?v=7"></script><script>RT.mount("downplan")</script>
 </main>
 <script src="../../assets/site.js"></script>
 </body>

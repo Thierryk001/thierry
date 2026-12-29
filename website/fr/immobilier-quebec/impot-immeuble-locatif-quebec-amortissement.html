@@ -48,16 +48,17 @@
 .loc .hv{font-size:13px;color:var(--ink);white-space:nowrap;margin-bottom:4px}
 .loc .hb:first-child .hv{align-self:flex-start}.loc .hb:last-child .hv{align-self:flex-end}
 .loc .hy{font-size:13px;color:var(--mute);margin-top:6px}
-.loc .folds{margin-top:56px;border-top:1px solid var(--line-2)}
 .loc .fold h2{font-size:21px;margin:0}
 .loc .fold-in .lead{margin-top:0}
-.loc .lead.local{max-width:640px;margin:0 0 26px}
+.loc .lead.local{margin:0 0 26px}
+.lcols>div{min-width:0}
+@media(min-width:1000px){.lcols{display:grid;grid-template-columns:1fr 1fr;gap:0 72px;align-items:end;margin-top:8px}.loc .hbars{height:230px;max-width:none}.loc .quiet{margin-bottom:8px}}
 @media(max-width:640px){.loc .kfig{grid-template-columns:1fr 1fr}.loc .hide-s{display:none}.loc th,.loc td{padding:8px 5px;font-size:15px}}
 </style>
-<link rel="stylesheet" href="../../assets/calc/calc.css?v=6">
+<link rel="stylesheet" href="../../assets/calc/calc.css?v=7">
 </head>
-<body data-ink="skyline">
-<main class="page kwide" id="main">
+<body data-ink="street">
+<main class="page wide kwide" id="main">
 <nav class="crumbs" aria-label="Fil d'Ariane"><a href="../index.html">Accueil</a><span aria-hidden="true"> / </span><a href="../immobilier-quebec/impot-immobilier-quebec.html">Impôt</a><span aria-hidden="true"> / </span><span aria-current="page">Amortissement locatif</span></nav>
 <header class="page-head khead"><h1>Impôt sur un immeuble locatif au Québec : amortissement et gain en capital</h1><p>Vous pouvez déduire une partie du coût du bâtiment de vos revenus de location chaque année. Voyez si ça vaut la peine une fois la vente comptée.</p></header>
 <div class="ktool">
@@ -73,7 +74,7 @@
 <details class="kmore ksrc"><summary>Le calcul et les sources</summary><ul><li>Catégorie 1 : 4 % par année sur le solde dégressif (FNACC), la moitié la première année. Acheté neuf après 2024 : 1,5 fois l’année 1. Locatif neuf construit à cette fin : 10 %.</li><li>L’impôt économisé chaque année utilise les tranches 2027 fédérales et du Québec en plus de votre autre revenu, avec l’abattement de 16,5 % du Québec. Le Québec suit les mêmes règles de DPA.</li><li>À la vente : récupération = le plus bas entre le produit du bâtiment et son coût − FNACC, imposée en entier. Gain en capital = prix − frais de vente − coût, imposable à 50 %. La part du bâtiment dans le prix utilise le même % qu’à l’achat.</li></ul><p>Règles vérifiées le 28 décembre 2026 :</p><ul><li><a href="https://www.canada.ca/en/revenue-agency/services/forms-publications/payroll/t4127-payroll-deductions-formulas/t4127-jan/t4127-jan-payroll-deductions-formulas-computer-programs.html" rel="noopener">ARC : tranches fédérales 2027 (guide T4127) (en anglais)</a></li><li><a href="https://www.revenuquebec.ca/en/businesses/source-deductions-and-employer-contributions/employers-principal-changes-for-2027/" rel="noopener">Revenu Québec : paramètres 2027 (en anglais)</a></li><li><a href="https://www.ey.com/en_gl/technical/tax-alerts/canada-tables-bill-with-accelerated-capital-cost-allowance-and-other-immediate-expensing-measures" rel="noopener">EY : DPA accélérée et logements locatifs</a></li><li><a href="https://www.revenuquebec.ca/en/online-services/forms-and-publications/tpw-130-g-v/capital-cost-allowance-guide/" rel="noopener">Revenu Québec : guide de la déduction pour amortissement (en anglais)</a></li></ul></details></div>
 <p class="kstudent">Information générale pour apprendre, et non des conseils. Je suis étudiant en courtage immobilier résidentiel, pas courtier titulaire d’un permis. Ce que vous tapez reste sur votre appareil et n’est pas enregistré.</p>
 <aside class="related" aria-labelledby="rel2"><h2 id="rel2">À lire aussi</h2><ul><li><a href="../immobilier-quebec/calcul-augmentation-loyer-quebec.html">Augmentation de loyer<small>Une hausse juste selon la méthode du Québec, et les dates d’avis.</small></a></li><li><a href="../immobilier-quebec/valeur-immeuble-commercial-calcul-taux-de-capitalisation.html">Valeur d’un immeuble commercial<small>Des baux à la valeur, et le prêt qu’il peut porter.</small></a></li><li><a href="../immobilier-quebec/renouvellement-hypotheque-calcul-penalite.html">Renouvellement et pénalité<small>Renouveler, changer de prêteur ou briser : ce qui coûte le moins.</small></a></li></ul></aside>
-<script src="../../assets/calc/engine.js?v=6"></script><script src="../../assets/calc/lib.js?v=6"></script><script src="../../assets/calc/rentaltax.js?v=6"></script><script>RT.mount("rentaltax")</script>
+<script src="../../assets/calc/engine.js?v=7"></script><script src="../../assets/calc/lib.js?v=7"></script><script src="../../assets/calc/rentaltax.js?v=7"></script><script>RT.mount("rentaltax")</script>
 </main>
 <script src="../../assets/site.js"></script>
 </body>

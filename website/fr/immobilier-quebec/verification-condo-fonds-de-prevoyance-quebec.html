@@ -48,16 +48,17 @@
 .loc .hv{font-size:13px;color:var(--ink);white-space:nowrap;margin-bottom:4px}
 .loc .hb:first-child .hv{align-self:flex-start}.loc .hb:last-child .hv{align-self:flex-end}
 .loc .hy{font-size:13px;color:var(--mute);margin-top:6px}
-.loc .folds{margin-top:56px;border-top:1px solid var(--line-2)}
 .loc .fold h2{font-size:21px;margin:0}
 .loc .fold-in .lead{margin-top:0}
-.loc .lead.local{max-width:640px;margin:0 0 26px}
+.loc .lead.local{margin:0 0 26px}
+.lcols>div{min-width:0}
+@media(min-width:1000px){.lcols{display:grid;grid-template-columns:1fr 1fr;gap:0 72px;align-items:end;margin-top:8px}.loc .hbars{height:230px;max-width:none}.loc .quiet{margin-bottom:8px}}
 @media(max-width:640px){.loc .kfig{grid-template-columns:1fr 1fr}.loc .hide-s{display:none}.loc th,.loc td{padding:8px 5px;font-size:15px}}
 </style>
-<link rel="stylesheet" href="../../assets/calc/calc.css?v=6">
+<link rel="stylesheet" href="../../assets/calc/calc.css?v=7">
 </head>
-<body data-ink="clock">
-<main class="page kwide" id="main">
+<body data-ink="facade">
+<main class="page wide kwide" id="main">
 <nav class="crumbs" aria-label="Fil d'Ariane"><a href="../index.html">Accueil</a><span aria-hidden="true"> / </span><a href="../immobilier-quebec/choisir-une-propriete-au-quebec.html">Choisir une propriété</a><span aria-hidden="true"> / </span><span aria-current="page">Ce condo est-il en santé?</span></nav>
 <header class="page-head khead"><h1>Vérifier un condo : frais, fonds de prévoyance et cotisation spéciale au Québec</h1><p>Un beau condo peut cacher un fonds vide. Entrez les chiffres des documents de l’immeuble et voyez ce qui s’en vient.</p></header>
 <div class="ktool">
@@ -73,7 +74,7 @@
 <details class="kmore ksrc"><summary>Le calcul et les sources</summary><ul><li>Un manque dans le fonds est réparti sur 10 ans, le délai maximal des règles pour le combler. Travaux non couverts = travaux prévus − le fonds − 10 ans de versements. Les intérêts et la hausse des prix sont exclus.</li><li>Fonds d’autoassurance : s’il contient la moitié de la franchise ou moins, les propriétaires ajoutent la moitié de la franchise dans l’année. Au-dessus, ils ajoutent ce qui manque.</li></ul><p>Règles vérifiées le 28 décembre 2026 :</p><ul><li><a href="https://www.quebec.ca/habitation-territoire/achat-vente/condos-coproprietes/mesures-coproprietes" rel="noopener">Québec : mesures pour la copropriété divise</a></li><li><a href="https://cdn-contenu.quebec.ca/cdn-contenu/adm/org/shq/Documents/publications/Guide-Explicatif-Mesures-Copropriete-Divise.pdf" rel="noopener">SHQ : guide des mesures sur la copropriété</a></li><li><a href="https://www.oaciq.com/en/general-public/co-ownership-insurance-overview-of-the-new-rules/" rel="noopener">OACIQ : règles d’assurance en copropriété (en anglais)</a></li></ul></details></div>
 <p class="kstudent">Information générale pour apprendre, et non des conseils. Je suis étudiant en courtage immobilier résidentiel, pas courtier titulaire d’un permis. Ce que vous tapez reste sur votre appareil et n’est pas enregistré.</p>
 <aside class="related" aria-labelledby="rel2"><h2 id="rel2">À lire aussi</h2><ul><li><a href="../immobilier-quebec/combien-offrir-pour-une-maison-quebec.html">Planifier votre offre<small>Où commencer, où arrêter, et vos dates.</small></a></li><li><a href="../immobilier-quebec/que-veut-dire-cette-annonce-immobiliere-quebec.html">Lire entre les lignes<small>Collez une annonce et voyez ce que les mots veulent vraiment dire.</small></a></li><li><a href="../immobilier-quebec/copropriete-divise-ou-indivise-montreal.html">Divise ou indivise?<small>La mise de fonds, le prêt et les questions, des deux côtés.</small></a></li></ul></aside>
-<script src="../../assets/calc/engine.js?v=6"></script><script src="../../assets/calc/lib.js?v=6"></script><script src="../../assets/calc/condocheck.js?v=6"></script><script>RT.mount("condocheck")</script>
+<script src="../../assets/calc/engine.js?v=7"></script><script src="../../assets/calc/lib.js?v=7"></script><script src="../../assets/calc/condocheck.js?v=7"></script><script>RT.mount("condocheck")</script>
 </main>
 <script src="../../assets/site.js"></script>
 </body>

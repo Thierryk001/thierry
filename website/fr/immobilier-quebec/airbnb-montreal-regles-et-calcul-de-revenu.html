@@ -48,16 +48,17 @@
 .loc .hv{font-size:13px;color:var(--ink);white-space:nowrap;margin-bottom:4px}
 .loc .hb:first-child .hv{align-self:flex-start}.loc .hb:last-child .hv{align-self:flex-end}
 .loc .hy{font-size:13px;color:var(--mute);margin-top:6px}
-.loc .folds{margin-top:56px;border-top:1px solid var(--line-2)}
 .loc .fold h2{font-size:21px;margin:0}
 .loc .fold-in .lead{margin-top:0}
-.loc .lead.local{max-width:640px;margin:0 0 26px}
+.loc .lead.local{margin:0 0 26px}
+.lcols>div{min-width:0}
+@media(min-width:1000px){.lcols{display:grid;grid-template-columns:1fr 1fr;gap:0 72px;align-items:end;margin-top:8px}.loc .hbars{height:230px;max-width:none}.loc .quiet{margin-bottom:8px}}
 @media(max-width:640px){.loc .kfig{grid-template-columns:1fr 1fr}.loc .hide-s{display:none}.loc th,.loc td{padding:8px 5px;font-size:15px}}
 </style>
-<link rel="stylesheet" href="../../assets/calc/calc.css?v=6">
+<link rel="stylesheet" href="../../assets/calc/calc.css?v=7">
 </head>
-<body data-ink="facade">
-<main class="page kwide" id="main">
+<body data-ink="street">
+<main class="page wide kwide" id="main">
 <nav class="crumbs" aria-label="Fil d'Ariane"><a href="../index.html">Accueil</a><span aria-hidden="true"> / </span><a href="../immobilier-quebec/louer-au-quebec.html">Louer</a><span aria-hidden="true"> / </span><span aria-current="page">Airbnb à Montréal</span></nav>
 <header class="page-head khead"><h1>Airbnb à Montréal : règles et calcul de revenu</h1><p>D’abord, voyez si c’est permis chez vous. Ensuite, voyez ce qu’il vous resterait vraiment après les frais et l’impôt.</p></header>
 <div class="ktool">
@@ -73,7 +74,7 @@
 <details class="kmore ksrc"><summary>Le calcul et les sources</summary><ul><li>Net = nuits × prix − frais de plateforme − ménage par séjour − permis de Montréal (350 $, taxes incluses) − fournitures.</li><li>Prix d’équilibre par nuit = (12 mois de loyer ordinaire + permis + fournitures + ménage) ÷ (nuits × (1 − frais de plateforme)).</li><li>Règles de Montréal : résidence principale seulement, du 10 juin au 10 septembre, 31 jours ou moins par client, permis renouvelé chaque année, tous les arrondissements sauf Lachine, Saint-Laurent et Saint-Léonard.</li></ul><p>Règles vérifiées le 28 décembre 2026 :</p><ul><li><a href="https://montreal.ca/demarches/louer-sa-residence-principale-des-touristes" rel="noopener">Montréal : louer sa résidence principale à des touristes</a></li><li><a href="https://montreal.ca/en/news/tourist-accommodation-what-you-need-to-know-about-new-law-86568" rel="noopener">Montréal : le nouveau règlement (en anglais)</a></li><li><a href="https://www.revenuquebec.ca/fr/entreprises/taxes/taxe-sur-lhebergement/calcul-et-perception-de-la-taxe-sur-lhebergement/facturation-de-35/" rel="noopener">Revenu Québec : taxe sur l’hébergement de 3,5 %</a></li><li><a href="https://www.revenuquebec.ca/fr/citoyens/votre-situation/hebergement-de-courte-duree/" rel="noopener">Revenu Québec : hébergement de courte durée</a></li></ul></details></div>
 <p class="kstudent">Information générale pour apprendre, et non des conseils. Je suis étudiant en courtage immobilier résidentiel, pas courtier titulaire d’un permis. Ce que vous tapez reste sur votre appareil et n’est pas enregistré.</p>
 <aside class="related" aria-labelledby="rel2"><h2 id="rel2">À lire aussi</h2><ul><li><a href="../immobilier-quebec/calcul-augmentation-loyer-quebec.html">Augmentation de loyer<small>Une hausse juste selon la méthode du Québec, et les dates d’avis.</small></a></li><li><a href="../immobilier-quebec/impot-immeuble-locatif-quebec-amortissement.html">Amortissement locatif<small>Ce que la déduction fait économiser, et ce qui revient à la vente.</small></a></li><li><a href="../immobilier-quebec/acheter-une-maison-a-deux-calcul-des-parts.html">Acheter à plusieurs<small>Des parts justes quand deux à quatre personnes achètent ensemble.</small></a></li></ul></aside>
-<script src="../../assets/calc/engine.js?v=6"></script><script src="../../assets/calc/lib.js?v=6"></script><script src="../../assets/calc/str.js?v=6"></script><script>RT.mount("str")</script>
+<script src="../../assets/calc/engine.js?v=7"></script><script src="../../assets/calc/lib.js?v=7"></script><script src="../../assets/calc/str.js?v=7"></script><script>RT.mount("str")</script>
 </main>
 <script src="../../assets/site.js"></script>
 </body>

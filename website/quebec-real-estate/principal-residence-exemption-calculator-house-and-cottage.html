@@ -48,16 +48,17 @@
 .loc .hv{font-size:13px;color:var(--ink);white-space:nowrap;margin-bottom:4px}
 .loc .hb:first-child .hv{align-self:flex-start}.loc .hb:last-child .hv{align-self:flex-end}
 .loc .hy{font-size:13px;color:var(--mute);margin-top:6px}
-.loc .folds{margin-top:56px;border-top:1px solid var(--line-2)}
 .loc .fold h2{font-size:21px;margin:0}
 .loc .fold-in .lead{margin-top:0}
-.loc .lead.local{max-width:640px;margin:0 0 26px}
+.loc .lead.local{margin:0 0 26px}
+.lcols>div{min-width:0}
+@media(min-width:1000px){.lcols{display:grid;grid-template-columns:1fr 1fr;gap:0 72px;align-items:end;margin-top:8px}.loc .hbars{height:230px;max-width:none}.loc .quiet{margin-bottom:8px}}
 @media(max-width:640px){.loc .kfig{grid-template-columns:1fr 1fr}.loc .hide-s{display:none}.loc th,.loc td{padding:8px 5px;font-size:15px}}
 </style>
-<link rel="stylesheet" href="../assets/calc/calc.css?v=6">
+<link rel="stylesheet" href="../assets/calc/calc.css?v=7">
 </head>
-<body data-ink="clock">
-<main class="page kwide" id="main">
+<body data-ink="street">
+<main class="page wide kwide" id="main">
 <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a><span aria-hidden="true"> / </span><a href="../quebec-real-estate/real-estate-taxes-quebec.html">Taxes</a><span aria-hidden="true"> / </span><span aria-current="page">House and cottage</span></nav>
 <header class="page-head khead"><h1>Principal residence exemption calculator: house and cottage</h1><p>Each year, only one home per couple can be tax-free. See how to split the years so you pay the least.</p></header>
 <div class="ktool">
@@ -73,7 +74,7 @@
 <details class="kmore ksrc"><summary>How it’s calculated, and the sources</summary><ul><li>Tax-free part = profit × (1 + years chosen) ÷ years owned, never more than the profit. The page tries every split of the years you owned both.</li><li>The tax assumes both homes are sold in the same year, on top of your other income.</li><li>Uses the 2027 federal and Quebec brackets for a Quebec resident, the 16.5% Quebec abatement, the basic personal amounts and the health services fund. Other credits are left out.</li></ul><p>Rules checked on December 28, 2026:</p><ul><li><a href="https://www.canada.ca/en/revenue-agency/services/tax/technical-information/income-tax/income-tax-folios-index/series-1-individuals/folio-3-family-unit-issues/income-tax-folio-s1-f3-c2-principal-residence.html" rel="noopener">CRA folio S1-F3-C2, Principal residence</a></li><li><a href="https://www.revenuquebec.ca/en/citizens/your-situation/purchase-sale-rental-or-renovation-of-a-property/flipping-your-property/" rel="noopener">Revenu Québec: flipping a property</a></li><li><a href="https://www.taxtips.ca/taxrates/qc.htm" rel="noopener">TaxTips: Quebec tax rates 2027</a></li></ul></details></div>
 <p class="kstudent">General information to help you learn, not advice. I’m a residential real estate student, not a licensed broker. What you type stays on your device and isn’t saved.</p>
 <aside class="related" aria-labelledby="rel2"><h2 id="rel2">Related</h2><ul><li><a href="../quebec-real-estate/capital-gains-tax-calculator-quebec-real-estate.html">Tax when you sell<small>The capital gains tax on a rental, a cottage, land or a duplex.</small></a></li><li><a href="../quebec-real-estate/should-i-sell-my-rental-property-calculator.html">Keep it or sell it?<small>Sell your rental now, or hold on for a few more years.</small></a></li><li><a href="../quebec-real-estate/marginal-tax-rate-calculator-quebec-2027.html">Your tax rate<small>What your next $100 of rent, salary or profit really costs you.</small></a></li></ul></aside>
-<script src="../assets/calc/engine.js?v=6"></script><script src="../assets/calc/lib.js?v=6"></script><script src="../assets/calc/taxlib.js?v=6"></script><script src="../assets/calc/homeexempt.js?v=6"></script><script>RT.mount("homeexempt")</script>
+<script src="../assets/calc/engine.js?v=7"></script><script src="../assets/calc/lib.js?v=7"></script><script src="../assets/calc/taxlib.js?v=7"></script><script src="../assets/calc/homeexempt.js?v=7"></script><script>RT.mount("homeexempt")</script>
 </main>
 <script src="../assets/site.js"></script>
 </body>

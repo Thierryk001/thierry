@@ -115,3 +115,31 @@
 .inputs .fold>summary{padding:14px 0}
 .inputs .fold:first-of-type{border-top:1px solid var(--line,#e0dcd5);margin-top:18px}
 .fold-in h3{margin-top:18px}
+
+/* a section: a real title with a rule above it, and what's in it. On a computer the title sits at the left and the rest fills the width */
+.page.wide{max-width:1180px}
+.topic,.wide .folds,.wide .related,.wide .kothers,.wide .cta{margin:64px 0 0;padding:22px 0 0;border-top:2px solid #2445a6}
+.topic{scroll-margin-top:96px}
+.topic h2,.wide .fhead,.wide .related>h2,.wide .kothers>h2,.wide .cta>h2{font:500 clamp(30px,3vw,36px)/1.12 "Newsreader",Georgia,serif;letter-spacing:-.015em;color:#2445a6;margin:0;text-wrap:balance}
+.topic div p{margin:8px 0 0;color:#56607c;font-size:17px;line-height:1.5}
+.topic ul,.wide .related ul,.wide .kothers ul{list-style:none;margin:14px 0 0;padding:0}
+.topic li a{display:block;height:100%;padding:16px 0 18px;border-bottom:1px solid #e0dcd5;text-decoration:none;color:#56607c;font-size:17px;line-height:1.5}
+.topic li b{display:block;font:500 21px/1.35 "Newsreader",Georgia,serif;color:#1e2b4d;margin-bottom:2px}
+.topic li a:hover b{color:#2445a6;text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.wide .related a{color:#1e2b4d;font-size:18px;line-height:1.4;height:100%}
+.wide .cta .cta-row{margin-top:18px}
+.wide .fold>summary h2{color:#1e2b4d}
+.wide .fold>summary:hover h2{color:#2445a6}
+@media (min-width:1000px){
+  .topic,.wide .related,.wide .kothers,.wide .cta,.wide .signup{display:grid;grid-template-columns:270px minmax(0,1fr);column-gap:64px;align-items:start}
+  .topic ul,.wide .related ul,.wide .kothers ul,.wide .cta .cta-row{margin-top:0}
+  .topic ul{display:grid;grid-template-columns:1fr 1fr;gap:0 48px}
+  .topic li:nth-child(-n+2) a{padding-top:4px}
+  .wide .related ul{display:grid;grid-template-columns:1fr 1fr;gap:0 48px}
+  .wide .related li:nth-child(-n+2) a{padding-top:4px}
+  .wide .folds{position:relative;padding:14px 0 0 334px}
+  .wide .fhead{position:absolute;left:0;top:22px;width:270px}
+  .wide .signup{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .wide .signup h3,.wide .signup>p{grid-column:1}
+  .wide .signup form{grid-column:2;grid-row:1/span 2}
+}

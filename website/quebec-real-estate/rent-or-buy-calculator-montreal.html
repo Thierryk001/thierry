@@ -48,16 +48,17 @@
 .loc .hv{font-size:13px;color:var(--ink);white-space:nowrap;margin-bottom:4px}
 .loc .hb:first-child .hv{align-self:flex-start}.loc .hb:last-child .hv{align-self:flex-end}
 .loc .hy{font-size:13px;color:var(--mute);margin-top:6px}
-.loc .folds{margin-top:56px;border-top:1px solid var(--line-2)}
 .loc .fold h2{font-size:21px;margin:0}
 .loc .fold-in .lead{margin-top:0}
-.loc .lead.local{max-width:640px;margin:0 0 26px}
+.loc .lead.local{margin:0 0 26px}
+.lcols>div{min-width:0}
+@media(min-width:1000px){.lcols{display:grid;grid-template-columns:1fr 1fr;gap:0 72px;align-items:end;margin-top:8px}.loc .hbars{height:230px;max-width:none}.loc .quiet{margin-bottom:8px}}
 @media(max-width:640px){.loc .kfig{grid-template-columns:1fr 1fr}.loc .hide-s{display:none}.loc th,.loc td{padding:8px 5px;font-size:15px}}
 </style>
-<link rel="stylesheet" href="../assets/calc/calc.css?v=6">
+<link rel="stylesheet" href="../assets/calc/calc.css?v=7">
 </head>
-<body data-ink="skyline">
-<main class="page kwide" id="main">
+<body data-ink="stone">
+<main class="page wide kwide" id="main">
 <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a><span aria-hidden="true"> / </span><a href="../quebec-real-estate/buying-a-home-in-quebec.html">Buying a home</a><span aria-hidden="true"> / </span><span aria-current="page">Rent or buy?</span></nav>
 <header class="page-head khead"><h1>Rent or buy in Montreal? See which leaves you richer</h1><p>Neither one is always right. It depends mostly on how long you’d stay.</p></header>
 <div class="ktool">
@@ -73,7 +74,7 @@
 <details class="kmore ksrc"><summary>How it’s calculated, and the sources</summary><ul><li>Both people start with the same cash. The one who spends less each month invests the difference, at the return you choose.</li><li>The owner’s side is the home’s value, minus the cost to sell and the mortgage left. The gain on a home you live in isn’t taxed.</li><li>The mortgage rate stays the same for the whole period.</li><li>The example rent is close to CMHC’s average for a two-bedroom rented condo in Greater Montreal, October 2026.</li></ul><p>Rules checked on December 28, 2026:</p><ul><li><a href="https://www.cmhc-schl.gc.ca/professionals/housing-markets-data-and-research/market-reports/rental-market-reports-major-centres?selected=montrealDiv" rel="noopener">CMHC, Rental Market Report, October 2026</a></li><li><a href="https://www.bankofcanada.ca/valet/groups/A4_RATES_MORTGAGES" rel="noopener">Bank of Canada: rates on new mortgages</a></li><li><a href="https://www.revenuquebec.ca/en/businesses/consumption-taxes/tax-on-insurance-premiums/" rel="noopener">Revenu Québec: tax on insurance premiums</a></li></ul></details></div>
 <p class="kstudent">General information to help you learn, not advice. I’m a residential real estate student, not a licensed broker. What you type stays on your device and isn’t saved.</p>
 <aside class="related" aria-labelledby="rel2"><h2 id="rel2">Related</h2><ul><li><a href="../quebec-real-estate/salary-needed-to-buy-a-house-quebec.html">Income you need<small>The salary the bank wants for a home at that price.</small></a></li><li><a href="../quebec-real-estate/am-i-ready-to-buy-a-house-quebec.html">Am I ready to buy?<small>An honest answer, and your next steps in order.</small></a></li><li><a href="../quebec-real-estate/buy-a-plex-and-live-in-it-or-rent-calculator-montreal.html">Live in your plex<small>Buy a duplex or triplex and live in it, or keep renting?</small></a></li></ul></aside>
-<script src="../assets/calc/engine.js?v=6"></script><script src="../assets/calc/lib.js?v=6"></script><script src="../assets/calc/market.js?v=6"></script><script src="../assets/calc/rentbuy.js?v=6"></script><script>RT.mount("rentbuy")</script>
+<script src="../assets/calc/engine.js?v=7"></script><script src="../assets/calc/lib.js?v=7"></script><script src="../assets/calc/market.js?v=7"></script><script src="../assets/calc/rentbuy.js?v=7"></script><script>RT.mount("rentbuy")</script>
 </main>
 <script src="../assets/site.js"></script>
 </body>

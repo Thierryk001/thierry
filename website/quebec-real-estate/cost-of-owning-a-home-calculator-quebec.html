@@ -48,16 +48,17 @@
 .loc .hv{font-size:13px;color:var(--ink);white-space:nowrap;margin-bottom:4px}
 .loc .hb:first-child .hv{align-self:flex-start}.loc .hb:last-child .hv{align-self:flex-end}
 .loc .hy{font-size:13px;color:var(--mute);margin-top:6px}
-.loc .folds{margin-top:56px;border-top:1px solid var(--line-2)}
 .loc .fold h2{font-size:21px;margin:0}
 .loc .fold-in .lead{margin-top:0}
-.loc .lead.local{max-width:640px;margin:0 0 26px}
+.loc .lead.local{margin:0 0 26px}
+.lcols>div{min-width:0}
+@media(min-width:1000px){.lcols{display:grid;grid-template-columns:1fr 1fr;gap:0 72px;align-items:end;margin-top:8px}.loc .hbars{height:230px;max-width:none}.loc .quiet{margin-bottom:8px}}
 @media(max-width:640px){.loc .kfig{grid-template-columns:1fr 1fr}.loc .hide-s{display:none}.loc th,.loc td{padding:8px 5px;font-size:15px}}
 </style>
-<link rel="stylesheet" href="../assets/calc/calc.css?v=6">
+<link rel="stylesheet" href="../assets/calc/calc.css?v=7">
 </head>
 <body data-ink="street">
-<main class="page kwide" id="main">
+<main class="page wide kwide" id="main">
 <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a><span aria-hidden="true"> / </span><a href="../quebec-real-estate/selling-a-property-in-quebec.html">Selling</a><span aria-hidden="true"> / </span><span aria-current="page">Buy now, sell later</span></nav>
 <header class="page-head khead"><h1>The real cost of owning a home: buy now, sell later</h1><p>Your payment isn’t your real cost. Part of it comes back when you sell, and other costs never do. See the true number.</p></header>
 <div class="ktool">
@@ -73,7 +74,7 @@
 <details class="kmore ksrc"><summary>How it’s calculated, and the sources</summary><ul><li>Real cost = every dollar you put in (down payment, buying costs, payments, taxes, upkeep) minus the cash left after you sell. Divided by the months you lived there.</li><li>Uses the 2027 welcome tax, the CMHC insurance premium under 20% down, and the 2027 Quebec tax of 9.975% on that premium. Fixed rates are compounded twice a year, variable rates each month.</li><li>The second home uses the same rate, growth and fees, and yearly costs in proportion to its price.</li></ul><p>Rules checked on December 28, 2026:</p><ul><li><a href="https://montreal.ca/en/articles/how-property-transfer-duties-are-calculated-9279" rel="noopener">City of Montreal: transfer duties</a></li><li><a href="https://www.cmhc-schl.gc.ca/en/finance-and-investing/mortgage-loan-insurance/mortgage-loan-insurance-homeownership-programs/premium-information-for-homeowner-and-small-rental-loans" rel="noopener">CMHC: mortgage insurance premiums</a></li><li><a href="https://lautorite.qc.ca/en/general-public/personal-finances/mortgages/penalties-for-breaking-your-mortgage" rel="noopener">AMF: penalties for breaking your mortgage</a></li></ul></details></div>
 <p class="kstudent">General information to help you learn, not advice. I’m a residential real estate student, not a licensed broker. What you type stays on your device and isn’t saved.</p>
 <aside class="related" aria-labelledby="rel2"><h2 id="rel2">Related</h2><ul><li><a href="../quebec-real-estate/seller-net-proceeds-calculator-quebec.html">What you keep when you sell<small>Price minus the broker, the mortgage, the penalty and the tax.</small></a></li><li><a href="../quebec-real-estate/rent-or-buy-calculator-montreal.html">Rent or buy?<small>Which one leaves you richer, and after how many years.</small></a></li><li><a href="../quebec-real-estate/how-much-house-can-i-afford-quebec.html">What can I afford?<small>A clear yes, tight or no for a home you have in mind.</small></a></li></ul></aside>
-<script src="../assets/calc/engine.js?v=6"></script><script src="../assets/calc/lib.js?v=6"></script><script src="../assets/calc/buysell.js?v=6"></script><script>RT.mount("buysell")</script>
+<script src="../assets/calc/engine.js?v=7"></script><script src="../assets/calc/lib.js?v=7"></script><script src="../assets/calc/buysell.js?v=7"></script><script>RT.mount("buysell")</script>
 </main>
 <script src="../assets/site.js"></script>
 </body>

@@ -48,16 +48,17 @@
 .loc .hv{font-size:13px;color:var(--ink);white-space:nowrap;margin-bottom:4px}
 .loc .hb:first-child .hv{align-self:flex-start}.loc .hb:last-child .hv{align-self:flex-end}
 .loc .hy{font-size:13px;color:var(--mute);margin-top:6px}
-.loc .folds{margin-top:56px;border-top:1px solid var(--line-2)}
 .loc .fold h2{font-size:21px;margin:0}
 .loc .fold-in .lead{margin-top:0}
-.loc .lead.local{max-width:640px;margin:0 0 26px}
+.loc .lead.local{margin:0 0 26px}
+.lcols>div{min-width:0}
+@media(min-width:1000px){.lcols{display:grid;grid-template-columns:1fr 1fr;gap:0 72px;align-items:end;margin-top:8px}.loc .hbars{height:230px;max-width:none}.loc .quiet{margin-bottom:8px}}
 @media(max-width:640px){.loc .kfig{grid-template-columns:1fr 1fr}.loc .hide-s{display:none}.loc th,.loc td{padding:8px 5px;font-size:15px}}
 </style>
-<link rel="stylesheet" href="../../assets/calc/calc.css?v=6">
+<link rel="stylesheet" href="../../assets/calc/calc.css?v=7">
 </head>
 <body data-ink="street">
-<main class="page kwide" id="main">
+<main class="page wide kwide" id="main">
 <nav class="crumbs" aria-label="Fil d'Ariane"><a href="../index.html">Accueil</a><span aria-hidden="true"> / </span><a href="../immobilier-quebec/vendre-une-propriete-au-quebec.html">Vendre</a><span aria-hidden="true"> / </span><span aria-current="page">Acheter, puis vendre</span></nav>
 <header class="page-head khead"><h1>Le vrai coût d’une propriété : acheter, puis vendre</h1><p>Votre versement n’est pas votre vrai coût. Une partie revient à la vente, et d’autres frais ne reviennent jamais. Voyez le vrai chiffre.</p></header>
 <div class="ktool">
@@ -73,7 +74,7 @@
 <details class="kmore ksrc"><summary>Le calcul et les sources</summary><ul><li>Vrai coût = chaque dollar mis (mise de fonds, frais d’achat, versements, taxes, entretien) moins l’argent restant après la vente. Divisé par les mois où vous y avez vécu.</li><li>Utilise la taxe de bienvenue de 2027, la prime de la SCHL sous 20 % de mise de fonds et la taxe du Québec de 9,975 % sur cette prime en 2027. Les taux fixes sont composés deux fois par année, les taux variables chaque mois.</li><li>La deuxième propriété utilise le même taux, la même croissance et les mêmes frais, avec des frais annuels en proportion de son prix.</li></ul><p>Règles vérifiées le 28 décembre 2026 :</p><ul><li><a href="https://montreal.ca/en/articles/how-property-transfer-duties-are-calculated-9279" rel="noopener">Ville de Montréal : droits de mutation (en anglais)</a></li><li><a href="https://www.cmhc-schl.gc.ca/en/finance-and-investing/mortgage-loan-insurance/mortgage-loan-insurance-homeownership-programs/premium-information-for-homeowner-and-small-rental-loans" rel="noopener">SCHL : primes d’assurance prêt hypothécaire (en anglais)</a></li><li><a href="https://lautorite.qc.ca/en/general-public/personal-finances/mortgages/penalties-for-breaking-your-mortgage" rel="noopener">AMF : pénalités pour briser votre hypothèque (en anglais)</a></li></ul></details></div>
 <p class="kstudent">Information générale pour apprendre, et non des conseils. Je suis étudiant en courtage immobilier résidentiel, pas courtier titulaire d’un permis. Ce que vous tapez reste sur votre appareil et n’est pas enregistré.</p>
 <aside class="related" aria-labelledby="rel2"><h2 id="rel2">À lire aussi</h2><ul><li><a href="../immobilier-quebec/calcul-montant-net-vendeur-quebec.html">Ce qu’il vous reste à la vente<small>Le prix moins le courtier, l’hypothèque, la pénalité et l’impôt.</small></a></li><li><a href="../immobilier-quebec/louer-ou-acheter-calculateur-montreal.html">Louer ou acheter?<small>Ce qui vous laisse plus d’argent, et après combien d’années.</small></a></li><li><a href="../immobilier-quebec/combien-puis-je-payer-pour-une-maison-quebec.html">Combien puis-je payer?<small>Un oui, un « serré » ou un non clair pour une propriété en vue.</small></a></li></ul></aside>
-<script src="../../assets/calc/engine.js?v=6"></script><script src="../../assets/calc/lib.js?v=6"></script><script src="../../assets/calc/buysell.js?v=6"></script><script>RT.mount("buysell")</script>
+<script src="../../assets/calc/engine.js?v=7"></script><script src="../../assets/calc/lib.js?v=7"></script><script src="../../assets/calc/buysell.js?v=7"></script><script>RT.mount("buysell")</script>
 </main>
 <script src="../../assets/site.js"></script>
 </body>

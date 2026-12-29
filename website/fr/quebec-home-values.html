@@ -30,7 +30,7 @@ body{background:var(--bg);color:var(--ink);font:400 18px/1.65 var(--sans);margin
 a{color:var(--link);text-underline-offset:3px}
 h1,h2,h3{font-family:var(--serif);font-weight:500;letter-spacing:-.012em;line-height:1.12;margin:0;color:var(--accent)}
 h1{font-weight:400;letter-spacing:-.02em}
-h1{font-size:clamp(34px,5vw,48px);max-width:20ch}
+h1{font-size:clamp(34px,5vw,48px);max-width:20ch;text-wrap:balance}
 h2{font-size:clamp(26px,3vw,30px);margin-bottom:10px}
 h3{font:600 15px var(--sans);margin:0 0 8px}
 .page{padding:calc(env(safe-area-inset-top,0px) + 108px) 20px 72px;max-width:860px;margin:0 auto}
@@ -178,8 +178,6 @@ summary{cursor:pointer;font-weight:600;padding:6px 0}
 .hv{font-size:13px;color:var(--ink);white-space:nowrap;margin-bottom:4px}
 .hb:first-child .hv{align-self:flex-start}.hb:last-child .hv{align-self:flex-end}
 .hy{font-size:13px;color:var(--mute);margin-top:6px}
-.folds{margin-top:80px;border-top:1px solid var(--line-2)}
-.fhead{margin:22px 0 4px;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:500}
 .fold{margin:0;border-bottom:1px solid var(--rule)}
 .fold>summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 0;cursor:pointer;font-weight:400}
 .fold>summary::-webkit-details-marker{display:none}
@@ -191,32 +189,45 @@ summary{cursor:pointer;font-weight:600;padding:6px 0}
 .fold>:not(summary){padding-bottom:28px}
 .fold .wrap>h2,.fold .two h2{font-size:19px}
 .folds .band{margin:0;padding:0;border:0}
+.folds .fold.band{border-bottom:1px solid var(--rule)}
 .folds .loading{padding:18px 0}
 .fold.page-faq{margin:0;padding:0;border-top:0}
 .fold.page-faq h3{margin-top:16px}
-.related{margin-top:48px}
-.related h2{font-size:19px;margin:0 0 6px}
 .related ul{list-style:none;margin:0;padding:0}
-.related a{display:block;padding:12px 0;border-bottom:1px solid var(--rule);text-decoration:none;color:var(--accent);font-weight:500}
+.related a{display:block;padding:12px 0;border-bottom:1px solid var(--rule);text-decoration:none;color:var(--ink);font-weight:500}
 .related a:hover{text-decoration:underline;text-underline-offset:4px}
 .related small{display:block;margin-top:2px;font-size:15px;font-weight:400;color:var(--mute)}
+/* on a computer: the question at the left, the search at the right, and a town's card across the page */
+@media(min-width:1000px){
+ .qtop{display:grid;grid-template-columns:1fr 1fr;column-gap:72px;align-items:start}
+ .qtop .sbox,.qtop .quiet{max-width:none}
+ .qtop .sbox{margin:0}
+ .qtop .quiet{margin:14px 0 0}
+ .hcard{display:grid;grid-template-columns:1fr 1fr;column-gap:72px;max-width:none;margin:52px 0 0;border-top:2px solid var(--accent)}
+ .hcard>*{grid-column:1}
+ .hcard>.hcap{grid-column:2;grid-row:1;align-self:end}
+ .hcard>.hbars{grid-column:2;grid-row:2/span 4;height:230px;margin:0}
+}
 </style>
 <link rel="stylesheet" href="../assets/chrome.css">
 </head>
 <body>
 <script src="../assets/site.js"></script>
 
-<div class="page">
+<div class="page wide">
 <!--crumbs--><nav class="crumbs" aria-label="Fil d'Ariane"><a href="index.html">Accueil</a><span aria-hidden="true"> / </span><span aria-current="page">Votre quartier</span></nav><!--/crumbs-->
+<div class="qtop">
 <div class="htop"><h1 id="title">Valeur des maisons au Québec par ville et municipalité</h1><p>Recherchez une ville ou une municipalité du Québec pour voir l'évolution de la valeur des maisons de 2017 à 2024.</p></div>
+<div>
 <div class="sbox" id="sbox">
  <form class="sbar" id="sbar" role="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg><input id="hq" type="search" placeholder="Entrez votre ville" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="sugg" aria-label="Rechercher une municipalité du Québec"><span class="caret" aria-hidden="true"></span><button type="submit">Rechercher</button></form>
  <ul class="sugg" id="sugg" role="listbox" hidden></ul>
 </div>
 <p class="quiet">Valeurs tirées des rôles d'évaluation foncière municipaux du Québec (MAMH), 2017 à 2024. Ce ne sont pas des prix de vente.</p>
+</div></div>
 <div class="hcard" id="hcard" hidden aria-live="polite"></div>
 <div class="folds">
-<p class="fhead">En savoir plus sur la valeur des maisons au Québec</p>
+<h2 class="fhead">En savoir plus sur la valeur des maisons au Québec</h2>
 <details class="fold"><summary><h2>Le Québec en un coup d'œil</h2></summary><div class="kpis" id="kpis"></div></details>
 <main id="main"><p class="band loading" id="loading">Chargement des données…</p></main>
 
@@ -310,7 +321,7 @@ async function saveSignup(rec){
  throw new Error('none');
 }
 const PRIV=PRIVACY_URL||'';
-$('privacy').innerHTML=`Les mises à jour sont envoyées par ${esc(SENDER)}. Votre courriel sert uniquement à vous envoyer ces mises à jour, et vous pouvez vous désabonner en tout temps.${PRIV?` <a href="${esc(PRIV)}">Politique de confidentialité</a>.`:''}`;
+$('privacy').innerHTML=`Les mises à jour sont envoyées par ${esc(SENDER)}. Votre courriel sert uniquement à vous envoyer les contenus demandés, et vous pouvez vous désabonner en tout temps.${PRIV?` <a href="${esc(PRIV)}">Politique de confidentialité</a>.`:''}`;
 
 fetch(DATA_URL).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(start).catch(()=>{$('loading').textContent='Les données n\'ont pas pu être chargées. Veuillez actualiser la page.'});
 
@@ -420,9 +431,9 @@ function start(DATA){
   if(asked||store.get('qhv-signed')||store.get('qhv-no-thanks')||!(await canCollect())){openProfile(code);return}
   pending=code; const r=byCode[code];
   $('gtitle').textContent=`Recevoir des mises à jour?`;
-  $('gtext').textContent=`L'inscription est facultative. Laissez votre courriel si vous souhaitez recevoir à l'occasion des mises à jour sur l'immobilier au Québec. Le profil complet s'ouvrira dans tous les cas.`;
-  $('gconsent').textContent=`J'accepte que ${window.siteAsker||SENDER} m'envoie par courriel des mises à jour sur l'immobilier au Québec. Je peux me désabonner en tout temps.`;
-  $('gfine').innerHTML=`Utilisé uniquement pour ces mises à jour et jamais vendu. Brevo, le service qui les envoie, conserve votre courriel dans l'Union européenne. Vous recevrez un courriel pour confirmer votre inscription.${PRIV?` <a href="${esc(PRIV)}" target="_blank" rel="noopener">Politique de confidentialité</a>.`:''}`;
+  $('gtext').textContent=`Vous aimeriez en savoir plus sur l'immobilier ou votre quartier, ou vous avez simplement des questions? Inscrivez-vous pour recevoir du contenu éducatif sur l'immobilier résidentiel, de l'information sur les quartiers et des trucs pratiques de la part de ${SENDER}. L'inscription est facultative. Le profil complet s'ouvrira dans tous les cas.`;
+  $('gconsent').textContent=`J'accepte que ${window.siteAsker||SENDER} m'envoie par courriel du contenu éducatif sur l'immobilier résidentiel, de l'information sur les quartiers et des trucs pratiques. Je peux me désabonner en tout temps.`;
+  $('gfine').innerHTML=`Utilisé uniquement pour vous envoyer ces contenus et jamais vendu. Brevo, le service qui les envoie, conserve votre courriel dans l'Union européenne. Vous recevrez un courriel pour confirmer votre inscription.${PRIV?` <a href="${esc(PRIV)}" target="_blank" rel="noopener">Politique de confidentialité</a>.`:''}`;
   $('gerr').textContent=''; $('gok').checked=false;
   gate.showModal();
  }

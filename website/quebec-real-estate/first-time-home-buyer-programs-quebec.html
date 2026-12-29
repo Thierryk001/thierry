@@ -48,16 +48,17 @@
 .loc .hv{font-size:13px;color:var(--ink);white-space:nowrap;margin-bottom:4px}
 .loc .hb:first-child .hv{align-self:flex-start}.loc .hb:last-child .hv{align-self:flex-end}
 .loc .hy{font-size:13px;color:var(--mute);margin-top:6px}
-.loc .folds{margin-top:56px;border-top:1px solid var(--line-2)}
 .loc .fold h2{font-size:21px;margin:0}
 .loc .fold-in .lead{margin-top:0}
-.loc .lead.local{max-width:640px;margin:0 0 26px}
+.loc .lead.local{margin:0 0 26px}
+.lcols>div{min-width:0}
+@media(min-width:1000px){.lcols{display:grid;grid-template-columns:1fr 1fr;gap:0 72px;align-items:end;margin-top:8px}.loc .hbars{height:230px;max-width:none}.loc .quiet{margin-bottom:8px}}
 @media(max-width:640px){.loc .kfig{grid-template-columns:1fr 1fr}.loc .hide-s{display:none}.loc th,.loc td{padding:8px 5px;font-size:15px}}
 </style>
-<link rel="stylesheet" href="../assets/calc/calc.css?v=6">
+<link rel="stylesheet" href="../assets/calc/calc.css?v=7">
 </head>
-<body data-ink="stone">
-<main class="page kwide" id="main">
+<body data-ink="street">
+<main class="page wide kwide" id="main">
 <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a><span aria-hidden="true"> / </span><a href="../quebec-real-estate/down-payment-and-closing-costs-quebec.html">Down payment and costs</a><span aria-hidden="true"> / </span><span aria-current="page">Help for first-time buyers</span></nav>
 <header class="page-head khead"><h1>First-time home buyer programs in Quebec, added up</h1><p>The help exists, but it’s spread over many forms. Here it is in one total.</p></header>
 <div class="ktool">
@@ -73,7 +74,7 @@
 <details class="kmore ksrc"><summary>How it’s calculated, and the sources</summary><ul><li>Welcome tax refund: all of the first $5,000 and a quarter of the next $3,500, up to $5,875. It shrinks above $750,000 and ends at $1,000,000.</li><li>Federal and Quebec credits: 14% of $10,000 each. You need enough income tax to use them.</li><li>GST rebate: the full 5% on a new home up to $1,000,000, then less, down to zero at $1,500,000.</li></ul><p>Rules checked on December 28, 2026:</p><ul><li><a href="https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/first-home-savings-account/contributing-your-fhsa.html" rel="noopener">CRA: First Home Savings Account</a></li><li><a href="https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/rrsps-related-plans/what-home-buyers-plan.html" rel="noopener">CRA: Home Buyers’ Plan</a></li><li><a href="https://www.revenuquebec.ca/fr/salle-de-presse/nouvelles-fiscales/details/2026-04-21/instauration-dun-credit-dimpot-remboursable-pour-acces-a-la-propriete/" rel="noopener">Revenu Québec: homeownership credit (welcome tax refund)</a></li></ul></details></div>
 <p class="kstudent">General information to help you learn, not advice. I’m a residential real estate student, not a licensed broker. What you type stays on your device and isn’t saved.</p>
 <aside class="related" aria-labelledby="rel2"><h2 id="rel2">Related</h2><ul><li><a href="../quebec-real-estate/fhsa-and-home-buyers-plan-tax-refund-calculator.html">FHSA and RRSP refunds<small>The tax refunds you get for saving toward a first home.</small></a></li><li><a href="../quebec-real-estate/montreal-welcome-tax-calculator.html">Welcome tax<small>What the town charges when you buy, and what Quebec gives back.</small></a></li><li><a href="../quebec-real-estate/gst-qst-new-home-rebate-calculator-quebec.html">GST and QST on a new home<small>The taxes on a new build, and the rebates you get back.</small></a></li></ul></aside>
-<script src="../assets/calc/engine.js?v=6"></script><script src="../assets/calc/lib.js?v=6"></script><script src="../assets/calc/market.js?v=6"></script><script src="../assets/calc/ftb.js?v=6"></script><script>RT.mount("ftb")</script>
+<script src="../assets/calc/engine.js?v=7"></script><script src="../assets/calc/lib.js?v=7"></script><script src="../assets/calc/market.js?v=7"></script><script src="../assets/calc/ftb.js?v=7"></script><script>RT.mount("ftb")</script>
 </main>
 <script src="../assets/site.js"></script>
 </body>

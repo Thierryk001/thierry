@@ -48,16 +48,17 @@
 .loc .hv{font-size:13px;color:var(--ink);white-space:nowrap;margin-bottom:4px}
 .loc .hb:first-child .hv{align-self:flex-start}.loc .hb:last-child .hv{align-self:flex-end}
 .loc .hy{font-size:13px;color:var(--mute);margin-top:6px}
-.loc .folds{margin-top:56px;border-top:1px solid var(--line-2)}
 .loc .fold h2{font-size:21px;margin:0}
 .loc .fold-in .lead{margin-top:0}
-.loc .lead.local{max-width:640px;margin:0 0 26px}
+.loc .lead.local{margin:0 0 26px}
+.lcols>div{min-width:0}
+@media(min-width:1000px){.lcols{display:grid;grid-template-columns:1fr 1fr;gap:0 72px;align-items:end;margin-top:8px}.loc .hbars{height:230px;max-width:none}.loc .quiet{margin-bottom:8px}}
 @media(max-width:640px){.loc .kfig{grid-template-columns:1fr 1fr}.loc .hide-s{display:none}.loc th,.loc td{padding:8px 5px;font-size:15px}}
 </style>
-<link rel="stylesheet" href="../assets/calc/calc.css?v=6">
+<link rel="stylesheet" href="../assets/calc/calc.css?v=7">
 </head>
-<body data-ink="facade">
-<main class="page kwide" id="main">
+<body data-ink="clock">
+<main class="page wide kwide" id="main">
 <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a><span aria-hidden="true"> / </span><a href="../quebec-real-estate/choosing-a-home-in-quebec.html">Choosing a home</a><span aria-hidden="true"> / </span><span aria-current="page">Plan your offer</span></nav>
 <header class="page-head khead"><h1>How much should I offer on a house in Quebec?</h1><p>Decide your limit before you fall in love with the place. Then plan each step up to it.</p></header>
 <div class="ktool">
@@ -73,7 +74,7 @@
 <details class="kmore ksrc"><summary>How it’s calculated, and the sources</summary><ul><li>These prices follow this page’s own simple rule, not market data. They start from your own value and move it by up to 4%, depending on the market, how long the home has been for sale, other offers and signs the seller is in a hurry.</li><li>The first offer is 2% to 5% of the value below the target. Your limit is the lower of your budget and your value plus your own percentage.</li><li>Costs use the 2027 welcome tax and the CMHC premium. Dates are calendar days counted from the day after acceptance.</li></ul><p>Rules checked on December 28, 2026:</p><ul><li><a href="https://www.oaciq.com/en/general-public/buying/buyers-guide/buyer-during-a-property-interest-you/buyer-the-promise-to-purchase/" rel="noopener">OACIQ: the promise to purchase</a></li><li><a href="https://oaciq.com/en/general-public/buying/the-financing-clause" rel="noopener">OACIQ: the financing clause</a></li><li><a href="https://www.oaciq.com/en/general-public/buying/cancelling-promise-to-purchase-following-an-inspection/" rel="noopener">OACIQ: cancelling after an inspection</a></li><li><a href="https://oaciq.com/en/pages/what-do-to-in-a-situation-of-multiple-promise-to-purchase" rel="noopener">OACIQ: several promises to purchase</a></li><li><a href="https://montreal.ca/en/articles/how-property-transfer-duties-are-calculated-9279" rel="noopener">City of Montreal: transfer duties</a></li></ul></details></div>
 <p class="kstudent">General information to help you learn, not advice. I’m a residential real estate student, not a licensed broker. What you type stays on your device and isn’t saved.</p>
 <aside class="related" aria-labelledby="rel2"><h2 id="rel2">Related</h2><ul><li><a href="../quebec-real-estate/what-does-this-listing-mean-quebec-red-flags.html">Read between the lines<small>Paste a listing and see what the words really mean.</small></a></li><li><a href="../quebec-real-estate/condo-fees-and-contingency-fund-check-quebec.html">Is this condo healthy?<small>What the condo papers tell you about future bills.</small></a></li><li><a href="../quebec-real-estate/how-much-is-my-house-worth-quebec.html">What is my home worth?<small>Compare it with three recent sales, the way an appraiser starts.</small></a></li></ul></aside>
-<script src="../assets/calc/engine.js?v=6"></script><script src="../assets/calc/lib.js?v=6"></script><script src="../assets/calc/offer.js?v=6"></script><script>RT.mount("offer")</script>
+<script src="../assets/calc/engine.js?v=7"></script><script src="../assets/calc/lib.js?v=7"></script><script src="../assets/calc/offer.js?v=7"></script><script>RT.mount("offer")</script>
 </main>
 <script src="../assets/site.js"></script>
 </body>

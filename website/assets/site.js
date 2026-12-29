@@ -47,13 +47,13 @@ function siteInit(){
   const mb = $('.menu', nav); mb.addEventListener('click', () => { const o = nav.classList.toggle('open'); mb.setAttribute('aria-expanded', o) });
   document.addEventListener('click', e => { if (nav.classList.contains('open') && !nav.contains(e.target)) { nav.classList.remove('open'); mb.setAttribute('aria-expanded', false) } });
 
-  /* a blue ink drawing of Montreal or Quebec at the foot of the page, chosen by <body data-ink="..."> (the home page has its own) */
-  const ink = document.body.dataset.ink || 'skyline';
+  /* a blue ink drawing of Montréal or Québec at the foot of the page, chosen by <body data-ink="..."> (the home page has its own) */
+  const ink = document.body.dataset.ink || 'street';
   if (!document.body.classList.contains('home') && ink !== 'none') {
     const fig = document.createElement('div'); fig.className = 'inkband'; fig.setAttribute('aria-hidden', 'true');
     const src = aroot + 'assets/ink/' + ink;
     /* phones get the 16:9 drawing, computers the wider band; each in two sizes so high-density screens stay sharp */
-    fig.innerHTML = `<picture><source media="(max-width:760px)" srcset="${src}-760.webp 760w, ${src}-1200.webp 1200w" sizes="calc(100vw - 32px)"><img src="${src}-1344.webp" srcset="${src}-1344.webp 1344w, ${src}-2560.webp 2560w" sizes="min(calc(100vw - 48px), 1280px)" alt="" loading="lazy" decoding="async" width="1344" height="560"></picture>`;
+    fig.innerHTML = `<picture><source media="(max-width:760px)" srcset="${src}-1200.webp 1200w, ${src}-1600.webp 1600w" sizes="calc(100vw - 32px)"><img src="${src}-1920.webp" srcset="${src}-1920.webp 1920w, ${src}-2560.webp 2560w" sizes="min(calc(100vw - 48px), 1280px)" alt="" loading="lazy" decoding="async" width="1920" height="800"></picture>`;
     document.body.append(fig);
   }
 
@@ -81,13 +81,13 @@ function siteInit(){
     const wrap = document.createElement('div'); wrap.className = 'signup';
     const head = T('Stay informed about Quebec', "Suivez l'évolution de l'immobilier au Québec");
     wrap.innerHTML = `<h3>${head}</h3>
-      <p>${FR ? `Je suis les chiffres de près. Lorsqu'un changement survient au Québec, je vous transmets une mise à jour brève et claire.` : `I follow the figures closely. When something changes in Quebec, I will send you a brief, clear update.`}</p>
+      <p>${FR ? `Vous aimeriez en savoir plus sur l'immobilier ou votre quartier, ou vous avez simplement des questions? Inscrivez-vous pour recevoir du contenu éducatif sur l'immobilier résidentiel, de l'information sur les quartiers et des trucs pratiques de la part de ${esc(S.name)}.` : `Curious about real estate, your neighbourhood, or just have questions? Sign up for residential real estate education, neighbourhood insights and tips from ${esc(S.name)}.`}</p>
       <form novalidate>
         <div class="su-row"><input type="email" name="email" placeholder="${T('Your email','Votre courriel')}" autocomplete="email" required aria-label="${T('Your email','Votre courriel')}"></div>
-        <label class="c"><input type="checkbox" name="ok" required><span>${FR ? `J'accepte que ${asker} m'envoie par courriel des mises à jour sur l'immobilier au Québec. Je peux me désabonner en tout temps.` : `I agree that ${asker} may email me updates about Quebec real estate. I can unsubscribe at any time.`}${S.privacyUrl?` <a href="${esc(S.privacyUrl)}">${T('Privacy policy','Politique de confidentialité')}</a>.`:''}</span></label>
+        <label class="c"><input type="checkbox" name="ok" required><span>${FR ? `J'accepte que ${asker} m'envoie par courriel du contenu éducatif sur l'immobilier résidentiel, de l'information sur les quartiers et des trucs pratiques. Je peux me désabonner en tout temps.` : `I agree that ${asker} may email me residential real estate education, neighbourhood insights and tips. I can unsubscribe at any time.`}${S.privacyUrl?` <a href="${esc(S.privacyUrl)}">${T('Privacy policy','Politique de confidentialité')}</a>.`:''}</span></label>
         <button class="gbtn solid" type="submit">${T('Subscribe to updates','Recevoir les mises à jour')}</button>
         <p class="su-msg" role="status" aria-live="polite"></p>
-        <p class="su-fine">${T('Used only for these updates and never sold. Brevo, the service that sends them, stores your email in the European Union.','Utilisé uniquement pour ces mises à jour et jamais vendu. Brevo, le service qui les envoie, conserve votre courriel dans l\'Union européenne.')}</p>
+        <p class="su-fine">${T('Used only to send you this and never sold. Brevo, the service that sends the emails, stores your email in the European Union.','Utilisé uniquement pour vous envoyer ces contenus et jamais vendu. Brevo, le service qui les envoie, conserve votre courriel dans l\'Union européenne.')}</p>
       </form>`;
     const f = $('form', wrap), msg = $('.su-msg', wrap);
     f.addEventListener('submit', async e => {

@@ -31,7 +31,7 @@ body{background:var(--bg);color:var(--ink);font:400 18px/1.65 var(--sans);margin
 a{color:var(--link);text-underline-offset:3px}
 h1,h2,h3{font-family:var(--serif);font-weight:500;letter-spacing:-.012em;line-height:1.12;margin:0;color:var(--accent)}
 h1{font-weight:400;letter-spacing:-.02em}
-h1{font-size:clamp(34px,5vw,48px);max-width:20ch}
+h1{font-size:clamp(34px,5vw,48px);max-width:20ch;text-wrap:balance}
 h2{font-size:clamp(26px,3vw,30px);margin-bottom:10px}
 h3{font:600 15px var(--sans);margin:0 0 8px}
 .page{padding:calc(env(safe-area-inset-top,0px) + 108px) 20px 72px;max-width:860px;margin:0 auto}
@@ -179,8 +179,6 @@ summary{cursor:pointer;font-weight:600;padding:6px 0}
 .hv{font-size:13px;color:var(--ink);white-space:nowrap;margin-bottom:4px}
 .hb:first-child .hv{align-self:flex-start}.hb:last-child .hv{align-self:flex-end}
 .hy{font-size:13px;color:var(--mute);margin-top:6px}
-.folds{margin-top:80px;border-top:1px solid var(--line-2)}
-.fhead{margin:22px 0 4px;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:500}
 .fold{margin:0;border-bottom:1px solid var(--rule)}
 .fold>summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 0;cursor:pointer;font-weight:400}
 .fold>summary::-webkit-details-marker{display:none}
@@ -192,32 +190,45 @@ summary{cursor:pointer;font-weight:600;padding:6px 0}
 .fold>:not(summary){padding-bottom:28px}
 .fold .wrap>h2,.fold .two h2{font-size:19px}
 .folds .band{margin:0;padding:0;border:0}
+.folds .fold.band{border-bottom:1px solid var(--rule)}
 .folds .loading{padding:18px 0}
 .fold.page-faq{margin:0;padding:0;border-top:0}
 .fold.page-faq h3{margin-top:16px}
-.related{margin-top:48px}
-.related h2{font-size:19px;margin:0 0 6px}
 .related ul{list-style:none;margin:0;padding:0}
-.related a{display:block;padding:12px 0;border-bottom:1px solid var(--rule);text-decoration:none;color:var(--accent);font-weight:500}
+.related a{display:block;padding:12px 0;border-bottom:1px solid var(--rule);text-decoration:none;color:var(--ink);font-weight:500}
 .related a:hover{text-decoration:underline;text-underline-offset:4px}
 .related small{display:block;margin-top:2px;font-size:15px;font-weight:400;color:var(--mute)}
+/* on a computer: the question at the left, the search at the right, and a town's card across the page */
+@media(min-width:1000px){
+ .qtop{display:grid;grid-template-columns:1fr 1fr;column-gap:72px;align-items:start}
+ .qtop .sbox,.qtop .quiet{max-width:none}
+ .qtop .sbox{margin:0}
+ .qtop .quiet{margin:14px 0 0}
+ .hcard{display:grid;grid-template-columns:1fr 1fr;column-gap:72px;max-width:none;margin:52px 0 0;border-top:2px solid var(--accent)}
+ .hcard>*{grid-column:1}
+ .hcard>.hcap{grid-column:2;grid-row:1;align-self:end}
+ .hcard>.hbars{grid-column:2;grid-row:2/span 4;height:230px;margin:0}
+}
 </style>
 <link rel="stylesheet" href="assets/chrome.css">
 </head>
 <body>
 <script src="assets/site.js"></script>
 
-<div class="page">
+<div class="page wide">
 <!--crumbs--><nav class="crumbs" aria-label="Breadcrumb"><a href="index.html">Home</a><span aria-hidden="true"> / </span><span aria-current="page">Your neighbourhood</span></nav><!--/crumbs-->
+<div class="qtop">
 <div class="htop"><h1 id="title">Quebec home values by city and town</h1><p>Search any Quebec city or town to see how its home values changed from 2017 to 2024.</p></div>
+<div>
 <div class="sbox" id="sbox">
  <form class="sbar" id="sbar" role="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg><input id="hq" type="search" placeholder="Enter your town" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="sugg" aria-label="Search a Quebec municipality"><span class="caret" aria-hidden="true"></span><button type="submit">Search</button></form>
  <ul class="sugg" id="sugg" role="listbox" hidden></ul>
 </div>
 <p class="quiet">Assessed values from Quebec's municipal assessment rolls (MAMH), 2017 to 2024. They are not sale prices.</p>
+</div></div>
 <div class="hcard" id="hcard" hidden aria-live="polite"></div>
 <div class="folds">
-<p class="fhead">More about home values in Quebec</p>
+<h2 class="fhead">More about home values in Quebec</h2>
 <details class="fold"><summary><h2>Quebec at a glance</h2></summary><div class="kpis" id="kpis"></div></details>
 <main id="main"><p class="band loading" id="loading">Loading data…</p></main>
 
@@ -311,7 +322,7 @@ async function saveSignup(rec){
  throw new Error('none');
 }
 const PRIV=PRIVACY_URL||'';
-$('privacy').innerHTML=`Updates are sent by ${esc(SENDER)}. Your email is used only to send you these updates, and you can unsubscribe at any time.${PRIV?` <a href="${esc(PRIV)}">Privacy policy</a>.`:''}`;
+$('privacy').innerHTML=`Updates are sent by ${esc(SENDER)}. Your email is used only to send you what you signed up for, and you can unsubscribe at any time.${PRIV?` <a href="${esc(PRIV)}">Privacy policy</a>.`:''}`;
 
 fetch(DATA_URL).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(start).catch(()=>{$('loading').textContent='The data could not be loaded. Please refresh the page.'});
 
@@ -421,9 +432,9 @@ function start(DATA){
   if(asked||store.get('qhv-signed')||store.get('qhv-no-thanks')||!(await canCollect())){openProfile(code);return}
   pending=code; const r=byCode[code];
   $('gtitle').textContent=`Want real estate updates?`;
-  $('gtext').textContent=`Signing up is optional. Leave your email if you'd like occasional updates about Quebec real estate. The full profile of ${r.name} opens either way.`;
-  $('gconsent').textContent=`I agree that ${window.siteAsker||SENDER} may email me updates about Quebec real estate. I can unsubscribe at any time.`;
-  $('gfine').innerHTML=`Used only for these updates and never sold. Brevo, the service that sends them, stores your email in the European Union. You will receive an email to confirm your subscription.${PRIV?` <a href="${esc(PRIV)}" target="_blank" rel="noopener">Privacy policy</a>.`:''}`;
+  $('gtext').textContent=`Curious about real estate, your neighbourhood, or just have questions? Sign up for residential real estate education, neighbourhood insights and tips from ${SENDER}. Signing up is optional. The full profile of ${r.name} opens either way.`;
+  $('gconsent').textContent=`I agree that ${window.siteAsker||SENDER} may email me residential real estate education, neighbourhood insights and tips. I can unsubscribe at any time.`;
+  $('gfine').innerHTML=`Used only to send you this and never sold. Brevo, the service that sends the emails, stores your email in the European Union. You will receive an email to confirm your subscription.${PRIV?` <a href="${esc(PRIV)}" target="_blank" rel="noopener">Privacy policy</a>.`:''}`;
   $('gerr').textContent=''; $('gok').checked=false;
   gate.showModal();
  }

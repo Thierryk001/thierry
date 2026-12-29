@@ -48,16 +48,17 @@
 .loc .hv{font-size:13px;color:var(--ink);white-space:nowrap;margin-bottom:4px}
 .loc .hb:first-child .hv{align-self:flex-start}.loc .hb:last-child .hv{align-self:flex-end}
 .loc .hy{font-size:13px;color:var(--mute);margin-top:6px}
-.loc .folds{margin-top:56px;border-top:1px solid var(--line-2)}
 .loc .fold h2{font-size:21px;margin:0}
 .loc .fold-in .lead{margin-top:0}
-.loc .lead.local{max-width:640px;margin:0 0 26px}
+.loc .lead.local{margin:0 0 26px}
+.lcols>div{min-width:0}
+@media(min-width:1000px){.lcols{display:grid;grid-template-columns:1fr 1fr;gap:0 72px;align-items:end;margin-top:8px}.loc .hbars{height:230px;max-width:none}.loc .quiet{margin-bottom:8px}}
 @media(max-width:640px){.loc .kfig{grid-template-columns:1fr 1fr}.loc .hide-s{display:none}.loc th,.loc td{padding:8px 5px;font-size:15px}}
 </style>
-<link rel="stylesheet" href="../../assets/calc/calc.css?v=6">
+<link rel="stylesheet" href="../../assets/calc/calc.css?v=7">
 </head>
-<body data-ink="facade">
-<main class="page kwide" id="main">
+<body data-ink="clock">
+<main class="page wide kwide" id="main">
 <nav class="crumbs" aria-label="Fil d'Ariane"><a href="../index.html">Accueil</a><span aria-hidden="true"> / </span><a href="../immobilier-quebec/choisir-une-propriete-au-quebec.html">Choisir une propriété</a><span aria-hidden="true"> / </span><span aria-current="page">Planifier votre offre</span></nav>
 <header class="page-head khead"><h1>Combien offrir pour une maison au Québec?</h1><p>Décidez de votre limite avant d’avoir le coup de cœur. Ensuite, planifiez chaque étape.</p></header>
 <div class="ktool">
@@ -73,7 +74,7 @@
 <details class="kmore ksrc"><summary>Le calcul et les sources</summary><ul><li>Ces prix suivent la règle simple de cette page, pas des données de marché. Ils partent de votre propre valeur et la déplacent d’au plus 4 %, selon le marché, le temps en vente, les autres offres et les signes que le vendeur est pressé.</li><li>La première offre est de 2 % à 5 % de la valeur sous la cible. Votre limite est le plus bas entre votre budget et votre valeur plus votre propre pourcentage.</li><li>Les coûts utilisent la taxe de bienvenue de 2027 et la prime de la SCHL. Les dates sont des jours civils comptés à partir du lendemain de l’acceptation.</li></ul><p>Règles vérifiées le 28 décembre 2026 :</p><ul><li><a href="https://www.oaciq.com/en/general-public/buying/buyers-guide/buyer-during-a-property-interest-you/buyer-the-promise-to-purchase/" rel="noopener">OACIQ : la promesse d’achat (en anglais)</a></li><li><a href="https://oaciq.com/en/general-public/buying/the-financing-clause" rel="noopener">OACIQ : la clause de financement (en anglais)</a></li><li><a href="https://www.oaciq.com/en/general-public/buying/cancelling-promise-to-purchase-following-an-inspection/" rel="noopener">OACIQ : annuler après une inspection (en anglais)</a></li><li><a href="https://oaciq.com/en/pages/what-do-to-in-a-situation-of-multiple-promise-to-purchase" rel="noopener">OACIQ : plusieurs promesses d’achat (en anglais)</a></li><li><a href="https://montreal.ca/en/articles/how-property-transfer-duties-are-calculated-9279" rel="noopener">Ville de Montréal : droits de mutation (en anglais)</a></li></ul></details></div>
 <p class="kstudent">Information générale pour apprendre, et non des conseils. Je suis étudiant en courtage immobilier résidentiel, pas courtier titulaire d’un permis. Ce que vous tapez reste sur votre appareil et n’est pas enregistré.</p>
 <aside class="related" aria-labelledby="rel2"><h2 id="rel2">À lire aussi</h2><ul><li><a href="../immobilier-quebec/que-veut-dire-cette-annonce-immobiliere-quebec.html">Lire entre les lignes<small>Collez une annonce et voyez ce que les mots veulent vraiment dire.</small></a></li><li><a href="../immobilier-quebec/verification-condo-fonds-de-prevoyance-quebec.html">Ce condo est-il en santé?<small>Ce que les documents du condo disent des factures à venir.</small></a></li><li><a href="../immobilier-quebec/combien-vaut-ma-maison-quebec.html">Combien vaut ma propriété?<small>Comparez-la à trois ventes récentes, comme le fait un évaluateur au départ.</small></a></li></ul></aside>
-<script src="../../assets/calc/engine.js?v=6"></script><script src="../../assets/calc/lib.js?v=6"></script><script src="../../assets/calc/offer.js?v=6"></script><script>RT.mount("offer")</script>
+<script src="../../assets/calc/engine.js?v=7"></script><script src="../../assets/calc/lib.js?v=7"></script><script src="../../assets/calc/offer.js?v=7"></script><script>RT.mount("offer")</script>
 </main>
 <script src="../../assets/site.js"></script>
 </body>

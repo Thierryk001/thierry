@@ -48,16 +48,17 @@
 .loc .hv{font-size:13px;color:var(--ink);white-space:nowrap;margin-bottom:4px}
 .loc .hb:first-child .hv{align-self:flex-start}.loc .hb:last-child .hv{align-self:flex-end}
 .loc .hy{font-size:13px;color:var(--mute);margin-top:6px}
-.loc .folds{margin-top:56px;border-top:1px solid var(--line-2)}
 .loc .fold h2{font-size:21px;margin:0}
 .loc .fold-in .lead{margin-top:0}
-.loc .lead.local{max-width:640px;margin:0 0 26px}
+.loc .lead.local{margin:0 0 26px}
+.lcols>div{min-width:0}
+@media(min-width:1000px){.lcols{display:grid;grid-template-columns:1fr 1fr;gap:0 72px;align-items:end;margin-top:8px}.loc .hbars{height:230px;max-width:none}.loc .quiet{margin-bottom:8px}}
 @media(max-width:640px){.loc .kfig{grid-template-columns:1fr 1fr}.loc .hide-s{display:none}.loc th,.loc td{padding:8px 5px;font-size:15px}}
 </style>
-<link rel="stylesheet" href="../../assets/calc/calc.css?v=6">
+<link rel="stylesheet" href="../../assets/calc/calc.css?v=7">
 </head>
-<body data-ink="facade">
-<main class="page kwide" id="main">
+<body data-ink="stone">
+<main class="page wide kwide" id="main">
 <nav class="crumbs" aria-label="Fil d'Ariane"><a href="../index.html">Accueil</a><span aria-hidden="true"> / </span><a href="../immobilier-quebec/calculateurs-hypothecaires-quebec.html">Hypothèque</a><span aria-hidden="true"> / </span><span aria-current="page">Taux hypothécaires</span></nav>
 <header class="page-head khead"><h1>Taux hypothécaires au Québec : votre offre est-elle bonne?</h1><p>Le taux affiché est plus élevé que ce que les gens paient en moyenne. Comparez votre offre à la vraie moyenne.</p></header>
 <div class="ktool">
@@ -73,7 +74,7 @@
 <details class="kmore ksrc"><summary>Le calcul et les sources</summary><ul><li>Le taux 5 ans est la moyenne « 5 ans et plus » de la Banque du Canada pour les nouvelles hypothèques. Elle mélange tous les prêteurs et tous les clients.</li><li>La banque vous teste au plus élevé de 5,25 % ou votre taux plus 2 points.</li><li>Chaque chiffre montre sa date. Les chiffres ont été recueillis le 22 décembre 2026.</li></ul><p>Règles vérifiées le 28 décembre 2026 :</p><ul><li><a href="https://www.canada.ca/en/financial-consumer-agency/services/mortgages/interest-on-mortgages.html" rel="noopener">Gouvernement du Canada : l’intérêt hypothécaire (en anglais)</a></li><li><a href="https://www.bankofcanada.ca/valet/groups/A4_RATES_MORTGAGES" rel="noopener">Banque du Canada : taux des nouveaux prêts hypothécaires</a></li><li><a href="https://www.bankofcanada.ca/rates/banking-and-financial-statistics/posted-interest-rates-offered-by-chartered-banks/" rel="noopener">Banque du Canada : taux affichés</a></li></ul></details></div>
 <p class="kstudent">Information générale pour apprendre, et non des conseils. Je suis étudiant en courtage immobilier résidentiel, pas courtier titulaire d’un permis. Ce que vous tapez reste sur votre appareil et n’est pas enregistré.</p>
 <aside class="related" aria-labelledby="rel2"><h2 id="rel2">À lire aussi</h2><ul><li><a href="../immobilier-quebec/dates-annonces-taux-banque-du-canada-2027.html">Prochaine décision de taux<small>Les dates de 2027, et la tendance des taux fixes.</small></a></li><li><a href="../immobilier-quebec/calcul-hausse-taux-hypothecaire.html">Si les taux changent<small>L’effet de chaque quart de point sur votre versement.</small></a></li><li><a href="../immobilier-quebec/historique-versement-hypothecaire-canada.html">Versements depuis 2021<small>Ce que coûtait la même hypothèque, mois par mois.</small></a></li></ul></aside>
-<script src="../../assets/calc/engine.js?v=6"></script><script src="../../assets/calc/lib.js?v=6"></script><script src="../../assets/calc/market-data.js?v=6"></script><script src="../../assets/calc/market.js?v=6"></script><script src="../../assets/calc/rates.js?v=6"></script><script>RT.mount("rates")</script>
+<script src="../../assets/calc/engine.js?v=7"></script><script src="../../assets/calc/lib.js?v=7"></script><script src="../../assets/calc/market-data.js?v=7"></script><script src="../../assets/calc/market.js?v=7"></script><script src="../../assets/calc/rates.js?v=7"></script><script>RT.mount("rates")</script>
 </main>
 <script src="../../assets/site.js"></script>
 </body>

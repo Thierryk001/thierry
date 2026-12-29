@@ -48,16 +48,17 @@
 .loc .hv{font-size:13px;color:var(--ink);white-space:nowrap;margin-bottom:4px}
 .loc .hb:first-child .hv{align-self:flex-start}.loc .hb:last-child .hv{align-self:flex-end}
 .loc .hy{font-size:13px;color:var(--mute);margin-top:6px}
-.loc .folds{margin-top:56px;border-top:1px solid var(--line-2)}
 .loc .fold h2{font-size:21px;margin:0}
 .loc .fold-in .lead{margin-top:0}
-.loc .lead.local{max-width:640px;margin:0 0 26px}
+.loc .lead.local{margin:0 0 26px}
+.lcols>div{min-width:0}
+@media(min-width:1000px){.lcols{display:grid;grid-template-columns:1fr 1fr;gap:0 72px;align-items:end;margin-top:8px}.loc .hbars{height:230px;max-width:none}.loc .quiet{margin-bottom:8px}}
 @media(max-width:640px){.loc .kfig{grid-template-columns:1fr 1fr}.loc .hide-s{display:none}.loc th,.loc td{padding:8px 5px;font-size:15px}}
 </style>
-<link rel="stylesheet" href="../assets/calc/calc.css?v=6">
+<link rel="stylesheet" href="../assets/calc/calc.css?v=7">
 </head>
-<body data-ink="skyline">
-<main class="page kwide" id="main">
+<body data-ink="street">
+<main class="page wide kwide" id="main">
 <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a><span aria-hidden="true"> / </span><a href="../quebec-real-estate/choosing-a-home-in-quebec.html">Choosing a home</a><span aria-hidden="true"> / </span><span aria-current="page">Divided or undivided?</span></nav>
 <header class="page-head khead"><h1>Divided or undivided co-ownership in Montreal: what changes for you</h1><p>Two condos can look the same and be very different to buy. See both ways with your own cash.</p></header>
 <div class="ktool">
@@ -73,7 +74,7 @@
 <details class="kmore ksrc"><summary>How it’s calculated, and the sources</summary><ul><li>Divided, if you live there: 5% of the first $500,000 and 10% of the rest, under $1,500,000. If you rent it out: 20%. Undivided: 20%, the minimum National Bank gives. Another lender could ask for more.</li><li>The questions come from the Civil Code and the OACIQ’s advice for buyers.</li></ul><p>Rules checked on December 28, 2026:</p><ul><li><a href="https://www.legisquebec.gouv.qc.ca/en/document/cs/ccq-1991" rel="noopener">Civil Code of Québec, articles 1012 to 1083</a></li><li><a href="https://www.oaciq.com/en/general-public/selling-or-purchasing-an-undivided-co-ownership-property/" rel="noopener">OACIQ: buying an undivided share</a></li><li><a href="https://www.nbc.ca/personal/advice/home/divided-undivided-co-ownership.html" rel="noopener">National Bank: divided and undivided co-ownership</a></li><li><a href="https://www.tal.gouv.qc.ca/en/conversion-to-divided-co-ownership/converting-a-rental-property-to-divided-co-ownership" rel="noopener">TAL: converting to divided co-ownership</a></li><li><a href="https://www.quebec.ca/habitation-territoire/achat-vente/condos-coproprietes/mesures-coproprietes" rel="noopener">Quebec: rules for divided co-ownership (in French)</a></li></ul></details></div>
 <p class="kstudent">General information to help you learn, not advice. I’m a residential real estate student, not a licensed broker. What you type stays on your device and isn’t saved.</p>
 <aside class="related" aria-labelledby="rel2"><h2 id="rel2">Related</h2><ul><li><a href="../quebec-real-estate/condo-fees-and-contingency-fund-check-quebec.html">Is this condo healthy?<small>What the condo papers tell you about future bills.</small></a></li><li><a href="../quebec-real-estate/buying-a-house-with-a-partner-or-friend-calculator.html">Buying with someone<small>Fair shares when two to four people buy together.</small></a></li><li><a href="../quebec-real-estate/how-much-to-offer-on-a-house-quebec.html">Plan your offer<small>Where to start, where to stop, and your dates.</small></a></li></ul></aside>
-<script src="../assets/calc/engine.js?v=6"></script><script src="../assets/calc/lib.js?v=6"></script><script src="../assets/calc/divided.js?v=6"></script><script>RT.mount("divided")</script>
+<script src="../assets/calc/engine.js?v=7"></script><script src="../assets/calc/lib.js?v=7"></script><script src="../assets/calc/divided.js?v=7"></script><script>RT.mount("divided")</script>
 </main>
 <script src="../assets/site.js"></script>
 </body>

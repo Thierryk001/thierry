@@ -48,16 +48,17 @@
 .loc .hv{font-size:13px;color:var(--ink);white-space:nowrap;margin-bottom:4px}
 .loc .hb:first-child .hv{align-self:flex-start}.loc .hb:last-child .hv{align-self:flex-end}
 .loc .hy{font-size:13px;color:var(--mute);margin-top:6px}
-.loc .folds{margin-top:56px;border-top:1px solid var(--line-2)}
 .loc .fold h2{font-size:21px;margin:0}
 .loc .fold-in .lead{margin-top:0}
-.loc .lead.local{max-width:640px;margin:0 0 26px}
+.loc .lead.local{margin:0 0 26px}
+.lcols>div{min-width:0}
+@media(min-width:1000px){.lcols{display:grid;grid-template-columns:1fr 1fr;gap:0 72px;align-items:end;margin-top:8px}.loc .hbars{height:230px;max-width:none}.loc .quiet{margin-bottom:8px}}
 @media(max-width:640px){.loc .kfig{grid-template-columns:1fr 1fr}.loc .hide-s{display:none}.loc th,.loc td{padding:8px 5px;font-size:15px}}
 </style>
-<link rel="stylesheet" href="../assets/calc/calc.css?v=6">
+<link rel="stylesheet" href="../assets/calc/calc.css?v=7">
 </head>
-<body data-ink="street">
-<main class="page kwide" id="main">
+<body data-ink="stone">
+<main class="page wide kwide" id="main">
 <nav class="crumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a><span aria-hidden="true"> / </span><a href="../quebec-real-estate/investing-in-a-plex-quebec.html">Investing</a><span aria-hidden="true"> / </span><span aria-current="page">Live in your plex</span></nav>
 <header class="page-head khead"><h1>Buy a plex and live in it, or keep renting and invest?</h1><p>Your tenants help pay the mortgage, but the roof is yours too. See ten years of both lives, side by side.</p></header>
 <div class="ktool">
@@ -73,7 +74,7 @@
 <details class="kmore ksrc"><summary>How it’s calculated, and the sources</summary><ul><li>Both paths spend the same amount every month. Whoever pays less invests the difference. The renter also invests the cash the plex would have needed on day one.</li><li>Counts the welcome tax of 2027, mortgage insurance, rents under the 2026 method, a big job, income tax on the rented units, and the broker, penalty and tax when you sell. The gain on your own unit is tax-free.</li></ul><p>Rules checked on December 28, 2026:</p><ul><li><a href="https://montreal.ca/en/articles/how-property-transfer-duties-are-calculated-9279" rel="noopener">City of Montreal: transfer duties</a></li><li><a href="https://www.cmhc-schl.gc.ca/en/finance-and-investing/mortgage-loan-insurance/mortgage-loan-insurance-homeownership-programs/premium-information-for-homeowner-and-small-rental-loans" rel="noopener">CMHC: insurance premiums</a></li><li><a href="https://www.quebec.ca/nouvelles/actualites/details/le-calcul-de-lajustement-des-loyers-en-2026-68053" rel="noopener">Quebec: 2026 rent adjustment (in French)</a></li></ul></details></div>
 <p class="kstudent">General information to help you learn, not advice. I’m a residential real estate student, not a licensed broker. What you type stays on your device and isn’t saved.</p>
 <aside class="related" aria-labelledby="rel2"><h2 id="rel2">Related</h2><ul><li><a href="../quebec-real-estate/plex-calculator-quebec-duplex-triplex.html">Plex deal score<small>A grade out of 100, and the price that would make it work.</small></a></li><li><a href="../quebec-real-estate/buying-a-house-with-a-partner-or-friend-calculator.html">Buying with someone<small>Fair shares when two to four people buy together.</small></a></li><li><a href="../quebec-real-estate/rent-or-buy-calculator-montreal.html">Rent or buy?<small>Which one leaves you richer, and after how many years.</small></a></li></ul></aside>
-<script src="../assets/calc/engine.js?v=6"></script><script src="../assets/calc/lib.js?v=6"></script><script src="../assets/calc/plexengine.js?v=6"></script><script src="../assets/calc/househack.js?v=6"></script><script>RT.mount("househack")</script>
+<script src="../assets/calc/engine.js?v=7"></script><script src="../assets/calc/lib.js?v=7"></script><script src="../assets/calc/plexengine.js?v=7"></script><script src="../assets/calc/househack.js?v=7"></script><script>RT.mount("househack")</script>
 </main>
 <script src="../assets/site.js"></script>
 </body>

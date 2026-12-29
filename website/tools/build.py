@@ -329,7 +329,7 @@ def blog_topics(L):
             a, (n, d) = DATA[L][k], article_groups.LIST[k][fi]
             words = seo_build.norm(' '.join([strip_tags(a['title']), n, d, a['summary'], *a['tags']]))
             li += f'<li data-k="{E(words)}"><a href="articles/{a["slug"]}.html"><b>{E(n)}</b>{E(fr_typo(d) if fi else d)}</a></li>\n'
-        out += f'<section class="topic" id="{gid}"><h2>{E(name[fi])}</h2><p>{E(line[fi])}</p>\n<ul>{li}</ul></section>\n'
+        out += f'<section class="topic" id="{gid}"><div><h2>{E(name[fi])}</h2><p>{E(line[fi])}</p></div>\n<ul>{li}</ul></section>\n'
     return out
 
 
@@ -341,6 +341,7 @@ def to_fr(name, s):
         if en not in s:
             raise SystemExit(f'{name}: English text not found, French page not built:\n  {en[:160]}')
         s = s.replace(en, fr)
+    s = s.replace(', assets/ink/', ', ../assets/ink/')   # every picture size, not only the first in the list
     s = s.replace('"assets/', '"../assets/').replace("'assets/'", "'../assets/'")
     s = re.sub(r'\n?<meta name="claude:search"[^>]*>', '', s)
     # article links from the home page search go to the French slug
@@ -438,7 +439,7 @@ def page_shell(L, here, title, desc, ld, body, en_path, fr_path):
 {seo_build.LOC_CSS}
 </head>
 <body>
-<main class="page" id="main">
+<main class="page{' wide' if 'class="loc"' in body else ''}" id="main">
 {body}
 </main>
 <script src="{up}assets/site.js"></script>

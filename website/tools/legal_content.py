@@ -24,7 +24,7 @@ PRIVACY = {
 <p>Personal information is collected only from you, through these forms, and only with your consent. I do not collect anything else about you. This site does not set cookies and uses no advertising or analytics trackers.</p>
 
 <h2>Why it is used</h2>
-<p>Your email address is used only to send you the updates you asked for. Email activity is used only to see, overall, which topics interest readers, so that future updates are more useful. Questions are used only to answer you.</p>
+<p>Your email address is used only to send you what you agreed to when you signed up. For sign-ups since December 29, 2026, that is residential real estate education, neighbourhood insights and tips. Email activity is used only to see, overall, which topics interest readers, so that future updates are more useful. Questions are used only to answer you.</p>
 <p>Your information is never sold, rented or traded. It is not used to build a profile of you, to make automated decisions about you, or to offer you real estate brokerage services.</p>
 
 <h2>Who receives it</h2>
@@ -75,7 +75,7 @@ PRIVACY = {
 <p>Les renseignements personnels sont recueillis uniquement auprès de vous, au moyen de ces formulaires, et seulement avec votre consentement. Je ne recueille aucun autre renseignement à votre sujet. Ce site ne dépose aucun témoin (cookie) et n'utilise aucun traceur publicitaire ou analytique.</p>
 
 <h2>À quoi ils servent</h2>
-<p>Votre adresse courriel sert uniquement à vous envoyer les mises à jour demandées. L'activité liée aux courriels sert uniquement à voir, de façon globale, quels sujets intéressent les lecteurs, afin que les prochaines mises à jour soient plus utiles. Les questions servent uniquement à vous répondre.</p>
+<p>Votre adresse courriel sert uniquement à vous envoyer ce que vous avez accepté de recevoir lors de votre inscription. Pour les inscriptions faites depuis le 29 décembre 2026, il s'agit de contenu éducatif sur l'immobilier résidentiel, d'information sur les quartiers et de trucs pratiques. L'activité liée aux courriels sert uniquement à voir, de façon globale, quels sujets intéressent les lecteurs, afin que les prochaines mises à jour soient plus utiles. Les questions servent uniquement à vous répondre.</p>
 <p>Vos renseignements ne sont jamais vendus, loués ni échangés. Ils ne servent pas à établir votre profil, à prendre des décisions automatisées à votre sujet ni à vous offrir des services de courtage immobilier.</p>
 
 <h2>Qui les reçoit</h2>
