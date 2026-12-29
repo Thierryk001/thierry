@@ -97,6 +97,8 @@
 .inkband{display:block;width:calc(100% - 48px);max-width:1280px;margin:40px auto 0;pointer-events:none}
 .inkband img{display:block;width:100%;height:auto;max-height:420px;object-fit:cover;object-position:50% 45%;border-radius:14px;
   box-shadow:0 1px 2px rgba(30,43,77,.08),0 22px 40px -26px rgba(30,43,77,.45)}
+/* the clock tower reaches the top edge of its drawing, so that one is held at its top */
+.inkband img[src*="/clock-"]{object-position:50% 0}
 @media (max-width:760px){.inkband{width:calc(100% - 32px);margin-top:32px}.inkband img{border-radius:10px}}
 
 /* closed sections: a heading you tap to open, so a page shows the key facts first */

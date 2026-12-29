@@ -33,6 +33,8 @@ body.home .foot{display:none}
 .skyline img{position:absolute;left:0;bottom:0;width:100%;height:100%;object-fit:cover;object-position:50% 100%}
 .skyline::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 46% 52% at 8% 30%,rgba(250,243,230,.95) 0,rgba(250,243,230,.86) 45%,rgba(250,243,230,0) 100%)}
 @media (min-aspect-ratio:1/1){.skyline img{top:-9svh;bottom:auto;height:calc(100% + 9svh)}}
+/* very wide windows: the picture is cut by width, so hold it near its top to keep the spires */
+@media (min-aspect-ratio:97/50){.skyline img{top:0;height:100%;object-position:50% 8%}}
 .hero{position:relative;z-index:2;width:100%;padding:calc(env(safe-area-inset-top,0px) + clamp(100px,19svh,190px)) 28px 0}
 .hero h1{font-size:clamp(26px,3.1vw,40px);font-weight:300;line-height:1.1;letter-spacing:-.02em;max-width:20ch;text-wrap:balance;color:var(--accent)}
 .sbox{position:relative;width:100%;max-width:340px;margin:22px 0 0}
