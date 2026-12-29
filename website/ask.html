@@ -80,6 +80,7 @@
 (function(){
  const S=window.SITE,f=document.getElementById('qform'),msg=f.querySelector('.msg');
  document.getElementById('uptext').textContent=`Also send me residential real estate education, neighbourhood insights and tips. I agree that ${S.name} may email me, and I can unsubscribe at any time.`;
+ if(window.siteFrom)document.getElementById('uptext').closest('label').insertAdjacentHTML('afterend',window.siteFrom);
  try{const t=JSON.parse(localStorage.getItem('qhv-town'));if(t&&t.n)f.town.value=t.n}catch(e){}
  f.addEventListener('submit',async e=>{
   e.preventDefault();

@@ -390,7 +390,7 @@ function start(DATA){
   $('gtitle').textContent=`Want real estate updates?`;
   $('gtext').textContent=`Curious about real estate, your neighbourhood, or just have questions? Sign up for residential real estate education, neighbourhood insights and tips from ${SENDER}. Signing up is optional. The full profile of ${r.name} opens either way.`;
   $('gconsent').textContent=`I agree that ${SENDER} may email me residential real estate education, neighbourhood insights and tips. I can unsubscribe at any time.`;
-  $('gfine').innerHTML=`Used only to send you this and never sold. You will receive an email to confirm your subscription.${PRIV?` <a href="${esc(PRIV)}" target="_blank" rel="noopener">Privacy policy</a>.`:''}`;
+  $('gfine').innerHTML=`Used only to send you this and never sold. You will receive an email to confirm your subscription.${PRIV?` <a href="${esc(PRIV)}" target="_blank" rel="noopener">Privacy policy</a>.`:''}${window.siteFrom||''}`;
   $('gerr').textContent=''; $('gok').checked=false;
   gate.showModal();
  }
