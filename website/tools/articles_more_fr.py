@@ -6,7 +6,7 @@ A['firstbuyer'] = dict(
 slug='premier-acheteur-quebec',
 title="Premier acheteur au Québec : épargne, crédits d'impôt et remboursements",
 seo="Premier acheteur au Québec 2027 : CELIAPP, RAP et crédits d'impôt",
-desc="Ce qu'un premier acheteur peut utiliser au Québec en 2027 : le CELIAPP, le RAP, deux crédits d'impôt de 1 400 $, le remboursement de la taxe de bienvenue jusqu'à 5 875 $ et la TPS.",
+desc="Ce qu'un premier acheteur peut utiliser au Québec en 2027 : le CELIAPP, le RAP, deux crédits d'impôt de 1 400 $, le remboursement de la taxe de bienvenue jusqu'à 5 875 $ et celui de la TPS.",
 summary="Les régimes d'épargne, les crédits d'impôt et les remboursements offerts pour une première habitation au Québec, et comment les combiner.",
 tags=['premier acheteur', 'première maison', 'CELIAPP', 'RAP', 'REER', "crédit d'impôt", 'remboursement taxe de bienvenue', 'TPS maison neuve', 'mise de fonds', 'acheter'],
 related=['closing', 'stress', 'rentbuy'], calc=['downplan', 'welcome'],
@@ -14,7 +14,7 @@ short="Au Québec, un premier acheteur peut utiliser deux régimes d'épargne po
 body='''
 <h2>Les programmes en un coup d'œil</h2>
 <div class="tablewrap"><table class="txt"><thead><tr><th>Programme</th><th>Maximum</th><th>À rembourser?</th></tr></thead><tbody>
-<tr><td>CELIAPP (compte d'épargne pour une première propriété)</td><td>40 000 $ de cotisations, plus la croissance</td><td>Non</td></tr>
+<tr><td>CELIAPP (compte d'épargne libre d'impôt pour l'achat d'une première propriété)</td><td>40 000 $ de cotisations, plus la croissance</td><td>Non</td></tr>
 <tr><td>RAP (retrait de votre REER)</td><td>60 000 $ par personne</td><td>Oui, sur 15 ans</td></tr>
 <tr><td>Remboursement de la taxe de bienvenue, Québec</td><td>5 875 $ par habitation</td><td>Non</td></tr>
 <tr><td>Crédit pour l'achat d'une habitation, fédéral</td><td>1 400 $ par habitation</td><td>Non</td></tr>
@@ -39,7 +39,7 @@ body='''
 <li>Vous pouvez retirer jusqu'à <strong>60 000 $</strong> de votre REER sans impôt.</li>
 <li>Vous remettez cette somme dans votre REER sur 15 ans.</li>
 <li>Pour un retrait fait en 2027, le remboursement commence en <strong>2032</strong>.</li>
-<li>Si vous manquez un remboursement, le montant s'ajoute à votre revenu imposable.</li>
+<li>Si vous omettez un remboursement, le montant s'ajoute à votre revenu imposable.</li>
 </ul>
 
 <h2>Le remboursement de la taxe de bienvenue</h2>
@@ -65,7 +65,7 @@ body='''
 <li>L'argent versé au REER dans les 89 jours avant le retrait peut ne pas être déductible.</li>
 <li>Le début du remboursement à la cinquième année vise les premiers retraits faits de 2022 à 2028.</li>
 </ul>
-<p>Dans les deux cas, il faut une entente écrite pour acheter ou construire. L'habitation doit être achetée ou construite avant le 1er octobre de l'année qui suit le retrait, et vous devez prévoir y vivre dans l'année.</p>
+<p>Dans les deux cas, il faut une entente écrite pour acheter ou construire. L'habitation doit être achetée ou construite avant le 1er octobre de l'année qui suit le retrait, et vous devez avoir l'intention d'y vivre dans un délai d'un an.</p>
 
 <h2 data-more>Si votre conjoint est déjà propriétaire</h2>
 <div class="tablewrap"><table class="txt"><thead><tr><th>Programme</th><th>Son habitation compte-t-elle contre vous?</th></tr></thead><tbody>
@@ -84,7 +84,7 @@ body='''
 <h2 data-more>Mise de fonds et hypothèque de 30 ans</h2>
 <p>Pour une habitation d'un ou deux logements où vous vivrez, la mise de fonds minimale est de 5 % des premiers 500 000 $ et de 10 % du reste, pour un prix de moins de 1 500 000 $. Cette règle vaut pour tous les acheteurs, et non seulement pour les premiers acheteurs.</p>
 <p>Avec moins de 20 % de mise de fonds, il faut en général une assurance prêt hypothécaire. Un premier acheteur peut étaler une hypothèque assurée sur 30 ans au lieu de 25.</p>
-<p><strong>Nouveau le 1er février 2027 :</strong> un premier acheteur qui met au moins 20 % pourra aussi obtenir une hypothèque assurée sur 30 ans, pour une habitation de moins de 1 500 000 $. D'ici là, les limites sont de 25 ans et de 1 000 000 $.</p>
+<p><strong>Nouveau le 1er février 2027 :</strong> un premier acheteur qui verse une mise de fonds d'au moins 20 % pourra aussi obtenir une hypothèque assurée sur 30 ans, pour une habitation de moins de 1 500 000 $. D'ici là, les limites sont de 25 ans et de 1 000 000 $.</p>
 
 <h2 data-more>Un exemple chiffré</h2>
 <p><em>Cet exemple est fictif.</em></p>
@@ -100,16 +100,16 @@ body='''
 <p class="disc">Cet article est fourni à titre d'information générale. Il ne constitue pas un avis financier, fiscal ou juridique. Les règles et les montants peuvent changer. L'Agence du revenu du Canada, Revenu Québec ou un professionnel peut confirmer ce qui s'applique à votre situation.</p>
 <h2>Sources</h2>
 <ul class="sources">
-<li>Agence du revenu du Canada, <a href="https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/first-home-savings-account/definitions.html">Définitions relatives aux CELIAPP</a>, <a href="https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/first-home-savings-account/withdrawals-transfers-out-your-fhsas.html">Retraits et transferts</a> et <a href="https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/first-home-savings-account/withdrawing-money-from-your-fhsa.html">Retraits, y compris avec le RAP</a> (en anglais)</li>
+<li>Agence du revenu du Canada, <a href="https://www.canada.ca/fr/agence-revenu/services/impot/particuliers/sujets/compte-epargne-libre-impot-achat-premiere-propriete/retraits-transferts-vos-celiapp.html">Retraits et transferts de vos CELIAPP</a>, et, en anglais, <a href="https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/first-home-savings-account/definitions.html">Définitions relatives aux CELIAPP</a> et <a href="https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/first-home-savings-account/withdrawing-money-from-your-fhsa.html">Retraits, y compris avec le RAP</a></li>
 <li>Autorité des marchés financiers, <a href="https://lautorite.qc.ca/en/general-public/investments/saving-plans/fhsa-tax-free-first-home-savings-account">CELIAPP</a> (en anglais)</li>
 <li>Agence du revenu du Canada, <a href="https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/rrsps-related-plans/what-home-buyers-plan/participate-home-buyers-plan.html">Participer au RAP</a> et <a href="https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/rrsps-related-plans/what-home-buyers-plan/repay-funds-withdrawn-rrsp-s-under-home-buyers-plan.html">Rembourser le RAP</a> (en anglais)</li>
 <li>Agence du revenu du Canada, <a href="https://www.canada.ca/en/revenue-agency/services/tax/individuals/topics/about-your-tax-return/tax-return/completing-a-tax-return/deductions-credits-expenses/line-31270-home-buyers-amount.html">Ligne 31270, Montant pour l'achat d'une habitation</a> (10 000 $), et ministère des Finances du Canada, <a href="https://www.canada.ca/en/department-finance/services/publications/report-impact-reducing-lowest-marginal-personal-income-tax-rate-non-refundable-tax-credits.html">taux de 14 % pour les crédits d'impôt</a> (en anglais)</li>
 <li>Revenu Québec, <a href="https://www.revenuquebec.ca/fr/citoyens/credits-dimpot/credit-dimpot-pour-achat-dune-habitation/">Crédit d'impôt pour achat d'une habitation</a> et <a href="https://www.revenuquebec.ca/fr/salle-de-presse/nouvelles-fiscales/details/2026-04-21/instauration-dun-credit-dimpot-remboursable-pour-acces-a-la-propriete/">Crédit d'impôt pour accès à la propriété</a></li>
-<li>Revenu Québec, <a href="https://www.revenuquebec.ca/en/citizens/consumption-taxes/consumption-tax-rebates/owners-of-new-or-substantially-renovated-housing/first-time-home-buyers-gst-rebate/">Remboursement de la TPS pour acheteurs d'une première habitation</a> (en anglais)</li>
-<li>SCHL, <a href="https://www.cmhc-schl.gc.ca/en/finance-and-investing/mortgage-loan-insurance/mortgage-loan-insurance-homeownership-programs/cmhc-purchase">SCHL Achat</a> et <a href="https://www.cmhc-schl.gc.ca/professionals/project-funding-and-mortgage-financing/mortgage-loan-insurance/mortgage-loan-insurance-homeownership-programs/home-start">SCHL, prêt sur 30 ans (Home Start)</a> (en anglais)</li>
+<li>Revenu Québec, <a href="https://www.revenuquebec.ca/fr/citoyens/taxes/remboursement-de-taxes/remboursement-tpstvq-pour-habitation-neuve-ou-renovee/remboursement-de-la-tps-pour-lachat-dune-premiere-habitation/">Remboursement de la TPS pour l'achat d'une première habitation</a></li>
+<li>SCHL, <a href="https://assets.cmhc-schl.gc.ca/sf/project/cmhc/pdfs/factsheets/new/cmhc-purchase-fact-sheet-fr.pdf">SCHL Achat</a> et <a href="https://www.cmhc-schl.gc.ca/professionals/project-funding-and-mortgage-financing/mortgage-loan-insurance/mortgage-loan-insurance-homeownership-programs/home-start">SCHL Premier chez-soi</a> (en anglais)</li>
 <li>Agence de la consommation en matière financière du Canada, <a href="https://www.canada.ca/en/financial-consumer-agency/services/mortgages/down-payment.html">Mise de fonds</a> (en anglais)</li>
 <li>Ministère des Finances du Canada, <a href="https://www.canada.ca/en/department-finance/news/2026/12/low-ratio-mortgage-insurance-rule-changes.html">Changements aux règles de l'assurance hypothécaire</a> (21 décembre 2026, en anglais)</li>
-<li>Ville de Montréal, <a href="https://montreal.ca/en/articles/how-property-transfer-duties-are-calculated-9279">Calcul des droits de mutation immobilière</a> (en anglais)</li>
+<li>Ville de Montréal, <a href="https://montreal.ca/articles/comment-sont-calcules-les-droits-sur-les-mutations-immobilieres-9279">Comment sont calculés les droits sur les mutations immobilières</a></li>
 </ul>
 ''',
 faq=[
@@ -131,7 +131,7 @@ short="En plus de la mise de fonds, l'acheteur paie la taxe de bienvenue, le not
 body='''
 <h2>Les frais à prévoir</h2>
 {chart:closing}
-<div class="tablewrap"><table class="txt"><thead><tr><th>Frais</th><th>Combien</th><th>Quand</th></tr></thead><tbody>
+<div class="tablewrap"><table class="txt"><thead><tr><th>Frais</th><th>Montant</th><th>Quand</th></tr></thead><tbody>
 <tr><td>Inspection</td><td>500 $ ou plus</td><td>Avant l'achat</td></tr>
 <tr><td>Évaluation, si le prêteur la demande</td><td>350 $ à 800 $ ou plus</td><td>Avant l'achat</td></tr>
 <tr><td>Notaire</td><td>1 500 $ à 3 000 $</td><td>À la signature</td></tr>
@@ -147,13 +147,13 @@ body='''
 </tbody></table></div>
 <p>La ville envoie une facture après la vente. À Montréal, elle est payable <strong>dans les 30 jours</strong>. Un premier acheteur peut récupérer jusqu'à 5 875 $. Consultez <a href="{link:firstbuyer}">Premier acheteur au Québec</a>.</p>
 
-<h2>Avec moins de 20 % de mise de fonds, un frais s'ajoute</h2>
+<h2>Avec moins de 20 % de mise de fonds, une dépense s'ajoute</h2>
 <p>L'hypothèque doit en général être assurée. La prime d'assurance peut s'ajouter au prêt. La taxe du Québec sur cette prime ne le peut pas : vous la payez comptant.</p>
 <p>Cette taxe passe de 9 % à <strong>9,975 %</strong> pour les primes payées après le 31 décembre 2026. Pour une propriété de 500 000 $ avec 10 % de mise de fonds, elle est de 1 392 $.</p>
 
 <h2 data-more>La même propriété avec 20 % ou 10 % de mise de fonds</h2>
 <p><em>Cet exemple est fictif : un condo de 500 000 $ à Montréal, acheté en 2027. Les frais de notaire, d'inspection et autres sont des estimations.</em></p>
-<div class="tablewrap"><table class="txt num"><thead><tr><th>Frais</th><th>Mise de 20 %</th><th>Mise de 10 %</th></tr></thead><tbody>
+<div class="tablewrap"><table class="txt num"><thead><tr><th>Frais</th><th>Mise de fonds de 20 %</th><th>Mise de fonds de 10 %</th></tr></thead><tbody>
 <tr><td>Taxe de bienvenue</td><td>5 565 $</td><td>5 565 $</td></tr>
 <tr><td>Notaire</td><td>2 000 $</td><td>2 000 $</td></tr>
 <tr><td>Inspection</td><td>700 $</td><td>700 $</td></tr>
@@ -182,7 +182,7 @@ body='''
 <tr><td>2 136 500 $ à 3 113 000 $</td><td>3,5 %</td></tr>
 <tr><td>Plus de 3 113 000 $</td><td>4 %</td></tr>
 </tbody></table></div>
-<p>Ailleurs au Québec, les taux de base pour 2027 sont de 0,5 %, 1 % et 1,5 %, avec les mêmes deux premiers seuils. Une ville peut fixer un taux plus élevé sur la partie qui dépasse 500 000 $. Quelques transferts sont exonérés, comme ceux entre parents et enfants. La ville peut alors demander un droit moins élevé, d'au plus 200 $.</p>
+<p>Ailleurs au Québec, les taux de base pour 2027 sont de 0,5 %, 1 % et 1,5 %, avec les mêmes deux premiers seuils. Une ville peut fixer un taux plus élevé sur la partie qui dépasse 500 000 $. Quelques transferts sont exonérés, comme ceux entre parents et enfants. La ville peut alors demander un droit moins élevé, le droit supplétif, d'au plus 200 $.</p>
 
 <h2 data-more>Le rôle du notaire</h2>
 <p>Le notaire prépare l'acte de vente et l'inscrit au registre foncier. L'acheteur en paie les frais, sauf entente contraire. Le notaire :</p>
@@ -195,16 +195,16 @@ body='''
 </ul>
 
 <h2 data-more>Les ajustements avec le vendeur</h2>
-<p>Le vendeur a souvent payé d'avance des taxes municipales et scolaires. Vous lui remboursez la partie qui couvre la période après la vente. La promesse d'achat prévoit aussi un ajustement pour les frais de condo et les réserves de mazout. Il faut avoir cet argent au moment de la signature.</p>
+<p>Le vendeur a souvent payé d'avance des taxes municipales et scolaires. Vous lui remboursez la partie qui couvre la période après la vente. La promesse d'achat, qui parle de « répartitions », prévoit aussi un ajustement pour les frais de condo et les réserves de mazout. Il faut avoir cet argent au moment de la signature.</p>
 
 <h2 data-more>Les primes d'assurance prêt hypothécaire</h2>
-<p>La prime est un pourcentage du prêt. Voici les taux courants de la SCHL pour une hypothèque d'au plus 25 ans :</p>
+<p>La prime est un pourcentage du prêt. Voici les taux standards de la SCHL pour une hypothèque d'au plus 25 ans :</p>
 <div class="tablewrap"><table class="txt num"><thead><tr><th>Mise de fonds</th><th>Prime</th></tr></thead><tbody>
 <tr><td>5 % à 9,99 %</td><td>4,00 %</td></tr><tr><td>10 % à 14,99 %</td><td>3,10 %</td></tr><tr><td>15 % à 19,99 %</td><td>2,80 %</td></tr>
 </tbody></table></div>
 <p>Avec l'option de 30 ans de la SCHL, chaque taux augmente de 0,20 point.</p>
 
-<h2 data-more>Réduire l'argent à prévoir</h2>
+<h2 data-more>Réduire la somme à prévoir</h2>
 <ul>
 <li><strong>Remboursement de la taxe de bienvenue :</strong> jusqu'à 5 875 $ pour un premier acheteur.</li>
 <li><strong>Notaire :</strong> comparez quelques soumissions, mais aussi l'expérience et la disponibilité.</li>
@@ -215,14 +215,14 @@ body='''
 <p class="disc">Cet article est fourni à titre d'information générale. Il ne constitue pas un avis financier, juridique ou immobilier. Certains montants sont des estimations. Un notaire ou un prêteur peut confirmer les frais pour votre achat.</p>
 <h2>Sources</h2>
 <ul class="sources">
-<li>Ville de Montréal, <a href="https://montreal.ca/en/articles/how-property-transfer-duties-are-calculated-9279">Calcul des droits de mutation immobilière</a> (en anglais)</li>
+<li>Ville de Montréal, <a href="https://montreal.ca/articles/comment-sont-calcules-les-droits-sur-les-mutations-immobilieres-9279">Comment sont calculés les droits sur les mutations immobilières</a></li>
 <li>Gouvernement du Québec, <a href="https://www.quebec.ca/gouvernement/gestion-municipale/finances-fiscalite-municipales/fiscalite/droits-mutations-immobilieres">Droits sur les mutations immobilières</a></li>
 <li>OACIQ, <a href="https://www.oaciq.com/en/pages/buyer-the-promise-to-purchase">La promesse d'achat</a> et <a href="https://www.oaciq.com/en/broker/professional-practices-guides/main-residential-real-estate-brokerage-forms/context-of-use-of-the-form-pp/declarations-and-obligations-common-to-the-buyer-and-the-seller-pp/">les ajustements entre l'acheteur et le vendeur</a> (en anglais)</li>
-<li>Éducaloi, <a href="https://educaloi.qc.ca/en/capsules/real-estate-role-notary">Le rôle du notaire</a> (en anglais)</li>
-<li>Éducaloi, <a href="https://educaloi.qc.ca/en/capsules/buying-a-home-expenses/">Acheter une maison : les dépenses</a> (en anglais)</li>
+<li>Éducaloi, <a href="https://educaloi.qc.ca/capsules/immobilier-role-notaire/">Immobilier : le rôle du notaire</a></li>
+<li>Éducaloi, <a href="https://educaloi.qc.ca/capsules/achat-immobilier-frais-a-prevoir/">Achat immobilier : les frais à prévoir</a></li>
 <li>Banque Nationale, <a href="https://www.bnc.ca/particuliers/conseils/maison/frais-achat-maison.html">Frais d'achat d'une maison</a> (27 juillet 2026)</li>
 <li>SCHL, <a href="https://www.cmhc-schl.gc.ca/en/consumers/home-buying/mortgage-loan-insurance-for-consumers/cmhc-mortgage-loan-insurance-cost">Coût de l'assurance prêt hypothécaire</a> (en anglais)</li>
-<li>Revenu Québec, <a href="https://www.revenuquebec.ca/en/press-room/tax-news/details/2026-04-09/harmonization-of-the-insurance-premiums-tax-rate-with-the-qst-rate/">Taux de la taxe sur les primes d'assurance</a> (9 avril 2026, en anglais)</li>
+<li>Revenu Québec, <a href="https://www.revenuquebec.ca/fr/salle-de-presse/nouvelles-fiscales/details/2026-04-09/uniformisation-du-taux-de-la-taxe-sur-les-primes-dassurance-avec-celui-de-la-tvq/">Taux de la taxe sur les primes d'assurance</a> (9 avril 2026)</li>
 <li>Revenu Québec, <a href="https://www.revenuquebec.ca/fr/salle-de-presse/nouvelles-fiscales/details/2026-04-21/instauration-dun-credit-dimpot-remboursable-pour-acces-a-la-propriete/">Crédit d'impôt pour accès à la propriété</a> (21 avril 2026)</li>
 </ul>
 ''',
@@ -240,7 +240,7 @@ desc="Vaut-il mieux louer ou acheter à Montréal? Un exemple sur 30 ans compare
 summary="Deux personnes ont le même budget, l'une loue et l'autre achète. Qui a le plus après 30 ans, et ce qui change la réponse.",
 tags=['louer ou acheter', 'location', 'acheter', 'Montréal', 'condo', 'placement', 'hypothèque', 'augmentation de loyer'],
 related=['closing', 'stress', 'fixedvar'], calc=['afford', 'mortgage'],
-short="Aucun des deux choix ne gagne toujours. Dans l'exemple ci-dessous, le locataire est en avance les six premières années, et le propriétaire finit devant après 30 ans, avec environ 2,13 millions de dollars contre 1,83 million. L'exemple suppose que le prix des propriétés et les loyers montent de 3 % par année, que les placements rapportent 6 % et que le taux hypothécaire reste à 4,75 %. Ce sont des hypothèses, et non des prévisions.",
+short="Aucun des deux choix ne gagne toujours. Dans l'exemple ci-dessous, le locataire est en avance pendant les six premières années, et le propriétaire termine en avance après 30 ans, avec environ 2,13 millions de dollars contre 1,83 million. L'exemple suppose que le prix des propriétés et les loyers augmentent de 3 % par année, que les placements rapportent 6 % et que le taux hypothécaire reste à 4,75 %. Ce sont des hypothèses, et non des prévisions.",
 body='''
 <h2>La bonne comparaison</h2>
 <p>Comparer un loyer avec un versement hypothécaire ne suffit pas. Le propriétaire paie aussi des taxes, des frais de condo, des assurances et des réparations. Le locataire paie moins au début et peut investir la différence.</p>
@@ -267,15 +267,15 @@ body='''
 
 <h2>Ce qui change la réponse</h2>
 <ul>
-<li><strong>Le rendement des placements.</strong> À environ 7 % par année au lieu de 6 %, les deux finissent à peu près à égalité.</li>
-<li><strong>Le loyer.</strong> S'il augmente de 2 % par année au lieu de 3 %, le locataire finit légèrement en avance.</li>
-<li><strong>La discipline.</strong> Si le locataire investit seulement 1 000 $ par mois, comme le propriétaire, il finit avec environ 1,60 million de dollars.</li>
+<li><strong>Le rendement des placements.</strong> À environ 7 % par année au lieu de 6 %, les deux terminent à peu près à égalité.</li>
+<li><strong>Le loyer.</strong> S'il augmente de 2 % par année au lieu de 3 %, le locataire termine légèrement en avance.</li>
+<li><strong>La discipline.</strong> Si le locataire investit seulement 1 000 $ par mois, comme le propriétaire, il termine avec environ 1,60 million de dollars.</li>
 </ul>
 
 <h2 data-more>Toutes les hypothèses</h2>
 <div class="tablewrap"><table class="txt"><thead><tr><th>Élément</th><th>Hypothèse</th></tr></thead><tbody>
 <tr><td>Frais de clôture</td><td>8 765 $, avec la taxe de bienvenue de Montréal en 2027</td></tr>
-<tr><td>Hypothèque</td><td>400 000 $ à 4,75 % sur 30 ans, au même taux tout ce temps</td></tr>
+<tr><td>Hypothèque</td><td>400 000 $ à 4,75 % sur 30 ans, au même taux pendant toute la période</td></tr>
 <tr><td>Taxes municipales et scolaires</td><td>0,8 % de la valeur de la propriété par année</td></tr>
 <tr><td>Frais de condo</td><td>325 $ par mois, en hausse de 3 % par année</td></tr>
 <tr><td>Réparations et cotisations spéciales</td><td>0,5 % de la valeur de la propriété par année</td></tr>
@@ -309,20 +309,20 @@ body='''
 
 <h2 data-more>Les loyers et les taxes à Montréal</h2>
 <ul>
-<li><strong>Logements vacants :</strong> 5,0 % des appartements locatifs étaient libres en 2026, selon la SCHL.</li>
-<li><strong>Loyers de deux chambres :</strong> les nouveaux locataires payaient 1 590 $ en moyenne, contre 1 332 $ pour ceux qui sont restés, selon la SCHL. L'exemple utilise 2 200 $, un loyer plus élevé choisi pour un logement comparable à un condo de 500 000 $.</li>
+<li><strong>Taux d'inoccupation :</strong> 5,0 % des appartements locatifs étaient inoccupés en 2026, selon la SCHL.</li>
+<li><strong>Loyer d'un logement de deux chambres :</strong> les nouveaux locataires payaient 1 590 $ en moyenne, contre 1 332 $ pour ceux qui sont restés, selon la SCHL. L'exemple utilise 2 200 $, un loyer plus élevé choisi pour un logement comparable à un condo de 500 000 $.</li>
 <li><strong>Hausses de loyer :</strong> pour 2026, le pourcentage de base du Tribunal administratif du logement (TAL) était de 3,1 %. Celui de 2027 n'était pas encore publié le 28 décembre 2026.</li>
-<li><strong>Taxes foncières :</strong> la Ville de Montréal annonce une hausse moyenne de 6,5 % des charges fiscales pour les immeubles résidentiels en 2027.</li>
+<li><strong>Taxes foncières :</strong> la Ville de Montréal a annoncé une hausse moyenne de 6,5 % des charges fiscales pour les immeubles résidentiels en 2027.</li>
 </ul>
 
-<h2 data-more>Ce que l'exemple ne compte pas</h2>
+<h2 data-more>Ce que l'exemple n'inclut pas</h2>
 <ul>
 <li>Le taux hypothécaire peut changer à chaque renouvellement.</li>
 <li>Les programmes pour premiers acheteurs aideraient le propriétaire. Consultez <a href="{link:firstbuyer}">Premier acheteur au Québec</a>.</li>
-<li>Les grosses réparations peuvent dépasser 0,5 % par année.</li>
-<li>L'impôt sur les placements n'est pas compté. Un compte non enregistré ou un retrait de REER peut en entraîner.</li>
+<li>Des réparations majeures peuvent coûter plus de 0,5 % par année.</li>
+<li>L'impôt sur les placements n'est pas inclus. Un compte non enregistré ou un retrait de REER peut en entraîner.</li>
 <li>Un propriétaire qui déménage souvent paie chaque fois des frais d'achat et de vente.</li>
-<li>Le prix des propriétés et les placements ne montent pas en ligne droite. Les deux peuvent baisser pendant des années.</li>
+<li>Le prix des propriétés et les placements n'augmentent pas en ligne droite. Les deux peuvent baisser pendant des années.</li>
 </ul>
 {FAQ}
 <hr>
@@ -330,11 +330,11 @@ body='''
 <h2>Sources</h2>
 <ul class="sources">
 <li>SCHL, <a href="https://www.cmhc-schl.gc.ca/professionals/housing-markets-data-and-research/market-reports/rental-market-reports-major-centres?selected=montrealDiv">Rapport sur le marché locatif 2026, Montréal</a> (décembre 2026, en anglais)</li>
-<li>Tribunal administratif du logement, <a href="https://www.tal.gouv.qc.ca/en/renewal-of-the-lease-and-fixing-of-rent/applicable-percentages-to-the-criteria-for-the-fixing-of-rent">Pourcentages applicables à la fixation de loyer</a> (en anglais)</li>
-<li>Institut de planification financière et FP Canada, <a href="https://institutpf.org/assets/Documents/Normes-projection/InstituteFP-PAG2026.pdf">Normes d'hypothèses de projection 2026</a> (avril 2026, en anglais)</li>
+<li>Tribunal administratif du logement, <a href="https://www.tal.gouv.qc.ca/fr/reconduction-du-bail-et-fixation-de-loyer/pourcentages-applicables-aux-criteres-de-fixation-de-loyer">Pourcentages applicables aux critères de fixation de loyer</a></li>
+<li>Institut de planification financière et FP Canada, <a href="https://institutpf.org/assets/Documents/Normes-projection/InstitutPF-NHP2026.pdf">Normes d'hypothèses de projection 2026</a> (avril 2026)</li>
 <li>Ville de Montréal, <a href="https://montreal.ca/articles/taux-de-taxes-pour-2027-122748">Taux de taxes pour 2027</a> et <a href="https://montreal.ca/articles/budget-2027-et-pdi-2027-2036-de-montreal-122187">Budget 2027</a></li>
 <li>Comité de gestion de la taxe scolaire de l'île de Montréal, <a href="https://www.cgtsim.qc.ca/comprendre-la-taxe-scolaire/">Comprendre la taxe scolaire</a> (2026-2027)</li>
-<li>Ville de Montréal, <a href="https://montreal.ca/en/articles/how-property-transfer-duties-are-calculated-9279">Calcul des droits de mutation immobilière</a> (en anglais)</li>
+<li>Ville de Montréal, <a href="https://montreal.ca/articles/comment-sont-calcules-les-droits-sur-les-mutations-immobilieres-9279">Comment sont calculés les droits sur les mutations immobilières</a></li>
 <li>Projection sur 30 ans : calculs de l'auteur à partir des hypothèses ci-dessus</li>
 </ul>
 ''',
@@ -356,7 +356,7 @@ short="Avant de prêter, la banque vérifie que vous pourriez faire les versemen
 body='''
 <h2>Comment fonctionne le test</h2>
 <ol>
-<li><strong>Trouver le taux du test.</strong> Si votre taux est de 4,44 %, la banque vous teste à 6,44 %.</li>
+<li><strong>Trouver le taux du test.</strong> Si votre taux est de 4,44 %, la banque vous évalue à 6,44 %.</li>
 <li><strong>Calculer le versement</strong> à ce taux plus élevé.</li>
 <li><strong>Le comparer à votre revenu.</strong> Avec l'assurance de la SCHL, les frais de logement peuvent prendre jusqu'à 39 % de votre revenu avant impôt, et toutes vos dettes ensemble, jusqu'à 44 %.</li>
 </ol>
@@ -371,7 +371,7 @@ body='''
 <h2>Quand il s'applique</h2>
 <div class="tablewrap"><table class="txt"><thead><tr><th>Situation</th><th>Test de résistance?</th></tr></thead><tbody>
 <tr><td>Achat avec moins de 20 % de mise de fonds</td><td>Oui</td></tr>
-<tr><td>Achat avec 20 % ou plus, dans une banque</td><td>Oui</td></tr>
+<tr><td>Achat avec 20 % ou plus de mise de fonds, dans une banque</td><td>Oui</td></tr>
 <tr><td>Refinancement ou prêt plus élevé</td><td>Oui</td></tr>
 <tr><td>Renouvellement chez le même prêteur</td><td>Non</td></tr>
 <tr><td>Changement de prêteur au renouvellement, avec le même solde et le même nombre d'années restantes</td><td>Non</td></tr>
@@ -383,10 +383,10 @@ body='''
 <tr><td>30 ans au lieu de 25</td><td>environ 719 000 $</td></tr>
 <tr><td>Taux variable de 3,95 %</td><td>environ 703 000 $</td></tr>
 <tr><td>Frais de condo de 400 $ par mois</td><td>environ 642 000 $</td></tr>
-<tr><td>Autres prêts de 1 200 $ par mois</td><td>environ 585 000 $</td></tr>
+<tr><td>Paiements d'autres prêts de 1 200 $ par mois</td><td>environ 585 000 $</td></tr>
 </tbody></table></div>
 <p>Rembourser un prêt auto ou une carte de crédit avant de faire la demande peut faire une vraie différence.</p>
-<p><strong>Nouveau le 1er février 2027 :</strong> les premiers acheteurs et les acheteurs d'une habitation neuve qui mettent au moins 20 % pourront obtenir une hypothèque assurée sur 30 ans, pour une habitation de moins de 1 500 000 $.</p>
+<p><strong>Nouveau le 1er février 2027 :</strong> les premiers acheteurs et les acheteurs d'une habitation neuve qui versent une mise de fonds d'au moins 20 % pourront obtenir une hypothèque assurée sur 30 ans, pour une habitation de moins de 1 500 000 $.</p>
 
 <h2 data-more>Ce qui compte dans les deux limites</h2>
 <ul>
@@ -412,9 +412,9 @@ body='''
 <ul class="sources">
 <li>BSIF, <a href="https://www.osfi-bsif.gc.ca/en/supervision/financial-institutions/banks/minimum-qualifying-rate-uninsured-mortgages">Taux admissible minimal des prêts hypothécaires non assurés</a> (en anglais)</li>
 <li>BSIF, <a href="https://www.osfi-bsif.gc.ca/en/guidance/guidance-library/osfi-exempts-uninsured-mortgage-straight-switches-prescribed-mqr-implements-portfolio-lti-limits">Changement de prêteur et limites prêt-revenu</a> (21 novembre 2024, en anglais)</li>
-<li>SCHL, <a href="https://www.cmhc-schl.gc.ca/en/finance-and-investing/mortgage-loan-insurance/mortgage-loan-insurance-homeownership-programs/cmhc-purchase">SCHL Achat</a> et <a href="https://www.cmhc-schl.gc.ca/professionals/project-funding-and-mortgage-financing/mortgage-loan-insurance/calculating-gds-tds">Calcul de l'ABD et de l'ATD</a> (en anglais)</li>
+<li>SCHL, <a href="https://assets.cmhc-schl.gc.ca/sf/project/cmhc/pdfs/factsheets/new/cmhc-purchase-fact-sheet-fr.pdf">SCHL Achat</a> et <a href="https://www.cmhc-schl.gc.ca/professionals/project-funding-and-mortgage-financing/mortgage-loan-insurance/calculating-gds-tds">Calcul de l'ABD et de l'ATD</a> (en anglais)</li>
 <li>Autorité des marchés financiers, <a href="https://lautorite.qc.ca/fileadmin/lautorite/reglementation/lignes-directrices-assurance/ligne-directrice-pretshypothecaires-residentiels_an.pdf">Ligne directrice sur l'octroi de prêts hypothécaires résidentiels</a> (en anglais)</li>
-<li>Banque du Canada, <a href="https://www.bankofcanada.ca/2024/11/canadas-mortgage-market-a-question-of-balance/">Le marché hypothécaire du Canada</a> et <a href="https://www.bankofcanada.ca/2024/11/staff-analytical-note-2024-25/">la hausse des taux de 2022 et 2023</a> (novembre 2024, en anglais)</li>
+<li>Banque du Canada, <a href="https://www.banqueducanada.ca/2024/11/marche-hypothecaire-canadien-question-equilibre/">Le marché hypothécaire canadien</a> et <a href="https://www.banqueducanada.ca/2024/11/note-analytique-personnel-2024-25/">la hausse des taux de 2022 et 2023</a> (novembre 2024)</li>
 <li>Ministère des Finances du Canada, <a href="https://www.canada.ca/en/department-finance/news/2026/12/low-ratio-mortgage-insurance-rule-changes.html">Changements aux règles de l'assurance hypothécaire</a> (21 décembre 2026, en anglais)</li>
 <li>nesto, <a href="https://www.nesto.ca/mortgage-rates/location/quebec/montreal/">Taux hypothécaires à Montréal</a> (taux affichés le 24 décembre 2026, en anglais)</li>
 </ul>
@@ -432,7 +432,7 @@ title='Taux fixe ou variable : comment comparer les deux',
 seo='Taux fixe ou variable : comparaison pour une hypothèque en 2027',
 desc="Taux fixe ou variable? Le fonctionnement de chacun, les taux à la fin de décembre 2026 et ce que coûte une hypothèque de 400 000 $ si les taux montent, baissent ou restent stables.",
 summary="Le fonctionnement de chaque type de taux, et ce que coûte une hypothèque de 400 000 $ si les taux montent, baissent ou restent stables.",
-tags=['taux fixe', 'taux variable', 'hypothèque', 'taux préférentiel', 'Banque du Canada', 'intérêt', 'pénalité', 'taux de déclenchement'],
+tags=['taux fixe', 'taux variable', 'hypothèque', 'taux préférentiel', 'Banque du Canada', 'intérêt', 'pénalité', 'taux limite', 'taux de déclenchement', 'trigger rate'],
 related=['stress', 'rentbuy', 'closing'], calc=['mortgage', 'renew'],
 short="Un taux fixe reste le même pendant tout le terme. Un taux variable monte ou baisse avec le taux de la Banque du Canada. À la fin de décembre 2026, les taux variables sont plus bas au départ, mais la Banque du Canada vient de hausser son taux deux fois de suite.",
 body='''
@@ -468,13 +468,13 @@ body='''
 
 <h2 data-more>Deux sortes d'hypothèques à taux variable</h2>
 <p><strong>Le versement change.</strong> Quand les taux montent, votre versement monte. Vous remboursez le prêt au rythme prévu.</p>
-<p><strong>Le versement reste le même.</strong> Quand les taux montent, une plus grande partie du versement va à l'intérêt et une plus petite au prêt. Si les taux montent assez, vous atteignez le <strong>taux de déclenchement</strong>, et le prêteur peut augmenter votre versement. Ce taux est inscrit dans votre contrat.</p>
+<p><strong>Le versement reste le même.</strong> Quand les taux montent, une plus grande partie du versement va à l'intérêt et une plus petite au prêt. Si les taux montent suffisamment, vous atteignez le <strong>taux limite</strong> (<em>trigger rate</em> en anglais), et le prêteur peut augmenter votre versement. Ce taux est inscrit dans votre contrat.</p>
 
 <h2 data-more>Le coût pour mettre fin à l'hypothèque plus tôt</h2>
 <p>Une vente, un déménagement ou une séparation peut vous amener à mettre fin à votre hypothèque avant la fin du terme.</p>
 <ul>
 <li><strong>Taux variable :</strong> la pénalité est habituellement de trois mois d'intérêt.</li>
-<li><strong>Taux fixe :</strong> c'est habituellement le plus élevé entre trois mois d'intérêt et le différentiel de taux d'intérêt. Ce différentiel compense le prêteur lorsque les taux ont baissé. Dans un exemple de l'AMF, la pénalité est de 3 280 $ pour un solde de 200 000 $ avec quatre ans à faire.</li>
+<li><strong>Taux fixe :</strong> c'est habituellement le plus élevé entre trois mois d'intérêt et le différentiel de taux d'intérêt. Ce différentiel compense le prêteur lorsque les taux ont baissé. Dans un exemple de l'AMF, la pénalité est de 3 280 $ pour un solde de 200 000 $ et quatre ans restants au terme.</li>
 </ul>
 <p>Le calcul varie un peu d'un prêteur à l'autre. Votre contrat l'explique, et vous pouvez demander au prêteur de le faire pour vous.</p>
 
@@ -496,12 +496,12 @@ body='''
 <p class="disc">Cet article est fourni à titre d'information générale. Il ne constitue pas un avis financier. Les taux changent souvent. Un prêteur ou un courtier hypothécaire peut vous donner les taux et les conditions pour votre situation.</p>
 <h2>Sources</h2>
 <ul class="sources">
-<li>Banque du Canada, <a href="https://www.bankofcanada.ca/2026/12/fad-press-release-2026-12-09/">Décision du 9 décembre 2026</a> (en anglais)</li>
-<li>Agence de la consommation en matière financière du Canada, <a href="https://www.canada.ca/en/financial-consumer-agency/services/mortgages/interest-on-mortgages.html">Intérêts hypothécaires</a> (en anglais)</li>
+<li>Banque du Canada, <a href="https://www.banqueducanada.ca/2026/12/fad-communique-2026-12-09/">Décision du 9 décembre 2026</a></li>
+<li>Agence de la consommation en matière financière du Canada, <a href="https://www.canada.ca/fr/agence-consommation-matiere-financiere/services/hypotheques/interet-hypotheques.html">Intérêt des hypothèques</a></li>
 <li>Autorité des marchés financiers, <a href="https://lautorite.qc.ca/en/general-public/personal-finances/mortgages/penalties-for-breaking-your-mortgage">Pénalités en cas de rupture de l'hypothèque</a> (en anglais)</li>
 <li>nesto, <a href="https://www.nesto.ca/mortgage-rates/location/quebec/montreal/">Taux hypothécaires à Montréal</a> (taux affichés le 24 décembre 2026, en anglais)</li>
-<li>Banque du Canada, <a href="https://www.bankofcanada.ca/2024/11/canadas-mortgage-market-a-question-of-balance/">Le marché hypothécaire du Canada</a>, <a href="https://www.bankofcanada.ca/2020/05/whats-behind-your-mortgage-rate/">Ce qui détermine votre taux hypothécaire</a> et <a href="https://www.bankofcanada.ca/2026/07/bank-canada-publishes-2027-schedule-policy-interest-rate-announcements-other-major-publications/">Calendrier de 2027</a> (en anglais)</li>
-<li>Statistique Canada, <a href="https://www150.statcan.gc.ca/n1/daily-quotidien/261214/dq261214a-eng.htm">Indice des prix à la consommation, novembre 2026</a> (14 décembre 2026, en anglais)</li>
+<li>Banque du Canada, <a href="https://www.banqueducanada.ca/2024/11/marche-hypothecaire-canadien-question-equilibre/">Le marché hypothécaire canadien</a>, <a href="https://www.banqueducanada.ca/2026/07/banque-canada-publie-calendrier-2027-annonces-taux-directeur-autres-grandes-publications/">Calendrier de 2027</a> et <a href="https://www.bankofcanada.ca/2020/05/whats-behind-your-mortgage-rate/">Ce qui détermine votre taux hypothécaire</a> (en anglais)</li>
+<li>Statistique Canada, <a href="https://www150.statcan.gc.ca/n1/daily-quotidien/261214/dq261214a-fra.htm">Indice des prix à la consommation, novembre 2026</a> (14 décembre 2026)</li>
 </ul>
 ''',
 faq=[
@@ -518,7 +518,7 @@ desc="Ce que sont un marché acheteur, un marché vendeur et un marché équilib
 summary="Ce que chaque marché change pour l'acheteur et le vendeur, comment on le mesure, et où en est Montréal à la fin de 2026.",
 tags=['marché acheteur', 'marché vendeur', 'marché équilibré', "mois d'inventaire", 'Montréal', 'marché immobilier', 'négociation', 'acheter', 'vendre'],
 related=['assessment', 'values', 'rentbuy'], calc=[],
-short="Dans un marché vendeur, il y a plus d'acheteurs que de propriétés à vendre : le vendeur a l'avantage. Dans un marché acheteur, il y a plus de propriétés que d'acheteurs : l'acheteur a plus de choix et peut négocier davantage. Dans un marché équilibré, personne n'a d'avantage clair.",
+short="Dans un marché vendeur, il y a plus d'acheteurs que de propriétés à vendre : le vendeur a l'avantage. Dans un marché acheteur, il y a plus de propriétés que d'acheteurs : l'acheteur a plus de choix et peut négocier davantage. Dans un marché équilibré, aucune des deux parties n'a d'avantage clair.",
 body='''
 <h2>Comment on le mesure au Québec</h2>
 <p>L'Association professionnelle des courtiers immobiliers du Québec (APCIQ) utilise les <strong>mois d'inventaire</strong>. C'est le temps qu'il faudrait pour vendre toutes les propriétés à vendre, au rythme des 12 derniers mois.</p>
@@ -528,7 +528,7 @@ body='''
 <h2>Ce que cela change pour vous</h2>
 <div class="tablewrap"><table class="txt"><thead><tr><th></th><th>Marché vendeur</th><th>Marché acheteur</th></tr></thead><tbody>
 <tr><td><strong>Choix</strong></td><td>Peu de propriétés, beaucoup d'acheteurs</td><td>Beaucoup de propriétés, moins d'acheteurs</td></tr>
-<tr><td><strong>Hausse des prix</strong></td><td>Généralement forte</td><td>Généralement faible, parfois négative</td></tr>
+<tr><td><strong>Hausse des prix</strong></td><td>Généralement élevée</td><td>Généralement faible, parfois négative</td></tr>
 <tr><td><strong>Offres</strong></td><td>Plusieurs offres possibles, parfois au-dessus du prix demandé et avec peu de conditions</td><td>L'acheteur a plus de pouvoir de négociation</td></tr>
 </tbody></table></div>
 <p class="cnote">Selon l'APCIQ pour les prix, et l'Association canadienne de l'immobilier pour les offres.</p>
@@ -537,7 +537,7 @@ body='''
 <p>En novembre 2026, les ventes dans la région de Montréal étaient plus faibles qu'un an plus tôt, et il y avait plus de propriétés à vendre. Selon l'APCIQ :</p>
 <ul>
 <li><strong>Condos et plex sur l'île de Montréal :</strong> marché équilibré.</li>
-<li><strong>Ailleurs dans la région :</strong> les vendeurs avaient encore l'avantage, mais moins qu'avant.</li>
+<li><strong>Partout ailleurs dans la région :</strong> les vendeurs avaient encore l'avantage, mais moins qu'avant.</li>
 </ul>
 <p>Deux acheteurs de la même région, le même mois, peuvent donc faire face à des marchés très différents.</p>
 
@@ -569,7 +569,7 @@ body='''
 <p class="disc">Cet article est fourni à titre d'information générale. Il ne constitue pas un avis financier, juridique ou immobilier. Les conditions du marché changent.</p>
 <h2>Sources</h2>
 <ul class="sources">
-<li>APCIQ, <a href="https://com.apciq.ca/fsmi-stats/definitions/fsmi-definitions-en.pdf">Définitions de l'inventaire et des conditions du marché</a> (en anglais)</li>
+<li>APCIQ, <a href="https://com.apciq.ca/relance/marche-immobilier/definitions-fr.pdf">Définitions de l'inventaire et des conditions du marché</a></li>
 <li>APCIQ, <a href="https://www.globenewswire.com/news-release/2026/12/04/3415539/0/en/montreal-cma-supply-growth-accelerates-as-buyers-take-a-cautious-approach.html">Région de Montréal, novembre 2026</a> (4 décembre 2026, en anglais)</li>
 <li>APCIQ, <a href="https://www.globenewswire.com/news-release/2026/10/14/3380962/0/en/quebec-s-residential-real-estate-market-continues-to-transition-yet-most-markets-remain-seller-friendly.html">Québec, troisième trimestre de 2026</a> (14 octobre 2026, en anglais)</li>
 <li>ACI, <a href="https://creastats.crea.ca/en-CA/">Statistiques nationales de novembre 2026</a> (15 décembre 2026) et <a href="https://www.crea.ca/cafe/what-does-a-sellers-market-mean-for-buyers/">Ce qu'un marché vendeur change pour l'acheteur</a> (en anglais)</li>
@@ -614,7 +614,7 @@ body='''
 </ul>
 
 <h2>Si la propriété a été vendue sans garantie légale</h2>
-<p>Quand une propriété est vendue « sans garantie légale, aux risques et périls de l'acheteur », vous perdez presque toute cette protection. Le vendeur peut même avoir connu un problème et n'en avoir rien dit. Il faudrait prouver la <strong>fraude</strong>, c'est-à-dire que le vendeur vous a trompé délibérément.</p>
+<p>Quand une propriété est vendue « sans garantie légale, aux risques et périls de l'acheteur », vous perdez la plus grande partie de cette protection. Le vendeur peut même avoir connu un problème et n'en avoir rien dit. Il faudrait prouver le <strong>dol</strong> (la fraude), c'est-à-dire que le vendeur vous a trompé délibérément.</p>
 <p>Les constructeurs et les autres vendeurs professionnels ne peuvent pas utiliser cette clause. Consultez <a href="{link:warranty}">Pourquoi tant de propriétés au Québec sont-elles vendues sans garantie légale?</a></p>
 
 <h2 data-more>Le rôle de l'inspection</h2>
@@ -627,21 +627,21 @@ body='''
 
 <h2 data-more>Les délais en détail</h2>
 <ul>
-<li><strong>Avis écrit :</strong> dans un délai raisonnable après la découverte. En règle générale, Éducaloi parle de six mois. Le délai peut être plus long, par exemple si le problème n'apparaît qu'à une saison.</li>
+<li><strong>Avis écrit :</strong> dans un délai raisonnable après la découverte. En règle générale, un délai de six mois est raisonnable, selon Éducaloi. Il peut être plus long, par exemple si le problème n'apparaît qu'à une saison.</li>
 <li><strong>Aller devant le tribunal :</strong> trois ans à partir du jour de la découverte, et non du jour de l'achat.</li>
 <li><strong>Un vice qui apparaît lentement :</strong> le délai pour l'avis commence quand vous avez pu soupçonner sa gravité et son étendue. Il est plus prudent d'agir tôt.</li>
 </ul>
 
 <h2 data-more>Un exemple</h2>
 <p><em>Cet exemple est fictif.</em></p>
-<p>Vous achetez une maison à Laval en juin 2026. En avril 2027, l'eau entre dans le sous-sol fini. Derrière le mur, vous trouvez une vieille fissure dans la fondation, avec des traces de réparation. Un expert évalue les travaux à 28 000 $.</p>
+<p>Vous achetez une maison à Laval en juin 2026. En avril 2027, de l'eau s'infiltre dans le sous-sol fini. Derrière le mur, vous trouvez une vieille fissure dans la fondation, avec des traces d'une ancienne réparation. Un expert évalue les travaux à 28 000 $.</p>
 <ul>
-<li><strong>Tout de suite :</strong> prenez des photos, arrêtez l'eau et gardez les factures.</li>
+<li><strong>Tout de suite :</strong> prenez des photos, arrêtez l'infiltration et gardez les reçus.</li>
 <li><strong>Dans les semaines suivantes :</strong> écrivez au vendeur et invitez-le à venir voir le problème.</li>
 <li><strong>Ensuite :</strong> demandez à un expert si le problème existait avant la vente.</li>
 <li><strong>Sans entente :</strong> envoyez une mise en demeure, puis déposez une demande avant avril 2030.</li>
 </ul>
-<p>L'ancienne réparation pourrait aider à montrer que le vendeur était au courant.</p>
+<p>Cette ancienne réparation pourrait aider à montrer que le vendeur était au courant.</p>
 
 <h2 data-more>Petites créances ou tribunal ordinaire</h2>
 <p>La Division des petites créances entend les demandes d'au plus <strong>15 000 $</strong>, sans compter les intérêts. En général, les gens doivent s'y représenter eux-mêmes, sans avocat. Une demande plus élevée va devant un tribunal ordinaire, à moins de la réduire à ce montant. La médiation est obligatoire et gratuite, jusqu'à trois heures, pour les demandes de 5 000 $ ou moins. Au-delà, elle est facultative.</p>
@@ -653,10 +653,10 @@ body='''
 <p class="disc">Cet article est fourni à titre d'information générale. Il ne constitue pas un avis juridique. Le Code civil y est résumé, et non cité. Chaque cas dépend des faits; un avocat ou un notaire peut évaluer le vôtre.</p>
 <h2>Sources</h2>
 <ul class="sources">
-<li>Éducaloi, <a href="https://educaloi.qc.ca/en/capsules/hidden-defects-in-homes/">Les vices cachés dans une maison</a> et <a href="https://educaloi.qc.ca/en/capsules/hidden-defects-in-buildings-what-can-you-do">Que faire?</a> (en anglais)</li>
+<li>Éducaloi, <a href="https://educaloi.qc.ca/capsules/le-vice-cache-dans-un-immeuble/">Le vice caché dans un immeuble</a> et <a href="https://educaloi.qc.ca/capsules/etapes-a-suivre-en-cas-de-vice-cache-dans-un-immeuble/">Étapes à suivre en cas de vice caché</a></li>
 <li>OACIQ, <a href="https://www.oaciq.com/en/general-public/your-protections/shedding-light-on-hidden-defects/">Les vices cachés</a> et <a href="https://www.oaciq.com/en/general-public/residential-sale/the-legal-warranty-of-ownership-and-quality/">La garantie légale</a> (en anglais)</li>
 <li>OACIQ, <a href="https://www.oaciq.com/en/general-public/your-protections/the-interpretation-of-the-clause-of-sale-without-legal-warranty-has-evolved/">La clause de vente sans garantie légale « aux risques et périls de l'acheteur »</a> (en anglais)</li>
-<li>Éducaloi, <a href="https://educaloi.qc.ca/en/capsules/buying-without-a-legal-warranty/">Acheter sans garantie légale</a> (en anglais)</li>
+<li>Éducaloi, <a href="https://educaloi.qc.ca/capsules/immobilier-acheter-sans-garantie-legale/">Immobilier : acheter sans garantie légale</a></li>
 <li>Gouvernement du Québec, <a href="https://www.quebec.ca/justice-et-etat-civil/petites-creances/poursuivre/somme-maximale">Somme maximale aux petites créances</a>, et, en anglais, <a href="https://www.quebec.ca/en/justice-and-civil-status/small-claims/representing-party/mandate">représentation</a> et <a href="https://www.quebec.ca/en/justice-and-civil-status/small-claims/mediation-arbitration-small-claims/compulsory-mediation">médiation obligatoire</a></li>
 <li>Régie du bâtiment du Québec, <a href="https://www.rbq.gouv.qc.ca/en/you-are/citizen/buying-or-building-a-property/pre-purchase-inspection/">Inspection préachat</a> (en anglais)</li>
 <li>Code civil du Québec, <a href="https://www.legisquebec.gouv.qc.ca/fr/document/lc/CCQ-1991">articles 1604, 1726, 1728, 1731, 1733, 1739 et 2925</a> (à jour au 15 octobre 2026)</li>
@@ -666,5 +666,5 @@ faq=[
 ("Puis-je réparer d'abord et réclamer ensuite?", "Seulement pour des réparations urgentes, lorsqu'il y a un danger ou un risque de dommages graves. Pour le reste, le vendeur doit d'abord avoir la chance de voir le problème."),
 ("Et si le vice apparaît dix ans après la vente?", "Il peut encore être couvert s'il existait déjà au moment de l'achat. Les trois ans commencent à la découverte, et non à la vente. Il faut toutefois pouvoir montrer que le problème existait avant la vente."),
 ("Et si l'inspecteur ne l'a pas vu?", "C'est une question distincte de la garantie du vendeur. Un avocat peut vous dire si vous avez un recours contre l'inspecteur. À partir du 1er octobre 2027, tous les inspecteurs en bâtiment du Québec devront détenir un certificat de la Régie du bâtiment du Québec."),
-("Est-ce que cela s'applique à une vente faite par un tribunal?", "Non. Une propriété vendue par ordre d'un tribunal n'a pas de garantie contre les vices cachés."),
+("Est-ce que cela s'applique à une vente sous contrôle de justice?", "Non. Une propriété vendue par ordre d'un tribunal est vendue sans garantie contre les vices cachés."),
 ])

@@ -25,7 +25,7 @@ body='''
 <h2>Qu'est-ce que la garantie légale?</h2>
 <p>Selon le Code civil du Québec, le vendeur a deux obligations principales, soit délivrer le bien et le garantir. Cette garantie s'appelle la <strong>garantie légale</strong> et comporte deux volets.</p>
 <ul>
-<li><strong>Garantie du droit de propriété :</strong> le vendeur est propriétaire du bien, et celui-ci n'est grevé d'aucun droit non dénoncé, empiétement, hypothèque impayée ou restriction de droit public, autres que ceux qui ont été déclarés.</li>
+<li><strong>Garantie du droit de propriété :</strong> le vendeur est propriétaire du bien, et celui-ci n'est grevé d'aucun droit non dénoncé, d'aucun empiétement, d'aucune hypothèque impayée ni d'aucune restriction de droit public, sauf ceux qui ont été déclarés.</li>
 <li><strong>Garantie de qualité :</strong> le bien est exempt de <strong>vices cachés</strong>. Un vice caché est un problème grave qui existait avant la vente, que l'acheteur ignorait et qu'un acheteur prudent et diligent n'aurait pas décelé lors d'une inspection ordinaire.</li>
 </ul>
 <p>Si un vice caché se manifeste après la vente, l'acheteur peut généralement exercer un recours contre le vendeur. Il doit dénoncer le vice au vendeur par écrit dans un délai raisonnable après l'avoir découvert. Les recours possibles comprennent une diminution du prix, le remboursement des coûts de réparation, des dommages-intérêts ou, dans les cas graves, l'annulation de la vente.</p>
@@ -88,7 +88,7 @@ body='''
 <ol>
 <li>Faire faire une inspection préachat, en gardant à l'esprit qu'il s'agit d'une inspection <strong>visuelle</strong> qui ne permet pas de voir derrière les murs.</li>
 <li>Prendre au sérieux chaque signe d'alerte du rapport d'inspection.</li>
-<li>Au besoin, faire appel à un ingénieur en structure, faire inspecter le drain d'égout par caméra ou faire analyser la présence de moisissure ou de pyrite.</li>
+<li>Au besoin, faire appel à un ingénieur en structure, faire inspecter le drain d'égout par caméra ou faire vérifier la présence de moisissure ou de pyrite.</li>
 <li>Examiner les <em>Déclarations du vendeur</em> et poser par écrit des questions sur tout point qui n'est pas clair.</li>
 <li>Prévoir un budget pour les réparations imprévues.</li>
 <li>Demander si une exclusion partielle est possible au lieu d'une exclusion totale.</li>
@@ -102,7 +102,7 @@ body='''
 </ol>
 {FAQ}
 <hr>
-<p class="disc">Cet article est une information de nature générale et ne constitue pas un avis juridique. Chaque situation est différente. Pour obtenir un conseil sur un cas précis, consultez un notaire, un avocat ou un courtier immobilier.</p>
+<p class="disc">Cet article contient de l'information de nature générale et ne constitue pas un avis juridique. Chaque situation est différente. Pour obtenir un conseil sur un cas précis, consultez un notaire, un avocat ou un courtier immobilier.</p>
 <h2>Sources</h2>
 <ul class="sources">
 <li>OACIQ, <a href="https://www.oaciq.com/en/general-public/your-protections/the-interpretation-of-the-clause-of-sale-without-legal-warranty-has-evolved/">The interpretation of the clause of sale without legal warranty "at the buyer's own risk" has evolved</a> (mis à jour le 19 mars 2025, en anglais)</li>
@@ -135,14 +135,14 @@ body='''
 <p class="lead">Lors d'une vente résidentielle avec courtier au Québec, l'un des documents les plus importants que reçoit l'acheteur est le formulaire Déclarations du vendeur, appelé « DV » en français et « DS » (Declarations by the seller) en anglais. Cet article explique ce que contient le formulaire, quand il est obligatoire, pourquoi il est important et quelles sont ses limites.</p>
 <div class="keys"><h2>Points clés</h2><ul>
 <li>La DV est un formulaire obligatoire de l'OACIQ dans lequel le vendeur déclare ce qu'il sait de l'immeuble, notamment les dégâts d'eau, les problèmes de fondation, la toiture, la moisissure, les rénovations et plus encore.</li>
-<li>Elle est exigée lorsqu'un courtier représente une personne physique qui vend un immeuble résidentiel de moins de cinq logements. Les copropriétés divises utilisent un formulaire distinct.</li>
+<li>Elle est exigée lorsqu'un courtier représente une personne physique qui vend un immeuble résidentiel de moins de cinq logements. Les copropriétés divises utilisent un formulaire distinct, la DVD.</li>
 <li>Elle protège l'acheteur, qui peut prendre une décision éclairée, et le vendeur, qui dispose d'une trace écrite de ce qu'il a déclaré.</li>
 <li>Ce n'est <strong>pas</strong> une inspection ni une garantie. Le vendeur répond uniquement en fonction de ce qu'il sait.</li>
 <li>L'acheteur devrait l'examiner attentivement, faire le suivi de chaque « oui » et de chaque case vide, et la remettre à son inspecteur en bâtiment.</li>
 </ul></div>
 
 <h2>Qu'est-ce que la DV?</h2>
-<p>La DV est un formulaire normalisé créé par l'OACIQ, l'organisme qui encadre le courtage immobilier au Québec. Son nom complet est <em>Déclarations du vendeur sur l'immeuble</em> (formulaire DS 00001 dans sa version anglaise). La version actuelle date de juin 2022.</p>
+<p>La DV est un formulaire normalisé créé par l'OACIQ, l'organisme qui encadre le courtage immobilier au Québec. Son nom complet est <em>Déclarations du vendeur sur l'immeuble</em> (formulaire DV 00001). La version actuelle date de juin 2022.</p>
 <p>Le vendeur la remplit avec son courtier au moment de signer le contrat de courtage. L'OACIQ juge très important que le courtier soit présent, afin qu'il puisse approfondir certaines réponses. Il décrit le formulaire comme une sorte de bulletin de l'immeuble.</p>
 <p>Le formulaire est obligatoire depuis juillet 2012.</p>
 
@@ -152,7 +152,7 @@ body='''
 <li>un immeuble résidentiel de <strong>moins de cinq logements</strong>, comme une maison unifamiliale, un duplex, un triplex ou un quadruplex;</li>
 <li>une quote-part d'un immeuble principalement résidentiel détenu en <strong>copropriété indivise</strong>.</li>
 </ul>
-<p>Pour un immeuble en <strong>copropriété divise</strong> (communément appelé condominium), le courtier doit utiliser un autre formulaire, intitulé <em>Déclarations du vendeur sur l'immeuble – Copropriété divise</em> (DSD dans sa version anglaise).</p>
+<p>Pour un immeuble en <strong>copropriété divise</strong> (communément appelé condominium), le courtier doit utiliser un autre formulaire, la DVD (<em>Déclarations du vendeur sur l'immeuble – Copropriété divise</em>).</p>
 <p>Cas particuliers :</p>
 <ul>
 <li><strong>Successions :</strong> le liquidateur qui vend l'immeuble d'une personne décédée doit tout de même remplir le formulaire au meilleur de sa connaissance. Les questions auxquelles il ne peut pas répondre sont laissées en blanc et expliquées à la section D15.</li>
@@ -165,26 +165,26 @@ body='''
 <p>La DV passe l'immeuble en revue, section par section :</p>
 <div class="tablewrap"><table class="txt"><thead><tr><th>Section</th><th>Sujet</th></tr></thead><tbody>
 <tr><td>D1</td><td>Identification de l'immeuble</td></tr>
-<tr><td>D2</td><td>Renseignements généraux : année de construction, occupation, baux, hypothèques et charges, restrictions de droit public, avis de non-conformité, refus d'assurance</td></tr>
-<tr><td>D3</td><td>Le terrain : problèmes de sol, réservoirs d'huile, contamination, accumulation d'eau, ocre</td></tr>
-<tr><td>D4</td><td>Dégâts d'eau : infiltrations et fuites</td></tr>
-<tr><td>D5</td><td>Sous-sol et fondation</td></tr>
-<tr><td>D6</td><td>Vermine : insectes, rongeurs, extermination</td></tr>
+<tr><td>D2</td><td>Informations générales : année de construction, occupation, baux, hypothèques et charges, restrictions de droit public, avis de non-conformité, refus d'assurance</td></tr>
+<tr><td>D3</td><td>Le terrain : problèmes de sol, réservoirs de mazout ou d'huile, contamination, accumulation d'eau, ocre</td></tr>
+<tr><td>D4</td><td>Dommages causés par l'eau : infiltrations et fuites</td></tr>
+<tr><td>D5</td><td>Sous-sol et fondations</td></tr>
+<tr><td>D6</td><td>Animaux indésirables : insectes, rongeurs, extermination</td></tr>
 <tr><td>D7</td><td>Qualité de l'air intérieur : condensation, odeurs, moisissure, pourriture, amiante</td></tr>
 <tr><td>D8</td><td>Toiture : type, âge, remplacement, isolation, accumulation de glace</td></tr>
-<tr><td>D9</td><td>Plomberie et drainage : pompe de puisard, drain français, chauffe-eau, puits ou installation septique, clapet antiretour</td></tr>
+<tr><td>D9</td><td>Plomberie et drainage : pompe d'évacuation, drain français, chauffe-eau, puits ou installation septique, clapet antiretour</td></tr>
 <tr><td>D10</td><td>Énergie : panneau électrique, problèmes, recharge de véhicules électriques</td></tr>
-<tr><td>D11</td><td>Télécommunications : Internet, téléphone, câble</td></tr>
+<tr><td>D11</td><td>Télécommunication : Internet, téléphone, câble</td></tr>
 <tr><td>D12</td><td>Chauffage, climatisation et ventilation</td></tr>
-<tr><td>D13</td><td>Inspections et rapports d'expert antérieurs (radon, pyrite, amiante, qualité de l'eau)</td></tr>
-<tr><td>D14</td><td>Autres renseignements : dommages causés par un incendie ou une inondation, production de drogue ou de cannabis, décès survenus dans l'immeuble, rénovations majeures et permis</td></tr>
+<tr><td>D13</td><td>Rapports d'inspection et autres expertises (radon, pyrite, amiante, qualité de l'eau)</td></tr>
+<tr><td>D14</td><td>Autres informations : dommages causés par un incendie ou une inondation, production de drogue ou de cannabis, décès survenus dans l'immeuble, rénovations majeures et permis</td></tr>
 <tr><td>D15</td><td>Précisions et explications sur toute réponse</td></tr>
 <tr><td>D16</td><td>Signatures</td></tr>
 </tbody></table></div>
 <p>Le vendeur s'engage également à informer son courtier de tout nouveau renseignement survenu après la signature, afin que les déclarations puissent être mises à jour.</p>
 
 <h2>Pourquoi la DV est-elle importante?</h2>
-<p><strong>Pour l'acheteur</strong>, la DV est le document dans lequel le vendeur indique, par écrit et section par section, ce qu'il sait de l'immeuble. Les problèmes connus du vendeur qu'une courte visite ne permet pas de voir, comme une ancienne infiltration d'eau ou un vieux réservoir d'huile, devraient y figurer. L'acheteur peut ainsi décider en toute connaissance de cause.</p>
+<p><strong>Pour l'acheteur</strong>, la DV est le document dans lequel le vendeur indique, par écrit et section par section, ce qu'il sait de l'immeuble. Les problèmes connus du vendeur qu'une courte visite ne permet pas de voir, comme une ancienne infiltration d'eau ou un vieux réservoir de mazout, devraient y figurer. L'acheteur peut ainsi décider en toute connaissance de cause.</p>
 <p>La DV accompagne aussi le dossier :</p>
 <ul>
 <li>Elle est jointe à la <strong>promesse d'achat</strong> et mentionnée à la clause 13.1, ce qui en fait une partie intégrante de la transaction.</li>
@@ -231,10 +231,10 @@ body='''
 </ol>
 {FAQ}
 <hr>
-<p class="disc">Cet article est une information de nature générale et ne constitue pas un avis juridique. Pour obtenir un conseil sur une situation précise, consultez un courtier immobilier, un notaire ou un avocat.</p>
+<p class="disc">Cet article contient de l'information de nature générale et ne constitue pas un avis juridique. Pour obtenir un conseil sur une situation précise, consultez un courtier immobilier, un notaire ou un avocat.</p>
 <h2>Sources</h2>
 <ul class="sources">
-<li>OACIQ, <a href="https://oaciq.com/media/mgapta1a/declarations-seller.pdf">Declarations by the seller of the immovable, form DS 00001, version 06/2022</a> (en anglais)</li>
+<li>OACIQ, <a href="https://www.oaciq.com/media/badfjazf/declarations-vendeur.pdf">Déclarations du vendeur sur l'immeuble, formulaire DV 00001, version 06/2022</a> et <a href="https://www.oaciq.com/media/juclrtmo/declarations-vendeur-copropriete-divise.pdf">Copropriété divise, formulaire DVD 00001, version 03/2023</a></li>
 <li>OACIQ, <a href="https://oaciq.com/en/articles/how-to-use-the-mandatory-form-declarations-by-the-seller-of-the-immovable">How to use the mandatory form Declarations by the seller of the immovable</a> (en anglais)</li>
 <li>OACIQ, <a href="https://www.oaciq.com/en/broker/brokerage-forms-clauses/in-which-situations-the-declarations-by-the-seller-of-the-immovable-ds-or-dsd-form-must-be-used-and/">In which situations the DS or DSD form must be used</a> (en anglais)</li>
 <li>OACIQ, <a href="https://www.oaciq.com/en/articles/the-declarations-by-the-seller-form-for-a-transparent-transaction">The Declarations by the seller form, for a transparent transaction</a> (en anglais)</li>
@@ -242,7 +242,7 @@ body='''
 ''',
 faq=[
 ("La DS et la DV sont-elles le même formulaire?", "Oui. DV signifie <em>Déclarations du vendeur</em>, le nom français; DS est le nom du formulaire en anglais. Les deux termes sont utilisés au Québec."),
-("Les copropriétés ont-elles une DV?", "Les copropriétés divises utilisent un formulaire distinct de l'OACIQ, conçu pour la copropriété (le DSD dans sa version anglaise)."),
+("Les copropriétés ont-elles une DV?", "Les copropriétés divises utilisent un formulaire distinct de l'OACIQ, conçu pour la copropriété : la DVD."),
 ("Le vendeur doit-il remplir la DV lorsqu'il vend sans garantie légale?", "La règle d'utilisation obligatoire de l'OACIQ repose sur le type d'immeuble et de vendeur, et elle ne prévoit aucune exception pour les ventes sans garantie. Même le liquidateur d'une succession doit la remplir au meilleur de sa connaissance. Lorsque la garantie est exclue, la DV devient encore plus importante pour l'acheteur."),
 ("L'acheteur peut-il se passer de l'inspection si la DV ne signale aucun problème?", "Ce n'est pas recommandé. Une DV sans problème signalé signifie que le vendeur n'a connaissance d'aucun problème, et non qu'il n'y en a aucun."),
 ("Qu'arrive-t-il si le vendeur apprend un fait nouveau avant la conclusion de la vente?", "Dans le formulaire, le vendeur s'engage à informer son courtier de tout nouveau renseignement afin que les déclarations puissent être modifiées."),
@@ -253,7 +253,7 @@ slug='prix-demande-et-evaluation-municipale',
 eyebrow='Prix et évaluation',
 title="Pourquoi le prix demandé diffère-t-il de l'évaluation municipale?",
 seo="Prix demandé et évaluation municipale au Québec | Thierry Knafo",
-desc="Pourquoi le prix demandé d'une propriété au Québec peut différer de son évaluation municipale, notamment la date de référence, évaluation de masse, stratégie de prix et rôle de l'évaluation dans les droits de mutation.",
+desc="Pourquoi le prix demandé d'une propriété au Québec peut différer de son évaluation municipale, selon la date de référence, l'évaluation de masse et la stratégie de prix, et le rôle de l'évaluation dans les droits de mutation.",
 summary="Une propriété peut être inscrite à 599 000 $ alors que son évaluation indique 480 000 $. Les deux chiffres mesurent des choses différentes, à des moments différents et à des fins différentes.",
 tags=['évaluation foncière', 'assessment', 'rôle d\'évaluation', 'prix demandé', 'droits de mutation', 'taxe de bienvenue', 'Montréal', 'taxes foncières'],
 related=['values', 'brrrr', 'certificate'],
@@ -284,7 +284,7 @@ body='''
 <p>À titre indicatif, la Ville de Montréal a indiqué que le nouveau rôle a fait augmenter les valeurs moyennes de <strong>12,2 %</strong> pour l'ensemble des immeubles et de <strong>9,6 %</strong> pour les immeubles résidentiels de cinq logements et moins, par rapport au rôle précédent.</p>
 <p>Dans les municipalités de 5 000 habitants ou plus, le rôle est renouvelé tous les trois ans. Les plus petites municipalités peuvent attendre jusqu'à six ans entre deux mises à jour complètes.</p>
 
-<h2>2. L'évaluation est une évaluation de masse</h2>
+<h2>2. L'évaluation est faite en masse</h2>
 <p>Une municipalité doit évaluer des milliers de propriétés à la fois. La Ville de Montréal explique que ses évaluateurs utilisent trois méthodes :</p>
 <ul>
 <li><strong>La comparaison :</strong> l'analyse des prix de vente de propriétés semblables.</li>
@@ -337,22 +337,22 @@ body='''
 <p>À l'inverse, une propriété inscrite <strong>sous</strong> son évaluation n'est pas automatiquement une aubaine. Le marché s'est peut-être affaibli, ou la propriété présente peut-être des problèmes dont le rôle ne tient pas compte.</p>
 
 <h2>Demander la révision de l'évaluation</h2>
-<p>Toute personne ayant un intérêt, et non seulement le propriétaire, peut demander la <strong>révision</strong> de l'évaluation. Lors du dépôt d'un nouveau rôle, le délai est le plus tardif des deux suivants :</p>
+<p>Toute personne ayant un intérêt, et non seulement le propriétaire, peut demander la <strong>révision</strong> de l'évaluation. Lors du dépôt d'un nouveau rôle, la date limite est la plus tardive des deux suivantes :</p>
 <ul>
-<li>le <strong>1er mai</strong> qui suit l'entrée en vigueur du rôle;</li>
+<li>le <strong>1er mai</strong> qui suit l'entrée en vigueur du rôle; ou</li>
 <li>le <strong>60e jour</strong> qui suit l'envoi de l'avis d'évaluation (le 120e jour, dans certains cas, pour une propriété évaluée à 3 000 000 $ ou plus).</li>
 </ul>
 <p>Certaines municipalités exigent des frais pour cette demande; il convient de le vérifier auprès de la municipalité.</p>
 {FAQ}
 <hr>
-<p class="disc">Cet article est une information de nature générale et ne constitue pas un avis financier ou juridique. Les chiffres sont ceux publiés en date de décembre 2026 et peuvent changer.</p>
+<p class="disc">Cet article contient de l'information de nature générale et ne constitue pas un avis financier ou juridique. Les chiffres sont ceux publiés en date de décembre 2026 et peuvent changer.</p>
 <h2>Sources</h2>
 <ul class="sources">
 <li>Gouvernement du Québec, <a href="https://www.quebec.ca/habitation-territoire/information-fonciere/evaluation-fonciere/a-propos">À propos de l'évaluation foncière municipale</a></li>
 <li>Gouvernement du Québec, <a href="https://www.quebec.ca/habitation-territoire/information-fonciere/evaluation-fonciere/demander-revision">Demander la révision du rôle d'évaluation foncière</a></li>
 <li>Ville de Montréal, <a href="https://montreal.ca/communiques-de-presse/depot-des-roles-devaluation-fonciere-de-lagglomeration-de-montreal-pour-2026-2027-2028">Dépôt des rôles d'évaluation foncière 2026-2027-2028</a> (10 septembre 2025)</li>
 <li>Ville de Montréal, <a href="https://montreal.ca/sujets/valeur-fonciere-dune-propriete">Valeur foncière d'une propriété</a></li>
-<li>Ville de Montréal, <a href="https://montreal.ca/en/articles/how-property-transfer-duties-are-calculated-9279">How property transfer duties are calculated</a> (en anglais) et <a href="https://montreal.ca/en/topics/tour-your-property-city-assessor">Tour of your property by a city assessor</a> (en anglais)</li>
+<li>Ville de Montréal, <a href="https://montreal.ca/articles/comment-sont-calcules-les-droits-sur-les-mutations-immobilieres-9279">Comment sont calculés les droits sur les mutations immobilières</a> et <a href="https://montreal.ca/en/topics/tour-your-property-city-assessor">Tour of your property by a city assessor</a> (en anglais)</li>
 <li>Gouvernement du Québec, <a href="https://www.quebec.ca/gouvernement/gestion-municipale/finances-fiscalite-municipales/fiscalite/droits-mutations-immobilieres">Droits sur les mutations immobilières</a></li>
 </ul>
 ''',
@@ -447,7 +447,7 @@ body='''
 <p><strong>Pour les vendeurs :</strong></p>
 <ol>
 <li>Retrouver le certificat existant et en vérifier la date.</li>
-<li>Dresser la liste de toutes les modifications apportées depuis, comme une piscine, un cabanon, clôture, terrasse, agrandissement ou aménagements paysagers.</li>
+<li>Dresser la liste de toutes les modifications apportées depuis, comme une piscine, un cabanon, une clôture, une terrasse, un agrandissement ou des aménagements paysagers.</li>
 <li>Si le certificat a plus de 10 ans ou ne correspond plus à la propriété, en commander un nouveau dès que la décision de vendre est prise.</li>
 </ol>
 <p><strong>Pour les acheteurs :</strong></p>
@@ -458,13 +458,13 @@ body='''
 </ol>
 {FAQ}
 <hr>
-<p class="disc">Cet article est une information de nature générale et ne constitue pas un avis juridique. Pour obtenir un conseil sur une propriété précise, consultez un arpenteur-géomètre, un notaire ou un courtier immobilier. Les honoraires indiqués sont les tarifs suggérés pour 2026 et peuvent changer.</p>
+<p class="disc">Cet article contient de l'information de nature générale et ne constitue pas un avis juridique. Pour obtenir un conseil sur une propriété précise, consultez un arpenteur-géomètre, un notaire ou un courtier immobilier. Les honoraires indiqués sont les tarifs suggérés pour 2026 et peuvent changer.</p>
 <h2>Sources</h2>
 <ul class="sources">
 <li>Ordre des arpenteurs-géomètres du Québec, <a href="https://oagq.qc.ca/wp-content/uploads/2026/06/faq-pour-public-sujets-generaux.pdf">FAQ pour le public, sujets généraux</a></li>
 <li>Ordre des arpenteurs-géomètres du Québec, <a href="https://oagq.qc.ca/wp-content/uploads/2026/01/guide-des-tarifs-suggeres-2026.pdf">Guide des tarifs suggérés 2026</a></li>
 <li>OACIQ, <a href="https://oaciq.com/en/articles/importance-of-an-up-to-date-certificate-of-location">Importance of an up-to-date certificate of location</a> (en anglais)</li>
-<li>Éducaloi, <a href="https://educaloi.qc.ca/en/capsules/why-ask-certificate-of-location/">Why ask for a certificate of location</a> (en anglais)</li>
+<li>Éducaloi, <a href="https://educaloi.qc.ca/capsules/acheteurs-pourquoi-exiger-certificat-de-localisation/">Acheteurs : pourquoi exiger un certificat de localisation?</a></li>
 <li>Gouvernement du Québec, <a href="https://www.quebec.ca/habitation-territoire/achat-vente/certificat-localisation">Certificat de localisation</a></li>
 </ul>
 ''',
@@ -479,15 +479,15 @@ slug='strategie-brrrr-quebec',
 eyebrow='Investissement',
 title='Le fonctionnement réel de la stratégie BRRRR (acheter, rénover, refinancer, répéter) au Québec',
 seo='La stratégie BRRRR au Québec, ses règles, ses risques et un exemple | Thierry Knafo',
-desc="Le fonctionnement de la stratégie BRRRR (acheter, rénover, louer, refinancer, répéter) au Québec, notamment le plafond de refinancement de 80 %, simulation de crise, droits de mutation, loyers encadrés et exemple chiffré.",
+desc="Le fonctionnement de la stratégie BRRRR (acheter, rénover, louer, refinancer, répéter) au Québec, avec le plafond de refinancement de 80 %, le test de résistance, les droits de mutation, les loyers encadrés et un exemple chiffré.",
 summary="Acheter, améliorer, louer, puis refinancer pour récupérer du capital en vue du prochain achat. Son fonctionnement au Québec, les règles applicables et les éléments à considérer avant de l'utiliser.",
 tags=['BRRRR', 'refinancement', 'refinance', 'investissement', 'plex', 'immeuble locatif', 'TAL', 'droits de mutation'],
 related=['ds', 'assessment', 'warranty'],
 body='''
 <p class="lead">La stratégie BRRRR (de l'anglais <em>Buy, Rehab, Rent, Refinance, Repeat</em>, soit acheter, rénover, louer, refinancer, répéter) est une façon de bâtir un portefeuille locatif. L'investisseur acquiert une propriété, l'améliore, la loue, puis la refinance pour récupérer du capital en vue de la prochaine acquisition. Elle comporte des risques importants. Cet article explique son fonctionnement au Québec, les règles qui s'appliquent et les éléments à évaluer avant de l'utiliser.</p>
 <div class="keys"><h2>Points clés</h2><ul>
-<li>Le principe consiste à acquérir une propriété sous son potentiel, l'améliorer, la louer, puis emprunter sur sa valeur accrue pour récupérer du capital en vue du prochain achat.</li>
-<li>Au Canada, un refinancement sans assurance prêt est plafonné à <strong>80 % de la valeur de la propriété</strong>. Une partie du capital investi y demeure donc, sauf si la valeur augmente beaucoup.</li>
+<li>Le principe consiste à acquérir une propriété sous son potentiel, à l'améliorer, à la louer, puis à emprunter sur sa valeur accrue pour récupérer du capital en vue du prochain achat.</li>
+<li>Au Canada, un refinancement sans assurance prêt hypothécaire est plafonné à <strong>80 % de la valeur de la propriété</strong>. Une partie du capital investi y demeure donc, sauf si la valeur augmente beaucoup.</li>
 <li>Le Québec ajoute ses propres facteurs, soit les droits de mutation immobilière (la « taxe de bienvenue ») à chaque achat, des hausses de loyer encadrées et de solides protections pour les locataires en place.</li>
 <li>Un prêt hypothécaire plus élevé signifie des versements plus élevés. Si les revenus de location ne les couvrent pas, l'écart doit être payé de sa poche chaque mois.</li>
 <li>La stratégie convient surtout aux investisseurs qui disposent de réserves de liquidités, d'une expertise en rénovation et d'un horizon à long terme. Ce n'est ni une voie rapide ni une voie peu risquée vers l'enrichissement.</li>
@@ -502,9 +502,9 @@ body='''
 <p>En théorie, l'investisseur récupère une grande partie de son capital tout en conservant la propriété. En pratique, chaque étape est soumise à des contraintes, décrites ci-dessous.</p>
 
 <h2>Le cadre réglementaire canadien</h2>
-<p><strong>Le plafond de 80 %.</strong> Le BSIF, l'organisme fédéral de réglementation des banques, rappelle que le ratio prêt-valeur maximal prévu par la loi pour un prêt hypothécaire non assuré est de <strong>80 %</strong>. Desjardins et les autres caisses sont encadrés au Québec par l'Autorité des marchés financiers (AMF), dont la ligne directrice exige aussi une assurance au-delà de 80 %. Un prêteur peut fixer un plafond plus bas. Lorsqu'une partie du financement prend la forme d'une marge de crédit hypothécaire, le BSIF et l'AMF s'attendent à ce que cette portion ne dépasse pas <strong>65 %</strong> de la valeur de la propriété.</p>
+<p><strong>Le plafond de 80 %.</strong> Le BSIF, l'organisme fédéral de réglementation des banques, rappelle que le ratio prêt-valeur maximal prévu par la loi pour un prêt hypothécaire non assuré est de <strong>80 %</strong>. Desjardins et les autres caisses sont encadrées au Québec par l'Autorité des marchés financiers (AMF), dont la ligne directrice exige aussi une assurance au-delà de 80 %. Un prêteur peut fixer un plafond plus bas. Lorsqu'une partie du financement prend la forme d'une marge de crédit hypothécaire, le BSIF et l'AMF s'attendent à ce que cette portion ne dépasse pas <strong>65 %</strong> de la valeur de la propriété.</p>
 <p><strong>Aucun refinancement assuré avec retrait de capitaux propres.</strong> Le produit de refinancement de la SCHL sert à créer un logement accessoire, et la SCHL précise que le retrait de capitaux propres n'est pas permis. Il ne peut donc pas servir à financer un autre achat.</p>
-<p><strong>La simulation de crise.</strong> Pour être admissible à un prêt hypothécaire non assuré, l'emprunteur doit démontrer sa capacité d'effectuer les versements au <strong>plus élevé des taux suivants, soit 5,25 % ou le taux contractuel majoré de 2 %</strong>. Un prêt refinancé plus élevé exige d'être admissible à un versement plus élevé.</p>
+<p><strong>Le test de résistance (ou simulation de crise).</strong> Pour être admissible à un prêt hypothécaire non assuré, l'emprunteur doit démontrer sa capacité d'effectuer les versements au <strong>plus élevé des taux suivants, soit 5,25 % ou le taux contractuel majoré de 2 %</strong>. Un prêt refinancé plus élevé exige d'être admissible à un versement plus élevé.</p>
 <p><strong>Revenus de location pris en compte partiellement.</strong> Les prêteurs peuvent ne compter qu'une partie des loyers. Pour un prêt assuré par la SCHL sur un immeuble de deux à quatre logements non occupé par le propriétaire, on peut compter jusqu'à 50 % des loyers bruts de l'immeuble acheté, ou utiliser le revenu net de location.</p>
 <p><strong>La mise de fonds du premier achat.</strong> Pour un immeuble locatif de deux à quatre logements non occupé par le propriétaire, le programme Immeubles locatifs de la SCHL permet un financement allant jusqu'à 80 %, ce qui suppose une mise de fonds d'au moins <strong>20 %</strong>. Si le propriétaire habite l'immeuble, le minimum est plus bas : 5 % des premiers 500 000 $ et 10 % du reste pour un ou deux logements, et 10 % pour trois ou quatre logements, avec un prêt assuré. Un courtier hypothécaire peut confirmer la façon dont ces règles s'appliquent à une propriété donnée.</p>
 <p><strong>Les pénalités de remboursement anticipé.</strong> Refinancer avant la fin du terme signifie habituellement rompre le prêt hypothécaire existant. Selon l'AMF, la pénalité sur un prêt à taux variable correspond habituellement à trois mois d'intérêts, tandis que la pénalité sur un prêt à taux fixe correspond habituellement au plus élevé des montants suivants : trois mois d'intérêts ou le différentiel de taux d'intérêt, qui peut être nettement plus élevé.</p>
@@ -545,7 +545,7 @@ body='''
 <tr><td>La valeur peut venir des améliorations, et non de la seule hausse du marché</td><td>Les rénovations peuvent coûter plus cher et prendre plus de temps que prévu</td></tr>
 <tr><td>Chaque propriété peut bâtir de l'avoir propre et des revenus de location à long terme</td><td>Une dette plus élevée signifie des versements plus élevés, alors que les hausses de loyer sont encadrées</td></tr>
 <tr><td>L'investisseur acquiert de l'expérience en achat, en rénovation, en location et en financement</td><td>L'évaluation peut être inférieure aux attentes</td></tr>
-<tr><td>Le refinancement procure des liquidités sans vendre la propriété</td><td>Chaque achat entraîne des droits de mutation, et chaque refinancement des frais de notaire et possiblement une pénalité</td></tr>
+<tr><td>Le refinancement procure des liquidités sans vendre la propriété</td><td>Chaque achat entraîne des droits de mutation, et chaque refinancement des frais de notaire et, dans certains cas, une pénalité</td></tr>
 <tr><td></td><td>Si les prix baissent, une propriété fortement endettée peut valoir moins que sa dette</td></tr>
 <tr><td></td><td>Les solides protections des locataires en place limitent les changements rapides</td></tr>
 </tbody></table></div>
@@ -553,9 +553,9 @@ body='''
 <h2>Principaux risques</h2>
 <ul>
 <li><strong>Le surendettement.</strong> Si les prix baissent, le solde du prêt hypothécaire peut dépasser la valeur de la propriété. Lorsque chaque propriété est financée au maximum, un seul ralentissement peut toucher l'ensemble du portefeuille.</li>
-<li><strong>Des flux de trésorerie réduits.</strong> Un prêt hypothécaire plus élevé peut transformer une propriété autonome en une propriété qui exige des apports mensuels, particulièrement lorsque les hausses de loyer sont encadrées.</li>
+<li><strong>Des flux de trésorerie réduits.</strong> Un prêt hypothécaire plus élevé peut transformer une propriété qui s'autofinance en une propriété qui exige des apports mensuels, particulièrement lorsque les hausses de loyer sont encadrées.</li>
 <li><strong>Les dépassements de coûts de rénovation.</strong> Un immeuble ancien peut cacher des problèmes d'électricité, de fondation ou d'eau. Il est essentiel d'examiner les <a href="{link:ds}"><em>Déclarations du vendeur</em></a> et de faire faire une inspection préachat rigoureuse.</li>
-<li><strong>Le risque de taux d'intérêt.</strong> L'admissibilité est établie au taux de la simulation de crise, mais les versements réels sont rajustés à chaque renouvellement.</li>
+<li><strong>Le risque de taux d'intérêt.</strong> L'admissibilité est établie au taux du test de résistance, mais les versements réels sont rajustés à chaque renouvellement.</li>
 <li><strong>Le temps à y consacrer.</strong> La recherche de propriétés, la gestion des entrepreneurs, la location des logements et les démarches auprès des prêteurs exigent un effort soutenu.</li>
 </ul>
 
@@ -570,7 +570,7 @@ body='''
 <p>Elle est généralement déconseillée aux investisseurs que la première propriété mettrait en difficulté financière, ou dont le plan ne fonctionne que si toutes les hypothèses se réalisent.</p>
 {FAQ}
 <hr>
-<p class="disc">Cet article est une information de nature générale à des fins éducatives et ne constitue pas un avis financier, fiscal ou juridique. Les règles et les taux changent. Avant d'investir, consultez un courtier hypothécaire, un comptable et un avocat ou un notaire.</p>
+<p class="disc">Cet article contient de l'information de nature générale, à des fins éducatives, et ne constitue pas un avis financier, fiscal ou juridique. Les règles et les taux changent. Avant d'investir, consultez un courtier hypothécaire, un comptable et un avocat ou un notaire.</p>
 <h2>Sources</h2>
 <ul class="sources">
 <li>BSIF, <a href="https://www.osfi-bsif.gc.ca/en/supervision/financial-institutions/banks/minimum-qualifying-rate-uninsured-mortgages">Minimum qualifying rate for uninsured mortgages</a> (en anglais)</li>
@@ -579,16 +579,16 @@ body='''
 <li>SCHL, <a href="https://www.cmhc-schl.gc.ca/professionals/project-funding-and-mortgage-financing/mortgage-loan-insurance/mortgage-loan-insurance-homeownership-programs/cmhc-income-property">Income Property</a>, <a href="https://www.cmhc-schl.gc.ca/professionals/project-funding-and-mortgage-financing/mortgage-loan-insurance/mortgage-loan-insurance-homeownership-programs/rental-income">Rental Income</a> et <a href="https://www.cmhc-schl.gc.ca/en/finance-and-investing/mortgage-loan-insurance/mortgage-loan-insurance-homeownership-programs/cmhc-purchase">CMHC Purchase</a> (en anglais)</li>
 <li>Agence de la consommation en matière financière du Canada, <a href="https://www.canada.ca/en/financial-consumer-agency/services/mortgages/down-payment.html">How much you need for a down payment</a> (en anglais)</li>
 <li>AMF, <a href="https://lautorite.qc.ca/en/general-public/personal-finances/mortgages/penalties-for-breaking-your-mortgage">Penalties for breaking your mortgage</a> et <a href="https://lautorite.qc.ca/fileadmin/lautorite/reglementation/lignes-directrices-assurance/ligne-directrice-pretshypothecaires-residentiels_an.pdf">Residential Hypothecary Lending Guideline</a> (en anglais)</li>
-<li>Ville de Montréal, <a href="https://montreal.ca/en/articles/how-property-transfer-duties-are-calculated-9279">How property transfer duties are calculated</a> (en anglais)</li>
+<li>Ville de Montréal, <a href="https://montreal.ca/articles/comment-sont-calcules-les-droits-sur-les-mutations-immobilieres-9279">Comment sont calculés les droits sur les mutations immobilières</a></li>
 <li>Gouvernement du Québec, <a href="https://www.quebec.ca/nouvelles/actualites/details/des-janvier-une-nouvelle-methode-de-calcul-plus-simple-et-previsible-pour-fixer-le-cout-des-loyers-67770">Nouvelle méthode de calcul des loyers dès janvier 2026</a> et <a href="https://www.quebec.ca/nouvelles/actualites/details/pourcentages-applicables-2026-quelques-precisions-importantes-68210">pourcentages applicables 2026</a></li>
 <li>Éducaloi, <a href="https://educaloi.qc.ca/actualites-juridiques/augmentation-de-loyer-que-faut-il-verifier/">Augmentation de loyer : que faut-il vérifier?</a></li>
-<li>Tribunal administratif du logement, <a href="https://www.tal.gouv.qc.ca/fr/">Évictions : prolongation de l'interdiction</a>, et gouvernement du Québec, <a href="https://www.quebec.ca/nouvelles/actualites/details/bilan-de-la-session-parlementaire-de-lautomne-2026-un-gouvernement-qui-passe-de-la-parole-aux-actes-73495">adoption du projet de loi no 2</a> (11 décembre 2026)</li>
+<li>Tribunal administratif du logement, <a href="https://www.tal.gouv.qc.ca/fr/">Évictions : prolongation de l'interdiction</a>, et gouvernement du Québec, <a href="https://www.quebec.ca/nouvelles/actualites/details/bilan-de-la-session-parlementaire-de-lautomne-2026-un-gouvernement-qui-passe-de-la-parole-aux-actes-73495">adoption du projet de loi n° 2</a> (11 décembre 2026)</li>
 <li>SCHL, <a href="https://www.cmhc-schl.gc.ca/professionals/housing-markets-data-and-research/market-reports/rental-market-reports-major-centres?selected=montrealDiv">Rapport sur le marché locatif 2026, Montréal</a> (décembre 2026, en anglais)</li>
 <li>Code civil du Québec, <a href="https://www.legisquebec.gouv.qc.ca/fr/document/lc/CCQ-1991">article 2693</a></li>
 </ul>
 ''',
 faq=[
-("La stratégie BRRRR est-elle légale au Québec?", "Oui. Acheter, rénover, louer et refinancer sont toutes des pratiques courantes. Ce qui est encadré, c'est le rythme auquel les loyers peuvent être augmentés et les circonstances dans lesquelles un locataire peut être évincé."),
+("La stratégie BRRRR est-elle légale au Québec?", "Oui. Acheter, rénover, louer et refinancer sont des pratiques courantes. Ce qui est encadré, c'est le rythme auquel les loyers peuvent être augmentés et les circonstances dans lesquelles un locataire peut être évincé."),
 ("Une propriété peut-elle être refinancée immédiatement après l'achat?", "C'est au prêteur de le dire. Il vaut mieux lui demander avant d'acheter à quel moment et selon quelle valeur il accepterait de refinancer."),
 ("Est-il possible d'emprunter plus de 80 %?", "Pas avec un prêt hypothécaire non assuré consenti par une banque ou une caisse, et la SCHL n'assure pas les refinancements avec retrait de capitaux propres."),
 ("Quelle est la différence entre « acheter, refinancer, acheter » et la stratégie BRRRR?", "Les deux expressions décrivent la même approche. La stratégie BRRRR nomme simplement les étapes de la rénovation et de la location, qui sont celles où la valeur ajoutée est créée."),
