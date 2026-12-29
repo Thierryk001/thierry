@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <!--seo-->
-<title>Calculateur de flux de trésorerie mensuel pour immeuble locatif au Québec | Thierry Knafo, Montréal</title>
+<title>Calculateur de flux de trésorerie mensuel pour immeuble locatif au Québec | Thierry Knafo</title>
 <meta name="description" content="Estimez le flux de trésorerie mensuel d&#x27;un immeuble locatif au Québec après l&#x27;inoccupation, les dépenses et l&#x27;hypothèque, les fonds requis pour l&#x27;acquérir et les principaux ratios.">
 <link rel="canonical" href="https://thierryknafo.com/fr/rental-calculator.html">
 <link rel="alternate" hreflang="en-CA" href="https://thierryknafo.com/rental-calculator.html">
@@ -12,7 +12,7 @@
 <link rel="alternate" hreflang="x-default" href="https://thierryknafo.com/rental-calculator.html">
 <meta name="alt-lang" content="../rental-calculator.html">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Calculateur de flux de trésorerie mensuel pour immeuble locatif au Québec | Thierry Knafo, Montréal">
+<meta property="og:title" content="Calculateur de flux de trésorerie mensuel pour immeuble locatif au Québec | Thierry Knafo">
 <meta property="og:description" content="Estimez le flux de trésorerie mensuel d&#x27;un immeuble locatif au Québec après l&#x27;inoccupation, les dépenses et l&#x27;hypothèque, les fonds requis pour l&#x27;acquérir et les principaux ratios.">
 <meta property="og:url" content="https://thierryknafo.com/fr/rental-calculator.html">
 <meta property="og:locale" content="fr_CA">
@@ -21,19 +21,17 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Calculateur locatif", "url": "https://thierryknafo.com/fr/rental-calculator.html", "applicationCategory": "FinanceApplication", "operatingSystem": "Any", "inLanguage": "fr-CA", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "CAD"}}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "fr-CA", "mainEntity": [{"@type": "Question", "name": "Comment le flux de trésorerie d'un immeuble locatif est-il calculé?", "acceptedAnswer": {"@type": "Answer", "text": "Les revenus perçus correspondent aux loyers plus les autres revenus, moins l'inoccupation. Le revenu net d'exploitation correspond aux revenus perçus moins les dépenses d'exploitation. Le flux de trésorerie correspond au revenu net d'exploitation moins le versement hypothécaire."}}, {"@type": "Question", "name": "Qu'est-ce que le taux de capitalisation?", "acceptedAnswer": {"@type": "Answer", "text": "Le taux de capitalisation est le revenu net d'exploitation annuel divisé par le prix. Il permet de comparer des immeubles sans tenir compte du financement."}}, {"@type": "Question", "name": "Quelle mise de fonds faut-il pour un plex?", "acceptedAnswer": {"@type": "Answer", "text": "Si vous habitez une propriété de 2 logements, la même que pour une maison : 5 % des premiers 500 000 $ et 10 % du reste, avec assurance prêt hypothécaire. Si vous habitez une propriété de 3 ou 4 logements, au moins 10 %. Si vous ne l'habitez pas, généralement au moins 20 %."}}, {"@type": "Question", "name": "Puis-je augmenter les loyers après l'achat d'un immeuble locatif au Québec?", "acceptedAnswer": {"@type": "Answer", "text": "Les baux existants se poursuivent avec vous comme nouveau propriétaire. Pour augmenter le loyer, vous envoyez un avis au renouvellement. Si le locataire refuse, le Tribunal administratif du logement (TAL) peut fixer l'augmentation; prévoyez donc vos calculs selon les baux actuels."}}, {"@type": "Question", "name": "La taxe de bienvenue s'applique-t-elle aux immeubles locatifs?", "acceptedAnswer": {"@type": "Answer", "text": "Oui. La taxe de bienvenue s'applique aussi aux immeubles locatifs. À Montréal, les taux augmentent avec le prix."}}]}</script>
 <!--/seo-->
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Source+Serif+4:opsz,wght@8..60,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" href="../assets/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../assets/site.css">
 <link rel="stylesheet" href="../assets/chrome.css">
 <link rel="stylesheet" href="../assets/calc.css">
 </head>
-<body class="cream flat">
+<body class="cream flat" data-ink="stone">
 <main class="page" id="main">
 <!--crumbs--><nav class="crumbs" aria-label="Fil d'Ariane"><a href="index.html">Accueil</a><span aria-hidden="true"> / </span><span aria-current="page">Calculateur locatif</span></nav><!--/crumbs-->
 <header class="page-head frost">
-  <div class="eyebrow">Calculateur 2 de 2</div>
   <h1>Calculateur pour immeuble locatif au Québec</h1>
-  <p>Déterminez si un duplex, un triplex ou un autre immeuble locatif pourrait générer ou coûter de l'argent chaque mois, après les inoccupations, les dépenses d'exploitation et le prêt hypothécaire. Chaque résultat est une estimation à des fins d'apprentissage. Les valeurs de départ ne sont qu'un exemple; remplacez-les par les chiffres réels de l'immeuble qui vous intéresse.</p>
+  <p>Ce qu'un duplex, un triplex ou un autre immeuble locatif vous laisserait vraiment chaque mois.</p>
 </header>
 
 <section class="calc" aria-label="Calculateur pour immeuble locatif">
@@ -58,7 +56,7 @@
       <label class="f">Inoccupation et loyers impayés<span class="box suf" data-suf="%"><input id="vac" type="number" inputmode="decimal" enterkeyhint="go" min="0" max="100" step="0.5" placeholder="0"></span><small>Part de l'année pendant laquelle un logement est inoccupé.</small></label>
     </div>
 
-    <div class="grp">Dépenses d'exploitation</div>
+    <details class="fold"><summary><div class="grp">Dépenses d'exploitation</div></summary><div class="fold-in">
     <div class="two">
       <label class="f">Taxes municipales<span class="box pre suf" data-pre="$" data-suf="/ an"><input id="mtax" type="number" inputmode="decimal" enterkeyhint="go" min="0" step="50" placeholder="0"></span></label>
       <label class="f">Taxes scolaires<span class="box pre suf" data-pre="$" data-suf="/ an"><input id="stax" type="number" inputmode="decimal" enterkeyhint="go" min="0" step="10" placeholder="0"></span></label>
@@ -75,8 +73,8 @@
       <label class="f">Frais de copropriété<span class="box pre suf" data-pre="$" data-suf="/ mois"><input id="condo" type="number" inputmode="decimal" enterkeyhint="go" min="0" step="10" placeholder="0"></span></label>
       <label class="f">Autres frais<span class="box pre suf" data-pre="$" data-suf="/ mois"><input id="oth" type="number" inputmode="decimal" enterkeyhint="go" min="0" step="10" placeholder="0"></span><small>Déneigement, entretien du terrain, permis.</small></label>
     </div>
-
-    <div class="grp">Frais d'acquisition</div>
+    </div></details>
+    <details class="fold"><summary><div class="grp">Frais d'acquisition</div></summary><div class="fold-in">
     <div class="two">
       <label class="f">Municipalité<span class="box"><select id="place"><option value="montreal">Montréal</option><option value="quebec">Ailleurs au Québec</option></select></span></label>
       <label class="f">Année de prise de possession<span class="box"><select id="year"><option>2026</option><option selected>2027</option></select></span></label>
@@ -85,12 +83,13 @@
       <label class="f">Notaire<span class="box pre" data-pre="$"><input id="notary" type="number" inputmode="decimal" enterkeyhint="go" min="0" step="50" placeholder="0"></span><small>Exemple. Obtenez une soumission.</small></label>
       <label class="f">Inspection<span class="box pre" data-pre="$"><input id="insp" type="number" inputmode="decimal" enterkeyhint="go" min="0" step="50" placeholder="0"></span><small>Exemple. Obtenez une soumission.</small></label>
     </div>
-
-    <div class="grp">Pour les années à venir (facultatif)</div>
+    </div></details>
+    <details class="fold"><summary><div class="grp">Pour les années à venir (facultatif)</div></summary><div class="fold-in">
     <div class="two">
       <label class="f">Hausse annuelle des loyers<span class="box suf" data-suf="%"><input id="rg" type="number" inputmode="decimal" enterkeyhint="go" min="0" max="20" step="0.1" placeholder="0"></span><small>0 conserve les loyers actuels. Consultez les règles sur les hausses de loyer ci-dessous.</small></label>
       <label class="f">Hausse annuelle des dépenses<span class="box suf" data-suf="%"><input id="eg" type="number" inputmode="decimal" enterkeyhint="go" min="0" max="20" step="0.1" placeholder="0"></span><small>Taxes, assurance et services.</small></label>
     </div>
+    </div></details>
     <button class="gbtn solid calc-go" type="submit">Calculer</button>
   </form>
 
@@ -116,7 +115,7 @@
     <p id="life-sub"></p>
     <div class="totals" id="totals"></div>
     <h3>Flux de trésorerie annuel</h3>
-    <div class="legend" style="margin-top:8px"><span style="--c:#111111">Excédent de l'année</span><span style="--c:#9a9a9a">Somme à ajouter pendant l'année</span><span style="--c:#111">Total cumulé (échelle de droite)</span></div>
+    <div class="legend" style="margin-top:8px"><span style="--c:#1e2b4d">Excédent de l'année</span><span style="--c:#6c7591">Somme à ajouter pendant l'année</span><span style="--c:#1e2b4d">Total cumulé (échelle de droite)</span></div>
     <div class="chartbox" id="chart"></div>
     <div class="tablewrap"><table id="table"></table></div>
     <p class="fine">Éléments non inclus : l'impôt sur le profit, la variation de la valeur de l'immeuble, les rénovations majeures et les changements de taux au renouvellement. L'avoir propre comprend ici seulement votre mise de fonds et le capital remboursé; si l'immeuble prend ou perd de la valeur, votre avoir réel varie d'autant.</p>
@@ -127,44 +126,37 @@
   <div class="eyebrow">Comprendre les règles</div>
   <h2 id="learn-title">Ce que tout acheteur d'immeuble locatif au Québec devrait savoir</h2>
 
-  <h3>1. Le calcul du flux de trésorerie</h3>
+  <details class="fold"><summary><h3>1. Le calcul du flux de trésorerie</h3></summary><div class="fold-in">
   <p><b>Revenus perçus</b> = loyers + autres revenus − inoccupation. <b>Revenu net d'exploitation</b> = revenus perçus − dépenses d'exploitation. C'est ce que l'immeuble rapporte avant le prêt hypothécaire. <b>Flux de trésorerie</b> = revenu net d'exploitation − versement hypothécaire. Une partie de chaque versement rembourse le prêt; un léger flux de trésorerie négatif peut donc tout de même bâtir de l'avoir propre, mais il s'agit d'une somme à ajouter chaque mois.</p>
-  <p><b>Taux de capitalisation</b> = revenu net d'exploitation annuel ÷ prix. Il permet de comparer des immeubles sans tenir compte du financement. <b>Rendement sur liquidités investies</b> = flux de trésorerie annuel ÷ liquidités investies.</p>
-
-  <h3>2. La mise de fonds et le financement</h3>
+  <p><b>Taux de capitalisation</b> = revenu net d'exploitation annuel ÷ prix. Il permet de comparer des immeubles sans tenir compte du financement. <b>Rendement sur liquidités investies</b> = flux de trésorerie annuel ÷ liquidités investies.</p></div></details>
+  <details class="fold"><summary><h3>2. La mise de fonds et le financement</h3></summary><div class="fold-in">
   <ul>
     <li><b>Vous l'habitez, 2 logements :</b> comme pour une maison, 5 % de la première tranche de 500 000 $ et 10 % du reste, avec l'assurance prêt hypothécaire.</li>
     <li><b>Vous l'habitez, 3 ou 4 logements :</b> une mise de fonds d'au moins 10 %, avec l'assurance prêt hypothécaire.</li>
     <li><b>Vous ne l'habitez pas :</b> généralement une mise de fonds d'au moins 20 %, sans l'assurance prêt hypothécaire habituelle.</li>
-    <li>Les prêteurs ne comptent habituellement qu'une partie des loyers dans votre revenu, et ils appliquent la simulation de crise : le plus élevé de 5,25 % ou de votre taux + 2 points.</li>
-  </ul>
-
-  <h3>3. Les frais d'acquisition</h3>
+    <li>Avec l'assurance de la SCHL, un prêteur peut compter jusqu'à la moitié des loyers pour 3 ou 4 logements, et jusqu'à la totalité pour un duplex. Les prêteurs appliquent aussi le test de résistance : le plus élevé de 5,25 % ou de votre taux + 2 points.</li>
+  </ul></div></details>
+  <details class="fold"><summary><h3>3. Les frais d'acquisition</h3></summary><div class="fold-in">
   <p>Les droits de mutation s'appliquent aussi aux immeubles locatifs. À Montréal, les taux augmentent avec le prix (jusqu'à 4 % au-delà de 3 113 000 $). Le crédit du Québec pour premiers acheteurs (jusqu'à 5 875 $) ne s'applique que si l'immeuble devient votre résidence principale. Il peut s'agir d'une maison, d'un condo, d'un duplex ou d'un triplex. Ajoutez les frais de notaire, l'inspection et, si le prêt est assuré, la taxe du Québec sur la prime (9 %, 9,975 % à compter de 2027), payée comptant.</p>
-  <p>Un immeuble locatif <b>neuf</b> est assujetti à la TPS (5 %) et à la TVQ (9,975 %). Des remboursements distincts existent pour les immeubles d'habitation locatifs neufs. Les règles diffèrent de celles qui visent une propriété que vous habitez; consultez un comptable.</p>
-
-  <h3>4. Les loyers et les baux au Québec</h3>
+  <p>Un immeuble locatif <b>neuf</b> est assujetti à la TPS (5 %) et à la TVQ (9,975 %). Des remboursements distincts existent pour les immeubles d'habitation locatifs neufs. Les règles diffèrent de celles qui visent une propriété que vous habitez; consultez un comptable.</p></div></details>
+  <details class="fold"><summary><h3>4. Les loyers et les baux au Québec</h3></summary><div class="fold-in">
   <ul>
     <li>Le locataire conserve le droit au maintien dans les lieux. Lors de l'achat, les baux en vigueur se poursuivent avec vous à titre de nouveau locateur.</li>
     <li>Pour augmenter le loyer, vous transmettez un avis au moment du renouvellement. Si le locataire refuse, le <b>Tribunal administratif du logement</b> (TAL) peut fixer la hausse. C'est pourquoi il faut planifier à partir des baux actuels, et non des loyers espérés.</li>
     <li>Pour un immeuble habité depuis 5 ans ou moins, le bail peut prévoir que le locataire ne peut pas demander au TAL de fixer le loyer. Depuis 2024, le bail doit alors indiquer le loyer maximal pour ces 5 années.</li>
     <li>La reprise d'un logement pour l'habiter soi-même, ou l'éviction d'un locataire pour subdiviser le logement ou en changer l'affectation, est strictement encadrée et exige un avis. Consultez les règles du TAL avant de compter sur cette possibilité.</li>
-  </ul>
-
-  <h3>5. L'impôt sur le profit</h3>
+  </ul></div></details>
+  <details class="fold"><summary><h3>5. L'impôt sur le profit</h3></summary><div class="fold-in">
   <ul>
     <li>Le revenu de location net s'ajoute à votre revenu et est imposé au fédéral et au Québec. Les intérêts hypothécaires sont déductibles; la part du versement qui rembourse le capital ne l'est pas.</li>
     <li>Vous pouvez déduire l'amortissement de l'immeuble (déduction pour amortissement), mais une partie pourrait devoir être récupérée à la vente.</li>
     <li>À la vente, la moitié du gain en capital est imposable. Le logement que vous habitez peut être couvert par l'exemption pour résidence principale; les logements loués ne le sont pas.</li>
-  </ul>
-
+  </ul></div></details>
   <p class="fine">Sources : SCHL, règles de mise de fonds et primes; BSIF, ligne directrice B-20; Loi concernant les droits sur les mutations immobilières et Ville de Montréal, « How property transfer duties are calculated » (mis à jour le 24 novembre 2026); gouvernement du Québec, crédit d'impôt remboursable pour l'accès à la propriété; Code civil du Québec, bail d'un logement; Tribunal administratif du logement; Agence du revenu du Canada, guide sur les revenus de location. Les règles changent; vérifiez auprès d'un prêteur, d'un notaire ou d'un comptable avant de prendre une décision. Je suis étudiant en courtage immobilier résidentiel, et non courtier hypothécaire ni courtier immobilier titulaire d'un permis.</p>
 </section>
 
 <p style="margin:20px 0 0"><a class="gbtn" href="mortgage-calculator.html">Retour au calculateur hypothécaire</a></p>
-<!--more--><section class="faq page-faq">
-<h2>Questions fréquentes</h2>
-<h3>Comment le flux de trésorerie d&#x27;un immeuble locatif est-il calculé?</h3>
+<!--more--><details class="fold faq"><summary><h2>Questions fréquentes</h2></summary><div class="fold-in"><h3>Comment le flux de trésorerie d&#x27;un immeuble locatif est-il calculé?</h3>
 <p>Les revenus perçus correspondent aux loyers plus les autres revenus, moins l&#x27;inoccupation. Le revenu net d&#x27;exploitation correspond aux revenus perçus moins les dépenses d&#x27;exploitation. Le flux de trésorerie correspond au revenu net d&#x27;exploitation moins le versement hypothécaire.</p>
 <h3>Qu&#x27;est-ce que le taux de capitalisation?</h3>
 <p>Le taux de capitalisation est le revenu net d&#x27;exploitation annuel divisé par le prix. Il permet de comparer des immeubles sans tenir compte du financement.</p>
@@ -174,7 +166,7 @@
 <p>Les baux existants se poursuivent avec vous comme nouveau propriétaire. Pour augmenter le loyer, vous envoyez un avis au renouvellement. Si le locataire refuse, le Tribunal administratif du logement (TAL) peut fixer l&#x27;augmentation; prévoyez donc vos calculs selon les baux actuels.</p>
 <h3>La taxe de bienvenue s&#x27;applique-t-elle aux immeubles locatifs?</h3>
 <p>Oui. La taxe de bienvenue s&#x27;applique aussi aux immeubles locatifs. À Montréal, les taux augmentent avec le prix.</p>
-</section><aside class="related" aria-labelledby="rel2"><h2 id="rel2">À lire aussi</h2><ul><li><a href="articles/strategie-brrrr-quebec.html">Le fonctionnement réel de la stratégie BRRRR (acheter, rénover, refinancer, répéter) au Québec<small>Acheter, améliorer, louer, puis refinancer pour récupérer du capital en vue du prochain achat. Son fonctionnement à Montréal et partout au Québec, les règles applicables et les éléments à considérer avant de l&#x27;utiliser.</small></a></li><li><a href="articles/valeur-des-maisons-au-quebec-2017-2024.html">De combien la valeur des maisons a-t-elle augmenté au Québec de 2017 à 2024?<small>La valeur moyenne des maisons unifamiliales au Québec est passée de 266 551 $ à 465 061 $ aux rôles d&#x27;évaluation. La majeure partie de la hausse est survenue après 2021, et certaines régions ont progressé beaucoup plus que d&#x27;autres.</small></a></li></ul></aside><section class="cta" aria-label="Prochaines étapes"><h2>Pour aller plus loin</h2><div class="cta-row"><a class="gbtn solid" href="quebec-home-values.html">Votre municipalité</a><a class="gbtn" href="mortgage-calculator.html">Estimer un versement hypothécaire</a><a class="gbtn" href="ask.html">Poser une question sur l&#x27;immobilier</a></div></section><!--/more-->
+</div></details><aside class="related" aria-labelledby="rel2"><h2 id="rel2">À lire aussi</h2><ul><li><a href="articles/strategie-brrrr-quebec.html">Le fonctionnement réel de la stratégie BRRRR (acheter, rénover, refinancer, répéter) au Québec<small>Acheter, améliorer, louer, puis refinancer pour récupérer du capital en vue du prochain achat. Son fonctionnement au Québec, les règles applicables et les éléments à considérer avant de l&#x27;utiliser.</small></a></li><li><a href="articles/valeur-des-maisons-au-quebec-2017-2024.html">De combien la valeur des maisons a-t-elle augmenté au Québec de 2017 à 2024?<small>La valeur moyenne des maisons unifamiliales au Québec est passée de 266 551 $ à 465 061 $ aux rôles d&#x27;évaluation. La majeure partie de la hausse est survenue après 2021, et certaines régions ont progressé beaucoup plus que d&#x27;autres.</small></a></li></ul></aside><section class="cta" aria-label="Prochaines étapes"><h2>Pour aller plus loin</h2><div class="cta-row"><a class="gbtn solid" href="quebec-home-values.html">Votre municipalité</a><a class="gbtn" href="mortgage-calculator.html">Estimer un versement hypothécaire</a><a class="gbtn" href="ask.html">Poser une question sur l&#x27;immobilier</a></div></section><!--/more-->
 </main>
 
 <script src="../assets/site.js"></script>
@@ -272,7 +264,7 @@
     T += t('Liquidités investies à l\'acquisition', m(cashIn), 'mise de fonds et frais d\'acquisition');
     T += t('Avoir propre à la fin', m(r.down + r.loan), 'mise de fonds + prêt entièrement remboursé, avant toute variation de valeur');
     $('totals').innerHTML = T;
-    $('chart').innerHTML = QC.chart(yrs, {series: [{key: 'cf', color: v => v < 0 ? '#9a9a9a' : '#111111', label: 'Flux de trésorerie'}], signed: true, width: $('chart').clientWidth || 720, line: {key: 'cum', color: '#111', signed: true}});
+    $('chart').innerHTML = QC.chart(yrs, {series: [{key: 'cf', color: v => v < 0 ? '#6c7591' : '#1e2b4d', label: 'Flux de trésorerie'}], signed: true, width: $('chart').clientWidth || 720, line: {key: 'cum', color: '#1e2b4d', signed: true}});
     const sg = v => (v < 0 ? '−' : '') + m(Math.abs(v));
     $('table').innerHTML = `<thead><tr><th>Année</th><th>Loyers perçus</th><th>Dépenses</th><th>Versements hypothécaires</th><th>Flux de trésorerie</th><th>Total cumulé</th><th>Solde du prêt</th><th>Avoir propre</th></tr></thead><tbody>${yrs.map(y => `<tr><td>${y.year}</td><td>${m(y.income)}</td><td>${m(y.expenses)}</td><td>${m(y.paid)}</td><td>${sg(y.cf)}</td><td>${sg(y.cum)}</td><td>${m(y.balance)}</td><td>${m(y.equity)}</td></tr>`).join('')}</tbody><tfoot><tr><td>Total</td><td>${m(sum('income'))}</td><td>${m(sum('expenses'))}</td><td>${m(sum('paid'))}</td><td>${sg(cum)}</td><td></td><td></td><td></td></tr></tfoot>`;
   }

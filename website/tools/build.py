@@ -1,6 +1,6 @@
 # Builds the bilingual site from the English pages and the article data.
 #   python3 tools/build.py
-# It writes: articles/*.html, fr/*.html, fr/articles/*.html, assets/articles.js, sitemap.xml, robots.txt,
+# It writes: articles/*.html, fr/*.html, fr/articles/*.html, assets/search-index.js, sitemap.xml, robots.txt,
 # and the search-engine tags (title, description, canonical, hreflang, structured data) in every page.
 # English pages are edited in place between <!--seo--> and <!--/seo-->; everything else in them is left alone.
 
@@ -9,15 +9,15 @@ import html, json, os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
-import articles_en, articles_fr, fr_pages, seo_build, seo_content, legal_content
+import articles_en, articles_fr, fr_pages, seo_build, seo_content, legal_content, calc_build
 
 # The live address of the site, without a trailing slash. Change this one line once the domain is known.
 BASE = 'https://thierryknafo.com'
 PUBLISHED = '2026-12-11'
-UPDATED = '2026-12-28'   # last change to the pages, for the sitemap
+UPDATED = '2026-12-29'   # last change to the pages, for the sitemap
 AUTHOR = 'Thierry Knafo'
 
-PAGES = ['index.html', 'quebec-home-values.html', 'calculators.html', 'mortgage-calculator.html',
+PAGES = ['index.html', 'quebec-home-values.html', 'mortgage-calculator.html',
          'rental-calculator.html', 'articles.html', 'about.html', 'ask.html']
 
 GONE = ['videos.html']   # taken off the site Dec 28, 2026 at his request; no video goes back unless he picks it (old page is in git history, commit 7992207)
@@ -26,42 +26,37 @@ SEO = {
  'index.html': (
   ('Thierry Knafo, Montreal Real Estate Student | Quebec Home Values',
    'Home values for every Quebec municipality and every Montreal borough from 2017 to 2024, with articles and calculators, presented by Thierry Knafo, a residential real estate student in Montreal.'),
-  ('Thierry Knafo, étudiant en immobilier à Montréal | Valeur des propriétés au Québec',
-   "La valeur des propriétés de chaque municipalité du Québec et de chaque arrondissement de Montréal de 2017 à 2024, avec des articles et des calculateurs, présentée par Thierry Knafo, étudiant en courtage immobilier résidentiel à Montréal.")),
+  ('Thierry Knafo, étudiant en immobilier à Montréal | Valeur des maisons au Québec',
+   "La valeur des maisons de chaque municipalité du Québec et de chaque arrondissement de Montréal de 2017 à 2024, avec des articles et des calculateurs, présentée par Thierry Knafo, étudiant en courtage immobilier résidentiel à Montréal.")),
  'quebec-home-values.html': (
-  ('Quebec and Montreal Home Values by Municipality, 2017 to 2024 | Thierry Knafo',
-   "Average single-family house values in every Quebec municipality from 2017 to 2024, with a borough-by-borough table for Montreal, based on the province's uniformized assessment-roll data. Search a city or town."),
-  ('Valeur des maisons au Québec et à Montréal par municipalité, 2017 à 2024 | Thierry Knafo',
-   "Valeur moyenne des maisons unifamiliales dans chaque municipalité du Québec de 2017 à 2024, avec un tableau par arrondissement pour Montréal, selon les données uniformisées des rôles d'évaluation de la province. Recherchez une ville ou une municipalité.")),
- 'calculators.html': (
-  ('Quebec Mortgage and Rental Property Calculators | Thierry Knafo, Montreal',
-   'Two educational calculators for Quebec, a mortgage payment calculator with closing costs and the full cost of the loan, and a rental property cash-flow calculator.'),
-  ('Calculateurs hypothécaire et pour immeuble locatif au Québec | Thierry Knafo, Montréal',
-   "Deux calculateurs éducatifs pour le Québec, soit un calculateur de versements hypothécaires incluant les frais de clôture et le coût total du prêt, et un calculateur de flux de trésorerie pour immeuble locatif.")),
+  ('Home Values in Montreal and Every Quebec Municipality, 2017 to 2024 | Thierry Knafo',
+   "Average single-family house values in every Quebec municipality from 2017 to 2024, with a table of Montreal's boroughs, based on the province's uniformized assessment-roll data. Search a city or town."),
+  ('Valeur des maisons à Montréal et dans chaque municipalité du Québec, 2017 à 2024 | Thierry Knafo',
+   "Valeur moyenne des maisons unifamiliales dans chaque municipalité du Québec de 2017 à 2024, avec un tableau des arrondissements de Montréal, selon les données uniformisées des rôles d'évaluation de la province. Recherchez une ville ou une municipalité.")),
  'mortgage-calculator.html': (
-  ('Montreal and Quebec Mortgage Calculator for Payments, Welcome Tax and Closing Costs',
-   'Estimate a monthly mortgage payment in Montreal or anywhere in Quebec, the funds required at closing, the transfer duties (welcome tax) at Montreal or provincial rates, GST and QST on a new home, and the total cost of the loan.'),
-  ('Calculateur hypothécaire pour Montréal et le Québec : versements, droits de mutation et frais de clôture',
-   "Estimez le versement hypothécaire mensuel à Montréal ou ailleurs au Québec, les fonds requis à la signature, les droits de mutation (taxe de bienvenue) selon les taux de Montréal ou de la province, la TPS et la TVQ sur une maison neuve, ainsi que le coût total du prêt.")),
+  ('Quebec Mortgage Calculator for Payments, Welcome Tax and Closing Costs',
+   'Estimate a monthly mortgage payment in Montreal or anywhere in Quebec, the funds required at closing, the transfer duties (welcome tax), GST and QST on a new home, and the total cost of the loan.'),
+  ('Calculateur hypothécaire au Québec pour les versements, les droits de mutation et les frais de clôture',
+   "Estimez le versement hypothécaire mensuel à Montréal ou ailleurs au Québec, les fonds requis à la signature, les droits de mutation (taxe de bienvenue), la TPS et la TVQ sur une maison neuve, ainsi que le coût total du prêt.")),
  'rental-calculator.html': (
-  ('Quebec Rental Property Calculator for Monthly Cash Flow | Thierry Knafo, Montreal',
+  ('Quebec Rental Property Calculator for Monthly Cash Flow | Thierry Knafo',
    'Estimate the monthly cash flow of a rental property in Quebec after vacancies, expenses and the mortgage, the funds required to purchase it, and the key ratios.'),
-  ('Calculateur de flux de trésorerie mensuel pour immeuble locatif au Québec | Thierry Knafo, Montréal',
+  ('Calculateur de flux de trésorerie mensuel pour immeuble locatif au Québec | Thierry Knafo',
    "Estimez le flux de trésorerie mensuel d'un immeuble locatif au Québec après l'inoccupation, les dépenses et l'hypothèque, les fonds requis pour l'acquérir et les principaux ratios.")),
  'articles.html': (
-  ('Quebec Real Estate Articles | Thierry Knafo, Montreal',
-   'Articles on the Quebec real estate market by Thierry Knafo, a residential real estate student in Montreal, including the legal warranty, the Declarations by the seller, municipal assessments, the certificate of location, home values and investment strategies.'),
-  ('Articles sur l\'immobilier au Québec | Thierry Knafo, Montréal',
-   "Articles sur le marché immobilier québécois par Thierry Knafo, étudiant en courtage immobilier résidentiel à Montréal, notamment la garantie légale, Déclarations du vendeur, évaluation municipale, certificat de localisation, valeur des propriétés et stratégies d'investissement.")),
+  ('Quebec Real Estate Articles: Buying, Mortgages, Prices | Thierry Knafo',
+   'Clear articles on Quebec real estate, sorted by topic: buying a home, mortgages, documents and protection, prices and the market, and investing.'),
+  ('Articles sur l\'immobilier au Québec : achat, hypothèque, prix | Thierry Knafo',
+   "Des articles clairs sur l'immobilier au Québec, classés par sujet : acheter une propriété, hypothèque, documents et protection, prix et marché, et investir.")),
  'about.html': (
-  ('About Thierry Knafo, Residential Real Estate Student in Montreal',
-   'Thierry Knafo is a residential real estate brokerage student in Montreal, Quebec, who shares official data on home values in a clear and accessible form, free of charge.'),
-  ('À propos de Thierry Knafo, étudiant en courtage immobilier résidentiel à Montréal',
-   "Thierry Knafo est étudiant en courtage immobilier résidentiel à Montréal, au Québec. Il présente gratuitement, sous une forme claire et accessible, les données officielles sur la valeur des propriétés.")),
+  ('About Thierry Knafo, Residential Real Estate Student',
+   'Thierry Knafo is a residential real estate student in Montreal who shares clear, free information on property values, municipal assessments and how real estate works, and answers every question personally.'),
+  ('À propos de Thierry Knafo, étudiant en courtage immobilier résidentiel',
+   "Thierry Knafo est étudiant en courtage immobilier résidentiel à Montréal. Il partage gratuitement une information claire sur la valeur des propriétés, les évaluations municipales et le fonctionnement de l'immobilier, et répond personnellement à chaque question.")),
  'ask.html': (
-  ('Ask a Real Estate Question | Thierry Knafo, Montreal',
+  ('Ask a Real Estate Question | Thierry Knafo',
    'Submit a question about buying, selling or the value of a property in Montreal or anywhere in Quebec. Each question receives a personal answer in clear language.'),
-  ('Poser une question sur l\'immobilier | Thierry Knafo, Montréal',
+  ('Poser une question sur l\'immobilier | Thierry Knafo',
    "Soumettez une question sur l'achat, la vente ou la valeur d'une propriété à Montréal ou ailleurs au Québec. Chaque question reçoit une réponse personnelle, en termes clairs.")),
 }
 
@@ -146,8 +141,24 @@ def h1_count(s):
 
 # ---------- articles ----------
 
-DATA = {'en': articles_en.A, 'fr': articles_fr.A}
-ORDER = ['warranty', 'ds', 'assessment', 'certificate', 'brrrr', 'values']   # newest first in the list
+import articles_more_en, articles_more_fr, article_charts, article_groups   # the articles added December 28, 2026, their charts, and the topics
+
+DATA = {'en': {**articles_en.A, **articles_more_en.A}, 'fr': {**articles_fr.A, **articles_more_fr.A}}
+NEW = list(articles_more_en.A)                # written December 28, 2026; the others are from December 11
+NEW_LIVE = '2026-12-29'   # the real day the seven new articles went live
+EDITED = {k: '2026-12-28' for k in article_groups.LIST}   # real last change to each article's text, Toronto time; move one only when its text changes
+MONTHS = ('January February March April May June July August September October November December'.split(),
+          'janvier février mars avril mai juin juillet août septembre octobre novembre décembre'.split())
+
+
+def day_text(iso, fi):
+    y, m, d = (int(x) for x in iso.split('-'))
+    return f'{"1er" if d == 1 else d} {MONTHS[1][m - 1]} {y}' if fi else f'{MONTHS[0][m - 1]} {d}, {y}'
+
+GROUPS = article_groups.GROUPS                # topics of the Blog page, in order
+ORDER = [k for g in GROUPS for k in g[3]]
+GROUP_OF = {k: g for g in GROUPS for k in g[3]}
+assert sorted(ORDER) == sorted(DATA['en']) and len(set(ORDER)) == len(ORDER), 'every article belongs to one topic'
 for k in ORDER:
     for L in 'en', 'fr':
         assert k in DATA[L], (L, k)
@@ -157,29 +168,93 @@ def strip_tags(t):
     return re.sub(r'<[^>]+>', '', t)
 
 
-def render_article(L, k):
+def fr_marks(t):
+    """French spacing for numbers, guillemets and colons, in the text only: never inside a tag, where it would break a drawing."""
+    return re.sub(r'>[^<]+', lambda m: fr_typo(m.group(0)).replace('« ', '«' + NBSP).replace(' »', NBSP + '»').replace(' : ', NBSP + ': '), t)
+
+
+def article_body(L, k):
+    """The article text with its links, charts and heading ids, before it is laid out."""
     a = DATA[L][k]
-    other = 'fr' if L == 'en' else 'en'
-    ui = UI[L]
-    up = '../../' if L == 'fr' else '../'   # from the article to the site root
-    body = a['body']
     faq = a.get('faq') or []
-    if '{FAQ}' in body:
-        assert faq, (L, k, 'FAQ token without questions')
-        sec = f'<section class="faq">\n<h2>{ui["faq"]}</h2>\n' + '\n'.join(f'<h3>{q}</h3>\n<p>{ans}</p>' for q, ans in faq) + '\n</section>'
-        body = body.replace('{FAQ}', sec)
-    else:
-        assert not faq, (L, k, 'questions without FAQ token')
+    body = a['body']
+    assert ('{FAQ}' in body) == bool(faq), (L, k, 'questions and FAQ token do not match')
+    body = body.replace('{FAQ}', f'<h2>{UI[L]["faq"]}</h2>\n' + '\n'.join(f'<h3>{q}</h3>\n<p>{ans}</p>' for q, ans in faq))
     body = re.sub(r'\{link:(\w+)\}', lambda m: DATA[L][m.group(1)]['slug'] + '.html', body)
     body = re.sub(r'\{page:([\w-]+)\}', lambda m: '../' + m.group(1) + '.html', body)
-    body = seo_build.add_heading_ids(body)
-    assert '{' not in re.sub(r'<script.*?</script>', '', body, flags=re.S) or True
-    rel = ''.join(f'<li><a href="{DATA[L][r]["slug"]}.html">{html.escape(DATA[L][r]["title"])}<small>{html.escape(DATA[L][r]["summary"])}</small></a></li>' for r in a['related'])
-    byline = ''
-    if a.get('byline'):
-        byline = ('<p class="byline">Rédigé par Thierry Knafo, étudiant en courtage immobilier résidentiel à Montréal</p>' if L == 'fr'
-                  else '<p class="byline">Written by Thierry Knafo, a residential real estate student in Montreal</p>')
-    who_js = ''
+    body = re.sub(r'\{chart:(\w+)\}', lambda m: article_charts.CHARTS[m.group(1)](L), body)
+    return seo_build.add_heading_ids(body)
+
+
+def closed(head, inner, cls=''):
+    return f'<details{cls}><summary>{head}</summary><div class="in">\n{inner.strip()}\n</div></details>'
+
+
+def lay_out(L, k):
+    """One layout for every article: the answer, the key points, the main sections, then the details in sections that open.
+    Nothing is removed: closed sections stay in the page for search engines and for "find in page"."""
+    a, body = DATA[L][k], article_body(L, k)
+    T = lambda en, fr: fr if L == 'fr' else en
+    body, _, tail = body.partition('<hr>')
+    disc, src = re.match(r'\s*(<p class="disc">.*?</p>)?\s*(.*)', tail, flags=re.S).groups()
+    keys = re.search(r'<div class="keys">.*?</div>', body, flags=re.S)
+    if keys:
+        body = body.replace(keys.group(0), '')
+    parts = re.split(r'(?=<h2[\s>])', body)
+    lead, parts = parts[0].strip(), parts[1:]
+    lead = f'<p class="short">{a["short"]}</p>' if a.get('short') else re.sub(r'^<p( class="lead")?>', '<p class="short">', lead)
+    top, more, faq = [], [], ''
+    for n, part in enumerate(parts):
+        head, inner = re.match(r'(<h2.*?</h2>)(.*)', part, flags=re.S).groups()
+        if strip_tags(head) == UI[L]['faq']:
+            qs = re.findall(r'(<h3.*?</h3>)(.*?)(?=<h3|$)', inner, flags=re.S)
+            faq = f'<section class="faq">\n{head}\n' + '\n'.join(closed(q, x) for q, x in qs) + '\n</section>'
+        elif 'data-more' in head or (k not in NEW and n > 0):      # older articles keep their first section open
+            more.append(closed(head.replace(' data-more', ''), inner))
+        else:
+            top.append(part.strip())
+    out = [lead]
+    if keys:
+        out.append(keys.group(0))
+    out += top
+    links = []
+    for c in a.get('calc') or article_groups.OLD_CALC.get(k, []):
+        en, fr, n_en, n_fr = article_groups.CALC[c]
+        page = fr if L == 'fr' else en
+        if os.path.exists(os.path.join(ROOT, 'fr/' * (L == 'fr') + page)):
+            links.append(f'<a href="../{page}">{T(n_en, n_fr)}</a>')
+    if links:
+        out.append(f'<div class="try"><p>{T("Try it with your own numbers", "Essayez avec vos propres chiffres")}</p>{"".join(links)}</div>')
+    if more:
+        out.append(f'<section class="more"><p class="eyebrow">{T("More detail", "Plus de détails")}</p>\n' + '\n'.join(more) + '\n</section>')
+    out.append(faq)
+    if disc:
+        out.append(disc)
+    m = re.match(r'(<h2.*?</h2>)(.*)', src.strip(), flags=re.S)
+    if m:
+        out.append(closed(*m.groups(), cls=' class="srcs"'))
+    return '\n'.join(x for x in out if x)
+
+
+OPEN_JS = ('<script>(function(){function o(){var e=location.hash&&document.getElementById(decodeURIComponent(location.hash.slice(1)));'
+           'for(var d=e&&e.closest("details");d;d=d.parentElement.closest("details"))d.open=true;if(e)e.scrollIntoView()}'
+           'addEventListener("hashchange",o);if(location.hash)addEventListener("load",o);'
+           'addEventListener("beforeprint",function(){document.querySelectorAll("details").forEach(function(d){d.open=true})})})()</script>')
+
+
+def render_article(L, k):
+    a = DATA[L][k]
+    ui = UI[L]
+    fi = 1 if L == 'fr' else 0
+    up = '../../' if L == 'fr' else '../'   # from the article to the site root
+    faq = a.get('faq') or []
+    body = lay_out(L, k)
+    group = GROUP_OF[k]
+    live = NEW_LIVE if k in NEW else PUBLISHED
+    day = day_text(EDITED[k], fi)
+    checked = (('By Thierry Knafo, residential real estate student', 'Par Thierry Knafo, étudiant en courtage immobilier résidentiel')[fi] + '<br>'
+               + (f'Last updated {day}, and checked against the sources below', f'Mis à jour le {day} et vérifié à partir des sources ci-dessous')[fi])
+    rel = ''.join(f'<li><a href="{DATA[L][r]["slug"]}.html">{html.escape(article_groups.LIST[r][fi][0])}<small>{html.escape(article_groups.LIST[r][fi][1])}</small></a></li>' for r in a['related'])
     path = ('fr/' if L == 'fr' else '') + 'articles/' + a['slug'] + '.html'
     en_path = 'articles/' + DATA['en'][k]['slug'] + '.html'
     fr_path = 'articles/' + DATA['fr'][k]['slug'] + '.html'
@@ -187,9 +262,9 @@ def render_article(L, k):
     ld = [{
         '@context': 'https://schema.org', '@type': 'Article',
         'headline': strip_tags(a['title'])[:110], 'description': a['desc'],
-        'inLanguage': ui['lang'], 'datePublished': PUBLISHED, 'dateModified': PUBLISHED,
-        'author': {'@type': 'Person', '@id': url('en', 'about.html') + '#person', 'name': AUTHOR, 'url': url(L, 'about.html'),
-                   'jobTitle': 'Étudiant en courtage immobilier résidentiel' if L == 'fr' else 'Residential real estate brokerage student'},
+        'inLanguage': ui['lang'], **({'datePublished': live} if live else {}), 'dateModified': max(EDITED[k], live or EDITED[k]), 'articleSection': group[1][fi],
+        'author': {'@type': 'Person', 'name': AUTHOR, 'url': url(L, 'about.html'),
+                   'jobTitle': 'Étudiant en courtage immobilier résidentiel' if L == 'fr' else 'Residential real estate student'},
         'mainEntityOfPage': {'@type': 'WebPage', '@id': me},
         'keywords': ', '.join(a['tags']),
     }]
@@ -198,53 +273,64 @@ def render_article(L, k):
                    'mainEntity': [{'@type': 'Question', 'name': strip_tags(q),
                                    'acceptedAnswer': {'@type': 'Answer', 'text': strip_tags(ans)}} for q, ans in faq]})
     home_l, blog_l = ('Accueil', 'Blogue') if L == 'fr' else ('Home', 'Blog')
-    tt = strip_tags(a['title'])
+    tt, short_name = strip_tags(a['title']), article_groups.LIST[k][fi][0]
     ld.append(seo_build.crumbs_ld([(home_l, url(L, 'index.html')), (blog_l, url(L, 'articles.html')), (tt, me)]))
-    crumbs = seo_build.crumbs_html(L, [(home_l, '../index.html'), (blog_l, '../articles.html'), (tt, None)])
-    title, desc = a['seo'], a['desc']
+    crumbs = seo_build.crumbs_html(L, [(home_l, '../index.html'), (blog_l, '../articles.html'), (short_name, None)])
+    title, desc, h1 = a['seo'], a['desc'], a['title']
     if L == 'fr':
-        body, rel, title, desc = fr_typo(body), fr_typo(rel), fr_typo(title), fr_typo(desc)
-        for b in ld:
-            pass
+        body, rel, title, desc, h1 = fr_marks(body), fr_typo(rel), fr_typo(title), fr_typo(desc), fr_typo(h1).replace(' : ', NBSP + ': ')
     page = f'''<!doctype html>
 <html lang="{'fr-CA' if L == 'fr' else 'en'}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Source+Serif+4:opsz,wght@8..60,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" href="{up}assets/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{up}assets/site.css">
 <link rel="stylesheet" href="{up}assets/chrome.css">
+<link rel="stylesheet" href="{up}assets/article.css">
 </head>
-<body>
+<body data-ink="facade">
 <main class="page" id="main">
 {crumbs}
-<article class="prose frost">
-<div class="eyebrow">{html.escape(a['eyebrow'])}</div>
-<h1>{a['title']}</h1>
-{byline}
-{body.strip()}
+<article class="prose art">
+<div class="eyebrow">{html.escape(group[1][fi])}</div>
+<h1>{h1}</h1>
+<p class="checked">{checked}</p>
+{body}
 </article>
-{seo_build.author_box(L, '../')}
-<aside class="related frost" aria-labelledby="rel-h">
+<aside class="related" aria-labelledby="rel-h">
 <h2 id="rel-h">{ui['related']}</h2>
 <ul>{rel}</ul>
 </aside>
-{seo_build.cta_html(L, '../')}
-<div class="frost" style="margin-top:64px;padding-top:40px;border-top:1px solid var(--line)" data-signup="article"></div>
+{seo_build.author_box(L, '../')}
+<div style="margin-top:64px;padding-top:40px;border-top:1px solid var(--line)" data-signup="article"></div>
 </main>
-<script src="{up}assets/site.js"></script>{who_js}
+<script src="{up}assets/site.js"></script>
+{OPEN_JS}
 </body>
 </html>
 '''
-    if L == 'fr':
-        page = page.replace('<h1>' + a['title'] + '</h1>', '<h1>' + fr_typo(a['title']) + '</h1>')
     page = inject(page, head_block(L, en_path, fr_path, title, desc, ld, path))
-    leftover = re.findall(r'\{(?:link|page|FAQ)[^}]*\}', page)
+    leftover = re.findall(r'\{(?:link|page|chart|FAQ)[^}]*\}|data-more', page)
     assert not leftover, (L, k, leftover)
     assert h1_count(page) == 1, (L, k)
     write(path, page)
     return path
+
+
+def blog_topics(L):
+    """The Blog page list: a line of topics, then each topic with its articles."""
+    fi = 1 if L == 'fr' else 0
+    E = html.escape
+    out = '<ul class="topics">' + ''.join(f'<li><a href="#{g[0]}">{E(g[1][fi])}</a></li>' for g in GROUPS) + '</ul>\n'
+    for gid, name, line, keys in GROUPS:
+        li = ''
+        for k in keys:
+            a, (n, d) = DATA[L][k], article_groups.LIST[k][fi]
+            words = seo_build.norm(' '.join([strip_tags(a['title']), n, d, a['summary'], *a['tags']]))
+            li += f'<li data-k="{E(words)}"><a href="articles/{a["slug"]}.html"><b>{E(n)}</b>{E(fr_typo(d) if fi else d)}</a></li>\n'
+        out += f'<section class="topic" id="{gid}"><div><h2>{E(name[fi])}</h2><p>{E(line[fi])}</p></div>\n<ul>{li}</ul></section>\n'
+    return out
 
 
 # ---------- French site pages ----------
@@ -255,6 +341,7 @@ def to_fr(name, s):
         if en not in s:
             raise SystemExit(f'{name}: English text not found, French page not built:\n  {en[:160]}')
         s = s.replace(en, fr)
+    s = s.replace(', assets/ink/', ', ../assets/ink/')   # every picture size, not only the first in the list
     s = s.replace('"assets/', '"../assets/').replace("'assets/'", "'../assets/'")
     s = re.sub(r'\n?<meta name="claude:search"[^>]*>', '', s)
     # article links from the home page search go to the French slug
@@ -320,11 +407,21 @@ def page_extras(L, name, regs, reg_slug):
     if name == 'about.html':
         ld.append({'@context': 'https://schema.org', '@type': 'ProfilePage', 'url': url(L, name), 'mainEntity': seo_build.person_ld(L, url)})
     if faq:
-        more += seo_build.faq_html(L, faq, lambda x: x)
+        more += (seo_build.fold_faq if name in ('mortgage-calculator.html', 'rental-calculator.html') else lambda l, f: seo_build.faq_html(l, f, lambda x: x))(L, faq)
         ld.append(seo_build.faq_ld(L, faq, lambda x: x))
     if name in PAGE_ARTICLES:
         more += seo_build.related_html(L, art_links(L, '', PAGE_ARTICLES[name]))
-    if name not in ('ask.html',):
+    if name == 'articles.html':
+        ld.append({'@context': 'https://schema.org', '@type': 'ItemList', 'name': lab, 'itemListElement': [
+            {'@type': 'ListItem', 'position': i + 1, 'name': strip_tags(DATA[L][k]['title']), 'url': url(L, 'articles/' + DATA[L][k]['slug'] + '.html')} for i, k in enumerate(ORDER)]})
+    if name == 'quebec-home-values.html':
+        # each part is a closed section under its own heading, so the page opens on the search alone
+        rel = re.search(r'<aside class="related".*?</aside>', more, flags=re.S)
+        if rel:
+            more = more.replace(rel.group(0), '')
+        more = re.sub(r'<section class="([^"]*)">\n?<h2>(.*?)</h2>', r'<details class="fold \1"><summary><h2>\2</h2></summary>', more)
+        more = more.replace('</section>', '</details>') + '\n</div>' + (rel.group(0) if rel else '')   # closes .folds; related stays open
+    elif name not in ('ask.html',):
         more += seo_build.cta_html(L, '')
     return crumbs, more, ld
 
@@ -336,14 +433,13 @@ def page_shell(L, here, title, desc, ld, body, en_path, fr_path):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" href="{up}assets/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{up}assets/site.css">
 <link rel="stylesheet" href="{up}assets/chrome.css">
 {seo_build.LOC_CSS}
 </head>
 <body>
-<main class="page" id="main">
+<main class="page{' wide' if 'class="loc"' in body else ''}" id="main">
 {body}
 </main>
 <script src="{up}assets/site.js"></script>
@@ -360,20 +456,6 @@ def main():
     for L in 'en', 'fr':
         for k in ORDER:
             built.append(render_article(L, k))
-
-    # article list used by the articles page and the home search
-    def lst(L):
-        out = []
-        for k in ORDER:
-            a = DATA[L][k]
-            t = (lambda x: fr_typo(x)) if L == 'fr' else (lambda x: x)
-            out.append({'slug': a['slug'], 'title': t(strip_tags(a['title'])), 'date': PUBLISHED,
-                        'summary': t(a['summary']), 'tags': a['tags']})
-        return out
-    js = ('/* Generated by tools/build.py from tools/articles_en.py and tools/articles_fr.py. Edit those files, then run the build. */\n'
-          'window.ARTICLES_BY_LANG = ' + json.dumps({'en': lst('en'), 'fr': lst('fr')}, ensure_ascii=False, indent=1) + ';\n'
-          "window.ARTICLES = window.ARTICLES_BY_LANG[/^fr/i.test(document.documentElement.lang || '') ? 'fr' : 'en'];\n")
-    write('assets/articles.js', js)
 
     # location pages: every region and the larger municipalities
     D = json.loads(read('quebec-home-values-data.json'))
@@ -398,6 +480,11 @@ def main():
         write(here, page_shell(L, here, P['title'], P['desc'], ld, body, 'privacy.html', 'privacy.html'))
         built.append(here)
     loc_pairs.append(('privacy.html', 'privacy.html'))
+
+    # the calculator pages: groups, All tools and one page per calculator
+    k_built, k_pairs, k_search = calc_build.build(dict(url=url, write=write, page_shell=page_shell, fr_typo=fr_typo))
+    built += k_built
+    loc_pairs += [('calculators.html', 'calculators.html')] + k_pairs
     page_html = {}
 
     for name in PAGES:
@@ -407,6 +494,7 @@ def main():
         c_en, m_en, ld_en = page_extras('en', name, regs, reg_slug)
         c_fr, m_fr, ld_fr = page_extras('fr', name, regs, reg_slug)
         src, fr_src = fill(fill(src, 'crumbs', c_en), 'more', m_en), fill(fill(fr_src, 'crumbs', c_fr), 'more', m_fr)
+        src, fr_src = fill(src, 'topics', blog_topics('en')), fill(fr_src, 'topics', blog_topics('fr'))
         en = inject(src, head_block('en', name, name, t_en, d_en, ld_en, name))
         fr = inject(fr_src, head_block('fr', name, name, t_fr, d_fr, ld_fr, 'fr/' + name))
         page_html[name] = {'en': en, 'fr': fr}
@@ -437,10 +525,11 @@ def main():
             # only the page's own content: not the breadcrumbs, related links, next steps or region list shared with other pages
             h = re.sub(r'<nav class="crumbs".*?</nav>|<aside class="related".*?</aside>|<section class="cta".*?</section>|<section class="band"><h2>(?:Browse by region|Parcourir par région).*?</section>', '', h, flags=re.S)
             pages.append((LABEL[name][1 if L == 'fr' else 0], name, ((tf + ' ' + df) if L == 'fr' else (te + ' ' + de)) + ' ' + seo_content.PAGE_KW.get(name, ''), h))
+        pages += [(t(n), p, t(d), '<p>' + html.escape(t(x)) + '</p>') for n, p, d, x in k_search[L]]
         arts = []
         for k in ORDER:
             a = DATA[L][k]
-            body = seo_build.add_heading_ids(re.sub(r'\{FAQ\}', '<h2>FAQ</h2>' + ''.join(f'<h3>{q}</h3><p>{an}</p>' for q, an in (a.get('faq') or [])), a['body']))
+            body = article_body(L, k).partition('<hr>')[0]
             arts.append((t(strip_tags(a['title'])), 'articles/' + a['slug'] + '.html', t(a['summary']), a['tags'], body))
         idx[L] = seo_build.search_index(L, pages, arts, regs, reg_slug, slugs, trows, MTL, t)
     write('assets/search-index.js', '/* Generated by tools/build.py: keywords of every page, article, region and borough, for the home page search. */\n'
@@ -461,6 +550,8 @@ def main():
     write('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + '\n'.join(rows) + '\n</urlset>\n')
     write('robots.txt', f'User-agent: *\nAllow: /\nDisallow: /tools/\n\nSitemap: {BASE}/sitemap.xml\n')
     print(len(built), 'pages built;', len(rows), 'sitemap entries')
+    if not NEW_LIVE:
+        print('Before publishing: set NEW_LIVE to the real day the seven new articles go live')
     if 'example.com' in BASE:
         print('NOTE: BASE is still a placeholder; set the live domain in tools/build.py and run the build again.')
 

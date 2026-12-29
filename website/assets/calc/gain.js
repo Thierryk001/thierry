@@ -1,0 +1,40 @@
+RT.add({
+  id: 'gain', next: ['homeexempt', 'netsheet', 'rentaltax'],
+  g: [{ t: ['The sale', 'La vente'], f: [
+    { id: 'price', t: 'n', d: 800000, l: ['Sale price ($)', 'Prix de vente ($)'] }, { id: 'acb', t: 'n', d: 500000, l: ['What it cost you ($)', 'Ce qu’il vous a coûté ($)'], h: ['Price paid, plus welcome tax, notary and improvements.', 'Prix payé, plus taxe de bienvenue, notaire et améliorations.'] },
+    { id: 'sell', t: 'n', d: 30000, l: ['Costs to sell ($)', 'Frais de vente ($)'], h: ['Broker fee with taxes, certificate of location, penalty on the mortgage is separate.', 'Rétribution du courtier avec taxes, certificat de localisation. La pénalité hypothécaire est à part.'] }, SALF,
+    { id: 'live', t: 'n', d: 0, l: ['Part you lived in the whole time (%)', 'Partie que vous avez habitée tout le temps (%)'], h: ['0 for a rental or a cottage, 100 for your own home, 50 for a duplex you lived in.', '0 pour un locatif ou un chalet, 100 pour votre maison, 50 pour un duplex que vous habitiez.'] }] },
+    { t: ['If the buyer pays you over time', 'Si l’acheteur vous paie avec le temps'], f: [
+    { id: 'over', t: 'c', d: false, l: ['The buyer pays me part of the price over several years', 'L’acheteur me paie une partie du prix sur plusieurs années'] },
+    { id: 'down', t: 'n', d: 20, sh: v => v.over, l: ['Paid to you at the notary (%)', 'Payé chez le notaire (%)'] }, { id: 'yrs', t: 'n', d: 4, sh: v => v.over, l: ['Years to pay the rest', 'Années pour payer le reste'], h: ['Equal payments at the end of each year.', 'Versements égaux à la fin de chaque année.'] }] },
+    { t: ['Other details', 'Autres détails'], f: [
+    { id: 'recap', t: 'n', d: 0, l: ['Depreciation you claimed over the years ($)', 'Amortissement demandé au fil des ans ($)'], h: ['It comes back as income, taxed in full in the year of the sale.', 'Il revient comme revenu, imposé en entier l’année de la vente.'] },
+    { id: 'loss', t: 'n', d: 0, l: ['Capital losses you can use ($)', 'Pertes en capital à utiliser ($)'], h: ['From other sales, this year or earlier.', 'D’autres ventes, cette année ou avant.'] },
+    { id: 'flip', t: 'c', d: false, l: ['I owned it less than 365 days', 'J’en ai été propriétaire moins de 365 jours'] }] }],
+  calc(v, tr) {
+    const G0 = Math.max(0, v.price - v.sell - v.acb), raw = v.price - v.sell - v.acb, a = TX.basic(v.sal);
+    if (v.flip) {
+      const t = TX.extra(a, { ord: G0, other: G0 }).total;
+      return { say: [tr(`Sold within 365 days, the whole ${$$m(G0)} profit is taxed. That is about ${$$m(t)}.`, `Vendu en moins de 365 jours, tout le profit de ${$$m(G0)} est imposé. Cela fait environ ${$$m(t)}.`), tr('This is the flipping rule. It applies to a home too, and the tax-free exemption can’t be used.', 'C’est la règle sur la revente précipitée. Elle vise aussi une maison, et l’exemption ne s’applique pas.'), tr('A life event can be an exception, like a death, a separation, a job loss or a serious illness.', 'Un événement de vie peut faire exception, comme un décès, une séparation, une perte d’emploi ou une maladie grave.')], big: [[tr('Tax on the sale', 'Impôt sur la vente'), $$m(t), '', 'bad'], [tr('You keep of the profit', 'Il vous reste du profit'), $$m(G0 - t)]] };
+    }
+    if (raw <= 0) return { say: [raw < 0 ? tr(`There is no profit here, but a loss of ${$$m(-raw)}.`, `Il n’y a pas de profit ici, mais une perte de ${$$m(-raw)}.`) : tr('There is no profit here, so no tax on a gain.', 'Il n’y a pas de profit ici, donc aucun impôt sur un gain.'), tr('A loss on a rental or land can lower the tax on other gains, three years back or any year ahead. A loss on your own home or cottage can’t.', 'Une perte sur un locatif ou un terrain peut réduire l’impôt sur d’autres gains, trois ans en arrière ou plus tard. Une perte sur votre maison ou votre chalet ne le peut pas.')], big: [] };
+    const free = G0 * Math.min(100, v.live) / 100, G = Math.max(0, G0 - free - v.loss);
+    const once = TX.extra(a, { ord: v.recap, cg: G * .5, other: G * .5 + v.recap }).total;
+    let sp = null;
+    if (v.over && v.yrs > 0) sp = TX.spread({ price: v.price, acb: v.price - G, sell: 0, salary: v.sal, down: Math.min(100, v.down), years: v.yrs, recap: v.recap });
+    const tax = sp ? sp.spreadT : once;
+    return {
+      say: [tax < 1 ? tr('No tax on this sale. The profit is covered.', 'Aucun impôt sur cette vente. Le profit est couvert.') : tr(`You would pay about ${$$m(tax)} of tax on this sale.`, `Vous paieriez environ ${$$m(tax)} d’impôt sur cette vente.`),
+        tr(`The profit is ${$$m(G0)}.${free > 0 ? ` The part you lived in, ${$$m(free)}, is tax-free.` : ''} Only half of a capital gain is taxed, here ${$$m(G * .5)}.`, `Le profit est de ${$$m(G0)}.${free > 0 ? ` La partie que vous habitiez, ${$$m(free)}, est exemptée.` : ''} Seule la moitié d’un gain en capital est imposée, ici ${$$m(G * .5)}.`),
+        ...(sp ? [sp.saved > 1 ? tr(`Being paid over time lets you report the gain over up to five years. It saves about ${$$m(sp.saved)}.`, `Être payé avec le temps vous permet de déclarer le gain sur un maximum de cinq ans. Vous économisez environ ${$$m(sp.saved)}.`) : tr('Being paid over time saves no tax here.', 'Être payé avec le temps n’économise pas d’impôt ici.')] : [])],
+      big: [[tr('Tax on the sale', 'Impôt sur la vente'), $$m(tax), G0 > 0 ? $$p(tax / G0) + tr(' of the profit', ' du profit') : '', tax > 1 ? 'bad' : 'good'], [tr('Profit', 'Profit'), $$m(G0), tr('price minus all costs', 'prix moins tous les coûts')], [tr('You keep of the profit', 'Il vous reste du profit'), $$m(G0 - tax), '', 'good']],
+      parts: [{ h: tr('From price to tax', 'Du prix à l’impôt'), rows: [[tr('Sale price', 'Prix de vente'), $$m(v.price)], [tr('Costs to sell', 'Frais de vente'), '−' + $$m(v.sell)], [tr('What it cost you', 'Ce qu’il vous a coûté'), '−' + $$m(v.acb)], [tr('Profit', 'Profit'), $$m(G0), 'tot'], ...(free > 0 ? [[tr('Tax-free part (your home)', 'Partie exemptée (votre maison)'), '−' + $$m(free)]] : []), ...(v.loss > 0 ? [[tr('Capital losses used', 'Pertes en capital utilisées'), '−' + $$m(Math.min(v.loss, G0 - free))]] : []), [tr('Taxable half', 'Moitié imposable'), $$m(G * .5)], ...(v.recap > 0 ? [[tr('Depreciation taxed in full', 'Amortissement imposé en entier'), $$m(v.recap)]] : []), [tr('Tax if reported in one year', 'Impôt si déclaré en une année'), $$m(once), 'tot']] },
+        ...(sp ? [{ h: tr('Spread over the years', 'Étalé sur les années'), table: { head: [tr('Tax year', 'Année d’impôt'), tr('Gain reported', 'Gain déclaré'), tr('Tax', 'Impôt')], rows: sp.rows.map(x => [x.t === 0 ? tr('Year of sale', 'Année de la vente') : tr('Year ', 'Année ') + (x.t + 1), $$m(x.inc), $$m(x.tax)]) } }] : [])],
+      warn: [tr('The rate is still one half. The increase to two thirds was cancelled in March 2025.', 'Le taux est toujours la moitié. La hausse aux deux tiers a été annulée en mars 2025.'),
+        ...(v.live > 0 ? [tr('Report the sale of your home on both tax returns, even when it is fully tax-free.', 'Déclarez la vente de votre maison dans vos deux déclarations, même si elle est entièrement exemptée.')] : []),
+        ...(v.over ? [tr('At least 20% of the gain must be reported each year. It isn’t allowed if you sell to a company you control, and the interest the buyer pays you is taxable.', 'Au moins 20 % du gain doit être déclaré chaque année. Ce n’est pas permis si vous vendez à une société que vous contrôlez, et l’intérêt payé par l’acheteur est imposable.')] : [])]
+    };
+  },
+  how: [['Profit = price − costs to sell − what it cost you. Half of the capital gain is added to your income for the year.', 'Profit = prix − frais de vente − ce qu’il vous a coûté. La moitié du gain en capital s’ajoute à votre revenu de l’année.'], ['Paid over time: the part you can put off is limited to the share of the price still owed, and falls by at least 20% of the gain each year.', 'Payé avec le temps : la partie que vous pouvez reporter est limitée à la part du prix encore due, et baisse d’au moins 20 % du gain chaque année.'], TXHOW],
+  src: [TSRC.gains, TSRC.folio, TSRC.res, TSRC.flip, TSRC.rates]
+});

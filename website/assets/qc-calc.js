@@ -127,7 +127,7 @@
     const y = v => TM + h - (v - min) / (max - min) * h, n = data.length, bw = w / n;
     const fmt = v => { const a = Math.abs(v); return (v < 0 ? '−' : '') + (FR ? (a >= 1e6 ? (a / 1e6).toFixed(a % 1e6 ? 1 : 0).replace('.', ',') + '\u00a0M$' : a >= 1e3 ? Math.round(a / 1e3) + '\u00a0k$' : Math.round(a) + '\u00a0$') : (a >= 1e6 ? '$' + (a / 1e6).toFixed(a % 1e6 ? 1 : 0) + 'M' : a >= 1e3 ? '$' + Math.round(a / 1e3) + 'k' : '$' + Math.round(a))) };
     let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${T('Chart by year', 'Graphique par année')}" preserveAspectRatio="xMidYMid meet">`;
-    for (let k = 0; k <= 4; k++) { const v = min + (max - min) * k / 4, yy = y(v); s += `<line x1="${L}" x2="${W - R}" y1="${yy}" y2="${yy}" stroke="rgba(0,0,0,${v === 0 && min < 0 ? .35 : .08})"/><text x="${L - 8}" y="${yy + 4}" text-anchor="end">${fmt(v)}</text>` }
+    for (let k = 0; k <= 4; k++) { const v = min + (max - min) * k / 4, yy = y(v); s += `<line x1="${L}" x2="${W - R}" y1="${yy}" y2="${yy}" stroke="rgba(27,40,80,${v === 0 && min < 0 ? .35 : .08})"/><text x="${L - 8}" y="${yy + 4}" text-anchor="end">${fmt(v)}</text>` }
     data.forEach((d, k) => {
       let acc = 0; const x = L + k * bw + bw * .16, bwi = bw * .68;
       for (const se of series) {
