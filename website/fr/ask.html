@@ -77,6 +77,7 @@
 (function(){
  const S=window.SITE,f=document.getElementById('qform'),msg=f.querySelector('.msg');
  document.getElementById('uptext').innerHTML=`Envoyez-moi aussi du contenu éducatif sur l'immobilier résidentiel, de l'information sur les quartiers et des trucs pratiques. J'accepte que ${window.siteAsker||S.name} m'écrive par courriel et je peux me désabonner en tout temps.`;
+ if(window.siteFrom)document.getElementById('uptext').closest('label').insertAdjacentHTML('afterend',window.siteFrom);
  try{const t=JSON.parse(localStorage.getItem('qhv-town'));if(t&&t.n)f.town.value=t.n}catch(e){}
  f.addEventListener('submit',async e=>{
   e.preventDefault();
