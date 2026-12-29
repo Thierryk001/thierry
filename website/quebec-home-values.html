@@ -205,6 +205,7 @@ summary{cursor:pointer;font-weight:600;padding:6px 0}
  .qtop .sbox{margin:0}
  .qtop .quiet{margin:14px 0 0}
  .hcard{display:grid;grid-template-columns:1fr 1fr;column-gap:72px;max-width:none;margin:52px 0 0;border-top:2px solid var(--accent)}
+ .hcard[hidden]{display:none}
  .hcard>*{grid-column:1}
  .hcard>.hcap{grid-column:2;grid-row:1;align-self:end}
  .hcard>.hbars{grid-column:2;grid-row:2/span 4;height:230px;margin:0}
@@ -509,7 +510,7 @@ function start(DATA){
   const s=box.firstChild;
   const draw=()=>{
    const W=box.clientWidth,H=box.clientHeight; if(!W)return;
-   const L=58,R=16,T=14,B=28, all=series.flatMap(o=>o.v).filter(v=>v!=null), mx=Math.max(...all);
+   const L=58,R=16,T=26,B=28, all=series.flatMap(o=>o.v).filter(v=>v!=null), mx=Math.max(...all);
    const step=[50e3,100e3,200e3,250e3,500e3,1e6].find(st=>mx/st<=6)||1e6, top=Math.ceil(mx/step)*step;
    const xs=i=>L+i*(W-L-R)/(years.length-1), ys=v=>T+(1-v/top)*(H-T-B);
    let g='';
