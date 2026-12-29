@@ -310,7 +310,7 @@ async function saveSignup(rec){
  throw new Error('none');
 }
 const PRIV=PRIVACY_URL||'';
-$('privacy').innerHTML=`Les mises à jour sont envoyées par ${esc(SENDER)}. Votre courriel sert uniquement à vous envoyer ces mises à jour, et vous pouvez vous désabonner en tout temps.${PRIV?` <a href="${esc(PRIV)}">Politique de confidentialité</a>.`:''}`;
+$('privacy').innerHTML=`Les mises à jour sont envoyées par ${esc(SENDER)}. Votre courriel sert uniquement à vous envoyer les contenus demandés, et vous pouvez vous désabonner en tout temps.${PRIV?` <a href="${esc(PRIV)}">Politique de confidentialité</a>.`:''}`;
 
 fetch(DATA_URL).then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(start).catch(()=>{$('loading').textContent='Les données n\'ont pas pu être chargées. Veuillez actualiser la page.'});
 
@@ -420,9 +420,9 @@ function start(DATA){
   if(asked||store.get('qhv-signed')||store.get('qhv-no-thanks')||!(await canCollect())){openProfile(code);return}
   pending=code; const r=byCode[code];
   $('gtitle').textContent=`Recevoir des mises à jour?`;
-  $('gtext').textContent=`L'inscription est facultative. Laissez votre courriel si vous souhaitez recevoir à l'occasion des mises à jour sur l'immobilier au Québec. Le profil complet s'ouvrira dans tous les cas.`;
-  $('gconsent').textContent=`J'accepte que ${window.siteAsker||SENDER} m'envoie par courriel des mises à jour sur l'immobilier au Québec. Je peux me désabonner en tout temps.`;
-  $('gfine').innerHTML=`Utilisé uniquement pour ces mises à jour et jamais vendu. Brevo, le service qui les envoie, conserve votre courriel dans l'Union européenne. Vous recevrez un courriel pour confirmer votre inscription.${PRIV?` <a href="${esc(PRIV)}" target="_blank" rel="noopener">Politique de confidentialité</a>.`:''}`;
+  $('gtext').textContent=`Vous aimeriez en savoir plus sur l'immobilier ou votre quartier, ou vous avez simplement des questions? Inscrivez-vous pour recevoir du contenu éducatif sur l'immobilier résidentiel, de l'information sur les quartiers et des trucs pratiques de la part de ${SENDER}. L'inscription est facultative. Le profil complet s'ouvrira dans tous les cas.`;
+  $('gconsent').textContent=`J'accepte que ${window.siteAsker||SENDER} m'envoie par courriel du contenu éducatif sur l'immobilier résidentiel, de l'information sur les quartiers et des trucs pratiques. Je peux me désabonner en tout temps.`;
+  $('gfine').innerHTML=`Utilisé uniquement pour vous envoyer ces contenus et jamais vendu. Brevo, le service qui les envoie, conserve votre courriel dans l'Union européenne. Vous recevrez un courriel pour confirmer votre inscription.${PRIV?` <a href="${esc(PRIV)}" target="_blank" rel="noopener">Politique de confidentialité</a>.`:''}`;
   $('gerr').textContent=''; $('gok').checked=false;
   gate.showModal();
  }
