@@ -14,7 +14,7 @@ summary='What "sale without legal warranty" and "at the buyer\'s own risk" mean 
 tags=['legal warranty', 'garantie légale', 'hidden defects', 'vices cachés', 'buying', 'selling', 'inspection', 'Civil Code'],
 related=['ds', 'certificate', 'assessment'],
 body='''
-<p class="lead">Many residential listings in Quebec include the words "sale without legal warranty" or "at the buyer's own risk" ("aux risques et périls de l'acheteur"). This article explains what the clause means under the Civil Code of Québec, why it has become more common, and how it affects buyers and sellers.</p>
+<p class="lead">Many residential listings in Quebec, in Montreal as elsewhere, include the words "sale without legal warranty" or "at the buyer's own risk" ("aux risques et périls de l'acheteur"). This article explains what the clause means under the Civil Code of Québec, why it has become more common, and how it affects buyers and sellers.</p>
 <div class="keys"><h2>Key points</h2><ul>
 <li>Every residential sale in Quebec includes a legal warranty by default. The seller guarantees the property's title and that it is free of serious hidden defects.</li>
 <li>A seller who is not a professional seller (such as a builder or developer) may limit or exclude that warranty in the contract.</li>
@@ -133,7 +133,7 @@ summary='One of the most important documents a buyer receives in a brokered Queb
 tags=['DS', 'DV', 'Declarations by the seller', 'Déclarations du vendeur', 'OACIQ', 'buying', 'selling', 'inspection'],
 related=['warranty', 'certificate', 'brrrr'],
 body='''
-<p class="lead">In a brokered residential sale in Quebec, one of the most important documents a buyer receives is the Declarations by the seller, known as the "DS" in English and the "DV" (Déclarations du vendeur) in French. This article explains what the form contains, when it is mandatory, why it matters and what its limits are.</p>
+<p class="lead">In a brokered residential sale in Montreal or anywhere in Quebec, one of the most important documents a buyer receives is the Declarations by the seller, known as the "DS" in English and the "DV" (Déclarations du vendeur) in French. This article explains what the form contains, when it is mandatory, why it matters and what its limits are.</p>
 <div class="keys"><h2>Key points</h2><ul>
 <li>The DS is a mandatory OACIQ form in which the seller discloses what they know about the property, including water damage, foundation issues, the roof, mould, renovations and more.</li>
 <li>It is required when a broker represents a natural person selling a residential property with fewer than five dwellings. Condominiums use a separate form, the DSD.</li>
@@ -259,7 +259,7 @@ summary='A home may be listed at $599,000 while its assessment shows $480,000. T
 tags=['assessment', 'évaluation foncière', 'asking price', 'welcome tax', 'droits de mutation', 'Montréal', 'property taxes'],
 related=['values', 'brrrr', 'certificate'],
 body='''
-<p class="lead">In Quebec, a property's asking price can differ significantly from its municipal assessment. A home may be listed at $599,000 while its assessment shows $480,000. This does not necessarily mean the property is overpriced. The two figures measure different things, at different times, for different purposes. This article explains why.</p>
+<p class="lead">In Montreal, as in the rest of Quebec, a property's asking price can differ significantly from its municipal assessment. A home may be listed at $599,000 while its assessment shows $480,000. This does not necessarily mean the property is overpriced. The two figures measure different things, at different times, for different purposes. This article explains why.</p>
 <div class="keys"><h2>Key points</h2><ul>
 <li>The municipal assessment is the value a municipality uses to calculate property taxes. It is not a price tag.</li>
 <li>In Quebec, it reflects market conditions about <strong>18 months before</strong> the assessment roll takes effect, and the roll then generally remains in force for <strong>three years</strong>.</li>
@@ -374,7 +374,7 @@ summary='It can reveal that a shed encroaches on a neighbouring lot, that a prop
 tags=['certificate of location', 'certificat de localisation', 'land surveyor', 'arpenteur-géomètre', 'notary', 'buying', 'selling'],
 related=['warranty', 'ds', 'assessment'],
 body='''
-<p class="lead">The certificate of location is one of the most technical documents in a Quebec real estate transaction, and one of the most important. It can reveal that a shed encroaches on a neighbouring lot, that a property lies in a flood zone, or that a deck does not comply with municipal by-laws. This article explains what the certificate is, what it covers and why it matters to both buyers and sellers.</p>
+<p class="lead">The certificate of location is one of the most technical documents in a real estate transaction in Montreal and the rest of Quebec, and one of the most important. It can reveal that a shed encroaches on a neighbouring lot, that a property lies in a flood zone, or that a deck does not comply with municipal by-laws. This article explains what the certificate is, what it covers and why it matters to both buyers and sellers.</p>
 <div class="keys"><h2>Key points</h2><ul>
 <li>A certificate of location is a report and a plan prepared by a <strong>land surveyor</strong> (arpenteur-géomètre).</li>
 <li>It sets out the surveyor's opinion on the property's <strong>current situation</strong>, including its boundaries, buildings, servitudes and compliance with applicable rules.</li>

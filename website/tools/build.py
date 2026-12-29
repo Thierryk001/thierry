@@ -24,20 +24,20 @@ GONE = ['videos.html']   # taken off the site Dec 28, 2026 at his request; no vi
 
 SEO = {
  'index.html': (
-  ('Quebec Home Values by Municipality and Neighbourhood | Thierry Knafo',
-   'Home values for every Quebec municipality from 2017 to 2024, with articles and calculators, presented by Thierry Knafo, a residential real estate student.'),
-  ('Valeur des propriétés au Québec par municipalité et par quartier | Thierry Knafo',
-   "La valeur des propriétés de chaque municipalité du Québec de 2017 à 2024, avec des articles et des calculateurs, présentée par Thierry Knafo, étudiant en courtage immobilier résidentiel.")),
+  ('Thierry Knafo, Montreal Real Estate Student | Quebec Home Values',
+   'Home values for every Quebec municipality and every Montreal borough from 2017 to 2024, with articles and calculators, presented by Thierry Knafo, a residential real estate student in Montreal.'),
+  ('Thierry Knafo, étudiant en immobilier à Montréal | Valeur des maisons au Québec',
+   "La valeur des maisons de chaque municipalité du Québec et de chaque arrondissement de Montréal de 2017 à 2024, avec des articles et des calculateurs, présentée par Thierry Knafo, étudiant en courtage immobilier résidentiel à Montréal.")),
  'quebec-home-values.html': (
-  ('Quebec Home Values by Municipality, 2017 to 2024 | Thierry Knafo',
-   "Average single-family house values in every Quebec municipality from 2017 to 2024, based on the province's uniformized assessment-roll data. Search a city or town."),
-  ('Valeur des maisons par municipalité au Québec, 2017 à 2024 | Thierry Knafo',
-   "Valeur moyenne des maisons unifamiliales dans chaque municipalité du Québec de 2017 à 2024, selon les données uniformisées des rôles d'évaluation de la province. Recherchez une ville ou une municipalité.")),
+  ('Home Values in Montreal and Every Quebec Municipality, 2017 to 2024 | Thierry Knafo',
+   "Average single-family house values in every Quebec municipality from 2017 to 2024, with a table of Montreal's boroughs, based on the province's uniformized assessment-roll data. Search a city or town."),
+  ('Valeur des maisons à Montréal et dans chaque municipalité du Québec, 2017 à 2024 | Thierry Knafo',
+   "Valeur moyenne des maisons unifamiliales dans chaque municipalité du Québec de 2017 à 2024, avec un tableau des arrondissements de Montréal, selon les données uniformisées des rôles d'évaluation de la province. Recherchez une ville ou une municipalité.")),
  'mortgage-calculator.html': (
   ('Quebec Mortgage Calculator for Payments, Welcome Tax and Closing Costs',
-   'Estimate a monthly mortgage payment in Quebec, the funds required at closing, the transfer duties (welcome tax), GST and QST on a new home, and the total cost of the loan.'),
+   'Estimate a monthly mortgage payment in Montreal or anywhere in Quebec, the funds required at closing, the transfer duties (welcome tax), GST and QST on a new home, and the total cost of the loan.'),
   ('Calculateur hypothécaire au Québec pour les versements, les droits de mutation et les frais de clôture',
-   "Estimez le versement hypothécaire mensuel au Québec, les fonds requis à la signature, les droits de mutation (taxe de bienvenue), la TPS et la TVQ sur une maison neuve, ainsi que le coût total du prêt.")),
+   "Estimez le versement hypothécaire mensuel à Montréal ou ailleurs au Québec, les fonds requis à la signature, les droits de mutation (taxe de bienvenue), la TPS et la TVQ sur une maison neuve, ainsi que le coût total du prêt.")),
  'rental-calculator.html': (
   ('Quebec Rental Property Calculator for Monthly Cash Flow | Thierry Knafo',
    'Estimate the monthly cash flow of a rental property in Quebec after vacancies, expenses and the mortgage, the funds required to purchase it, and the key ratios.'),
@@ -50,14 +50,14 @@ SEO = {
    "Des articles clairs sur l'immobilier au Québec, classés par sujet : acheter une propriété, hypothèque, documents et protection, prix et marché, et investir.")),
  'about.html': (
   ('About Thierry Knafo, Residential Real Estate Student',
-   'Thierry Knafo is a residential real estate student in Quebec who shares clear, free information on property values, municipal assessments and how real estate works, and answers every question personally.'),
+   'Thierry Knafo is a residential real estate student in Montreal who shares clear, free information on property values, municipal assessments and how real estate works, and answers every question personally.'),
   ('À propos de Thierry Knafo, étudiant en courtage immobilier résidentiel',
-   "Thierry Knafo est étudiant en courtage immobilier résidentiel au Québec. Il partage gratuitement une information claire sur la valeur des propriétés, les évaluations municipales et le fonctionnement de l'immobilier, et répond personnellement à chaque question.")),
+   "Thierry Knafo est étudiant en courtage immobilier résidentiel à Montréal. Il partage gratuitement une information claire sur la valeur des propriétés, les évaluations municipales et le fonctionnement de l'immobilier, et répond personnellement à chaque question.")),
  'ask.html': (
   ('Ask a Real Estate Question | Thierry Knafo',
-   'Submit a question about buying, selling or the value of a property in Quebec. Each question receives a personal answer in clear language.'),
+   'Submit a question about buying, selling or the value of a property in Montreal or anywhere in Quebec. Each question receives a personal answer in clear language.'),
   ('Poser une question sur l\'immobilier | Thierry Knafo',
-   "Soumettez une question sur l'achat, la vente ou la valeur d'une propriété au Québec. Chaque question reçoit une réponse personnelle, en termes clairs.")),
+   "Soumettez une question sur l'achat, la vente ou la valeur d'une propriété à Montréal ou ailleurs au Québec. Chaque question reçoit une réponse personnelle, en termes clairs.")),
 }
 
 UI = {
