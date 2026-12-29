@@ -82,9 +82,10 @@ def local_lines(L, r, P, years, ranked, near, F):
     if pos:
         k, n = pos
         if L == 'fr':
-            where = f'des {n} municipalités classées dans la région administrative {r["region"]}'
-            out.append(f'C\'est la valeur moyenne la plus élevée {where}.' if k == 1 else f'C\'est la valeur moyenne la plus basse {where}.' if k == n
-                       else f'La valeur moyenne y occupe le {ordn(L, k)} rang {where}.')
+            here = at(name)[0].upper() + at(name)[1:]
+            where = f'{n} municipalités classées dans la région administrative {r["region"]}'
+            out.append(f'{here}, la valeur moyenne des maisons ' + (f'est la plus élevée des {where}.' if k == 1 else f'est la plus basse des {where}.' if k == n
+                                                                    else f'occupe le {ordn(L, k)} rang parmi les {where}.'))
         else:
             where = f'of the {n} municipalities compared in the {r["region"]} region'
             out.append(f'The average house value in {name} is the highest {where}.' if k == 1 else f'The average house value in {name} is the lowest {where}.' if k == n
