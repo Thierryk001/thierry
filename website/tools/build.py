@@ -150,7 +150,16 @@ import articles_more_en, articles_more_fr, article_charts, article_groups   # th
 
 DATA = {'en': {**articles_en.A, **articles_more_en.A}, 'fr': {**articles_fr.A, **articles_more_fr.A}}
 NEW = list(articles_more_en.A)                # written December 28, 2026; the others are from December 11
-NEW_DATE = '2026-12-28'
+NEW_LIVE = None   # BEFORE PUBLISHING: the real day the seven new articles go live, as 'YYYY-MM-DD'. Until then no publish date is written.
+EDITED = {k: '2026-12-28' for k in article_groups.LIST}   # real last change to each article's text, Toronto time; move one only when its text changes
+MONTHS = ('January February March April May June July August September October November December'.split(),
+          'janvier février mars avril mai juin juillet août septembre octobre novembre décembre'.split())
+
+
+def day_text(iso, fi):
+    y, m, d = (int(x) for x in iso.split('-'))
+    return f'{"1er" if d == 1 else d} {MONTHS[1][m - 1]} {y}' if fi else f'{MONTHS[0][m - 1]} {d}, {y}'
+
 GROUPS = article_groups.GROUPS                # topics of the Blog page, in order
 ORDER = [k for g in GROUPS for k in g[3]]
 GROUP_OF = {k: g for g in GROUPS for k in g[3]}
@@ -246,10 +255,10 @@ def render_article(L, k):
     faq = a.get('faq') or []
     body = lay_out(L, k)
     group = GROUP_OF[k]
-    date = NEW_DATE if k in NEW else PUBLISHED
-    day = ('December 28, 2026', '28 décembre 2026')[fi]   # last full check of all 13 articles
+    live = NEW_LIVE if k in NEW else PUBLISHED
+    day = day_text(EDITED[k], fi)
     checked = (('By Thierry Knafo, residential real estate student', 'Par Thierry Knafo, étudiant en courtage immobilier résidentiel')[fi] + '<br>'
-               + ('Checked against the sources below on ', 'Vérifié à partir des sources ci-dessous le ')[fi] + day)
+               + (f'Last updated {day}, and checked against the sources below', f'Mis à jour le {day} et vérifié à partir des sources ci-dessous')[fi])
     rel = ''.join(f'<li><a href="{DATA[L][r]["slug"]}.html">{html.escape(article_groups.LIST[r][fi][0])}<small>{html.escape(article_groups.LIST[r][fi][1])}</small></a></li>' for r in a['related'])
     path = ('fr/' if L == 'fr' else '') + 'articles/' + a['slug'] + '.html'
     en_path = 'articles/' + DATA['en'][k]['slug'] + '.html'
@@ -258,7 +267,7 @@ def render_article(L, k):
     ld = [{
         '@context': 'https://schema.org', '@type': 'Article',
         'headline': strip_tags(a['title'])[:110], 'description': a['desc'],
-        'inLanguage': ui['lang'], 'datePublished': date, 'dateModified': NEW_DATE, 'articleSection': group[1][fi],
+        'inLanguage': ui['lang'], **({'datePublished': live} if live else {}), 'dateModified': EDITED[k], 'articleSection': group[1][fi],
         'author': {'@type': 'Person', 'name': AUTHOR, 'url': url(L, 'about.html'),
                    'jobTitle': 'Étudiant en courtage immobilier résidentiel' if L == 'fr' else 'Residential real estate student'},
         'mainEntityOfPage': {'@type': 'WebPage', '@id': me},
@@ -539,6 +548,8 @@ def main():
     write('sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + '\n'.join(rows) + '\n</urlset>\n')
     write('robots.txt', f'User-agent: *\nAllow: /\nDisallow: /tools/\n\nSitemap: {BASE}/sitemap.xml\n')
     print(len(built), 'pages built;', len(rows), 'sitemap entries')
+    if not NEW_LIVE:
+        print('Before publishing: set NEW_LIVE to the real day the seven new articles go live')
     if 'example.com' in BASE:
         print('NOTE: BASE is still a placeholder; set the live domain in tools/build.py and run the build again.')
 
