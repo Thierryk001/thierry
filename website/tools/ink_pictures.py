@@ -27,7 +27,17 @@ def fit(im,wd,hd,amt=.95):
     d=amt*(L-gaussian_filter(L,.9))+.23*amt*(L-gaussian_filter(L,7*wd/2560))
     d*=np.clip((PAGE.mean()+4-L)/14,.15,1)                      # leave the bare paper alone
     return Image.fromarray(np.clip(np.minimum(o+d[...,None],np.maximum(o,PAGE)),0,255).round().astype(np.uint8))
-def save(im,name,wd,hd,q,amt=.95): fit(im,wd,hd,amt).save(f'{OUT}/{name}-{wd}.webp','WEBP',quality=q,method=6,use_sharp_yuv=True)
+# the blue of the castle, clock, arches and stone pictures, measured at each lightness; the street was drawn in a greyer navy
+LUM=[0,10,20,30,40,50,60,75,90,105,120,140,160,180,200,215,225,243.6]
+INK=np.array([[0,0,27],[0,9,49],[1,21,69],[3,33,87],[7,44,101],[14,54,112],[23,65,121],[39,80,134],[55,95,146],[71,110,158],[88,124,170],[111,144,185],[134,164,200],[158,183,214],[183,203,226],[202,217,234],[215,227,239],PAGE])
+def blue(im,lift=28):
+    """Same drawing, same light and shade, in the shared blue; the darkest lines a little lighter."""
+    L=np.asarray(im).astype(np.float64)@np.array([.2126,.7152,.0722]); L=lift+L*(243.6-lift)/243.6
+    return Image.fromarray(np.stack([np.interp(L,LUM,INK[:,i]) for i in range(3)],-1).round().astype(np.uint8))
+def save(im,name,wd,hd,q,amt=.95):
+    im=fit(im,wd,hd,amt)
+    if name.startswith('street'): im=blue(im)
+    im.save(f'{OUT}/{name}-{wd}.webp','WEBP',quality=q,method=6,use_sharp_yuv=True)
 for f in os.listdir(OUT): os.remove(os.path.join(OUT,f))
 for k,f in m.items():
     im,paper=tone(Image.open(os.path.join(D,f)).convert('RGB')); print(k,'paper',paper)
