@@ -17,8 +17,8 @@ PRIVACY = {
 
 <h2>What is collected, and only if you choose to send it</h2>
 <ul>
-<li><strong>Updates by email:</strong> your email address. When you sign up, Brevo sends you an email asking you to confirm, and keeps the date and time of your sign-up and of your confirmation as proof of your consent.</li>
-<li><strong>Email activity:</strong> the emails I send through Brevo can show whether an email was opened and which links were clicked. Brevo records this with a small invisible image and with links that pass through its servers.</li>
+<li><strong>Updates by email:</strong> your email address. When you sign up, Brevo sends you an email asking you to confirm, and keeps the date and time of your sign-up and of your confirmation, and the IP address you confirmed from, as proof of your consent.</li>
+<li><strong>Email activity:</strong> the emails I send through Brevo can show whether an email was opened and which links were clicked. Brevo records this, with the time and the IP address used, by means of a small invisible image and links that pass through its servers.</li>
 <li><strong>Ask me:</strong> the form opens your own email app with your question ready to send. What you send reaches me by email: your email address, your name if you give it, your municipality if you give it, and your question.</li>
 </ul>
 <p>Personal information is collected only from you, through these forms, and only with your consent. Nothing else is collected about you. This site does not set cookies and uses no advertising or analytics trackers.</p>
@@ -32,7 +32,7 @@ PRIVACY = {
 <p>Your information is not disclosed to anyone else, except where the law requires it.</p>
 
 <h2>Information kept outside Quebec</h2>
-<p>Brevo stores information in the European Union. Before using a provider that keeps information outside Quebec, I assess whether the information will receive adequate protection, as the law requires, and the provider is bound by a written agreement that protects it.</p>
+<p>Brevo stores information in the European Union, under a data protection agreement that is part of its terms.</p>
 
 <h2>How long it is kept</h2>
 <p>Your email address and your email activity are kept until you unsubscribe or ask me to delete them. After you unsubscribe, your address may be kept on a list of unsubscribed addresses, only to make sure you are not emailed again. Questions and their answers are deleted within 12 months after the answer.</p>
@@ -68,8 +68,8 @@ PRIVACY = {
 
 <h2>Ce qui est recueilli, seulement si vous choisissez de l'envoyer</h2>
 <ul>
-<li><strong>Mises à jour par courriel :</strong> votre adresse courriel. Lors de votre inscription, Brevo vous envoie un courriel pour la confirmer et conserve la date et l'heure de votre inscription et de votre confirmation comme preuve de votre consentement.</li>
-<li><strong>Activité liée aux courriels :</strong> les courriels que j'envoie au moyen de Brevo peuvent indiquer si un courriel a été ouvert et quels liens ont été cliqués. Brevo enregistre ces données au moyen d'une petite image invisible et de liens qui passent par ses serveurs.</li>
+<li><strong>Mises à jour par courriel :</strong> votre adresse courriel. Lors de votre inscription, Brevo vous envoie un courriel pour la confirmer et conserve la date et l'heure de votre inscription et de votre confirmation, ainsi que l'adresse IP utilisée pour confirmer, comme preuve de votre consentement.</li>
+<li><strong>Activité liée aux courriels :</strong> les courriels que j'envoie au moyen de Brevo peuvent indiquer si un courriel a été ouvert et quels liens ont été cliqués. Brevo enregistre ces données, avec l'heure et l'adresse IP utilisée, au moyen d'une petite image invisible et de liens qui passent par ses serveurs.</li>
 <li><strong>Questions :</strong> le formulaire ouvre votre propre application de courriel avec votre question prête à être envoyée. Ce que vous envoyez me parvient par courriel : votre adresse courriel, votre nom si vous le donnez, votre municipalité si vous la donnez, et votre question.</li>
 </ul>
 <p>Les renseignements personnels sont recueillis uniquement auprès de vous, au moyen de ces formulaires, et seulement avec votre consentement. Aucun autre renseignement n'est recueilli à votre sujet. Ce site ne dépose aucun témoin (cookie) et n'utilise aucun traceur publicitaire ou analytique.</p>
@@ -83,7 +83,7 @@ PRIVACY = {
 <p>Vos renseignements ne sont communiqués à personne d'autre, sauf si la loi l'exige.</p>
 
 <h2>Renseignements conservés à l'extérieur du Québec</h2>
-<p>Brevo conserve les renseignements dans l'Union européenne. Avant de recourir à un fournisseur qui conserve des renseignements à l'extérieur du Québec, j'évalue si ces renseignements bénéficieront d'une protection adéquate, comme l'exige la loi, et le fournisseur est lié par une entente écrite qui les protège.</p>
+<p>Brevo conserve les renseignements dans l'Union européenne, en vertu d'une entente de protection des données qui fait partie de ses conditions.</p>
 
 <h2>Durée de conservation</h2>
 <p>Votre adresse courriel et l'activité liée à vos courriels sont conservées jusqu'à ce que vous vous désabonniez ou que vous en demandiez la suppression. Après votre désabonnement, votre adresse peut être conservée dans une liste d'adresses désabonnées, uniquement pour éviter de vous écrire de nouveau. Les questions et leurs réponses sont supprimées dans les 12 mois suivant la réponse.</p>
