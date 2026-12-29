@@ -415,10 +415,10 @@ function start(DATA){
  });
 
  /* ---- optional sign-up: however it is closed (No thanks, X, Escape, a tap outside, or a sign-up), the profile opens ----
-    A no is only kept in memory until the page is reloaded; nothing is stored on the device. */
+    A no (any way of closing it) is remembered on this device only, as qhv-no-thanks, so people are asked once. Nothing is sent. */
  const gate=$('gate'); let pending=null, asked=false;
  async function request(code){
-  if(asked||store.get('qhv-signed')||!(await canCollect())){openProfile(code);return}
+  if(asked||store.get('qhv-signed')||store.get('qhv-no-thanks')||!(await canCollect())){openProfile(code);return}
   pending=code; const r=byCode[code];
   $('gtitle').textContent=`Want real estate updates?`;
   $('gtext').textContent=`Signing up is optional. Leave your email if you'd like occasional updates about Quebec real estate. The full profile of ${r.name} opens either way.`;
@@ -430,7 +430,7 @@ function start(DATA){
  $('gclose').addEventListener('click',()=>gate.close());
  $('gskip').addEventListener('click',()=>gate.close());
  gate.addEventListener('click',e=>{if(e.target!==gate)return;const b=gate.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)gate.close()});
- gate.addEventListener('close',()=>{asked=true;const c=pending;pending=null;if(c)openProfile(c)});
+ gate.addEventListener('close',()=>{asked=true;if(!store.get('qhv-signed'))store.set('qhv-no-thanks','1');const c=pending;pending=null;if(c)openProfile(c)});
  $('gform').addEventListener('submit',async e=>{
   e.preventDefault();
   const email=$('gemail').value.trim();
