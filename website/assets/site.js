@@ -10,7 +10,10 @@ window.SITE = {
   dataProviders: 'Brevo (Brevo SAS, France; data stored in the European Union)',
   dataProvidersFr: 'Brevo (Brevo SAS, France; données conservées dans l\'Union européenne)',                // the services that store or send what visitors submit, e.g. 'Mailchimp (Intuit, United States)'. Shown in the privacy policy.
   instagramHandle: 'thierryknafo',    // without the @. Shown in the menu and at the bottom of every page.
-  nudgeAfterSeconds: 0                // 0 = no slide-up sign-up card (the sign-up forms on the pages stay)
+  nudgeAfterSeconds: 0,               // 0 = no slide-up sign-up card (the sign-up forms on the pages stay)
+  askConsent: false                   // false = small notice with an OK button (the site sets no cookies). Set to true only if you add
+                                      // analytics or ad tracking: the notice then shows Accept / Decline, and that code must wait for
+                                      // window.siteConsent(fn), which calls fn only after the visitor presses Accept.
 };
 /* ============================================================== */
 /* who asks for consent and how to reach them, as the anti-spam rules require (Electronic Commerce Protection Regulations, s. 4) */
@@ -108,6 +111,28 @@ function siteInit(){
   }
   window.mountSignup = (el, source) => el && el.append(signupForm(source || 'inline'));
   document.querySelectorAll('[data-signup]').forEach(el => window.mountSignup(el, el.dataset.signup));
+
+  /* cookie notice at the bottom of the page: shown until the visitor presses OK (or Accept / Decline when askConsent is on) */
+  const cKey = 'qhv-cookie-notice', cNow = store.get(cKey), consentWaiting = [];
+  window.siteConsent = fn => { const c = store.get(cKey); if (c && c.choice === 'accepted') fn(); else consentWaiting.push(fn) };
+  if (!cNow || (S.askConsent && cNow.choice === 'ok')) {
+    const st = document.createElement('style');
+    st.textContent = `.cnote{position:fixed;left:12px;right:12px;bottom:12px;z-index:60;max-width:600px;margin:0 auto;background:#fff;color:var(--ink,#111);border:1px solid var(--line-2,#d4d4d4);border-radius:var(--r-md,6px);padding:16px 18px;display:flex;gap:16px;align-items:center;font:15px/1.6 var(--sans,Inter,system-ui,sans-serif)}
+.cnote .ct{flex:1}.cnote h2{font:600 20px/1.15 var(--serif,Georgia,serif);margin:0 0 4px;color:var(--ink,#111)}
+.cnote p{margin:0;color:var(--mute,#6b6b6b);font-size:14px}.cnote a{color:var(--ink,#111);text-underline-offset:3px}
+.cnote .cb{display:flex;gap:8px;flex-shrink:0}.cnote .gbtn{min-height:42px;padding:0 20px;font-size:14px}
+@media (max-width:520px){.cnote{flex-direction:column;align-items:stretch}.cnote .cb{justify-content:flex-end}}`;
+    document.head.append(st);
+    const cn = document.createElement('aside'); cn.className = 'cnote'; cn.setAttribute('aria-label', T('Cookies', 'Témoins'));
+    const pol = S.privacyUrl ? ` <a href="${esc(S.privacyUrl)}">${T('Privacy policy', 'Politique de confidentialité')}</a>` : '';
+    cn.innerHTML = S.askConsent
+      ? `<div class="ct"><h2>${T('Cookies', 'Témoins')}</h2><p>${T('With your permission, this site uses cookies to measure visits.', 'Avec votre permission, ce site utilise des témoins pour mesurer les visites.')}${pol}</p></div><div class="cb"><button type="button" class="gbtn" data-c="declined">${T('Decline', 'Refuser')}</button><button type="button" class="gbtn solid" data-c="accepted">${T('Accept', 'Accepter')}</button></div>`
+      : `<div class="ct"><h2>${T('Cookies', 'Témoins')}</h2><p>${T('This site uses no tracking or advertising cookies.', "Ce site n'utilise aucun témoin de suivi ni de publicité.")}${pol}</p></div><div class="cb"><button type="button" class="gbtn solid" data-c="ok">OK</button></div>`;
+    cn.addEventListener('click', e => { const b = e.target.closest('button[data-c]'); if (!b) return;
+      store.set(cKey, {choice: b.dataset.c, at: new Date().toISOString()}); cn.remove();
+      if (b.dataset.c === 'accepted') consentWaiting.splice(0).forEach(fn => fn()) });
+    document.body.append(cn);
+  }
 
   /* slide-up card after N seconds on the site (counted across pages), shown once */
   let nudge = null;

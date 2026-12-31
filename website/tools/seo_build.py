@@ -101,6 +101,7 @@ def person_ld(L, url):
                              "Étudiant en courtage immobilier résidentiel à Montréal, au Québec, qui présente les données officielles sur la valeur des propriétés sous une forme claire. N'est pas courtier immobilier titulaire d'un permis."),
             'knowsAbout': T(L, ['Montreal real estate', 'Quebec real estate', 'Municipal assessment', 'Mortgage', 'Rental property'],
                             ['Immobilier à Montréal', 'Immobilier au Québec', 'Évaluation municipale', 'Prêt hypothécaire', 'Immeuble locatif']),
+            'homeLocation': {'@type': 'City', 'name': T(L, 'Montreal', 'Montréal'), 'sameAs': 'https://en.wikipedia.org/wiki/Montreal'},
             'sameAs': ['https://www.instagram.com/thierryknafo/'],
             'address': {'@type': 'PostalAddress', 'addressLocality': T(L, 'Montreal', 'Montréal'), 'addressRegion': 'QC', 'addressCountry': 'CA'}}
 
