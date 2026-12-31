@@ -10,10 +10,8 @@ on:
     paths: ['website/**']
   workflow_dispatch:
 
-permissions:
-  contents: read
-  pages: write
-  id-token: write
+# Nothing is allowed by default; the one job below asks for just what it needs.
+permissions: {}
 
 concurrency:
   group: pages
@@ -22,11 +20,18 @@ concurrency:
 jobs:
   deploy:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - uses: actions/checkout@v4
+      # The four GitHub actions are fixed to exact versions, so a changed copy can't slip into a publish.
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
       - name: Copy the site, without the build scripts
         run: |
           mkdir _site
@@ -35,9 +40,11 @@ jobs:
           touch _site/.nojekyll
       - name: Check that every page gives Google its right address
         run: python3 website/tools/check_addresses.py _site
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
+      - name: Tell browsers what each page may load, and refuse everything else
+        run: python3 website/tools/add_csp.py _site
+      - uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b # v5.0.0
+      - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3.0.1
         with:
           path: _site
       - id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4.0.5
